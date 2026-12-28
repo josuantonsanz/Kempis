@@ -3,12 +3,13 @@
 > Última actualización: 2026-12-28
 > Estado: **43 páginas del piloto OCR procesadas mecánicamente** en dos runs v2
 > (`20261228-pilot-sample15-01` y `20261228-pilot-rest28-01`), **prueba A/B
-> Q-29** (`q29-ab-guiones-20261228`) y **reprocesado v3 con segunda pasada**
-> (`20261228-pilot-v3-pass2-01`); todas las transcripciones siguen pendientes
-> de revisión humana.
-> Consumo acumulado: **1 114 864 tokens** (entrada 754 544 + salida 360 320;
-> 176 802 de entrada cacheados) y **$5.514684 USD** estimados con `usage` real.
-> Cupo restante: **8 885 136 de 10 000 000 tokens** (11.149 % consumido).
+> Q-29** (`q29-ab-guiones-20261228`), **reprocesado v3 con segunda pasada**
+> (`20261228-pilot-v3-pass2-01`) y **prueba HIR v3.1 text-only con
+> concurrencia** (`20261228-hir-v31-textonly-01`); todas las transcripciones
+> siguen pendientes de revisión humana.
+> Consumo acumulado: **1 207 666 tokens** (entrada 789 122 + salida 418 544;
+> 200 058 de entrada cacheados) y **$6.240667 USD** estimados con `usage` real.
+> Cupo restante: **8 792 334 de 10 000 000 tokens** (12.077 % consumido).
 
 ## 1. Límite duro conocido
 
@@ -271,6 +272,28 @@ ejecutó el run `20261228-pilot-v3-pass2-01` con `--previous-run
   se actualizó con esta versión (lectura derivada, `text` diplomático y notas
   separadas), marcada como mecánica sin revisión humana.
 
+### 4.7 Prueba HIR v3.1 text-only con concurrencia 2
+
+Autorizada por el responsable («Si, prueba»), run
+`20261228-hir-v31-textonly-01`: 10 páginas HIR, prompt de Hirsche 3.1.0,
+segunda pasada sin imagen (`--text-only`), `--previous-run
+20261228-pilot-rest28-01`, `--concurrency 2`, límites `--max-tokens 165000
+--max-usd 1.55`.
+
+- 10/10 páginas, 0 fallidas, 10 `needs_review`; **92 802 tokens** (entrada
+  34 578 + salida 58 224; 23 256 cacheados) y **$0.725983 USD**; techo 164 753
+  tokens / $1.529506.
+- Verificación: los corchetes de continuación se conservan en `text` y se
+  reordenan en `reading_text` (0 corchetes en `reading_text`; recuperados en
+  HIR 62, 64 y 66). Casos HIR 64 y 65 revisados: `obscuris rebus?`,
+  `necessariis :`, `in conspectu tuo:`, `simplicatus fuerit⟨marca⟩`,
+  `non dissipatur⟨marca⟩`, `esse nititur.` y `Quis...` en línea siguiente.
+- Acumulado local: **1 207 666 tokens** (12.077 % del cupo diario; restante
+  8 792 334) y **$6.240667 USD**; 102 llamadas reales, 0 fallidas.
+- Residual observado en HIR 64: algunas ligaduras `æ` se escriben como `ae`
+  (`saepe`, `curae`, `aeternum`), aunque HIR 65 sí conserva `æ`; queda para
+  revisión humana/posible ajuste de prompt.
+
 Después se prevé una revisión humana de los artefactos (incluidos los criterios
 de Q-29 sobre marcas de Hirsche, acentos y s alta), una extracción estructurada
 de variantes y una revisión de discrepancias (roles `variant_extraction` y
@@ -289,10 +312,11 @@ hipotéticas como autorización de gasto.**
 | 2026-12-28 | `20261228-pilot-rest28-01` | Resto del piloto OCR (28 páginas nuevas; 15 cacheadas) | gpt-5.6-terra | 28 nuevas (43 planificadas) | 197 108 | 83 010 | 41 851 | 1.315004 | Responsable del proyecto, continuación autorizada (`--max-tokens 560000`, `--max-usd 4.50`) |
 | 2026-12-28 | `q29-ab-guiones-20261228` | Prueba A/B Q-29: 3 páginas × 2 variantes | gpt-5.6-terra | 6 llamadas | 53 956 | 30 320 | 10 196 | 0.453399 | Responsable del proyecto, prueba acotada autorizada (`--max-tokens 125000`, `--max-usd 1.00`) |
 | 2026-12-28 | `20261228-pilot-v3-pass2-01` | Piloto OCR v3 con segunda pasada EDR-005 (43 páginas) | gpt-5.6-terra | 43 llamadas | 386 453 | 196 749 | 104 534 | 2.945733 | Responsable del proyecto, ejecución autorizada (`--max-tokens 950000`, `--max-usd 7.10`) |
+| 2026-12-28 | `20261228-hir-v31-textonly-01` | Prueba HIR v3.1 text-only (10 páginas), concurrencia 2 | gpt-5.6-terra | 10 llamadas | 34 578 | 58 224 | 23 256 | 0.725983 | Responsable del proyecto, prueba autorizada (`--max-tokens 165000`, `--max-usd 1.55`) |
 
-Total local de IMITATIO: **1 114 864 tokens** de entrada + salida (entrada
-754 544, salida 360 320; 176 802 cacheados) y **$5.514684 USD** estimados
-(92 llamadas reales, 0 fallidas). El libro local no contabiliza el uso de otros
+Total local de IMITATIO: **1 207 666 tokens** de entrada + salida (entrada
+789 122, salida 418 544; 200 058 cacheados) y **$6.240667 USD** estimados
+(102 llamadas reales, 0 fallidas). El libro local no contabiliza el uso de otros
 proyectos que comparten la clave (Q-07).
 
 ## 6. Registro de decisiones
@@ -351,3 +375,9 @@ proyectos que comparten la clave (Q-07).
   1 114 864 tokens (11.149 % del cupo; restante 8 885 136) y $5.514684.
   Todas las páginas siguen `needs_review` y pendientes de revisión humana;
   publicadas solo en la página experimental marcada como mecánica.
+- **2026-12-28** — **Prueba HIR v3.1 text-only con concurrencia 2:** run
+  `20261228-hir-v31-textonly-01`, 10 páginas, 92 802 tokens y $0.725983;
+  valida la regla de corchetes de continuación (0 corchetes en `reading_text`,
+  recuperados en HIR 62/64/66), la segunda pasada sin imagen y la concurrencia.
+  Acumulado: 1 207 666 tokens (12.077 % del cupo; restante 8 792 334) y
+  $6.240667. HIR 64 conserva algunas ligaduras `æ` como `ae` (revisión humana).

@@ -149,6 +149,11 @@ No se borran las decisiones obsoletas: se marcan como superadas.
   las 43 páginas se ejecutó con autorización expresa: run
   `20261228-pilot-v3-pass2-01`, 43/43 páginas, 0 fallos, 583 202 tokens y
   $2.945733 USD; todas `needs_review`, 120 notas marginales y 36 a pie.
+- **2026-12-28** — **HIR v3.1 text-only y concurrencia:** prueba autorizada
+  `20261228-hir-v31-textonly-01` (10 páginas HIR, `--previous-run
+  20261228-pilot-rest28-01 --text-only --concurrency 2`; 92 802 tokens,
+  $0.725983). Valida la regla de corchetes de continuación y la segunda pasada
+  sin imagen; todas `needs_review`.
 
 ## Plantilla para nuevas decisiones
 

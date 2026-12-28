@@ -43,7 +43,12 @@ correctora.
   después de la línea anterior, antes del texto principal de la línea donde
   aparece (uniendo sin guion ni espacio si la línea anterior termina en guion de
   partición, o con espacio si no). Añadido al prompt de Hirsche (3.1.0) tras
-  observar el caso `esse ni-` / `Quis ... [titur.` en HIR 65.
+  observar el caso `esse ni-` / `Quis ... [titur.` en HIR 65; validado en la
+  prueba text-only `20261228-hir-v31-textonly-01` (10 páginas HIR, 0 corchetes
+  en `reading_text`, corchetes recuperados en HIR 62/64/66).
+- **Segunda pasada sin imagen:** puede ejecutarse con `--previous-run <run>
+  --text-only` (solo prompt, esquema y texto previo); validado en la misma
+  prueba HIR (92 802 tokens, $0.725983, concurrencia 2).
 - **Palabras partidas con guion:** se conservan con su guion en `text` (capa
   física) y se reúnen en `reading_text`, campo derivado que no sustituye a
   `text`. La prueba A/B del 2026-12-28 (`q29-ab-guiones-20261228`) comparó

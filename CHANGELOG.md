@@ -4,6 +4,25 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-28 - Prueba HIR v3.1 text-only con concurrencia 2
+
+- Run `20261228-hir-v31-textonly-01` (autorización del responsable): 10 páginas
+  HIR, prompt Hirsche 3.1.0, `--previous-run 20261228-pilot-rest28-01
+  --text-only --concurrency 2`, límites `--max-tokens 165000 --max-usd 1.55`.
+  10/10 páginas, 0 fallidas, 10 `needs_review`, **92 802 tokens** (entrada
+  34 578 + salida 58 224; 23 256 cacheados) y **$0.725983 USD** (techo 164 753
+  / $1.529506).
+- Validación: 0 corchetes en `reading_text` de las 10 páginas; corchetes
+  recuperados en HIR 62, 64 y 66; casos HIR 65 (`in conspectu tuo:`,
+  `simplicatus fuerit`, `non dissipatur`, `esse nititur.`, `Quis...` en línea
+  siguiente) y HIR 64 (`obscuris rebus?`, `necessariis :`) correctos. Residual:
+  HIR 64 convierte algunas `æ` en `ae` (`saepe`, `curae`, `aeternum`).
+- Acumulado: **1 207 666 tokens** (12,077 % del cupo diario; restante 8 792 334)
+  y **$6.240667 USD**; 102 llamadas reales, 0 fallidas.
+- `COSTS.md`, `STATUS.md`, `OPEN_QUESTIONS.md`, `EDR-005` y `ROADMAP.md`
+  actualizados. `uv run pytest`: **141 passed**. La página experimental sigue
+  mostrando el run v3 anterior; el run HIR v3.1 es local hasta recomponerla.
+
 ## [Sin versión de paquete] - 2026-12-28 - Segunda pasada sin imagen (--text-only)
 
 ### Añadido

@@ -69,6 +69,7 @@
 - [x] Integrar la segunda pasada EDR-005 en el runner: `imitatio ocr run --previous-run <run>` añade la transcripción previa como apoyo, incluye su hash en la clave de caché y presupuesta los tokens extra.
 - [x] Reprocesar las 43 páginas del piloto con v3 y segunda pasada EDR-005: run `20261228-pilot-v3-pass2-01` (43/43, 0 fallos, 583 202 tokens, $2.945733; todas `needs_review`). Página experimental actualizada con lectura derivada, `text` y notas separadas.
 - [x] Concurrencia modesta en el runner: `imitatio ocr run --concurrency N` (1–8), reserva de cupo/presupuesto y parada al primer fallo; probada con proveedor simulado/fake (sin llamadas reales).
+- [x] Prueba HIR v3.1 text-only con concurrencia 2 (`20261228-hir-v31-textonly-01`): corchetes de continuación recuperados y reordenados; segunda pasada sin imagen validada. Falta recomponer la página experimental y decidir si se reprocesan las 43 páginas en text-only.
 - [ ] Revisión humana de los artefactos v3 y promoción a L3; después, extracción de variantes.
 
 ### Fase 3 — Metodología de Puyol — **planificada**

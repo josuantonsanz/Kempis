@@ -398,7 +398,9 @@
   derecho de la línea siguiente y que `Quis...` va después; no es una nota
   marginal. Se añade la regla al prompt de Hirsche 3.1.0: conservar el fragmento
   en `text`/`lines` y reordenarlo en `reading_text` tras la línea anterior.
-  Pendiente reprocesar las 10 páginas HIR con 3.1.0 (autorización expresa).
+  **Validado** en la prueba HIR `20261228-hir-v31-textonly-01` (10 páginas,
+  segunda pasada sin imagen, concurrencia 2): 0 corchetes en `reading_text`,
+  corchetes recuperados en HIR 62/64/66. Residual: algunas `æ` → `ae` en HIR 64.
 - **Estado.** Resuelta (prioridad media): convenciones EDR-005 adoptadas y
   estrategia de guiones decidida. Los 43 artefactos v2 existentes se conservan
   sin modificar; la integración de la segunda pasada en el runner y el

@@ -74,9 +74,10 @@
 - **Cupo de API:** límite duro diario de **10 000 000 de tokens de entrada +
   salida**; día local **Europe/Madrid** con reinicio a las **24:00**; clave
   común con proyectos hermanos coordinada por el responsable (Q-06, Q-07).
-  `imitatio quota status`: límite 10 000 000 / consumido **1 114 864** /
-  restante **8 885 136** (11.149 % del cupo diario). **Llamadas reales a la
-  API: 92** (43 v2 + 6 prueba A/B + 43 v3, 2026-12-28; 0 fallidas).
+  `imitatio quota status`: límite 10 000 000 / consumido **1 207 666** /
+  restante **8 792 334** (12.077 % del cupo diario). **Llamadas reales a la
+  API: 102** (43 v2 + 6 prueba A/B + 43 v3 + 10 HIR v3.1 text-only, 2026-12-28;
+  0 fallidas).
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con
@@ -178,11 +179,14 @@
   peticiones, respuestas y transcripciones validadas; ignorados por Git). 43
   `needs_review`; **ninguna revisada por humanos ni publicada como texto de la
   edición**.
+- `data/ocr-runs/20261228-hir-v31-textonly-01/` — prueba HIR v3.1 text-only con
+  concurrencia 2 (10 páginas; artefactos locales ignorados por Git); corchetes
+  de continuación recuperados y reordenados en `reading_text`.
 - `data/ocr-experiments/q29-ab-guiones-20261228/` — artefactos locales de la
   prueba A/B (manifiesto, peticiones, respuestas y salidas de las 6 llamadas;
   ignorados por Git).
-- `data/ocr-cache/` — caché real (86 entradas por hash; ignorada por Git).
-  `logs/api_usage.jsonl` — libro local de consumo (92 entradas; ignorado por
+- `data/ocr-cache/` — caché real (96 entradas por hash; ignorada por Git).
+  `logs/api_usage.jsonl` — libro local de consumo (102 entradas; ignorado por
   Git).
 
 No hay transcripciones revisadas en `data/transcriptions/` ni texto editorial
@@ -217,7 +221,11 @@ registran SHA-256 del original y de cada derivado.
   `hyphenation_strategy: second_pass` integrada vía `previous_run`; prompts
   activos v3 (los v2 quedan `deprecated`); prompt de Hirsche **3.1.0** con
   reglas para continuaciones entre corchetes (no son notas marginales: se
-  conservan en `text` y se reordenan en `reading_text`); `response_schema` 2.0.0.
+  conservan en `text` y se reordenan en `reading_text`), validado en la prueba
+  HIR text-only; `response_schema` 2.0.0. Segunda pasada sin imagen disponible
+  con `--previous-run <run> --text-only` (probada con 10 páginas HIR y
+  `--concurrency 2`: 92 802 tokens, $0.725983; corchetes recuperados en HIR
+  62/64/66 y 0 corchetes en `reading_text`).
 - `config/page-maps.yaml` (mapas curados página impresa ↔ PDF para HIR, PUA y
   PUV, con duplicados marcados; fuente de `manifests/page-maps/`).
 - `config/ocr.yaml` (`processing_version: printed-diplomatic-v3`,
