@@ -17,6 +17,9 @@ versiones publicadas.
 - `ocr/estimate.py`, `ocr/runner.py`, `cli/main.py`: ámbito `--scope pilot|book1`
   (por defecto pilot). Estimación book1: 278 páginas, techo 6 084 553 tokens /
   $45.529106.
+- Exportador `scripts/export_book1_tei.py` (por fuente y capítulo, salida
+  `exports/book-01/tei/<fuente>/chapter-NNN.xml`; probado con el run piloto:
+  0 errores de validación del subconjunto).
 - TEI mínimo: `docs/decisions/ADR-013-tei-subset.md`,
   `schemas/tei-imitatio.rng`, `publication/tei.py` (validador estructural +
   constructor por capítulo) y `tests/unit/test_tei_subset.py`; cubre título,
