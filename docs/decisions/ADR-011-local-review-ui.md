@@ -1,7 +1,7 @@
 # ADR-011 — Interfaz local de revisión (prototipo de escritorio)
 
-- **Estado:** aceptada (prototipo inicial)
-- **Fecha:** 2026-12-28
+- **Estado:** aceptada (prototipo ampliado con páginas y fragmentos del Libro I)
+- **Fecha:** 2026-12-28 (ampliación 2026-12-29)
 - **Responsable:** desarrollo asistido; prioridades editoriales del responsable
 
 ## Contexto
@@ -24,11 +24,18 @@ proceda, con el manuscrito MSK. El proyecto exige Python + uv sin Node.js
     original (300 ppp; 150 ppp como alternativa);
   - assets estáticos de la propia interfaz.
 - La composición por defecto usa los mejores artefactos locales disponibles:
-  `20261228-pilot-v3-pass2-01` (PUA/PUV) y `20261228-hir-v31-textonly-01`
-  (HIR), con opción `--run-id` repetible para sobrescribir páginas.
-- Los fragmentos que se muestran son **provisionales** (bloques de lectura,
-  con separación por unidades numeradas en PUA) y se sustituirán por los
-  fragmentos TEI numerados cuando exista el pipeline de Libro I.
+  `20261228-book1-ocr-v1-01` (Libro I completo), `20261228-pilot-v3-pass2-01`
+  (PUA/PUV del piloto) y `20261228-hir-v31-textonly-01` (HIR del piloto), con
+  opción `--run-id` repetible para sobrescribir páginas.
+- **Ampliación 2026-12-29:** la interfaz sirve también
+  `GET /api/book1/chapters` y `GET /api/book1/chapters/<n>` con los fragmentos
+  HIR `IC-B01-CNNN-UUU`, los versículos PUA concordados, la similitud y el
+  aparato crítico HIR separado (ADR-014), leyendo `data/structured/book-01/`.
+  El panel «Fragmentos HIR↔PUA» muestra la imagen de la página HIR, la imagen
+  de la página PUA y los textos concordados. Los fragmentos de página siguen
+  siendo **provisionales** (bloques de lectura); los fragmentos estructurados
+  del Libro I son la segmentación mecánica de ADR-014 y están pendientes de
+  revisión humana y de sustitución por los fragmentos TEI numerados.
 - La comparación con el manuscrito queda como **panel reservado no
   disponible**: MSK no se toca ni se colaciona ahora (Q-09, Q-18); la interfaz
   muestra el aviso, no sirve el facsímil.

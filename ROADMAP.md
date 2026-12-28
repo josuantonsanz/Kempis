@@ -71,9 +71,10 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
    pasada de IA por fragmento); conservar evidencia, no confundir silencio con
    acuerdo y mantener revisión humana final.
 8. **Interfaz de escritorio**: prototipo local ya iniciado (`imitatio review
-   serve`, ADR-011); ampliarlo para mostrar los fragmentos TEI numerados junto
-   a la imagen del PDF original y, cuando exista mapa/decisión, el facsímil MSK
-   en panel reservado. Después, edición/revisión y estado de verificación.
+   serve`, ADR-011); **[x] ampliado** para mostrar las páginas del Libro I y los
+   fragmentos HIR↔PUA (`IC-B01-CNNN-UUU`) junto a las imágenes HIR/PUA, con
+   aparato crítico separado y panel MSK reservado; **[ ]** mostrar los
+   fragmentos TEI numerados, edición/revisión y estado de verificación.
 
 ## Fases de `PROJECT_SPEC.md` §35
 

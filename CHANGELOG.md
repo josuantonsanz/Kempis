@@ -4,6 +4,21 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-29 - Interfaz local con páginas y fragmentos del Libro I
+
+- `review/library.py`: runs por defecto con `20261228-book1-ocr-v1-01` y
+  funciones `list_book1_chapters` / `get_book1_chapter` para leer
+  `data/structured/book-01/` (HIR `IC-B01-CNNN-UUU`, versículos PUA,
+  concordancia, imágenes asociadas y aparato crítico HIR).
+- `review/server.py`: nuevos endpoints `/api/book1/chapters` y
+  `/api/book1/chapters/<n>`.
+- `review/assets/{index.html,app.js,app.css}`: panel «Fragmentos HIR↔PUA»,
+  vista comparada con imagen HIR, imagen PUA y textos concordados, botones para
+  abrir la página HIR/PUA en el visor de páginas; actualización al nuevo
+  encabezado del Libro I.
+- `tests/unit/test_review_ui.py`: prueba de biblioteca/API de fragmentos del
+  Libro I; `uv run pytest`: **155 passed**.
+
 ## [Sin versión de paquete] - 2026-12-29 - Segmentación provisional y concordancia HIR↔PUA
 
 - `src/imitatio/alignment/segments.py`: parseo HIR por secciones romanas con

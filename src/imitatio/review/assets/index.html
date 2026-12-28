@@ -18,15 +18,21 @@
 <div class="layout">
   <aside class="sidebar" aria-label="Fuentes y páginas">
     <div class="sidebar-head">
-      <h1>Páginas del piloto</h1>
-      <p class="muted">Libro I, capítulos 1–3</p>
+      <h1>Libro I · páginas y fragmentos</h1>
+      <p class="muted">HIR, PUA y PUV · OCR mecánico sin revisar</p>
     </div>
+    <details class="book1-panel" open>
+      <summary>Fragmentos HIR↔PUA (capítulos 1–25)</summary>
+      <select id="chapter-select" aria-label="Capítulo del Libro I"></select>
+      <div id="fragment-list" class="fragment-list"></div>
+    </details>
     <div id="page-list" class="page-list"></div>
     <details class="help">
       <summary>Cómo usar esta ventana</summary>
       <ul>
-        <li>Elige una página a la izquierda.</li>
+        <li>Elige una página a la izquierda o un fragmento HIR↔PUA del capítulo que quieras.</li>
         <li>La imagen de la izquierda es la página renderizada del PDF original.</li>
+        <li>En los fragmentos del Libro I se comparan la imagen HIR, la imagen PUA y los textos concordados.</li>
         <li>A la derecha tienes los fragmentos provisionales, el texto diplomático y las notas.</li>
         <li>Las flechas ← y → cambian de página.</li>
         <li>El botón «Manuscrito» muestra el hueco reservado para MSK; aún no está disponible.</li>
@@ -38,6 +44,48 @@
     <div id="empty-state" class="empty-state">
       <h2>Selecciona una página</h2>
       <p>Esta es una interfaz local de revisión. Muestra el borrador mecánico junto a la imagen de la página original para poder compararlos.</p>
+    </div>
+
+    <div id="book1-view" hidden>
+      <div class="page-header">
+        <div>
+          <h2 id="book1-title">—</h2>
+          <p id="book1-meta" class="muted">—</p>
+        </div>
+        <div class="toolbar" role="group" aria-label="Abrir páginas del fragmento">
+          <button id="open-hir-page" type="button">Abrir página HIR</button>
+          <button id="open-pua-page" type="button">Abrir página PUA</button>
+        </div>
+      </div>
+      <div class="compare-grid book1-grid">
+        <section class="panel" aria-labelledby="hir-image-title">
+          <div class="panel-head">
+            <h3 id="hir-image-title">HIR · imagen de página</h3>
+            <span id="hir-pages-label" class="hint"></span>
+          </div>
+          <div class="image-scroll book1-image-scroll">
+            <img id="hir-image" alt="Página HIR del fragmento" hidden>
+            <p id="hir-image-missing" class="muted" hidden>Sin imagen HIR.</p>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="pua-image-title">
+          <div class="panel-head">
+            <h3 id="pua-image-title">PUA · imagen de página</h3>
+            <span id="pua-pages-label" class="hint"></span>
+          </div>
+          <div class="image-scroll book1-image-scroll">
+            <img id="pua-image" alt="Página PUA del fragmento" hidden>
+            <p id="pua-image-missing" class="muted" hidden>Sin imagen PUA.</p>
+          </div>
+        </section>
+        <section class="panel text-panel" aria-labelledby="fragment-text-title">
+          <div class="panel-head">
+            <h3 id="fragment-text-title">Fragmento y concordancia</h3>
+            <span class="hint">Borrador mecánico · pendiente de revisión humana</span>
+          </div>
+          <div id="book1-text" class="fragment-view"></div>
+        </section>
+      </div>
     </div>
 
     <div id="page-view" hidden>

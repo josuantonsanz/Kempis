@@ -64,6 +64,14 @@ button { font: inherit; cursor: pointer; }
 .sidebar-head h1 { margin: 0; font-size: 15px; }
 .muted { color: var(--muted); }
 .sidebar-head p { margin: 3px 0 0; font-size: 12px; }
+.book1-panel { margin: 0 8px 8px; padding: 8px 10px; font-size: 12px; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+.book1-panel summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+.book1-panel select { width: 100%; margin: 6px 0; padding: 4px 6px; font: inherit; }
+.fragment-list { max-height: 170px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+.fragment-link { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 6px; text-align: left; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 4px; font-size: 11px; }
+.fragment-link:hover { background: var(--accent-soft); }
+.fragment-link.active { font-weight: 700; background: var(--accent-soft); border-color: #b7cedd; }
+.fragment-sim { white-space: nowrap; color: var(--muted); font-size: 10px; }
 .page-list { flex: 1; overflow-y: auto; padding: 0 8px 10px; }
 .source-group { margin-top: 10px; }
 .source-group h2 {
@@ -134,6 +142,15 @@ button { font: inherit; cursor: pointer; }
 
 .compare-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .compare-grid.has-manuscript { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr) minmax(0, 0.75fr); }
+.compare-grid.book1-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.1fr); }
+.book1-image-scroll { height: calc(100vh - 250px); min-height: 360px; }
+.apparatus-box { margin-top: 8px; padding: 6px 8px; background: #f7f5ef; border: 1px solid #e7e1cf; border-radius: 4px; font-size: 12px; }
+.apparatus-box summary { cursor: pointer; font-weight: 600; }
+.apparatus-text { margin: 6px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 12px; white-space: pre-wrap; }
+@media (max-width: 1100px) {
+  .compare-grid.book1-grid { grid-template-columns: 1fr 1fr; }
+  .book1-grid .text-panel { grid-column: 1 / -1; }
+}
 .panel { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 5px; }
 .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-bottom: 1px solid #eeeeee; background: #fafafa; }
 .panel-head h3 { margin: 0; font-size: 14px; }

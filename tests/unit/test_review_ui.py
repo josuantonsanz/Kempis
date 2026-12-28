@@ -6,7 +6,9 @@ from urllib.request import urlopen
 from PIL import Image
 
 from imitatio.review.library import (
+    get_book1_chapter,
     get_page,
+    list_book1_chapters,
     list_pages,
     page_image_path,
     resolve_runs,
@@ -162,3 +164,110 @@ def test_review_http_server_serves_page_api_and_image(tmp_path):
     assert (ASSETS_DIR / "index.html").is_file()
     assert (ASSETS_DIR / "app.js").is_file()
     assert (ASSETS_DIR / "app.css").is_file()
+
+
+def _write_book1_fragments(root: Path) -> None:
+    base = root / "data" / "structured" / "book-01"
+    for rel in ("chapters", "fragments/HIR", "fragments/PUA", "concordance"):
+        (base / rel).mkdir(parents=True, exist_ok=True)
+    meta = {
+        "chapter": 1,
+        "hir_title": "De imitatione Christi.",
+        "pua_title": "DE IMITATIONE CHRISTI.",
+        "hir_fragment_count": 1,
+        "pua_fragment_count": 2,
+        "hir_apparatus": [{"kind": "hir_critical_note", "pdf_page": 60, "text": "Confer ad v. 1"}],
+        "hir_notes": ["mecánico"],
+        "pua_notes": ["mecánico"],
+        "status": "machine_prepared_pending_review",
+        "human_reviewed": False,
+    }
+    (base / "chapters" / "chapter-001.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    hir = {
+        "passage_id": "IC-B01-C001-U001",
+        "work": "IC",
+        "book": 1,
+        "chapter": 1,
+        "unit": 1,
+        "rhythm_member": None,
+        "language": "la",
+        "base_text": "I. Qui sequitur me non ambulat in tenebris.",
+        "rhythm_division_status": "not_examined",
+        "source_ref": {"source_id": "HIR", "file_id": "HIR-F001", "pdf_page": 58, "transcription_id": "T1", "char_start": None, "char_end": None, "line_id": None},
+        "parent_id": None,
+        "notes": ["machine_prepared_pending_review", "section_marker=I"],
+    }
+    (base / "fragments" / "HIR" / "chapter-001.jsonl").write_text(json.dumps(hir, ensure_ascii=False) + "\n", encoding="utf-8")
+    pua_rows = [
+        {"record_type": "pua_fragment", "source_id": "PUA", "file_id": "PUA-F001", "book": 1, "chapter": 1, "seq": 1, "verse": 1, "section_marker": "I", "text": "I 1 Ut sequitur me non ambulat in tenebris.", "pdf_pages": [73], "aligned_passage_id": "IC-B01-C001-U001", "review_status": "machine_prepared_pending_review", "human_reviewed": False},
+        {"record_type": "pua_fragment", "source_id": "PUA", "file_id": "PUA-F001", "book": 1, "chapter": 1, "seq": 2, "verse": 2, "section_marker": None, "text": "2 Hæc sunt verba Christi.", "pdf_pages": [73], "aligned_passage_id": "IC-B01-C001-U001", "review_status": "machine_prepared_pending_review", "human_reviewed": False},
+    ]
+    (base / "fragments" / "PUA" / "chapter-001.jsonl").write_text(
+        "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in pua_rows), encoding="utf-8"
+    )
+    conc = {
+        "chapter": 1,
+        "hir_title": "De imitatione Christi.",
+        "pua_title": "DE IMITATIONE CHRISTI.",
+        "status": "machine_prepared_pending_review",
+        "human_reviewed": False,
+        "matches": [
+            {
+                "passage_id": "IC-B01-C001-U001",
+                "hir_fragment_seq": 1,
+                "hir_pages": [58],
+                "pua_fragment_seqs": [1, 2],
+                "pua_verses": [1, 2],
+                "similarity": 0.9,
+                "relation": "one_to_many",
+            }
+        ],
+        "unmatched_hir": [],
+        "unmatched_pua": [],
+    }
+    (base / "concordance" / "chapter-001.json").write_text(json.dumps(conc, ensure_ascii=False), encoding="utf-8")
+    for source, page in (("HIR", 58), ("PUA", 73)):
+        image_dir = root / "data" / "images" / source / "300dpi"
+        image_dir.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (40, 60), "white").save(image_dir / f"page-{page:04d}.png")
+
+
+def test_review_book1_fragments_library_and_api(tmp_path):
+    _write_book1_fragments(tmp_path)
+    chapters = list_book1_chapters(tmp_path)
+    assert [c["chapter"] for c in chapters] == [1]
+    chapter = get_book1_chapter(tmp_path, 1)
+    assert chapter is not None
+    assert chapter["human_reviewed"] is False
+    assert chapter["hir_title"] == "De imitatione Christi."
+    assert len(chapter["matches"]) == 1
+    match = chapter["matches"][0]
+    assert match["passage_id"] == "IC-B01-C001-U001"
+    assert match["section_marker"] == "I"
+    assert [f["verse"] for f in match["pua_fragments"]] == [1, 2]
+    assert match["hir_image_urls"] == ["/media/page/HIR/58"]
+    assert match["pua_image_urls"] == ["/media/page/PUA/73"]
+    assert chapter["hir_apparatus"][0]["pdf_page"] == 60
+    assert get_book1_chapter(tmp_path, 99) is None
+
+    server = make_server(tmp_path, port=0, run_ids=[])
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        with urlopen(base + "/api/book1/chapters") as response:
+            data = json.loads(response.read().decode("utf-8"))
+        assert data["chapters"][0]["chapter"] == 1
+        with urlopen(base + "/api/book1/chapters/1") as response:
+            detail = json.loads(response.read().decode("utf-8"))
+        assert detail["matches"][0]["hir_text"].startswith("I. Qui sequitur")
+        with urlopen(base + "/media/page/HIR/58") as response:
+            assert response.status == 200
+            assert response.read().startswith(b"\x89PNG")
+        with urlopen(base + "/assets/app.css") as response:
+            css = response.read().decode("utf-8")
+        assert ".book1-grid" in css
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)

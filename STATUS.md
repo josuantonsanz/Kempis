@@ -28,7 +28,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 154 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 155 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -98,6 +98,15 @@
   0,9313). Todo `machine_prepared_pending_review`, `human_reviewed: false`;
   textos completos en `data/structured/book-01/` (ignorados por Git), resumen
   en `manifests/fragments/book-01.json`.
+- **Interfaz local de revisión ampliada (ADR-011, 2026-12-29):** `imitatio
+  review serve` sirve por defecto las 278 páginas del Libro I (con los runs del
+  piloto prevaleciendo donde existen) y un panel «Fragmentos HIR↔PUA» que lee
+  `data/structured/book-01/` (`/api/book1/chapters`,
+  `/api/book1/chapters/<n>`), muestra las imágenes HIR y PUA del fragmento,
+  el texto HIR, los versículos PUA concordados, la similitud y el aparato
+  crítico HIR separado; botones para abrir la página HIR/PUA en el visor de
+  páginas. Panel MSK sigue reservado y sin facsímil. Reiniciar el servidor si
+  estaba en marcha para cargar la nueva versión.
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con

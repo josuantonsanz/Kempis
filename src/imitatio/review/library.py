@@ -18,6 +18,9 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_RUNS = [
+    # El run del Libro I va primero para que los runs del piloto (posteriores)
+    # prevalezcan en las páginas del piloto si están disponibles.
+    "20261228-book1-ocr-v1-01",
     "20261228-pilot-v3-pass2-01",
     "20261228-hir-v31-textonly-01",
 ]
@@ -203,3 +206,144 @@ def page_image_path(root: Path, source_id: str, pdf_page: int) -> Path | None:
     root = Path(root)
     rel = _image_rel(source_id, int(pdf_page))
     return root / rel if rel else None
+
+
+# ---------------------------------------------------------------------------
+# Fragmentos y concordancia del Libro I (ADR-014; datos derivados en data/)
+# ---------------------------------------------------------------------------
+
+
+def _book1_dir(root: Path) -> Path:
+    return Path(root) / "data" / "structured" / "book-01"
+
+
+def list_book1_chapters(root: Path) -> list[dict[str, Any]]:
+    """Lista los capítulos con fragmentos y concordancia disponibles."""
+    base = _book1_dir(root) / "chapters"
+    if not base.is_dir():
+        return []
+    out: list[dict[str, Any]] = []
+    for path in sorted(base.glob("chapter-*.json")):
+        try:
+            meta = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        out.append(
+            {
+                "chapter": int(meta.get("chapter") or 0),
+                "hir_title": meta.get("hir_title"),
+                "pua_title": meta.get("pua_title"),
+                "hir_fragment_count": meta.get("hir_fragment_count") or 0,
+                "pua_fragment_count": meta.get("pua_fragment_count") or 0,
+                "status": meta.get("status") or "machine_prepared_pending_review",
+                "human_reviewed": bool(meta.get("human_reviewed")),
+            }
+        )
+    return out
+
+
+def _read_jsonl(path: Path) -> list[dict[str, Any]]:
+    if not path.is_file():
+        return []
+    rows: list[dict[str, Any]] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    return rows
+
+
+def get_book1_chapter(root: Path, chapter: int) -> dict[str, Any] | None:
+    """Detalle de un capítulo: fragmentos HIR, versículos PUA y concordancia."""
+    base = _book1_dir(root)
+    number = int(chapter)
+    meta_path = base / "chapters" / f"chapter-{number:03d}.json"
+    if not meta_path.is_file():
+        return None
+    try:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    hir_rows = _read_jsonl(base / "fragments" / "HIR" / f"chapter-{number:03d}.jsonl")
+    pua_rows = _read_jsonl(base / "fragments" / "PUA" / f"chapter-{number:03d}.jsonl")
+    conc_path = base / "concordance" / f"chapter-{number:03d}.json"
+    concordance: dict[str, Any] = {}
+    if conc_path.is_file():
+        try:
+            concordance = json.loads(conc_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            concordance = {}
+
+    pua_by_seq = {int(row.get("seq") or 0): row for row in pua_rows}
+    hir_by_id = {str(row.get("passage_id")): row for row in hir_rows}
+
+    def _marker(record: dict[str, Any]) -> str | None:
+        for note in record.get("notes") or []:
+            if isinstance(note, str) and note.startswith("section_marker="):
+                return note.split("=", 1)[1]
+        return None
+
+    matches_out: list[dict[str, Any]] = []
+    for match in concordance.get("matches") or []:
+        pid = str(match.get("passage_id"))
+        hir = hir_by_id.get(pid)
+        if hir is None:
+            continue
+        hir_pages = list(match.get("hir_pages") or [])
+        pua_fragments: list[dict[str, Any]] = []
+        for seq in match.get("pua_fragment_seqs") or []:
+            row = pua_by_seq.get(int(seq))
+            if not row:
+                continue
+            pages = [int(p) for p in (row.get("pdf_pages") or [])]
+            pua_fragments.append(
+                {
+                    "seq": int(seq),
+                    "verse": row.get("verse"),
+                    "section_marker": row.get("section_marker"),
+                    "text": row.get("text") or "",
+                    "pages": pages,
+                    "image_urls": [
+                        f"/media/page/PUA/{page}" for page in pages if _image_rel("PUA", page)
+                    ],
+                }
+            )
+        pua_pages: list[int] = []
+        for frag in pua_fragments:
+            for page in frag["pages"]:
+                if page not in pua_pages:
+                    pua_pages.append(page)
+        matches_out.append(
+            {
+                "passage_id": pid,
+                "unit": hir.get("unit"),
+                "section_marker": _marker(hir),
+                "hir_text": hir.get("base_text") or "",
+                "hir_pages": hir_pages,
+                "hir_image_urls": [
+                    f"/media/page/HIR/{page}" for page in hir_pages if _image_rel("HIR", page)
+                ],
+                "pua_fragments": pua_fragments,
+                "pua_pages": pua_pages,
+                "pua_image_urls": [
+                    f"/media/page/PUA/{page}" for page in pua_pages if _image_rel("PUA", page)
+                ],
+                "relation": match.get("relation"),
+                "similarity": match.get("similarity"),
+            }
+        )
+    matches_out.sort(key=lambda item: int(item.get("unit") or 0))
+    return {
+        "chapter": number,
+        "hir_title": meta.get("hir_title"),
+        "pua_title": meta.get("pua_title"),
+        "status": meta.get("status") or "machine_prepared_pending_review",
+        "human_reviewed": bool(meta.get("human_reviewed")),
+        "hir_fragment_count": meta.get("hir_fragment_count") or len(hir_rows),
+        "pua_fragment_count": meta.get("pua_fragment_count") or len(pua_rows),
+        "matches": matches_out,
+        "hir_apparatus": meta.get("hir_apparatus") or [],
+        "notes": (meta.get("hir_notes") or []) + (meta.get("pua_notes") or []),
+    }

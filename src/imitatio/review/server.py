@@ -17,7 +17,9 @@ from urllib.parse import unquote, urlparse
 import webbrowser
 
 from imitatio.review.library import (
+    get_book1_chapter,
     get_page,
+    list_book1_chapters,
     list_pages,
     page_image_path,
     resolve_runs,
@@ -96,6 +98,20 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
                     self._send_json(404, {"error": "Página no encontrada"})
                 return
             self._send_text(404, "Ruta de página inválida")
+            return
+        if path == "/api/book1/chapters":
+            self._send_json(200, {"chapters": list_book1_chapters(self.project_root)})
+            return
+        if path.startswith("/api/book1/chapters/"):
+            raw = path[len("/api/book1/chapters/") :].strip("/")
+            if raw.isdigit():
+                chapter = get_book1_chapter(self.project_root, int(raw))
+                if chapter is not None:
+                    self._send_json(200, chapter)
+                else:
+                    self._send_json(404, {"error": "Capítulo sin fragmentos estructurados"})
+                return
+            self._send_text(404, "Capítulo inválido")
             return
         if path.startswith("/media/page/"):
             parts = path[len("/media/page/") :].split("/")

@@ -11,6 +11,9 @@
     showTechnical: false,
     showManuscript: false,
     selectedFragment: null,
+    book1Chapters: [],
+    book1Chapter: null,
+    book1Fragment: null,
   };
 
   var el = function (id) { return document.getElementById(id); };
@@ -147,6 +150,7 @@
     state.current = page;
     state.selectedFragment = null;
     el("empty-state").hidden = true;
+    el("book1-view").hidden = true;
     el("page-view").hidden = false;
     el("page-title").textContent = page.source_id + " · PDF " + page.pdf_page + (page.printed_page ? " · página impresa " + page.printed_page : "");
     el("page-meta").textContent = "Fragmentos provisionales: " + page.fragments.length + " · estado mecánico: " + (page.status || "—");
@@ -202,11 +206,130 @@
 
   function selectPage(source, pdfPage) {
     var idx = state.pages.findIndex(function (p) { return p.source_id === source && p.pdf_page === Number(pdfPage); });
-    if (idx < 0) { return; }
     state.currentIndex = idx;
     api("/api/page/" + encodeURIComponent(source) + "/" + Number(pdfPage))
       .then(renderPage)
       .catch(function (err) { console.error(err); });
+  }
+
+  function renderBook1Sidebar() {
+    var list = el("fragment-list");
+    list.textContent = "";
+    var chapter = state.book1Chapter;
+    if (!chapter || !chapter.matches || !chapter.matches.length) {
+      list.appendChild(textNode("p", "muted", "No hay fragmentos estructurados del Libro I."));
+      return;
+    }
+    chapter.matches.forEach(function (match) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "fragment-link" + (state.book1Fragment && state.book1Fragment.passage_id === match.passage_id ? " active" : "");
+      btn.appendChild(textNode("span", "page-num", match.passage_id + (match.section_marker ? " · " + match.section_marker : "")));
+      btn.appendChild(textNode("span", "fragment-sim", match.pua_fragments.length + " v. PUA · " + Math.round((match.similarity || 0) * 100) + "%"));
+      btn.addEventListener("click", function () { showBook1Fragment(match.passage_id); });
+      list.appendChild(btn);
+    });
+  }
+
+  function setBook1Image(imgId, missingId, urls, labelId, pages) {
+    var img = el(imgId);
+    var missing = el(missingId);
+    el(labelId).textContent = "PDF " + (pages && pages.length ? pages.join(", ") : "—");
+    if (urls && urls.length) {
+      img.hidden = false;
+      missing.hidden = true;
+      img.src = urls[0] + "?v=" + Date.now();
+    } else {
+      img.hidden = true;
+      missing.hidden = false;
+    }
+  }
+
+  function showBook1Fragment(passageId) {
+    var chapter = state.book1Chapter;
+    if (!chapter) { return; }
+    var match = chapter.matches.find(function (m) { return m.passage_id === passageId; });
+    if (!match) { return; }
+    state.book1Fragment = match;
+    el("empty-state").hidden = true;
+    el("page-view").hidden = true;
+    el("book1-view").hidden = false;
+    el("book1-title").textContent = "Cap. " + chapter.chapter + " · " + (chapter.hir_title || chapter.pua_title || "—") + " · " + match.passage_id;
+    el("book1-meta").textContent =
+      "HIR PDF " + (match.hir_pages.join(", ") || "—") +
+      " · PUA PDF " + (match.pua_pages.join(", ") || "—") +
+      " · " + match.pua_fragments.length + " versículo(s) PUA · similitud " +
+      (match.similarity !== null && match.similarity !== undefined ? match.similarity : "—") +
+      " · estado mecánico: " + chapter.status + " · revisión humana: no";
+    setBook1Image("hir-image", "hir-image-missing", match.hir_image_urls, "hir-pages-label", match.hir_pages);
+    setBook1Image("pua-image", "pua-image-missing", match.pua_image_urls, "pua-pages-label", match.pua_pages);
+
+    var container = el("book1-text");
+    container.textContent = "";
+    var hirCard = textNode("article", "fragment active");
+    hirCard.appendChild(textNode("span", "fragment-label", "HIR · " + match.passage_id + (match.section_marker ? " · sección " + match.section_marker : "")));
+    hirCard.appendChild(textNode("div", "fragment-text", match.hir_text || ""));
+    container.appendChild(hirCard);
+
+    match.pua_fragments.forEach(function (frag) {
+      var card = textNode("article", "fragment");
+      var label = "PUA · versículo " + (frag.verse !== null && frag.verse !== undefined ? frag.verse : "—");
+      if (frag.section_marker) { label += " · sección " + frag.section_marker; }
+      label += " · PDF " + (frag.pages.length ? frag.pages.join(", ") : "—");
+      card.appendChild(textNode("span", "fragment-label", label));
+      card.appendChild(textNode("div", "fragment-text", frag.text || ""));
+      container.appendChild(card);
+    });
+
+    if (chapter.hir_apparatus && chapter.hir_apparatus.length) {
+      var det = document.createElement("details");
+      det.className = "apparatus-box";
+      det.appendChild(textNode("summary", null, "Aparato crítico HIR separado (" + chapter.hir_apparatus.length + ")"));
+      chapter.hir_apparatus.forEach(function (block) {
+        det.appendChild(textNode("pre", "apparatus-text", "PDF " + block.pdf_page + "\n" + (block.text || "")));
+      });
+      container.appendChild(det);
+    }
+    renderBook1Sidebar();
+  }
+
+  function loadBook1Chapter(number, showFirst) {
+    return api("/api/book1/chapters/" + encodeURIComponent(number))
+      .then(function (chapter) {
+        state.book1Chapter = chapter;
+        state.book1Fragment = null;
+        renderBook1Sidebar();
+        if (showFirst && chapter.matches && chapter.matches.length) {
+          showBook1Fragment(chapter.matches[0].passage_id);
+        }
+      })
+      .catch(function (err) { console.error(err); });
+  }
+
+  function initBook1() {
+    api("/api/book1/chapters").then(function (data) {
+      state.book1Chapters = data.chapters || [];
+      var select = el("chapter-select");
+      select.textContent = "";
+      if (!state.book1Chapters.length) {
+        var opt = document.createElement("option");
+        opt.textContent = "Sin fragmentos estructurados";
+        select.appendChild(opt);
+        el("fragment-list").appendChild(textNode("p", "muted", "Ejecuta scripts/build_book1_fragments.py para generar la concordancia."));
+        return;
+      }
+      state.book1Chapters.forEach(function (ch) {
+        var option = document.createElement("option");
+        option.value = String(ch.chapter);
+        option.textContent = "Cap. " + ch.chapter + (ch.hir_title ? " · " + ch.hir_title : "") +
+          " (" + ch.hir_fragment_count + " HIR / " + ch.pua_fragment_count + " PUA)";
+        select.appendChild(option);
+      });
+      select.addEventListener("change", function () { loadBook1Chapter(Number(select.value), true); });
+      loadBook1Chapter(Number(state.book1Chapters[0].chapter), false);
+    }).catch(function (err) {
+      el("fragment-list").appendChild(textNode("p", "muted", "Sin fragmentos disponibles: " + err));
+    });
   }
 
   function setTab(tab) {
@@ -241,6 +364,16 @@
     el("zoom-fit").addEventListener("click", function () {
       state.fit = true; applyZoom();
     });
+    el("open-hir-page").addEventListener("click", function () {
+      if (state.book1Fragment && state.book1Fragment.hir_pages.length) {
+        selectPage("HIR", state.book1Fragment.hir_pages[0]);
+      }
+    });
+    el("open-pua-page").addEventListener("click", function () {
+      if (state.book1Fragment && state.book1Fragment.pua_pages.length) {
+        selectPage("PUA", state.book1Fragment.pua_pages[0]);
+      }
+    });
     document.addEventListener("keydown", function (ev) {
       if (ev.target && ["INPUT", "TEXTAREA", "SELECT"].indexOf(ev.target.tagName) >= 0) { return; }
       if (ev.key === "ArrowRight" && state.currentIndex >= 0 && state.currentIndex < state.pages.length - 1) {
@@ -263,4 +396,5 @@
     el("page-list").textContent = "No se pudieron cargar las páginas: " + err;
   });
   bindControls();
+  initBook1();
 })();
