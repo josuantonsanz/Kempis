@@ -1,13 +1,14 @@
 # COSTS.md — Cupo de API, tarifas y control de consumo
 
 > Última actualización: 2026-12-28
-> Estado: **43 páginas del piloto OCR procesadas mecánicamente** en dos runs
-> (`20261228-pilot-sample15-01` y `20261228-pilot-rest28-01`) y **prueba A/B
-> Q-29** ejecutada (`q29-ab-guiones-20261228`); todas las transcripciones del
-> piloto siguen pendientes de revisión humana.
-> Consumo acumulado: **531 662 tokens** (entrada 368 091 + salida 163 571;
-> 72 268 de entrada cacheados) y **$2.568951 USD** estimados con `usage` real.
-> Cupo restante: **9 468 338 de 10 000 000 tokens** (5.317 % consumido).
+> Estado: **43 páginas del piloto OCR procesadas mecánicamente** en dos runs v2
+> (`20261228-pilot-sample15-01` y `20261228-pilot-rest28-01`), **prueba A/B
+> Q-29** (`q29-ab-guiones-20261228`) y **reprocesado v3 con segunda pasada**
+> (`20261228-pilot-v3-pass2-01`); todas las transcripciones siguen pendientes
+> de revisión humana.
+> Consumo acumulado: **1 114 864 tokens** (entrada 754 544 + salida 360 320;
+> 176 802 de entrada cacheados) y **$5.514684 USD** estimados con `usage` real.
+> Cupo restante: **8 885 136 de 10 000 000 tokens** (11.149 % consumido).
 
 ## 1. Límite duro conocido
 
@@ -241,19 +242,34 @@ Resultado del experimento `q29-ab-guiones-20261228` (`completed`, 6 llamadas):
 - Artefactos locales del experimento en
   `data/ocr-experiments/q29-ab-guiones-20261228/` (ignorados por Git).
 
-### 4.5 Estimación del reprocesado de 43 páginas con segunda pasada (no ejecutado)
+### 4.5 Estimación del reprocesado de 43 páginas con segunda pasada
 
-La segunda pasada EDR-005 ya está integrada en el runner
+La segunda pasada EDR-005 está integrada en el runner
 (`imitatio ocr run --previous-run <run>`). El dry-run sobre el run
-`20261228-pilot-rest28-01` estima, para las 43 páginas:
+`20261228-pilot-rest28-01` estimó, para las 43 páginas:
 
 - **Techo: 945 162 tokens** (entrada 429 162 + salida techo 516 000) =
   **9.452 % del cupo diario**, y **$7.050324 USD** a las tarifas activas.
-- Consumo actual acumulado: 531 662 tokens; cabría en el cupo restante
-  (9 468 338), pero **no está ejecutado ni autorizado**. Requiere autorización
-  expresa del responsable con `--max-tokens` y `--max-usd`; el consumo real
-  previsible será inferior al techo (en la prueba A/B fue 84 276 de 120 112
-  tokens y $0.453 de $0.840 de techo).
+
+### 4.6 Reprocesado v3 con segunda pasada ejecutado (43 páginas)
+
+Con autorización expresa del responsable («Si, ejecuta, sin problema»), se
+ejecutó el run `20261228-pilot-v3-pass2-01` con `--previous-run
+20261228-pilot-rest28-01 --max-tokens 950000 --max-usd 7.10`:
+
+- 43/43 páginas procesadas secuencialmente, **0 fallidas**, 43 `needs_review`
+  (0 `completed`): avisos automáticos en 17 páginas con `lines` vacío y 26 con
+  `punctuation.signs` vacío.
+- **583 202 tokens** (entrada 386 453 + salida 196 749; 104 534 cacheados) y
+  **$2.945733 USD**; techo 945 162 tokens / $7.050324.
+- Resultado mecánico: 718 líneas, **120 notas marginales**, **36 notas a pie**,
+  0 s altas sin normalizar; 0 errores de validación de esquema.
+- Acumulado local: **1 114 864 tokens** (11.149 % del cupo diario; restante
+  8 885 136) y **$5.514684 USD**; 92 llamadas reales, 0 fallidas.
+- Artefactos en `data/ocr-runs/20261228-pilot-v3-pass2-01/` (ignorados por
+  Git). La página experimental `publication/web/experimentos/muestra-ocr-piloto.html`
+  se actualizó con esta versión (lectura derivada, `text` diplomático y notas
+  separadas), marcada como mecánica sin revisión humana.
 
 Después se prevé una revisión humana de los artefactos (incluidos los criterios
 de Q-29 sobre marcas de Hirsche, acentos y s alta), una extracción estructurada
@@ -272,10 +288,11 @@ hipotéticas como autorización de gasto.**
 | 2026-12-28 | `20261228-pilot-sample15-01` | Muestra inicial piloto OCR (5 HIR + 5 PUA + 5 PUV) | gpt-5.6-terra | 15 | 117 027 | 50 241 | 20 221 | 0.800548 | Responsable del proyecto, expresa y específica del run (`--max-tokens 320000`, `--max-usd 3.00`) |
 | 2026-12-28 | `20261228-pilot-rest28-01` | Resto del piloto OCR (28 páginas nuevas; 15 cacheadas) | gpt-5.6-terra | 28 nuevas (43 planificadas) | 197 108 | 83 010 | 41 851 | 1.315004 | Responsable del proyecto, continuación autorizada (`--max-tokens 560000`, `--max-usd 4.50`) |
 | 2026-12-28 | `q29-ab-guiones-20261228` | Prueba A/B Q-29: 3 páginas × 2 variantes | gpt-5.6-terra | 6 llamadas | 53 956 | 30 320 | 10 196 | 0.453399 | Responsable del proyecto, prueba acotada autorizada (`--max-tokens 125000`, `--max-usd 1.00`) |
+| 2026-12-28 | `20261228-pilot-v3-pass2-01` | Piloto OCR v3 con segunda pasada EDR-005 (43 páginas) | gpt-5.6-terra | 43 llamadas | 386 453 | 196 749 | 104 534 | 2.945733 | Responsable del proyecto, ejecución autorizada (`--max-tokens 950000`, `--max-usd 7.10`) |
 
-Total local de IMITATIO: **531 662 tokens** de entrada + salida (entrada
-368 091, salida 163 571; 72 268 cacheados) y **$2.568951 USD** estimados
-(49 llamadas reales, 0 fallidas). El libro local no contabiliza el uso de otros
+Total local de IMITATIO: **1 114 864 tokens** de entrada + salida (entrada
+754 544, salida 360 320; 176 802 cacheados) y **$5.514684 USD** estimados
+(92 llamadas reales, 0 fallidas). El libro local no contabiliza el uso de otros
 proyectos que comparten la clave (Q-07).
 
 ## 6. Registro de decisiones
@@ -328,5 +345,9 @@ proyectos que comparten la clave (Q-07).
   `q29-ab-guiones-20261228`: 6 llamadas, 0 errores de esquema, 84 276 tokens y
   $0.453399; la segunda pasada (B) conserva mejor acentos, ligaduras y líneas.
   Acumulado: 531 662 tokens (5.317 % del cupo; restante 9 468 338) y $2.568951.
-  Integración de la segunda pasada y reprocesado de 43 páginas pendientes de
-  nueva autorización.
+  Integración de la segunda pasada en el runner (`--previous-run`) y
+  reprocesado de 43 páginas ejecutado: run `20261228-pilot-v3-pass2-01`,
+  43/43 páginas, 0 fallos, 583 202 tokens y $2.945733 USD. Acumulado:
+  1 114 864 tokens (11.149 % del cupo; restante 8 885 136) y $5.514684.
+  Todas las páginas siguen `needs_review` y pendientes de revisión humana;
+  publicadas solo en la página experimental marcada como mecánica.

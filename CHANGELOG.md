@@ -4,6 +4,31 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-28 - Piloto reprocesado con v3 y segunda pasada EDR-005 (43 páginas)
+
+### Ejecución autorizada
+- Run `20261228-pilot-v3-pass2-01` con `--previous-run
+  20261228-pilot-rest28-01 --max-tokens 950000 --max-usd 7.10`
+  (autorización expresa del responsable): 43/43 páginas, 0 fallidas, **583 202
+  tokens** (entrada 386 453 + salida 196 749; 104 534 cacheados) y
+  **$2.945733 USD** (techo 945 162 / $7.050324); 0 errores de esquema.
+- Todas las páginas quedan `needs_review`: 17 con `lines` vacío y 26 con
+  `punctuation.signs` vacío. Resultado mecánico: 718 líneas, **120 notas
+  marginales**, **36 notas a pie**, 0 s altas sin normalizar. Ninguna página es
+  texto revisado o aprobado.
+- Página experimental `publication/web/experimentos/muestra-ocr-piloto.html`
+  actualizada con el nuevo run: muestra la lectura derivada con palabras
+  partidas reunidas, el `text` diplomático desplegable, las notas marginales y
+  a pie separadas y los avisos; sigue marcada como mecánica sin revisión humana.
+- `scripts/build_ocr_experiment.py`: soporte para `reading_text`, `marginalia`,
+  `footnotes`, `previous_run` y nuevo run por defecto.
+- Documentación actualizada (`COSTS.md` §4.5–4.6 y §5, `STATUS.md`,
+  `ROADMAP.md`, `OPEN_QUESTIONS.md`, `DECISIONS.md`, EDR-005, `README.md`,
+  `AGENTS.md`, `config/{project,ocr}.yaml`).
+- Acumulado local: **1 114 864 tokens** (11,149 % del cupo diario; restante
+  8 885 136) y **$5.514684 USD**; 92 llamadas reales, 0 fallidas.
+- `uv run pytest -o addopts="" -q`: **136 passed**.
+
 ## [Sin versión de paquete] - 2026-12-28 - Segunda pasada EDR-005 integrada en el runner (sin ejecutar el piloto)
 
 ### Integración de la segunda pasada

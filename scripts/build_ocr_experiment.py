@@ -92,12 +92,59 @@ def build_html(root: Path, run_id: str) -> str:
             warnings = page.get("warnings") or []
             lines = artifact.get("lines") or []
             signs = (artifact.get("punctuation") or {}).get("signs") or []
+            text = artifact.get("text") or ""
+            reading = artifact.get("reading_text") or text
+            marginalia = artifact.get("marginalia") or []
+            footnotes = artifact.get("footnotes") or []
             warnings_html = ""
             if warnings:
                 items = "".join(f"<li>{_e(w)}</li>" for w in warnings)
                 warnings_html = (
                     f"<details class=\"ocr-details\"><summary>Avisos automáticos "
                     f"({len(warnings)})</summary><ul>{items}</ul></details>"
+                )
+            if reading != text:
+                body_html = (
+                    '<p class="ocr-label">Lectura derivada (palabras partidas reunidas; EDR-005)</p>'
+                    f'<pre class="ocr-text" lang="la">{_e(reading)}</pre>'
+                    '<details class="ocr-details"><summary>Texto diplomático '
+                    '(<code>text</code>, con guiones y saltos físicos)</summary>'
+                    f'<pre class="ocr-text" lang="la">{_e(text)}</pre></details>'
+                )
+            else:
+                body_html = f'<pre class="ocr-text" lang="la">{_e(text)}</pre>'
+            notes_html = ""
+            if marginalia:
+                marg_items = []
+                for item in marginalia:
+                    side = {"left": "izquierda", "right": "derecha", "top": "arriba", "bottom": "abajo", "interlinear": "interlineal", "other": "otro"}.get(
+                        str(item.get("side") or ""), str(item.get("side") or "—")
+                    )
+                    anchor = item.get("anchor")
+                    anchor_html = (
+                        f'<span class="ocr-anchor">ancla: {_e(anchor)}</span>'
+                        if anchor
+                        else ""
+                    )
+                    marg_items.append(
+                        f'<li><strong>Margen {_e(side)}</strong> {anchor_html}'
+                        f'<pre class="ocr-note-text" lang="la">{_e(item.get("text") or "")}</pre></li>'
+                    )
+                notes_html += (
+                    f'<div class="ocr-notes"><h4>Notas marginales ({len(marginalia)})</h4>'
+                    f'<ul>{"".join(marg_items)}</ul></div>'
+                )
+            if footnotes:
+                foot_items = []
+                for item in footnotes:
+                    label = item.get("label")
+                    foot_items.append(
+                        f'<li><strong>{_e(label or "—")}</strong>'
+                        f'<pre class="ocr-note-text" lang="la">{_e(item.get("text") or "")}</pre></li>'
+                    )
+                notes_html += (
+                    f'<div class="ocr-notes"><h4>Notas a pie ({len(footnotes)})</h4>'
+                    f'<ul>{"".join(foot_items)}</ul></div>'
                 )
             article_id = f'{source_id.lower()}-{int(page["pdf_page"])}'
             articles.append(
@@ -109,12 +156,15 @@ def build_html(root: Path, run_id: str) -> str:
             <p class="ocr-meta">
               <span class="{badge_class}">{_e(badge_label)}</span>
               <span>estado del artefacto: <code>{_e(artifact.get("review_status"))}</code></span>
-              <span>{_fmt_int(len(artifact.get("text") or ""))} caracteres</span>
+              <span>{_fmt_int(len(text))} caracteres</span>
               <span>{_fmt_int(len(lines))} líneas</span>
               <span>{_fmt_int(len(signs))} signos</span>
+              <span>{_fmt_int(len(marginalia))} notas marginales</span>
+              <span>{_fmt_int(len(footnotes))} notas a pie</span>
             </p>
           </header>
-          <pre class="ocr-text" lang="la">{_e(artifact.get("text") or "")}</pre>
+          {body_html}
+          {notes_html}
           {warnings_html}
         </article>"""
             )
@@ -179,6 +229,13 @@ def build_html(root: Path, run_id: str) -> str:
 .ocr-details {{ margin-top: 8px; font-size: 13px; color: #555555; }}
 .ocr-details summary {{ cursor: pointer; }}
 .ocr-details ul {{ margin: 6px 0 0; }}
+.ocr-label {{ margin: 12px 0 4px; font-size: 12px; font-weight: bold; color: #555555; }}
+.ocr-notes {{ margin: 10px 0 0; padding: 10px 15px; font-size: 13px; background: #f5f5f5; border: 1px solid #e3e3e3; border-radius: 4px; }}
+.ocr-notes h4 {{ margin: 0 0 6px; font-size: 14px; }}
+.ocr-notes ul {{ margin: 0; }}
+.ocr-notes li {{ margin-bottom: 8px; }}
+.ocr-anchor {{ margin-left: 8px; color: #777777; font-size: 12px; }}
+.ocr-note-text {{ margin: 3px 0 0; padding: 6px 8px; font-family: Georgia, "Times New Roman", serif; font-size: 14px; line-height: 1.45; white-space: pre-wrap; background: #ffffff; border: 1px solid #dddddd; border-radius: 3px; }}
 @media (max-width: 767px) {{
   .ocr-text {{ padding: 10px; font-size: 15px; }}
   .ocr-meta span {{ display: inline-block; margin: 2px 6px 2px 0; }}
@@ -215,13 +272,13 @@ def build_html(root: Path, run_id: str) -> str:
     <h2 id="intro-t">Piloto OCR del Libro I, capítulos 1–3 ({total_pages} páginas)</h2>
     <div class="ocr-warning" role="note">
       <p><strong>Texto mecánico sin revisión humana.</strong> Esta página reproduce la capa diplomática <code>text</code> que devolvió el modelo para las páginas del piloto (Libro I, capítulos 1–3; fuentes impresas HIR, PUA y PUV). <strong>No es la edición publicada ni texto aprobado:</strong> no se ha corregido, modernizado, completado ni armonizado. Puede contener errores de lectura.</p>
-      <p>El manifiesto del run marca {_fmt_int(summary.get("completed"))} páginas como <code>completed</code>, {_fmt_int(summary.get("needs_review"))} como <code>needs_review</code> y {_fmt_int(summary.get("cached"))} como <code>cached</code> (reutilizadas de la caché, sin nueva llamada). Una comprobación posterior detectó <code>lines</code> vacío y/o <code>punctuation.signs</code> vacío en parte de los artefactos, por lo que <strong>las {total_pages} páginas requieren revisión humana</strong>. No se muestran lecturas corregidas.</p>
+      <p>El manifiesto del run marca {_fmt_int(summary.get("completed"))} páginas como <code>completed</code>, {_fmt_int(summary.get("needs_review"))} como <code>needs_review</code> y {_fmt_int(summary.get("cached"))} como <code>cached</code> (reutilizadas de la caché, sin nueva llamada). Convenciones EDR-005 aplicadas: s alta escrita como <code>s</code>, acentos conservados, marcas de Hirsche como <code>⟨marca⟩</code>, notas marginales y a pie separadas, y palabras partidas reunidas en la lectura derivada. Los avisos automáticos (<code>lines</code> o <code>punctuation.signs</code> vacíos en parte de los artefactos) mantienen <strong>las {total_pages} páginas pendientes de revisión humana</strong>. No se muestran lecturas corregidas.</p>
     </div>
 
     <div class="table-wrap ocr-summary" role="region" aria-label="Datos del run" tabindex="0">
       <table class="sources-table">
         <tbody>
-          <tr><th scope="row" class="src-id">Run</th><td><code>{_e(manifest.get("run_id"))}</code> ({_e(manifest.get("mode"))}, {_e(manifest.get("status"))})</td></tr>
+          <tr><th scope="row" class="src-id">Run</th><td><code>{_e(manifest.get("run_id"))}</code> ({_e(manifest.get("mode"))}, {_e(manifest.get("status"))}){_e((" · segunda pasada sobre " + str(manifest.get("previous_run"))) if manifest.get("previous_run") else "")}</td></tr>
           <tr><th scope="row" class="src-id">Modelo</th><td>{_e(provider)} / {_e(model_name)}</td></tr>
           <tr><th scope="row" class="src-id">Fecha</th><td>{_e(manifest.get("finished_at") or manifest.get("created_at"))}</td></tr>
           <tr><th scope="row" class="src-id">Páginas</th><td>{_fmt_int(summary.get("planned"))} planificadas · {_fmt_int(summary.get("completed"))} <code>completed</code> · {_fmt_int(summary.get("needs_review"))} <code>needs_review</code> · {_fmt_int(summary.get("cached"))} <code>cached</code> · {_fmt_int(summary.get("failed"))} fallidas</td></tr>
@@ -254,7 +311,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--run-id",
-        default="20261228-pilot-rest28-01",
+        default="20261228-pilot-v3-pass2-01",
         help="Identificador del run en data/ocr-runs/<run_id>/",
     )
     parser.add_argument(

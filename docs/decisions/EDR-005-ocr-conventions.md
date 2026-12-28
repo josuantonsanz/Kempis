@@ -45,8 +45,10 @@ correctora.
   PUV (A devolvió `lines: []`). **Estrategia adoptada: segunda pasada
   correctora**; ya está integrada en el runner mediante
   `imitatio ocr run --previous-run <run>`. El reprocesado de las 43 páginas del
-  piloto tiene un techo estimado de 945 162 tokens y $7.050324, y requiere
-  nueva autorización expresa (no se ha ejecutado).
+  piloto se ejecutó con autorización expresa (run `20261228-pilot-v3-pass2-01`):
+  43/43 páginas, 0 fallos, 583 202 tokens y $2.945733 USD; 0 s altas, 718
+  líneas, 120 notas marginales y 36 notas a pie; todas `needs_review` y
+  pendientes de revisión humana.
 - **Resto de la fidelidad documental:** siguen vigentes las reglas de EDR-002 y
   `PROJECT_SPEC.md` §17: no corregir errores, no armonizar, no desarrollar
   abreviaturas, no inventar signos y conservar la puntuación visible y su

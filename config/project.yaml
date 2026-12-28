@@ -79,7 +79,7 @@ editorial:
 # autorizados (ver COSTS.md §5). Todas las páginas quedan pendientes de
 # revisión humana; sin OCR del manuscrito.
 pilot:
-  status: pilot_ocr_completed_pending_human_review
+  status: pilot_v3_second_pass_completed_pending_human_review
   decided_on: 2026-12-28
   scope: "Libro I, capítulos 1-3"
   books: [1]

@@ -162,10 +162,12 @@ una capa separada que **no** debe usarse como lectura visual independiente.
 > reales, 447 386 tokens, $2.115552 USD; artefactos mecánicos `needs_review`,
 > pendientes de revisión humana) y una **prueba A/B Q-29**
 > (`q29-ab-guiones-20261228`: 6 llamadas, 84 276 tokens, $0.453399), tras
-> adoptar las convenciones EDR-005 y los prompts v3. Cualquier ejecución real
-> nueva requiere autorización expresa, límites de tokens y USD, tarifas activas
-> y coordinación previa de la clave común. Ver `COSTS.md`, ADR-006, ADR-010,
-> EDR-005 y `config/models.yaml`.
+> adoptar las convenciones EDR-005 y los prompts v3; el piloto se reprocesó con
+> v3 y segunda pasada (`20261228-pilot-v3-pass2-01`: 43 páginas, 583 202 tokens,
+> $2.945733 USD; todas `needs_review`). Cualquier ejecución real nueva requiere
+> autorización expresa, límites de tokens y USD, tarifas activas y coordinación
+> previa de la clave común. Ver `COSTS.md`, ADR-006, ADR-010, EDR-005 y
+> `config/models.yaml`.
 
 ## Fuentes registradas (2026-12-28)
 

@@ -1,11 +1,10 @@
 # STATUS.md — Estado actual del proyecto
 
 > Última actualización: 2026-12-28
-> Fase actual: **Fase 0 — Fundación (completada en lo esencial)** · **Fase 1 — Ingesta (iniciada)** · **Fase 2 — OCR (piloto de 43 páginas procesado mecánicamente; convenciones EDR-005 definidas y prueba A/B hecha; pendiente revisión humana)**
-> Próximo hito: integrar la segunda pasada correctora de EDR-005 en el runner,
-> estimar el reprocesado de las 43 páginas con prompts v3 y pedir autorización
-> expresa; mientras tanto, revisión visual humana de mapas y artefactos
-> (Libro I, caps. 1–3; sin MSK).
+> Fase actual: **Fase 0 — Fundación (completada en lo esencial)** · **Fase 1 — Ingesta (iniciada)** · **Fase 2 — OCR (piloto de 43 páginas reprocesado con v3 y segunda pasada EDR-005; pendiente revisión humana)**
+> Próximo hito: revisión visual humana de mapas y artefactos v3, decidir la
+> promoción a L3 y, si se quiere, añadir concurrencia modesta al runner para
+> futuras vueltas (Libro I, caps. 1–3; sin MSK).
 
 ## 1. Resumen ejecutivo
 
@@ -58,11 +57,13 @@
   tokens, $0.453399, 0 errores de esquema): la **segunda pasada** conserva
   mejor acentos, ligaduras `æ`, número de página y líneas físicas; estrategia
   adoptada e **integrada en el runner** (`imitatio ocr run --previous-run
-  <run>`: añade la transcripción previa como apoyo, la incluye en la clave de
-  caché y presupuesta sus tokens). Estimación de reprocesar las 43 páginas con
-  segunda pasada: techo **945 162 tokens / $7.050324**, pendiente de
-  autorización expresa (no ejecutado). Adaptador de API implementado y
-  validado con datos reales (TASK-0005, ADR-010): `dry-run` por defecto,
+  <run>`). **Reprocesado v3 ejecutado** (run `20261228-pilot-v3-pass2-01`,
+  autorización expresa): 43/43 páginas, 0 fallos, 43 `needs_review`, **583 202
+  tokens** (entrada 386 453 + salida 196 749; 104 534 cacheados) y
+  **$2.945733 USD** (techo 945 162 / $7.050324); 0 errores de esquema, 718
+  líneas, 120 notas marginales y 36 notas a pie; 0 s altas sin normalizar.
+  Adaptador de API implementado y validado con datos reales (TASK-0005,
+  ADR-010): `dry-run` por defecto,
   proveedor simulado, `--real` con autorización expresa, presupuesto, cupo,
   caché y registro; tarifas en `config/pricing.yaml` **activas** (fechadas,
   tarifa oficial 2026-12-28).
@@ -73,9 +74,9 @@
 - **Cupo de API:** límite duro diario de **10 000 000 de tokens de entrada +
   salida**; día local **Europe/Madrid** con reinicio a las **24:00**; clave
   común con proyectos hermanos coordinada por el responsable (Q-06, Q-07).
-  `imitatio quota status`: límite 10 000 000 / consumido **531 662** /
-  restante **9 468 338** (5.317 % del cupo diario). **Llamadas reales a la
-  API: 49** (43 del piloto + 6 de la prueba A/B, 2026-12-28; 0 fallidas).
+  `imitatio quota status`: límite 10 000 000 / consumido **1 114 864** /
+  restante **8 885 136** (11.149 % del cupo diario). **Llamadas reales a la
+  API: 92** (43 v2 + 6 prueba A/B + 43 v3, 2026-12-28; 0 fallidas).
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con
@@ -172,11 +173,16 @@
   Git). Estado mecánico: 0 `completed`, 28 `needs_review`, 15 `cached`; al
   recalcularse los avisos, los 43 artefactos quedan `needs_review`. **Ninguna
   página revisada por humanos ni publicada como texto de la edición.**
+- `data/ocr-runs/20261228-pilot-v3-pass2-01/` — artefactos reales del
+  reprocesado v3 con segunda pasada EDR-005 (43 páginas; manifiesto,
+  peticiones, respuestas y transcripciones validadas; ignorados por Git). 43
+  `needs_review`; **ninguna revisada por humanos ni publicada como texto de la
+  edición**.
 - `data/ocr-experiments/q29-ab-guiones-20261228/` — artefactos locales de la
   prueba A/B (manifiesto, peticiones, respuestas y salidas de las 6 llamadas;
   ignorados por Git).
-- `data/ocr-cache/` — caché real (15 entradas por hash; ignorada por Git).
-  `logs/api_usage.jsonl` — libro local de consumo (49 entradas; ignorado por
+- `data/ocr-cache/` — caché real (86 entradas por hash; ignorada por Git).
+  `logs/api_usage.jsonl` — libro local de consumo (92 entradas; ignorado por
   Git).
 
 No hay transcripciones revisadas en `data/transcriptions/` ni texto editorial
@@ -207,7 +213,8 @@ registran SHA-256 del original y de cada derivado.
   específica del run con `--max-tokens` y `--max-usd`, no general).
 - `config/ocr.yaml`: `processing_version: printed-diplomatic-v3`; reglas
   EDR-005 (`long_s: normalize_to_s`, acentos `preserve_as_printed`, marcas de
-  Hirsche `⟨marca⟩`, campos `marginalia`, `footnotes`, `reading_text`); prompts
+  Hirsche `⟨marca⟩`, campos `marginalia`, `footnotes`, `reading_text`);
+  `hyphenation_strategy: second_pass` integrada vía `previous_run`; prompts
   activos v3 (los v2 quedan `deprecated`); `response_schema` 2.0.0.
 - `config/page-maps.yaml` (mapas curados página impresa ↔ PDF para HIR, PUA y
   PUV, con duplicados marcados; fuente de `manifests/page-maps/`).
@@ -297,14 +304,14 @@ registran SHA-256 del original y de cada derivado.
   páginas (2026-12-28, 2 runs; 447 386 tokens, $2.115552 USD); cualquier run
   nuevo exige autorización expresa.
 - **TASK-0006 — Gold standard:** pendiente.
-- **TASK-0007 — OCR piloto:** **43 páginas procesadas mecánicamente** en dos
-  runs autorizados: muestra inicial de 15 páginas (`20261228-pilot-sample15-01`;
-  167 268 tokens, $0.800548 USD) y resto de 28 (`20261228-pilot-rest28-01`;
-  280 118 tokens, $1.315004 USD; 15 aciertos de caché). Acumulado: 447 386
-  tokens (4,474 % del cupo diario), $2.115552 USD, 43 llamadas reales, 0
-  fallos. **Las 43 páginas están pendientes de revisión humana** (estado
-  mecánico `needs_review`); la página experimental web las muestra sin corregir.
-  No queda ninguna página del piloto por transcribir.
+- **TASK-0007 — OCR piloto:** **43 páginas reprocesadas con v3 y segunda
+  pasada EDR-005** (run `20261228-pilot-v3-pass2-01`; 583 202 tokens,
+  $2.945733 USD) tras dos runs v2 (447 386 tokens, $2.115552 USD). Acumulado
+  del piloto: 1 030 588 tokens, $5.061285; con la prueba A/B total local
+  1 114 864 tokens y $5.514684 (92 llamadas reales, 0 fallidas). **Las 43
+  páginas están pendientes de revisión humana** (`needs_review`); la página
+  experimental web muestra la versión v3 (lectura derivada, `text` y notas
+  separadas) sin corregir.
 
 ## 7. Errores corregidos durante la fundación
 
@@ -366,13 +373,12 @@ registran SHA-256 del original y de cada derivado.
 1. Revisión visual humana de los mapas HIR/PUA/PUV (marcar
    `human_reviewed`/`human_verified` en `config/page-maps.yaml` y regenerar);
    offset del facsímil MSK si se retoma (Q-09), sin tocar MSK ahora.
-2. **Reprocesar el piloto con la segunda pasada EDR-005:** ya está integrada en
-   el runner (`--previous-run`); el dry-run con el run anterior
-   `20261228-pilot-rest28-01` estima 43 páginas, 945 162 tokens techo y
-   $7.050324. **Requiere autorización expresa antes de ejecutar**; después,
-   revisión humana de los artefactos y promoción a L3; extracción estructurada
-   de variantes y revisión de discrepancias (requiere presupuesto y
-   autorización expresa nuevos).
+2. **Revisión humana del piloto v3:** revisar los 43 artefactos del run
+   `20261228-pilot-v3-pass2-01` (lectura derivada, `text` diplomático, notas
+   separadas y avisos), decidir con el responsable la promoción a L3; después,
+   extracción estructurada de variantes y revisión de discrepancias (requiere
+   presupuesto y autorización expresa nuevos). Opcionalmente, añadir
+   concurrencia modesta (`--concurrency`) al runner para futuras vueltas.
 3. Completar TASK-0004/0006: modelos Pydantic, validación con datos reales y
    gold standard del piloto (Libro I, caps. 1–3).
 4. Completar TASK-0003 (miniaturas, imágenes incrustadas, informe de páginas).

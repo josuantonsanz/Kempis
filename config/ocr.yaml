@@ -25,7 +25,7 @@ pilot:
   chapters: [1, 2, 3]
   sources: [HIR, PUA, PUV]
   manuscript_ocr: false
-  status: pilot_ocr_completed_pending_human_review
+  status: pilot_v3_second_pass_completed_pending_human_review
 
 rules:
   fidelity: documentary          # L3: no corregir, no modernizar, no armonizar

@@ -146,7 +146,11 @@
   recalcularon igualmente como `needs_review`; **las 43 páginas están pendientes
   de revisión humana** y se muestran solo en la página experimental
   `publication/web/experimentos/muestra-ocr-piloto.html`, marcada como lectura
-  mecánica sin revisar. Criterios de representación pendientes (Q-29).
+  mecánica sin revisar. Criterios de representación de Q-29 resueltos en
+  EDR-005; **reprocesado v3 con segunda pasada ejecutado** en el run
+  `20261228-pilot-v3-pass2-01` (43/43 páginas, 0 fallos, 583 202 tokens,
+  $2.945733 USD; 120 notas marginales, 36 a pie, 0 s altas; todas
+  `needs_review`).
 - **Aplicado en:** `config/project.yaml` (`pilot`, `manuscript_ocr: false`),
   `config/ocr.yaml`, `config/models.yaml` (`manuscript_transcription.enabled:
   false`), `PROJECT_SPEC.md` (enmienda), `ROADMAP.md`.
@@ -442,5 +446,9 @@
   corrección de guiones en una pasada o en segunda pasada. Se adopta EDR-005,
   prompts v3 y esquema de respuesta 2.0.0. La prueba A/B
   `q29-ab-guiones-20261228` (84 276 tokens, $0.453399) favorece la segunda
-  pasada; pendiente su integración en el runner y nueva autorización para
-  reprocesar las 43 páginas.
+  pasada.
+- **2026-12-28** — **Reprocesado v3 del piloto (segunda pasada EDR-005):**
+  integrada la opción `--previous-run` en el runner; run
+  `20261228-pilot-v3-pass2-01` autorizado y completado (43/43 páginas, 0
+  fallos, 583 202 tokens, $2.945733 USD; todas `needs_review`, 120 notas
+  marginales y 36 a pie). Página experimental actualizada con la versión v3.

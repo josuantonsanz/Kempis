@@ -140,8 +140,9 @@ No se borran las decisiones obsoletas: se marcan como superadas.
   esquema) muestra que la segunda pasada conserva mejor acentos, ligaduras `æ`,
   número de página y líneas físicas. Se adopta la segunda pasada; su
   integración en el runner (`--previous-run`, integrada) y el reprocesado de
-  las 43 páginas (techo 945 162 tokens / $7.050324) requieren nueva
-  autorización expresa antes de ejecutar.
+  las 43 páginas se ejecutó con autorización expresa: run
+  `20261228-pilot-v3-pass2-01`, 43/43 páginas, 0 fallos, 583 202 tokens y
+  $2.945733 USD; todas `needs_review`, 120 notas marginales y 36 a pie.
 
 ## Plantilla para nuevas decisiones
 

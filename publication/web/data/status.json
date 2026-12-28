@@ -47,7 +47,7 @@
       "PUA",
       "PUV"
     ],
-    "status": "pilot_ocr_completed_pending_human_review",
+    "status": "pilot_v3_second_pass_completed_pending_human_review",
     "manuscript_ocr": false
   },
   "editorial": {
