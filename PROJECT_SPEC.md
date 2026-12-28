@@ -2,13 +2,45 @@
 ## Plataforma de edición filológica digital, colación textual y publicación bilingüe
 
 **Documento:** PROJECT_SPEC.md
-**Versión:** 1.0.0
+**Versión:** 1.0.1 (enmiendas aprobadas por el responsable del proyecto, 2026-12-28)
 **Fecha:** 2026-12-28
 **Estado:** Especificación fundacional
 **Idioma de trabajo:** Español
 **Lenguas documentales principales:** Latín, francés, alemán, italiano
 **Nombre provisional del proyecto:** IMITATIO
 **Identificador del proyecto:** imitatio-christi
+
+> **Enmiendas aprobadas por el responsable del proyecto (2026-12-28).**
+> Se aplican en el texto de esta especificación y prevalecen sobre la
+> redacción original de v1.0.0:
+>
+> - **Hirsche (texto base, HIR):** se usa el ejemplar disponible,
+>   *Thomae Kempensis De imitatione Christi libri quatuor*, rec. Karl Hirsche,
+>   **editio altera, correcta et aucta** (Berolini, Carl Habel, **1891**). La
+>   mención a 1874 en §5.4 era solo un ejemplo de metadatos; no se requiere esa
+>   edición. (Q-21, EDR-001)
+> - **Puyol, *Variantes* (PUV):** el ejemplar disponible está **completo**
+>   (884 páginas, París, Victor Retaux, 1898); las páginas impresas 1–5 y
+>   68–72 forman parte de él y se usan como primera muestra de validación.
+>   (§3.3, §33.3; Q-02)
+> - **De Advocatis:** existen dos impresos en el intake —De Gregory (ADG,
+>   1833) y Pickering (ADP, 1851)—; por ahora quedan registrados pero **sin
+>   usar**. El identificador `ADV` no se asigna a ninguno. (§3.2; Q-01)
+> - **Fuentes extra:** POH (Pohl, *Opera omnia* II, 1904) y ROS (Rosweyde/
+>   Bollandus, Lyon, 1658) las añadió el responsable como fuentes extra de
+>   contraste; no estaban en la tabla original. (§3.2; Q-04)
+> - **Facsímil del autógrafo (MSK):** está en `PDFs/C. brusselensis.pdf`; el
+>   facsímil comienza unas páginas más adelante del inicio del PDF (tras la
+>   introducción de Ruelens). **No se hará OCR del manuscrito**: se usa como
+>   facsímil de control y consulta visual. (§3.3; Q-09, Q-22)
+> - **Piloto OCR:** Libro I, capítulos 1–3, sobre fuentes impresas (HIR, PUA,
+>   PUV); sin OCR del manuscrito. (§37; Q-22)
+> - **Derechos:** el responsable confirma que todas las fuentes son usables
+>   (llevan años publicadas). (§38; Q-05)
+> - **Cupo de API:** 10 000 000 tokens diarios de **entrada + salida**, con
+>   reinicio a las 24:00 en la zona horaria del responsable (Europe/Madrid);
+>   la clave es común con otros proyectos del responsable, que coordina su
+>   uso no simultáneo. (Q-06, Q-07)
 
 ---
 
@@ -318,6 +350,21 @@ Estas entidades no deben confundirse.
 | MSA | Facsímil del Aronensis | Control manuscrito de A | P1 |
 | MSV | Facsímil del De Advocatis | Control manuscrito de V | P1 |
 
+Fuentes extra añadidas por el responsable del proyecto (2026-12-28; no
+figuraban en la tabla original; se usan como contraste):
+
+| ID | Fuente | Función | Prioridad |
+|---|---|---|---|
+| POH | Pohl, *Opera omnia* II (1904) | Contraste crítico (extra) | P2 |
+| ROS | Rosweyde/Bollandus, Lyon (1658) | Contraste histórico (extra) | P2 |
+
+Notas de aplicación (2026-12-28):
+
+- `HIR` corresponde al ejemplar de la *editio altera* de **1891** (no 1874).
+- `ADG` (De Gregory, 1833) y `ADP` (Pickering, 1851) son dos impresos del
+  De Advocatis; por ahora se dejan **sin usar** y `ADV` no se asigna.
+- En el intake no hay archivos para `LUP`, `DEL`, `MSA` ni `MSV`.
+
 La información bibliográfica completa deberá verificarse a partir
 de las portadas, colofones, catálogos y estudios pertinentes.
 
@@ -329,15 +376,23 @@ una atribución o una referencia bibliográfica.
 ## 3.3. Estado inicial conocido
 
 - El responsable del proyecto dispone de un facsímil del
-  Bruxellensis.
+  Bruxellensis (MSK), en `PDFs/C. brusselensis.pdf`; el facsímil
+  comienza unas páginas más adelante del inicio del PDF (tras la
+  introducción de Ruelens).
 - El responsable dispone de materiales escaneados de las ediciones
-  que pretende utilizar.
-- Se ha examinado una muestra de Puyol que contiene las páginas
-  impresas 1-5 y 68-72 de las Variantes.
+  que pretende utilizar (HIR, PUA, PUV, ADG, ADP, y las extra POH y
+  ROS).
+- Se dispone del ejemplar completo de las Variantes de Puyol (PUV,
+  884 páginas, 1898), que contiene las páginas impresas 1-5 y
+  68-72; se examinó inicialmente esa muestra (Q-02).
+- HIR es el ejemplar de la editio altera de Hirsche (1891), corregida
+  y aumentada; es la edición adoptada como texto base (Q-21).
 - La disponibilidad concreta y completitud de cada impreso deberá
   registrarse durante la ingesta.
-- Los facsímiles del Aronensis y De Advocatis están pendientes
-  de adquisición.
+- Los facsímiles del Aronensis (MSA) y De Advocatis (MSV) están
+  pendientes de adquisición.
+- No se realizará OCR automático del facsímil del Bruxellensis
+  (decisión del responsable, 2026-12-28): se usa como control visual.
 
 ## 3.4. Correspondencias provisionales de testimonios
 
@@ -639,8 +694,9 @@ type: printed_edition
 title: null
 author: null
 editor: Karl Hirsche
-publication_year: 1874
-publication_year_verified: false
+publication_year: 1891          # editio altera, correcta et aucta (Q-21)
+publication_year_verified: false   # observado en portada; verificación con catálogos pendiente (Q-23)
+edition_statement: Editio altera, correcta et aucta
 language:
   - la
   - de
@@ -3544,7 +3600,9 @@ Material adicional deseable:
 
 ## 33.3. Primera muestra disponible de Puyol
 
-Páginas impresas:
+El ejemplar completo de las *Variantes* (PUV, 884 páginas, 1898) está
+disponible desde el 2026-12-28. Las páginas impresas siguientes se usan
+como primera muestra de validación:
 
 ```text
 1-5
@@ -3559,8 +3617,9 @@ Contienen:
 - Primeras unidades del capítulo.
 - Parte del comentario al § 10.
 
-No considerar completa la entrada del § 10 hasta disponer de su
-continuación.
+La continuación del comentario al § 10 puede consultarse en el resto del
+ejemplar completo; al validar la muestra debe comprobarse la continuidad
+entre páginas (Q-14: correspondencia página impresa ↔ página PDF).
 
 ## 33.4. Casos de prueba reales
 

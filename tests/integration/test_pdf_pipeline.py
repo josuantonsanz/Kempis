@@ -68,6 +68,8 @@ def test_cli_quota_status_json(project_root):
     assert payload["limit"] == 10_000_000
     assert payload["enforcement"] == "hard"
     assert payload["provider"] == "openai"
+    assert payload["timezone"] == "Europe/Madrid"
+    assert payload["includes"] == ["input", "output"]
 
 
 def test_real_sources_verify_when_originals_present(project_root):

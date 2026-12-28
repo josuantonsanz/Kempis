@@ -3,15 +3,17 @@ kind: edition
 canonical_registry: config/sources.yaml
 file_id: ADG-F001
 priority: P1
+usage_status: not_used_for_now   # Q-01: sin usar por ahora (2026-12-28)
 role: printed_text_of_De_Advocatis
 related_witnesses: [W-ADV]
 bibliographic_status: observed_on_title_page_pending_verification
 original:
   location: PDFs/De Gregory - De Advocatis.pdf
   stored_in_repo: false
-  copied_into_corpus_dir: false
+  copied_into_corpus_dir: false   # ADR-007 (pendiente de ratificar, Q-20)
 derivatives: {}
-open_questions: [Q-01, Q-10]
+open_questions: [Q-10]
 notes:
-  - "Identificador provisional (no figura en PROJECT_SPEC.md); relación con ADV pendiente (Q-01)."
+  - "SIN USAR POR AHORA (decisión del responsable, 2026-12-28, Q-01): uno de los dos impresos del De Advocatis; ADV no se asigna."
   - "Editio secunda a cargo de G. De Gregory (París, Firmin Didot, 1833). No es facsímil del manuscrito."
+  - "Derechos: allowed en todos los ámbitos (Q-05, 2026-12-28)."

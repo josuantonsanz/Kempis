@@ -1,45 +1,121 @@
 # Catálogo inicial de testimonios (identificadores internos W-*).
-# Estado: propuesta inicial; nombres editoriales pendientes de verificación
-# bibliográfica. No confundir el identificador interno con las siglas de cada
-# editor (Puyol, Hirsche, Lupo, De Gregory), que se documentarán aparte (Q-16).
-# Ver OPEN_QUESTIONS.md Q-15.
+# Fuente de las correspondencias: PROJECT_SPEC.md §3.4 (provisional, a partir
+# de las páginas 68-69 de Puyol) y perfiles de publicación.
+# Estado: propuesta inicial; todos los datos pendientes de verificación con el
+# apartado "Documents collationnés" de Puyol (Q-15, Q-16).
+# No confundir el identificador interno con las siglas de cada editor.
 
 schema_version: 1
 updated: 2026-12-28
+status: pending_verification
 
 witnesses:
-  - witness_id: W-KEMP
-    editorial_name: "Kempensis / Bruxellensis (autógrafo)"
-    status: pending_verification
-    related_sources: [HIR, MSK, POH]
-    notes:
-      - "Según la portada de MSK, autógrafo conservado en la Royal Library de Bruselas; signatura actual por verificar (Q-09)."
-      - "Hirsche (HIR) y Pohl (POH) editan el texto a partir de este testimonio; confirmar en las introducciones."
-
   - witness_id: W-ARON
+    puyol_siglum: a1
     editorial_name: "Aronensis"
+    proposed_sigla: A
     status: pending_verification
     related_sources: [PUA]
     notes:
       - "Testimonio editado por Puyol en PUA y colacionado en PUV; falta el facsímil (MSA)."
 
+  - witness_id: W-RAVEN
+    puyol_siglum: a2
+    editorial_name: "Ravennas"
+    proposed_sigla: R
+    status: pending_verification
+    related_sources: []
+    notes:
+      - "Mencionado en los perfiles de publicación y en §3.4; sin fuente registrada en el intake."
+
+  - witness_id: W-ANGEL
+    puyol_siglum: b1
+    editorial_name: null
+    proposed_sigla: An
+    status: pending_verification
+    related_sources: []
+
+  - witness_id: W-CAV
+    puyol_siglum: b2
+    editorial_name: "Cavensis"
+    proposed_sigla: C
+    status: pending_verification
+    related_sources: []
+    notes:
+      - "Mencionado en los perfiles de publicación y en §3.4; sin fuente registrada en el intake."
+
   - witness_id: W-ADV
+    puyol_siglum: c1
     editorial_name: "De Advocatis"
+    proposed_sigla: V
     status: pending_verification
     related_sources: [ADG, ADP]
     notes:
-      - "Solo hay ediciones impresas del texto (ADG, ADP); falta el facsímil (MSV)."
+      - "Solo hay ediciones impresas del texto (ADG, ADP), por ahora sin usar; falta el facsímil (MSV)."
 
-  - witness_id: W-RAVEN
-    editorial_name: "Ravennas"
+  - witness_id: W-EST
+    puyol_siglum: c2
+    editorial_name: null
+    proposed_sigla: E
     status: pending_verification
     related_sources: []
-    notes:
-      - "Mencionado en los perfiles de publicación de PROJECT_SPEC.md; sin fuente registrada en el intake."
 
-  - witness_id: W-CAV
-    editorial_name: "Cavensis"
+  - witness_id: W-GEORG
+    puyol_siglum: c3
+    editorial_name: null
+    proposed_sigla: G
     status: pending_verification
     related_sources: []
+
+  - witness_id: W-BOB
+    puyol_siglum: d1
+    editorial_name: null
+    proposed_sigla: B
+    status: pending_verification
+    related_sources: []
+
+  - witness_id: W-PANOR
+    puyol_siglum: d2
+    editorial_name: null
+    proposed_sigla: P
+    status: pending_verification
+    related_sources: []
+
+  - witness_id: W-VATIC
+    puyol_siglum: d3
+    editorial_name: null
+    proposed_sigla: Vat
+    status: pending_verification
+    related_sources: []
+
+  - witness_id: W-GAESD
+    puyol_siglum: s1
+    editorial_name: null
+    proposed_sigla: Ga
+    status: pending_verification
+    related_sources: []
+
+  - witness_id: W-KEMP
+    puyol_siglum: s2
+    editorial_name: "Kempensis / Bruxellensis (autógrafo)"
+    proposed_sigla: K
+    status: pending_verification
+    related_sources: [HIR, MSK, POH]
     notes:
-      - "Mencionado en los perfiles de publicación de PROJECT_SPEC.md; sin fuente registrada en el intake."
+      - "Según la portada de MSK, autógrafo conservado en la Royal Library de Bruselas; signatura actual por verificar (Q-09)."
+      - "Hirsche (HIR) y Pohl (POH) editan el texto a partir de este testimonio; confirmar en las introducciones."
+      - "El facsímil del PDF empieza unas páginas más adelante del inicio del archivo (Q-09)."
+
+  - witness_id: W-GRAM
+    puyol_siglum: s3
+    editorial_name: null
+    proposed_sigla: Gr
+    status: pending_verification
+    related_sources: []
+
+  - witness_id: W-THEVEN
+    puyol_siglum: s4
+    editorial_name: null
+    proposed_sigla: Th
+    status: pending_verification
+    related_sources: []

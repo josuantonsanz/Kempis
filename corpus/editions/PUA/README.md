@@ -2,6 +2,7 @@
 
 - **Función:** texto continuo del Aronensis.
 - **Prioridad:** P0.
+- **Uso:** activo.
 - **Original:** `PDFs/Puyol - Aronensis.pdf` (intake inmutable).
 - **Testimonio relacionado:** `W-ARON`.
 - **Estado bibliográfico:** observado en portada, pendiente de verificación.
@@ -22,4 +23,7 @@ MDCCCLXXXVI.»
 
 - Localizar capítulos, introducción y página impresa ↔ página PDF (Q-14).
 - Verificar relación con PUV (Q-13).
-- Derechos (`rights`).
+
+## Derechos
+
+Autorizados por el responsable el 2026-12-28 en todos los ámbitos (Q-05).

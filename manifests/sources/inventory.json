@@ -1,7 +1,7 @@
 {
   "kind": "source_inventory",
   "schema_version": 1,
-  "generated_at": "2026-12-28T17:18:06+00:00",
+  "generated_at": "2026-12-28T17:28:44+00:00",
   "intake_root": "PDFs",
   "registry": "config/sources.yaml",
   "note": "Instantánea generada por `imitatio manifests build`. Los hechos de archivo se verificaron en el momento de la generación.",
@@ -11,6 +11,7 @@
       "category": "edition",
       "type": "printed_edition",
       "priority": "P0",
+      "usage_status": "active",
       "role": "base_text",
       "related_witnesses": [
         "W-KEMP"
@@ -34,12 +35,12 @@
         "problems": []
       },
       "rights": {
-        "local_storage": "assumed_allowed",
-        "local_processing": "pending",
-        "external_api_processing": "pending",
-        "public_metadata": "pending",
-        "public_transcription": "pending",
-        "public_facsimile": "pending"
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
       }
     },
     {
@@ -47,6 +48,7 @@
       "category": "edition",
       "type": "printed_edition",
       "priority": "P0",
+      "usage_status": "active",
       "role": "continuous_text_of_Aronensis",
       "related_witnesses": [
         "W-ARON"
@@ -70,12 +72,12 @@
         "problems": []
       },
       "rights": {
-        "local_storage": "assumed_allowed",
-        "local_processing": "pending",
-        "external_api_processing": "pending",
-        "public_metadata": "pending",
-        "public_transcription": "pending",
-        "public_facsimile": "pending"
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
       }
     },
     {
@@ -83,6 +85,7 @@
       "category": "apparatus",
       "type": "printed_apparatus",
       "priority": "P0",
+      "usage_status": "active",
       "role": "collation_apparatus",
       "related_witnesses": [],
       "file": {
@@ -104,12 +107,12 @@
         "problems": []
       },
       "rights": {
-        "local_storage": "assumed_allowed",
-        "local_processing": "pending",
-        "external_api_processing": "pending",
-        "public_metadata": "pending",
-        "public_transcription": "pending",
-        "public_facsimile": "pending"
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
       }
     },
     {
@@ -117,6 +120,7 @@
       "category": "manuscript_facsimile",
       "type": "facsimile_edition",
       "priority": "P0",
+      "usage_status": "active",
       "role": "manuscript_control_Kempensis",
       "related_witnesses": [
         "W-KEMP"
@@ -140,12 +144,12 @@
         "problems": []
       },
       "rights": {
-        "local_storage": "assumed_allowed",
-        "local_processing": "pending",
-        "external_api_processing": "pending",
-        "public_metadata": "pending",
-        "public_transcription": "pending",
-        "public_facsimile": "pending"
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
       }
     },
     {
@@ -153,6 +157,7 @@
       "category": "edition",
       "type": "printed_edition",
       "priority": "P1",
+      "usage_status": "not_used_for_now",
       "role": "printed_text_of_De_Advocatis",
       "related_witnesses": [
         "W-ADV"
@@ -176,12 +181,12 @@
         "problems": []
       },
       "rights": {
-        "local_storage": "assumed_allowed",
-        "local_processing": "pending",
-        "external_api_processing": "pending",
-        "public_metadata": "pending",
-        "public_transcription": "pending",
-        "public_facsimile": "pending"
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
       }
     },
     {
@@ -189,6 +194,7 @@
       "category": "edition",
       "type": "printed_edition",
       "priority": "P1",
+      "usage_status": "not_used_for_now",
       "role": "printed_text_of_De_Advocatis",
       "related_witnesses": [
         "W-ADV"
@@ -212,12 +218,12 @@
         "problems": []
       },
       "rights": {
-        "local_storage": "assumed_allowed",
-        "local_processing": "pending",
-        "external_api_processing": "pending",
-        "public_metadata": "pending",
-        "public_transcription": "pending",
-        "public_facsimile": "pending"
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
       }
     },
     {
@@ -225,6 +231,7 @@
       "category": "edition",
       "type": "printed_edition",
       "priority": "P2",
+      "usage_status": "active",
       "role": "critical_reference_edition",
       "related_witnesses": [
         "W-KEMP"
@@ -248,12 +255,12 @@
         "problems": []
       },
       "rights": {
-        "local_storage": "assumed_allowed",
-        "local_processing": "pending",
-        "external_api_processing": "pending",
-        "public_metadata": "pending",
-        "public_transcription": "pending",
-        "public_facsimile": "pending"
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
       }
     },
     {
@@ -261,6 +268,7 @@
       "category": "edition",
       "type": "printed_edition",
       "priority": "P2",
+      "usage_status": "active",
       "role": "historical_reference_edition",
       "related_witnesses": [],
       "file": {
@@ -282,12 +290,12 @@
         "problems": []
       },
       "rights": {
-        "local_storage": "assumed_allowed",
-        "local_processing": "pending",
-        "external_api_processing": "pending",
-        "public_metadata": "pending",
-        "public_transcription": "pending",
-        "public_facsimile": "pending"
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
       }
     }
   ],
@@ -320,7 +328,7 @@
       "source_id": "ADV",
       "description": "Edición del De Advocatis (identificador de PROJECT_SPEC.md)",
       "priority": "P1",
-      "reason": "Identificador reservado; candidatos disponibles: ADG (De Gregory, 1833) y ADP (Pickering, 1851). Decisión pendiente."
+      "reason": "Identificador reservado y NO asignado: el responsable confirma que hay dos impresos del De Advocatis (ADG, 1833; ADP, 1851) y que por ahora se dejan sin usar (Q-01, 2026-12-28)."
     }
   ]
 }

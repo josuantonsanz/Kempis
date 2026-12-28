@@ -29,6 +29,7 @@ SourceCategory = Literal[
     "reference",
 ]
 Priority = Literal["P0", "P1", "P2", "P3"]
+UsageStatus = Literal["active", "not_used_for_now"]
 
 
 class Imprint(BaseModel):
@@ -86,6 +87,9 @@ class Source(BaseModel):
     category: SourceCategory
     type: str
     priority: Priority
+    # `active`: la fuente entra en el alcance de trabajo actual.
+    # `not_used_for_now`: registrada pero fuera de uso por decisión del responsable.
+    usage_status: UsageStatus = "active"
     role: str | None = None
     title: str | None = None
     creator: str | None = None

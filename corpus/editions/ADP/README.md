@@ -1,7 +1,8 @@
 # ADP — *Codex De-Advocatis* (Pickering, 1851)
 
 - **Función:** texto impreso del De Advocatis (impresión de Pickering).
-- **Prioridad:** P1 (provisional).
+- **Prioridad:** P1.
+- **Uso:** **sin usar por ahora** (decisión del responsable, 2026-12-28, Q-01).
 - **Original:** `PDFs/Pickering - De-Advocatis.pdf` (intake inmutable).
 - **Testimonio relacionado:** `W-ADV`.
 - **Estado bibliográfico:** observado en portada, pendiente de verificación.
@@ -16,10 +17,15 @@ Codex De-Advocatis Sæculi XIII. LONDINI Apud Guil. PICKERING 1851.»
   comprobación (Q-10).
 - Incluye, según el ejemplar, una «Life of Thomas of Kempis» en inglés y el
   texto latino del Codex.
-- Relación con ADG y con el identificador `ADV` pendiente (Q-01).
+- Hay dos impresos del De Advocatis en el intake (ADG y ADP); por ahora se
+  dejan sin usar y `ADV` no se asigna a ninguno (Q-01).
 
-## Pendiente
+## Pendiente (si se retoma)
 
 - Mapa de páginas y delimitación de las secciones (introducción inglesa / texto
   latino).
-- Derechos (`rights`).
+- Relación con ADG (Q-10).
+
+## Derechos
+
+Autorizados por el responsable el 2026-12-28 en todos los ámbitos (Q-05).

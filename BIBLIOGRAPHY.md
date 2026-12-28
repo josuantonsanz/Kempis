@@ -30,8 +30,10 @@
 - **Archivo:** `PDFs/Hirsche - Kempensis.pdf` · 431 pp. · SHA-256 registrado
   en `config/sources.yaml`.
 - **Estado:** `pending_verification`.
-- **Notas:** la edición de 1874 citada en `PROJECT_SPEC.md` §5.4 no es este
-  ejemplar (Q-21). El ejemplar incluye según portada facsímil del autógrafo y
+- **Notas:** **texto base confirmado** (Q-21, 2026-12-28): el responsable
+  confirma que esta edición de 1891 (editio altera, corregida) es la buena. La
+  edición de 1874 citada en `PROJECT_SPEC.md` §5.4 era solo un ejemplo de
+  metadatos. El ejemplar incluye según portada facsímil del autógrafo y
   prefacio. Escaneo Google Books.
 
 ### PUA — Puyol, edición del Aronensis (1886)
@@ -55,9 +57,11 @@
   imitatione Christi.* París: Victor Retaux.
 - **Archivo:** `PDFs/Variantes_du_livre_De_imitatione_Christi.pdf` · 884 pp.
 - **Estado:** `pending_verification`.
-- **Notas:** `PROJECT_SPEC.md` §3.3 describe una muestra de pp. 1–5 y 68–72;
-  el ejemplar parece completo (Q-02). Escaneo Google Books con sellos de
-  Harvard College Library.
+- **Notas:** **ejemplar completo confirmado** por el responsable (Q-02,
+  2026-12-28); contiene las *Variantes* completas, incluidas las pp. impresas
+  1–5 y 68–72 que cita `PROJECT_SPEC.md` §3.3 como primera muestra. Escaneo
+  Google Books con sellos de Harvard College Library. Derechos: `allowed`
+  (Q-05).
 
 ### MSK — Facsímil del autógrafo (1885)
 
@@ -74,7 +78,10 @@
 - **Estado:** `pending_verification`.
 - **Notas:** Internet Archive (University of Illinois Urbana-Champaign, 2017);
   capa de texto limitada. La signatura actual del manuscrito no se afirma
-  (Q-09).
+  (Q-09). El facsímil comienza unas páginas más adelante del inicio del PDF,
+  tras la introducción de Ruelens (Q-09/Q-14). **No se hace OCR del
+  manuscrito** (Q-22): se usa como facsímil de control visual. Derechos:
+  `allowed` (Q-05).
 
 ### ADG — De Gregory, *Codex De-Advocatis* (1833)
 
@@ -88,8 +95,9 @@
   Typis Fratrum Firmin Didot.
 - **Archivo:** `PDFs/De Gregory - De Advocatis.pdf` · 312 pp.
 - **Estado:** `pending_verification`.
-- **Notas:** escaneo Nitro Pro; verificar capa de texto. Identificador
-  provisional (Q-01).
+- **Notas:** escaneo Nitro Pro; verificar capa de texto. **Sin usar por ahora**
+  (Q-01, 2026-12-28); `ADV` no se asigna. Uno de los dos impresos del De
+  Advocatis (el otro es ADP). Derechos: `allowed` (Q-05).
 
 ### ADP — *Codex De-Advocatis* (Pickering, 1851)
 
@@ -101,8 +109,8 @@
 - **Archivo:** `PDFs/Pickering - De-Advocatis.pdf` · 359 pp.
 - **Estado:** `pending_verification`.
 - **Notas:** la portada no nombra editor (Q-10). Incluye según el ejemplar una
-  «Life of Thomas of Kempis» en inglés. Escaneo Google Books. Identificador
-  provisional (Q-01).
+  «Life of Thomas of Kempis» en inglés. Escaneo Google Books. **Sin usar por
+  ahora** (Q-01, 2026-12-28); `ADV` no se asigna. Derechos: `allowed` (Q-05).
 
 ### POH — Pohl, *Opera omnia*, vol. II (1904)
 
@@ -114,7 +122,9 @@
   tractatulis.* Friburgi Brisigavorum: Herder.
 - **Archivo:** `PDFs/Pohl - Kempensis.pdf` · 544 pp.
 - **Estado:** `pending_verification`.
-- **Notas:** edición crítica; no figura en la tabla de §3.2 (Q-04).
+- **Notas:** **fuente extra** añadida por el responsable (Q-04, 2026-12-28),
+  para contraste; no figuraba en la tabla original de §3.2. Derechos:
+  `allowed` (Q-05).
 
 ### ROS — Rosweyde/Bollandus (Lyon, 1658)
 
@@ -128,8 +138,10 @@
   Elzeviriana.
 - **Archivo:** `PDFs/Rosweydum - Kempensis.pdf` · 275 pp.
 - **Estado:** `pending_verification`.
-- **Notas:** relación con las ediciones de 1617/1626 pendiente (Q-11).
-  Escaneo Google Books.
+- **Notas:** **fuente extra** añadida por el responsable (Q-04, 2026-12-28),
+  para contraste; no figuraba en la tabla original de §3.2. Relación con las
+  ediciones de 1617/1626 pendiente (Q-11). Escaneo Google Books. Derechos:
+  `allowed` (Q-05).
 
 ## Fuentes citadas en la especificación y NO disponibles
 
@@ -139,7 +151,7 @@
 | DEL | Delaissé, edición diplomática | No disponible en `PDFs/` (Q-03) |
 | MSA | Facsímil del Aronensis | No disponible en `PDFs/` (Q-03) |
 | MSV | Facsímil del De Advocatis | No disponible en `PDFs/` (Q-03) |
-| ADV | Edición del De Advocatis (identificador) | Candidatos: ADG, ADP (Q-01) |
+| ADV | Edición del De Advocatis (identificador) | Reservado y sin asignar: ADG y ADP registrados pero sin usar por ahora (Q-01) |
 
 ## Obras citadas en `PROJECT_SPEC.md` (no disponibles o no verificadas)
 
@@ -151,7 +163,7 @@
 |---|---|---|
 | Tiburzio Lupo (edición crítica) | `PROJECT_SPEC.md` §3.2 (LUP), §32 | No disponible; sin datos bibliográficos verificados |
 | Delaissé (edición diplomática) | `PROJECT_SPEC.md` §3.2 (DEL) | No disponible; sin datos bibliográficos verificados |
-| Karl Hirsche (ed. 1873/1874) | `PROJECT_SPEC.md` §5.4 (ejemplo) | No disponible; el ejemplar es la ed. de 1891 (Q-21) |
+| Karl Hirsche (ed. 1873/1874) | `PROJECT_SPEC.md` §5.4 (ejemplo de metadatos) | No requerida: se usa la ed. de 1891, confirmada como texto base (Q-21) |
 | Ediciones Rosweydianas 1617/1626 | citadas por Hirsche | No disponibles; el ejemplar ROS es de 1658 (Q-11) |
 
 Los campos bibliográficos completos de estas obras quedan como `unknown`

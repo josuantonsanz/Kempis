@@ -3,6 +3,7 @@ kind: edition
 canonical_registry: config/sources.yaml
 file_id: PUA-F001
 priority: P0
+usage_status: active
 role: continuous_text_of_Aronensis
 related_witnesses: [W-ARON]
 bibliographic_status: observed_on_title_page_pending_verification
@@ -15,3 +16,4 @@ open_questions: [Q-13, Q-16]
 notes:
   - "El registro canónico de hechos de archivo y derechos es config/sources.yaml."
   - "Texto continuo del código del Aronensis editado por Puyol (1886)."
+  - "Derechos: allowed en todos los ámbitos (Q-05, 2026-12-28)."

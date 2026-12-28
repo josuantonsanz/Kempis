@@ -3,6 +3,7 @@ kind: manuscript_facsimile
 canonical_registry: config/sources.yaml
 file_id: MSK-F001
 priority: P0
+usage_status: active
 role: manuscript_control_Kempensis
 related_witnesses: [W-KEMP]
 bibliographic_status: observed_on_title_page_pending_verification
@@ -15,3 +16,6 @@ open_questions: [Q-09, Q-18]
 notes:
   - "El registro canónico de hechos de archivo y derechos es config/sources.yaml."
   - "Facsímil de 1885 del manuscrito autógrafo (Bruxellensis) con introducción de Charles Ruelens."
+  - "El facsímil comienza unas páginas más adelante del inicio del PDF (después de la introducción); offset exacto por fijar en el mapa de páginas (Q-09, Q-14)."
+  - "NO se hace OCR del manuscrito (decisión del responsable, 2026-12-28, Q-22): uso como facsímil de control/consulta visual."
+  - "Derechos: allowed en todos los ámbitos (Q-05, 2026-12-28)."

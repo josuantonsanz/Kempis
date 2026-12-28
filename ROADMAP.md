@@ -7,12 +7,12 @@
 
 | Hito | Resultado tangible | Estado |
 |---:|---|---|
-| 1 | Todos los libros registrados, con sus páginas extraídas y localizables. | En curso (registro de fuentes hecho; extracción de imágenes iniciada) |
+| 1 | Todos los libros registrados, con sus páginas extraídas y localizables. | En curso (registro de fuentes y hashes hecho; extracción de imágenes iniciada; mapas de página pendientes) |
 | 2 | Una página de cada tipo documental transcrita por Terra y comparada con el original. | No iniciado (requiere autorización de API) |
-| 3 | Introducción de Puyol digitalizada y catálogo completo de testimonios. | No iniciado |
+| 3 | Introducción de Puyol digitalizada y catálogo completo de testimonios. | No iniciado (catálogo inicial de 13 testimonios en `config/witnesses.yaml`) |
 | 4 | Primeras cinco páginas del aparato convertidas en datos consultables. | No iniciado |
 | 5 | Primer capítulo de Hirsche y Puyol alineado automáticamente. | No iniciado |
-| 6 | Primer capítulo contrastado con el facsímil del Bruxellensis. | No iniciado |
+| 6 | Primer capítulo contrastado con el facsímil del Bruxellensis. | No iniciado (contraste visual; sin OCR del manuscrito) |
 | 7 | Primer aparato crítico generado automáticamente y revisado. | No iniciado |
 | 8 | Primer capítulo bilingüe compuesto en PDF. | No iniciado |
 | 9 | Primera edición digital interactiva. | No iniciado |
@@ -20,23 +20,28 @@
 
 ## Fases de `PROJECT_SPEC.md` §35
 
-### Fase 0 — Fundación — **casi completa**
-- [x] Crear repositorio y estructura de directorios (96 directorios; Git inicializado).
-- [x] Extraer `PROJECT_SPEC.md` desde `ideas_iniciales.md` (íntegro).
+### Fase 0 — Fundación — **completada en lo esencial**
+- [x] Crear repositorio y estructura de directorios (96 directorios; Git inicializado; remoto GitHub `Kempis`).
+- [x] Extraer `PROJECT_SPEC.md` desde `ideas_iniciales.md` y aplicar enmiendas (v1.0.1).
 - [x] Crear documentación inicial (`AGENTS.md`, `ROADMAP.md`, `STATUS.md`, `CHANGELOG.md`, `DECISIONS.md`, `CONTRIBUTING.md`, `GLOSSARY.md`, `BIBLIOGRAPHY.md`, `OPEN_QUESTIONS.md`, `COSTS.md`, `README.md`).
 - [x] Configurar entorno reproducible (`uv`, `pyproject.toml`, `uv.lock`, Python ≥3.12).
-- [x] Configurar Git (`.gitignore`, rama `main`).
-- [x] Configurar `.env` local con la clave de API (no versionado).
+- [x] Configurar Git (`.gitignore`, rama `main`, remoto `origin`).
+- [x] Configurar `.env` local con la clave común de API (no versionado).
 - [x] Registrar fuentes disponibles con SHA-256, bytes y páginas (`config/sources.yaml`, `imitatio source verify --all`).
 - [x] Configuración inicial (`config/*.yaml`, perfiles de publicación).
 - [x] Prompts versionados iniciales (`prompts/`).
 - [x] Esquemas iniciales (`schemas/`).
-- [x] CLI local mínima + pruebas sin API (`imitatio`, `pytest`: 65 pruebas).
+- [x] CLI local mínima + pruebas sin API (`imitatio`, `pytest`: 71 pruebas).
 - [x] Manifiestos inventariables (`imitatio manifests build`: inventario, derechos, testimonios, bibliografía).
 - [x] Stack único Python + uv (ADR-008, instrucción del responsable).
-- [x] Política de originales (ADR-007) y de cupo de API (ADR-006).
-- [ ] Ratificar ADR-007 y resolver identificadores `ADV` / fuentes nuevas (`OPEN_QUESTIONS.md`).
-- [ ] Completar fichas bibliográficas verificadas con catálogos.
+- [x] Política de originales (ADR-007) y de cupo de API (ADR-006 con aclaraciones Q-06/Q-07).
+- [x] Resolver identificadores `ADV` / fuentes nuevas: `ADG`/`ADP` sin usar por ahora; `POH`/`ROS` extra (Q-01, Q-04).
+- [x] Derechos de las 8 fuentes autorizados en todos los ámbitos (Q-05).
+- [x] Texto base confirmado: Hirsche 1891 (Q-21).
+- [x] Alcance del piloto acordado: Libro I, caps. 1–3; sin OCR del manuscrito (Q-22).
+- [ ] Ratificar ADR-007 (`OPEN_QUESTIONS.md` Q-20).
+- [ ] Completar fichas bibliográficas verificadas con catálogos (Q-23).
+- [ ] Definir licencia y visibilidad definitiva del repositorio GitHub (Q-24).
 
 ### Fase 1 — Ingesta — **iniciada**
 - [x] Registro de archivos (8 PDFs) y hashes SHA-256.
@@ -45,27 +50,27 @@
 - [x] Comando `imitatio embedded-ocr extract` (texto preexistente separado).
 - [ ] Extracción de imágenes incrustadas originales sin recompresión (si procede).
 - [ ] Miniaturas para interfaz.
-- [ ] Mapas de página de cada fuente (`manifests/page-maps/`), incluido PUV pp. 1–5 y 68–72.
+- [ ] Mapas de página de cada fuente (`manifests/page-maps/`), incluido PUV pp. impresas 1–5 y 68–72 y el inicio del facsímil en MSK (Q-09, Q-14).
 - [ ] Inventario completo de páginas y estados de tratamiento.
 - [ ] Detectores de duplicados entre fuentes.
-- [ ] Verificación de derechos por fuente.
+- [x] Derechos de las 8 fuentes registrados y autorizados (Q-05).
 
 ### Fase 2 — OCR — **planificada**
-- [ ] Adaptador de API con cupo duro de 10M tokens/día, caché, dry-run y registro.
+- [ ] Adaptador de API con cupo duro de 10M tokens/día (entrada + salida, Europe/Madrid, reinicio 24:00), caché, dry-run y registro.
 - [ ] Comparación de OCR (preexistente vs. Terra).
 - [ ] Primer gold standard (TASK-0004, TASK-0006).
-- [ ] OCR piloto con autorización expresa (TASK-0007).
+- [ ] OCR piloto con autorización expresa (TASK-0007): Libro I, capítulos 1–3 (HIR, PUA, PUV); sin OCR del manuscrito.
 
 ### Fase 3 — Metodología de Puyol — **planificada**
 - [ ] Digitalizar introducción (prioridad apartados III, VII, IX).
-- [ ] Catálogo de testimonios y sistemas de siglas.
+- [ ] Catálogo de testimonios y sistemas de siglas (catálogo inicial en `config/witnesses.yaml`).
 - [ ] Reglas documentadas del aparato y expresiones colectivas.
 - [ ] Fichas metodológicas y pruebas (TASK-0008).
 
 ### Fase 4 — Extracción de variantes — **planificada**
 - [ ] Esquemas de entradas, lecturas, atestaciones, comentarios (TASK-0009).
 - [ ] Páginas 68–72 de PUV; validación contra los 13 casos del capítulo I.
-- [ ] Validación de siglas y continuidad entre páginas.
+- [ ] Validación de siglas y continuidad entre páginas (PUV completo, Q-02).
 
 ### Fase 5 — Ediciones continuas — **planificada**
 - [ ] Transcribir Hirsche (capítulo I) y Puyol Aronensis (capítulo I).
@@ -73,8 +78,8 @@
 - [ ] Normalizar (N0–N4) y alinear (TASK-0010).
 
 ### Fase 6 — Facsímil — **planificada**
-- [ ] Registrar MSK; mapa folios↔Hirsche; localizar Libro I, cap. I.
-- [ ] Muestra paleográfica experimental; contraste con Hirsche (TASK-0011).
+- [ ] Registrar MSK; mapa folios↔Hirsche (offset tras la introducción de Ruelens); localizar Libro I, cap. I.
+- [ ] Contraste visual con Hirsche (TASK-0011); **sin OCR automático del manuscrito** (Q-22).
 
 ### Fase 7 — Auditoría — **planificada**
 - [ ] Colación independiente HIR–PUA; contraste con PUV; evidencia MSK.
@@ -99,11 +104,11 @@
 | TASK-0004 | Esquema de OCR | Pendiente (esquemas base creados) |
 | TASK-0005 | Adaptador GPT-5.6 Terra (interfaz, caché, costes, cupo) | Pendiente |
 | TASK-0006 | Muestra de referencia (gold standard) | Pendiente |
-| TASK-0007 | OCR piloto (con autorización) | Pendiente |
+| TASK-0007 | OCR piloto (con autorización): Libro I, caps. 1–3; sin manuscrito | Pendiente |
 | TASK-0008 | Introducción de Puyol | Pendiente |
 | TASK-0009 | Extracción de variantes | Pendiente |
 | TASK-0010 | Texto continuo | Pendiente |
-| TASK-0011 | Facsímil | Pendiente |
+| TASK-0011 | Facsímil (control visual, sin OCR del manuscrito) | Pendiente |
 | TASK-0012 | Primera auditoría | Pendiente |
 | TASK-0013 | Interfaz mínima | Pendiente |
 | TASK-0014 | Publicación piloto | Pendiente |

@@ -3,6 +3,7 @@ kind: apparatus
 canonical_registry: config/sources.yaml
 file_id: PUV-F001
 priority: P0
+usage_status: active
 role: collation_apparatus
 related_witnesses: []
 bibliographic_status: observed_on_title_page_pending_verification
@@ -11,7 +12,8 @@ original:
   stored_in_repo: false
   copied_into_corpus_dir: false   # ADR-007 (pendiente de ratificar, Q-20)
 derivatives: {}
-open_questions: [Q-02, Q-14, Q-16, Q-19]
+open_questions: [Q-14, Q-16, Q-19]
 notes:
   - "El registro canónico de hechos de archivo y derechos es config/sources.yaml."
-  - "Aparato de variantes de Puyol (1898), 884 páginas: aparentemente completo (PROJECT_SPEC §3.3 hablaba de muestra)."
+  - "COMPLETO confirmado por el responsable (2026-12-28, Q-02): 884 páginas, París, Victor Retaux, 1898; incluye las páginas impresas 1-5 y 68-72."
+  - "Derechos: allowed en todos los ámbitos (Q-05, 2026-12-28)."

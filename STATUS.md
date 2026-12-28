@@ -2,65 +2,74 @@
 
 > Última actualización: 2026-12-28
 > Fase actual: **Fase 0 — Fundación (completada en lo esencial)** · **Fase 1 — Ingesta (iniciada)**
-> Próximo hito recomendado: mapa de páginas + elección de páginas piloto (Q-22) y
-> autorización de una ejecución mínima controlada.
+> Próximo hito recomendado: mapa de páginas (página impresa ↔ PDF) y tipos
+> documentales del piloto (Libro I, caps. 1–3) antes de implementar el adaptador
+> de API (TASK-0005).
 
 ## 1. Resumen ejecutivo
 
-- Especificación extraída íntegra a `PROJECT_SPEC.md` (v1.0.0, 4.776 líneas).
+- Especificación `PROJECT_SPEC.md` **v1.0.1** (4.776 líneas): texto original
+  íntegro más enmiendas aprobadas por el responsable el 2026-12-28 (Hirsche
+  1891, PUV completo, De Advocatis sin usar, fuentes extra POH/ROS, MSK sin OCR,
+  piloto Libro I caps. 1–3, derechos, cupo y clave común).
 - Estructura de directorios creada (96 carpetas; contenido vacío con `.gitkeep`
   donde procede).
-- Documentación operativa creada: `AGENTS.md`, `README.md`, `ROADMAP.md`,
+- Documentación operativa: `AGENTS.md`, `README.md`, `ROADMAP.md`,
   `STATUS.md`, `CHANGELOG.md`, `DECISIONS.md` (+ 8 ADR y 4 EDR en
-  `docs/decisions/`), `OPEN_QUESTIONS.md` (28 cuestiones), `COSTS.md`,
-  `BIBLIOGRAPHY.md`, `GLOSSARY.md`, `CONTRIBUTING.md`.
-- Paquete Python `imitatio` (Python ≥ 3.12, gestionado con **uv**;
-  ADR-008: todo con Python y uv, sin Node.js) con CLI Typer:
-  `init`, `status`, `source list|verify|inspect`, `images extract`,
-  `embedded-ocr extract`, `quota status`, `manifests build`.
-- **Pruebas: 65 passed** con `uv run pytest` (0,9 s; sin API, sin red, sin coste).
+  `docs/decisions/`), `OPEN_QUESTIONS.md` (28 cuestiones: 9 resueltas),
+  `COSTS.md`, `BIBLIOGRAPHY.md`, `GLOSSARY.md`, `CONTRIBUTING.md`.
+- Paquete Python `imitatio` (Python ≥ 3.12, gestionado con **uv**; ADR-008:
+  todo con Python y uv, sin Node.js) con CLI Typer: `init`, `status`,
+  `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
+  `quota status`, `manifests build`.
+- **Pruebas: 71 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Originales:** 8 PDFs en `PDFs/`, intactos; verificados por tamaño, SHA-256 y
   páginas con `uv run imitatio source verify --all` → **todos OK**.
-- **Cupo de API:** límite duro diario de **10 000 000 de tokens** registrado en
-  `config/models.yaml`, `AGENTS.md`, `COSTS.md` y ADR-006.
+- **Cupo de API:** límite duro diario de **10 000 000 de tokens de entrada +
+  salida**; día local **Europe/Madrid** con reinicio a las **24:00**; clave
+  común con proyectos hermanos coordinada por el responsable (Q-06, Q-07).
   `imitatio quota status`: límite 10 000 000 / consumido 0 / restante 10 000 000.
-- **Llamadas reales a la API:** **0**. No se ha implementado ningún cliente de
-  API (Fase 2). La clave `OPENAI_API_KEY` está solo en `.env` (ignorado por
-  Git); no aparece en ningún archivo versionado, log ni documento.
-- Git inicializado en rama `main` con commit inicial.
+- **Llamadas reales a la API:** **0**. No hay cliente de API implementado
+  (Fase 2). `OPENAI_API_KEY` está solo en `.env` (ignorado por Git).
+- **Git:** rama `main`; repositorio remoto GitHub
+  `josuantonsanz/Kempis` (creado **privado** a la espera de Q-24; se sube el
+  proyecto sin PDFs, sin `.env` y sin derivados).
 
 ## 2. Fuentes del intake (hechos observados y verificados)
 
-| ID | Archivo en `PDFs/` | Año portada | Bytes | Páginas | Prioridad | Estado bibliogr. |
+| ID | Archivo en `PDFs/` | Año portada | Bytes | Páginas | Prioridad | Uso |
 |---|---|---:|---:|---:|---|---|
-| HIR | `Hirsche - Kempensis.pdf` | 1891 (editio altera) | 7 646 924 | 431 | P0 (texto base) | portada; pendiente verificar |
-| PUA | `Puyol - Aronensis.pdf` | 1886 | 39 352 636 | 584 | P0 | portada; pendiente verificar |
-| PUV | `Variantes_du_livre_De_imitatione_Christi.pdf` | 1898 | 27 189 644 | 884 | P0 | portada; pendiente verificar |
-| MSK | `C. brusselensis.pdf` | 1885 | 14 710 922 | 270 | P0 | portada; pendiente verificar |
-| ADG | `De Gregory - De Advocatis.pdf` | 1833 | 108 818 463 | 312 | P1 (provisional) | portada; pendiente verificar |
-| ADP | `Pickering - De-Advocatis.pdf` | 1851 | 6 748 709 | 359 | P1 (provisional) | portada; pendiente verificar |
-| POH | `Pohl - Kempensis.pdf` | 1904 | 6 735 283 | 544 | P2 (provisional) | portada; pendiente verificar |
-| ROS | `Rosweydum - Kempensis.pdf` | 1658 | 9 393 620 | 275 | P2 (provisional) | portada; pendiente verificar |
+| HIR | `Hirsche - Kempensis.pdf` | 1891 (editio altera) | 7 646 924 | 431 | P0 | **Texto base** (Q-21) |
+| PUA | `Puyol - Aronensis.pdf` | 1886 | 39 352 636 | 584 | P0 | Activo |
+| PUV | `Variantes_du_livre_De_imitatione_Christi.pdf` | 1898 | 27 189 644 | 884 | P0 | Activo; **completo** (Q-02) |
+| MSK | `C. brusselensis.pdf` | 1885 | 14 710 922 | 270 | P0 | Facsímil de control visual; **sin OCR** |
+| ADG | `De Gregory - De Advocatis.pdf` | 1833 | 108 818 463 | 312 | P1 | **Sin usar por ahora** (Q-01) |
+| ADP | `Pickering - De-Advocatis.pdf` | 1851 | 6 748 709 | 359 | P1 | **Sin usar por ahora** (Q-01) |
+| POH | `Pohl - Kempensis.pdf` | 1904 | 6 735 283 | 544 | P2 | Extra de contraste (Q-04) |
+| ROS | `Rosweydum - Kempensis.pdf` | 1658 | 9 393 620 | 275 | P2 | Extra de contraste (Q-04) |
 
 - SHA-256 completos en `config/sources.yaml` y
   `manifests/sources/inventory.json`.
-- **No disponibles** (registrados en `not_available`): `LUP`, `DEL`, `MSA`,
-  `MSV`, `ADV` (identificador pendiente de asignar a ADG/ADP).
-- Derechos: todos los campos en `pending` / `assumed_allowed` solo para
-  almacenamiento local; **ninguna** autorización de envío a API ni publicación.
+- **No disponibles** (`not_available`): `LUP`, `DEL`, `MSA`, `MSV`; `ADV`
+  reservado sin asignar (Q-01, Q-03).
+- **Derechos:** el responsable autorizó el 2026-12-28 el uso de todas las
+  fuentes en todos los ámbitos (Q-05): `local_storage`, `local_processing`,
+  `external_api_processing`, `public_metadata`, `public_transcription` y
+  `public_facsimile` = `allowed`. Fuentes nuevas: `pending`.
+- `MSK`: el facsímil empieza unas páginas más adelante del inicio del PDF (tras
+  la introducción de Ruelens); offset exacto pendiente en el mapa de páginas
+  (Q-09, Q-14).
 
 ### Discrepancias especificación ↔ intake (detalle en `OPEN_QUESTIONS.md`)
 
-1. **PUV**: la especificación habla de una muestra (pp. impresas 1–5 y 68–72);
-   el PDF tiene **884 páginas** y portada de 1898 (parece completo) → Q-02, Q-14.
-2. **ADV**: la especificación asume una «Edición del De Advocatis»; hay **dos**
-   impresos (`ADG` 1833, `ADP` 1851) y **ningún facsímil manuscrito** (`MSV`) → Q-01, Q-03.
-3. **HIR**: el ejemplar es la **editio altera de 1891**, no la de 1874 puesta
-   como ejemplo en §5.4 → Q-21, EDR-001.
-4. **Fuentes extra**: `POH` (Pohl, *Opera omnia* II, 1904) y `ROS` (Rosweyde/
-   Bollandus, Lyon, 1658) existen en `PDFs/` pero no figuran en la tabla de
-   §3.2 → Q-04.
-5. **Ausencias**: `LUP`, `DEL`, `MSA`, `MSV` no están en el intake → Q-03.
+| # | Discrepancia | Estado |
+|---|---|---|
+| D-01 | PUV: la spec hablaba de muestra; el ejemplar es completo (884 pp.) | **Resuelta** (Q-02) |
+| D-02 | ADV: dos impresos (ADG 1833, ADP 1851); sin facsímil MSV | **Resuelta** (Q-01): sin usar por ahora; `ADV` sin asignar |
+| D-03 | HIR: la spec ejemplificaba 1874; el ejemplar es 1891 | **Resuelta** (Q-21): 1891 es el texto base |
+| D-04 | POH (1904) y ROS (1658) no estaban en la tabla §3.2 | **Resuelta** (Q-04): fuentes extra añadidas por el responsable |
+| D-05 | LUP, DEL, MSA, MSV ausentes del intake | Abierta (Q-03) |
+| D-06 | Facsímil MSK no empieza en la primera página del PDF | Anotada; offset pendiente (Q-09, Q-14) |
 
 ## 3. Qué está implementado (código)
 
@@ -69,8 +78,8 @@
 | `core/config.py` | Detección de raíz (`IMITATIO_ROOT` o `config/project.yaml`), carga YAML | Hecho |
 | `core/hashing.py` | SHA-256 de archivos y texto | Hecho |
 | `core/paths.py` | Lista canónica de directorios + `ensure_project_dirs` | Hecho |
-| `core/quota.py` | Lectura de cupo, libro de consumo JSONL, `check_quota` (bloquea exceso) | Hecho |
-| `models/source.py` | Modelos Pydantic v2: `Source`, `SourceFile`, `Rights`, `SourcesRegistry` | Hecho |
+| `core/quota.py` | Cupo, zona horaria Europe/Madrid, libro JSONL, `check_quota`, `record_usage` (entrada + salida) | Hecho |
+| `models/source.py` | Modelos Pydantic v2: `Source`, `SourceFile`, `Rights`, `SourcesRegistry`; `usage_status` (`active`/`not_used_for_now`) | Hecho |
 | `ingest/registry.py` | Carga del registro, verificación real (bytes, SHA-256, páginas) | Hecho |
 | `ingest/manifests.py` | Inventario, matriz de derechos, catálogo de testigos, bibliografía observada | Hecho |
 | `images/pdf.py` | Inspección PDF, rangos de páginas, render PNG/TIFF con manifiesto, extracción de texto preexistente | Hecho |
@@ -89,22 +98,27 @@ filológicos. Los manifiestos registran SHA-256 del original y de cada derivado.
 
 ## 4. Configuración, prompts y esquemas
 
-- `config/project.yaml` (stack Python+uv, rutas, políticas, perfil editorial).
+- `config/project.yaml` (stack Python+uv, rutas, políticas, perfil editorial,
+  `pilot`: Libro I caps. 1–3, `policies.manuscript_ocr: false`).
 - `config/sources.yaml` (8 fuentes + `not_available`; única fuente de verdad de
-  hashes y derechos).
-- `config/witnesses.yaml` (catálogo inicial `W-KEMP`, `W-ARON`, `W-ADV`,
-  `W-RAVEN`, `W-CAV`, todos `pending_verification`).
-- `config/models.yaml` (roles de modelo, `gpt-5.6-terra`, **cupo duro 10M/día**,
-  política dry-run/caché/registro).
-- `config/ocr.yaml`, `config/normalization.yaml` (N0–N4),
-  `config/collation.yaml`, `config/validation.yaml`.
+  hashes, derechos y `usage_status`).
+- `config/witnesses.yaml` (catálogo inicial de **13** testimonios `W-*` de
+  `PROJECT_SPEC.md` §3.4 con sigla de Puyol y sigla propuesta; todos
+  `pending_verification`).
+- `config/models.yaml` (roles, `gpt-5.6-terra`, **cupo duro 10M/día** con
+  `includes`, `timezone`, `reset_local_time`; rol `manuscript_transcription`
+  deshabilitado; política dry-run/caché/registro).
+- `config/ocr.yaml` (`manuscript_ocr: false`, alcance del piloto),
+  `config/normalization.yaml` (N0–N4), `config/collation.yaml`,
+  `config/validation.yaml`.
 - `config/publication/{devotional,bilingual,philological,complete}.yaml`.
 - **Prompts versionados** (frontmatter YAML + texto de `PROJECT_SPEC.md` §17):
   - `prompts/ocr/printed-diplomatic-v1.md` (base)
   - `prompts/ocr/printed-diplomatic-hirsche-v1.md` (extensión Hirsche)
   - `prompts/ocr/printed-diplomatic-puyol-v1.md` (extensión Puyol)
   - `prompts/extraction/puyol-variants-v1.md`
-  - `prompts/paleography/manuscript-diplomatic-v1.md` (`0.1.0-experimental`)
+  - `prompts/paleography/manuscript-diplomatic-v1.md` (`0.1.0-experimental`;
+    solo referencia, no se usa por Q-22)
 - **9 esquemas JSON Schema 2020-12** en `schemas/`: `source`, `page`,
   `transcription`, `passage`, `variant`, `attestation`, `commentary`,
   `decision`, `translation`.
@@ -126,18 +140,18 @@ filológicos. Los manifiestos registran SHA-256 del original y de cada derivado.
 | ADR-003 | Capas L0–L10 y normalización reversible | Aceptada (especificación) |
 | ADR-004 | OCR image-first, texto preexistente separado | Aceptada (especificación) |
 | ADR-005 | Variantes stand-off, intervalos 0-based fin exclusivo | Aceptada (especificación) |
-| ADR-006 | Cupo diario duro 10M tokens | Aceptada (responsable, 2026-12-28) |
+| ADR-006 | Cupo diario duro 10M tokens (entrada + salida, Europe/Madrid, reinicio 24:00; clave común coordinada) | Aceptada (responsable, Q-06/Q-07) |
 | ADR-007 | Originales en `PDFs/` in situ, sin copiar | Operativa; **pendiente de ratificar** (Q-20) |
-| ADR-008 | Python + uv como único stack | Aceptada (responsable, 2026-12-28) |
-| EDR-001 | Hirsche texto base | Aceptada; matiz 1891/1874 (Q-21) |
-| EDR-002 | Ortografía y puntuación | Propuesta; decisión pendiente (Q-17) |
+| ADR-008 | Python + uv como único stack | Aceptada (responsable) |
+| EDR-001 | Hirsche texto base; ejemplar de 1891 (editio altera) | Aceptada (Q-21 resuelta) |
+| EDR-002 | Ortografía y puntuación | Propuesta; pendiente (Q-17) |
 | EDR-003 | División rítmica | Propuesta; pendiente (Q-18) |
 | EDR-004 | Aparato negativo condicionado | Propuesta condicional (Q-19) |
 
 ## 6. Tareas TASK-0001 … 0003
 
 - **TASK-0001 — Fundación:** completada (repositorio, estructura, docs,
-  configuración, `.env` local, git).
+  configuración, `.env` local, Git y remoto GitHub `Kempis`).
 - **TASK-0002 — Registro de fuentes:** completada en lo esencial; falta mapa de
   páginas, detección de duplicados y verificación bibliográfica con catálogos.
 - **TASK-0003 — Imágenes y OCR preexistente:** implementado render PDF→PNG/TIFF
@@ -153,37 +167,46 @@ filológicos. Los manifiestos registran SHA-256 del original y de cada derivado.
   lanza `PageRangeError`.
 - `.gitignore` inicial impedía re-incluir `.gitkeep` dentro de carpetas
   ignoradas → reescrito con patrón `dir/**` + excepciones.
+- `zoneinfo` necesita `tzdata` en Windows para `Europe/Madrid` → añadido a
+  `pyproject.toml`.
 
-## 8. Cuestiones que esperan decisión del responsable (prioridad alta)
+## 8. Cuestiones resueltas el 2026-12-28 (respuestas del responsable)
 
-1. **Q-07** — La clave `OPENAI_API_KEY` es la misma que la de varios proyectos
-   hermanos (`../Regulae et Constitutiones`, etc.). Si el cupo de 10M es por
-   cuenta/clave, otros proyectos pueden consumirlo. ¿Clave propia o contador
-   compartido?
-2. **Q-05** — Estados de `rights` para cada fuente y uso (procesamiento local,
-   envío a API, metadatos públicos, transcripción/facsímil públicos).
-3. **Q-06** — Interpretación exacta del cupo (¿entrada+salida?, ¿caché?,
-   ¿zona horaria del «día»?).
-4. **Q-22** — Autorización y páginas exactas del piloto OCR.
-5. **Q-02 / Q-14** — Alcance de PUV y página impresa ↔ página PDF.
-6. **Q-01 / Q-04** — Identificador `ADV` y prioridad de `POH`/`ROS`.
-7. **Q-21** — ¿Vale el ejemplar de Hirsche de 1891 como texto base?
-8. **Q-20** — Ratificación de ADR-007.
+- **Q-01:** ADG y ADP (De Advocatis) por ahora sin usar; `ADV` sin asignar.
+- **Q-02:** PUV es completo (884 pp.).
+- **Q-04:** POH y ROS son fuentes extra añadidas por el responsable.
+- **Q-05:** todas las fuentes son usables en todos los ámbitos.
+- **Q-06:** cupo = tokens de entrada + salida; Europe/Madrid; reinicio 24:00.
+- **Q-07:** clave común; el responsable coordina que no se use a la vez.
+- **Q-08:** se puede enviar material a la API; se mantiene OCR image-first.
+- **Q-21:** Hirsche 1891 es la edición buena y texto base.
+- **Q-22:** piloto = Libro I, caps. 1–3; **sin OCR del manuscrito**.
 
-## 9. Próximos pasos concretos
+## 9. Cuestiones abiertas prioritarias
 
-1. Leer y responder las cuestiones de prioridad alta (Q-07, Q-05, Q-06, Q-22).
-2. Levantar `manifests/page-maps/` (página impresa ↔ PDF) para HIR, PUA, PUV y
-   MSK; localizar Libro I, cap. I en cada fuente.
-3. Completar TASK-0003 (miniaturas, imágenes incrustadas, informe de páginas).
-4. TASK-0004: validar datos reales contra los esquemas JSON.
-5. TASK-0005: adaptador de API con dry-run por defecto, estimación,
-   `check_quota` (que ya bloquea el exceso), caché y registro de uso; **sin
-   llamadas reales hasta autorización**.
-6. Siguiente sesión: añadir `AGENTS.md`/`STATUS.md` según proceda y actualizar
-   `CHANGELOG.md` en cada cambio.
+1. **Q-14** — Correspondencia página impresa ↔ página PDF (bloquea el piloto).
+2. **Q-20** — Ratificación de ADR-007 (originales solo en `PDFs/`).
+3. **Q-17 / Q-18 / Q-19** — Decisiones editoriales EDR-002/003/004.
+4. **Q-16** — Tabla de correspondencia de siglas entre editores.
+5. **Q-24** — Licencia y visibilidad del repositorio GitHub `Kempis`.
+6. **Q-03 / Q-09 / Q-13 / Q-23** — Fuentes ausentes, offset de MSK, alcance de
+   PUA y verificación bibliográfica con catálogos.
 
-## 10. Limitaciones conocidas
+## 10. Próximos pasos concretos
+
+1. Levantar `manifests/page-maps/` (página impresa ↔ PDF) para HIR, PUA, PUV y
+   MSK; localizar Libro I, caps. 1–3 en HIR/PUA y las pp. 1–5 / 68–72 en PUV, y
+   el inicio del facsímil en MSK (Q-09, Q-14).
+2. Completar TASK-0003 (miniaturas, imágenes incrustadas, informe de páginas).
+3. TASK-0004/0006: validar datos reales contra los esquemas y preparar el gold
+   standard del piloto (Libro I, caps. 1–3).
+4. TASK-0005: adaptador de API con dry-run por defecto, estimación,
+   `check_quota`/`record_usage` (ya disponibles), caché y registro; **sin
+   llamadas reales hasta autorización expresa y coordinación de clave**.
+5. TASK-0007: ejecutar el piloto OCR impreso (Libro I, caps. 1–3) cuando el
+   responsable lo autorice.
+
+## 11. Limitaciones conocidas
 
 - No se ha verificado ningún dato bibliográfico con catálogos externos.
 - La capa de texto preexistente no se ha evaluado ni comparado todavía.

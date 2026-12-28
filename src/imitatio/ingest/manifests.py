@@ -53,6 +53,7 @@ def build_inventory(root: Path, registry: SourcesRegistry, *, now: str | None = 
                 "category": source.category,
                 "type": source.type,
                 "priority": source.priority,
+                "usage_status": source.usage_status,
                 "role": source.role,
                 "related_witnesses": source.related_witnesses,
                 "file": source.file.model_dump(),
@@ -101,14 +102,11 @@ def build_rights(registry: SourcesRegistry, *, now: str | None = None) -> dict[s
         "public_transcription",
         "public_facsimile",
     ]
-    dimensions = {
-        name: {
-            "pending": sum(1 for r in rows if r[name] == "pending"),
-            "allowed": sum(1 for r in rows if r[name] == "allowed"),
-            "other": sum(1 for r in rows if r[name] not in {"pending", "allowed"}),
-        }
-        for name in dimension_names
-    }
+    dimensions: dict[str, dict[str, Any]] = {}
+    for name in dimension_names:
+        states = sorted({r[name] for r in rows})
+        counts = {state: sum(1 for r in rows if r[name] == state) for state in states}
+        dimensions[name] = counts
     return {
         "kind": "rights_matrix",
         "schema_version": 1,

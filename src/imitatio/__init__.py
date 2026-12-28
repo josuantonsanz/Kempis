@@ -5,4 +5,4 @@ otra consideración técnica. Ver PROJECT_SPEC.md.
 """
 
 __version__ = "0.1.0"
-__spec_version__ = "1.0.0"
+__spec_version__ = "1.0.1"

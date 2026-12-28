@@ -1,121 +1,109 @@
 {
   "kind": "rights_matrix",
   "schema_version": 1,
-  "generated_at": "2026-12-28T17:18:06+00:00",
+  "generated_at": "2026-12-28T17:28:44+00:00",
   "registry": "config/sources.yaml",
   "note": "La posesión local no implica autorización de redistribución ni de envío a APIs externas (PROJECT_SPEC.md §38).",
   "dimensions": {
     "local_storage": {
-      "pending": 0,
-      "allowed": 0,
-      "other": 8
+      "allowed": 8
     },
     "local_processing": {
-      "pending": 8,
-      "allowed": 0,
-      "other": 0
+      "allowed": 8
     },
     "external_api_processing": {
-      "pending": 8,
-      "allowed": 0,
-      "other": 0
+      "allowed": 8
     },
     "public_metadata": {
-      "pending": 8,
-      "allowed": 0,
-      "other": 0
+      "allowed": 8
     },
     "public_transcription": {
-      "pending": 8,
-      "allowed": 0,
-      "other": 0
+      "allowed": 8
     },
     "public_facsimile": {
-      "pending": 8,
-      "allowed": 0,
-      "other": 0
+      "allowed": 8
     }
   },
   "sources": [
     {
       "source_id": "HIR",
       "category": "edition",
-      "local_storage": "assumed_allowed",
-      "local_processing": "pending",
-      "external_api_processing": "pending",
-      "public_metadata": "pending",
-      "public_transcription": "pending",
-      "public_facsimile": "pending"
+      "local_storage": "allowed",
+      "local_processing": "allowed",
+      "external_api_processing": "allowed",
+      "public_metadata": "allowed",
+      "public_transcription": "allowed",
+      "public_facsimile": "allowed"
     },
     {
       "source_id": "PUA",
       "category": "edition",
-      "local_storage": "assumed_allowed",
-      "local_processing": "pending",
-      "external_api_processing": "pending",
-      "public_metadata": "pending",
-      "public_transcription": "pending",
-      "public_facsimile": "pending"
+      "local_storage": "allowed",
+      "local_processing": "allowed",
+      "external_api_processing": "allowed",
+      "public_metadata": "allowed",
+      "public_transcription": "allowed",
+      "public_facsimile": "allowed"
     },
     {
       "source_id": "PUV",
       "category": "apparatus",
-      "local_storage": "assumed_allowed",
-      "local_processing": "pending",
-      "external_api_processing": "pending",
-      "public_metadata": "pending",
-      "public_transcription": "pending",
-      "public_facsimile": "pending"
+      "local_storage": "allowed",
+      "local_processing": "allowed",
+      "external_api_processing": "allowed",
+      "public_metadata": "allowed",
+      "public_transcription": "allowed",
+      "public_facsimile": "allowed"
     },
     {
       "source_id": "MSK",
       "category": "manuscript_facsimile",
-      "local_storage": "assumed_allowed",
-      "local_processing": "pending",
-      "external_api_processing": "pending",
-      "public_metadata": "pending",
-      "public_transcription": "pending",
-      "public_facsimile": "pending"
+      "local_storage": "allowed",
+      "local_processing": "allowed",
+      "external_api_processing": "allowed",
+      "public_metadata": "allowed",
+      "public_transcription": "allowed",
+      "public_facsimile": "allowed"
     },
     {
       "source_id": "ADG",
       "category": "edition",
-      "local_storage": "assumed_allowed",
-      "local_processing": "pending",
-      "external_api_processing": "pending",
-      "public_metadata": "pending",
-      "public_transcription": "pending",
-      "public_facsimile": "pending"
+      "local_storage": "allowed",
+      "local_processing": "allowed",
+      "external_api_processing": "allowed",
+      "public_metadata": "allowed",
+      "public_transcription": "allowed",
+      "public_facsimile": "allowed"
     },
     {
       "source_id": "ADP",
       "category": "edition",
-      "local_storage": "assumed_allowed",
-      "local_processing": "pending",
-      "external_api_processing": "pending",
-      "public_metadata": "pending",
-      "public_transcription": "pending",
-      "public_facsimile": "pending"
+      "local_storage": "allowed",
+      "local_processing": "allowed",
+      "external_api_processing": "allowed",
+      "public_metadata": "allowed",
+      "public_transcription": "allowed",
+      "public_facsimile": "allowed"
     },
     {
       "source_id": "POH",
       "category": "edition",
-      "local_storage": "assumed_allowed",
-      "local_processing": "pending",
-      "external_api_processing": "pending",
-      "public_metadata": "pending",
-      "public_transcription": "pending",
-      "public_facsimile": "pending"
+      "local_storage": "allowed",
+      "local_processing": "allowed",
+      "external_api_processing": "allowed",
+      "public_metadata": "allowed",
+      "public_transcription": "allowed",
+      "public_facsimile": "allowed"
     },
     {
       "source_id": "ROS",
       "category": "edition",
-      "local_storage": "assumed_allowed",
-      "local_processing": "pending",
-      "external_api_processing": "pending",
-      "public_metadata": "pending",
-      "public_transcription": "pending",
-      "public_facsimile": "pending"
+      "local_storage": "allowed",
+      "local_processing": "allowed",
+      "external_api_processing": "allowed",
+      "public_metadata": "allowed",
+      "public_transcription": "allowed",
+      "public_facsimile": "allowed"
     }
   ]
 }

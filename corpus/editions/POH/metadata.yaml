@@ -3,15 +3,17 @@ kind: edition
 canonical_registry: config/sources.yaml
 file_id: POH-F001
 priority: P2
+usage_status: active
 role: critical_reference_edition
 related_witnesses: [W-KEMP]
 bibliographic_status: observed_on_title_page_pending_verification
 original:
   location: PDFs/Pohl - Kempensis.pdf
   stored_in_repo: false
-  copied_into_corpus_dir: false
+  copied_into_corpus_dir: false   # ADR-007 (pendiente de ratificar, Q-20)
 derivatives: {}
-open_questions: [Q-04, Q-12]
+open_questions: [Q-12]
 notes:
-  - "Identificador provisional; no figura en la tabla de fuentes de PROJECT_SPEC.md §3.2 (Q-04)."
+  - "Fuente EXTRA añadida por el responsable (no figura en la tabla de PROJECT_SPEC.md §3.2); confirmada como extra de contraste (2026-12-28, Q-04)."
   - "Edición crítica de Pohl (Opera omnia vol. II, 1904)."
+  - "Derechos: allowed en todos los ámbitos (Q-05, 2026-12-28)."

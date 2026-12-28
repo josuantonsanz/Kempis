@@ -3,7 +3,7 @@
 Plataforma de edición filológica digital, colación textual y publicación bilingüe
 de *De Imitatione Christi*.
 
-- **Especificación maestra:** [`PROJECT_SPEC.md`](PROJECT_SPEC.md) (v1.0.0, 2026-12-28)
+- **Especificación maestra:** [`PROJECT_SPEC.md`](PROJECT_SPEC.md) (v1.0.1, 2026-12-28)
 - **Instrucciones para agentes:** [`AGENTS.md`](AGENTS.md)
 - **Estado actual:** [`STATUS.md`](STATUS.md)
 - **Hoja de ruta:** [`ROADMAP.md`](ROADMAP.md)
@@ -14,15 +14,17 @@ de *De Imitatione Christi*.
 ## Origen del proyecto
 
 `ideas_iniciales.md` contiene el documento fundacional recibido. La
-especificación que contiene fue extraída íntegramente a `PROJECT_SPEC.md` sin
-modificaciones (2026-12-28). El resto de documentos (`AGENTS.md`, `STATUS.md`,
-etc.) son documentos operativos derivados de ella.
+especificación que contiene fue extraída a `PROJECT_SPEC.md` (v1.0.0) y
+enmendada el 2026-12-28 con las decisiones del responsable (v1.0.1: enmiendas
+señaladas en el encabezado y en las secciones afectadas). El resto de
+documentos (`AGENTS.md`, `STATUS.md`, etc.) son documentos operativos derivados
+de ella.
 
 ## Estructura del repositorio
 
 ```text
 .
-├── PROJECT_SPEC.md          # especificación maestra
+├── PROJECT_SPEC.md          # especificación maestra (v1.0.1)
 ├── AGENTS.md, STATUS.md, ROADMAP.md, DECISIONS.md, OPEN_QUESTIONS.md, ...
 ├── config/                  # configuración no secreta (fuentes, modelos, OCR, publicación)
 ├── docs/                    # arquitectura, decisiones (ADR/EDR), metodología, bibliografía
@@ -34,7 +36,7 @@ etc.) son documentos operativos derivados de ella.
 ├── src/imitatio/            # código fuente
 ├── tests/                   # pruebas automatizadas (sin API ni coste)
 ├── publication/, editor/    # composición y futura interfaz
-├── exports/, reports/       # salidas y informes
+├── exports/, reports/       # salidas e informes
 ├── PDFs/                    # ORIGINALES recibidos (inmutables, ignorados por Git)
 ├── .env                     # secretos locales (ignorado por Git)
 └── pyproject.toml / uv.lock
@@ -42,6 +44,10 @@ etc.) son documentos operativos derivados de ella.
 
 Los PDFs originales permanecen en `PDFs/` sin mover, renombrar ni modificar. Se
 registran en `config/sources.yaml` con SHA-256, tamaño y páginas.
+
+Repositorio remoto: <https://github.com/josuantonsanz/Kempis> (el nombre del
+proyecto en GitHub es `Kempis`; creado **privado** a la espera de la decisión
+sobre licencia y visibilidad, Q-24). Los PDFs, `.env` y derivados no se suben.
 
 ## Puesta en marcha
 
@@ -82,27 +88,36 @@ Los derivados se escriben en `data/images/<ID>/<dpi>dpi/` y
 original y el de cada derivado. La extracción del texto preexistente del PDF es
 una capa separada que **no** debe usarse como lectura visual independiente.
 
-> **Aviso API:** GPT-5.6 Terra tiene un cupo diario de **10M de tokens**
-> compartido por todo el proyecto y no se puede sobrepasar. No hay llamadas a
-> API implementadas ni realizadas en esta fase. Ver `COSTS.md` y
-> `config/models.yaml`.
+> **Aviso API:** GPT-5.6 Terra tiene un cupo diario de **10M de tokens de
+> entrada + salida**, con día local **Europe/Madrid** (reinicio a las 24:00),
+> compartido por todo el proyecto y no se puede sobrepasar. La clave es común
+> con otros proyectos del responsable, que coordina su uso no simultáneo. No hay
+> llamadas a API implementadas ni realizadas en esta fase. Ver `COSTS.md`,
+> ADR-006 y `config/models.yaml`.
 
 ## Fuentes registradas (2026-12-28)
 
-| ID | Fuente | Año observado | Páginas | Prioridad |
-|---|---|---|---:|---|
-| HIR | Hirsche, *De imitatione Christi libri quatuor*, editio altera (Berlín, Carl Habel) | 1891 | 431 | P0 |
-| PUA | Puyol, edición del Aronensis (París, Retaux-Bray) | 1886 | 584 | P0 |
-| PUV | Puyol, *Variantes du livre De imitatione Christi* (París, Victor Retaux) | 1898 | 884 | P0 |
-| MSK | Facsímil del autógrafo (Bruxellensis/Kempensis), intr. Ruelens (Londres, Elliot Stock) | 1885 | 270 | P0 |
-| ADG | De Gregory, *Codex De-Advocatis*, editio secunda (París, Firmin Didot) | 1833 | 312 | P1 |
-| ADP | *Codex De-Advocatis* (Londres, Guil. Pickering) | 1851 | 359 | P1 |
-| POH | Pohl, *Opera omnia* II (Friburgo, Herder) | 1904 | 544 | P2 |
-| ROS | Rosweyde/Bollandus, *De imitatione Christi* (Lyon, Elzeviriana) | 1658 | 275 | P2 |
+| ID | Fuente | Año observado | Páginas | Prioridad | Uso |
+|---|---|---|---:|---|---|
+| HIR | Hirsche, *De imitatione Christi libri quatuor*, editio altera (Berlín, Carl Habel) | 1891 | 431 | P0 | **Texto base** (1891 confirmada) |
+| PUA | Puyol, edición del Aronensis (París, Retaux-Bray) | 1886 | 584 | P0 | Activo |
+| PUV | Puyol, *Variantes du livre De imitatione Christi* (París, Victor Retaux) | 1898 | 884 | P0 | Activo (ejemplar completo) |
+| MSK | Facsímil del autógrafo (Bruxellensis/Kempensis), intr. Ruelens (Londres, Elliot Stock) | 1885 | 270 | P0 | Facsímil de control/consulta visual; **sin OCR** |
+| ADG | De Gregory, *Codex De-Advocatis*, editio secunda (París, Firmin Didot) | 1833 | 312 | P1 | **Sin usar por ahora** |
+| ADP | *Codex De-Advocatis* (Londres, Guil. Pickering) | 1851 | 359 | P1 | **Sin usar por ahora** |
+| POH | Pohl, *Opera omnia* II (Friburgo, Herder) | 1904 | 544 | P2 | Extra de contraste |
+| ROS | Rosweyde/Bollandus, *De imitatione Christi* (Lyon, Elzeviriana) | 1658 | 275 | P2 | Extra de contraste |
 
-Los datos bibliográficos están **observados en portada y pendientes de
-verificación** con catálogos. Diferencias respecto a la especificación y
-cuestiones abiertas: ver `STATUS.md` y `OPEN_QUESTIONS.md`.
-
-No están disponibles todavía: `LUP`, `DEL`, `MSA`, `MSV` y el identificador
-`ADV` (pendiente de asignar a ADG, ADP o a ambos).
+- Los datos bibliográficos están **observados en portada y pendientes de
+  verificación** con catálogos (Q-23).
+- `PUV` está completo (Q-02). `POH` y `ROS` son fuentes extra añadidas por el
+  responsable (Q-04). El facsímil de `MSK` comienza unas páginas más adelante
+  del inicio del PDF, tras la introducción de Ruelens (Q-09/Q-14).
+- Derechos: todas las fuentes registradas están autorizadas en todos los ámbitos
+  (Q-05, 2026-12-28); las fuentes nuevas empezarán en `pending`.
+- No están disponibles todavía: `LUP`, `DEL`, `MSA`, `MSV`. `ADV` queda
+  reservado y sin asignar (Q-01, Q-03).
+- **Piloto acordado (aún no ejecutado):** Libro I, capítulos 1–3, sobre fuentes
+  impresas (HIR, PUA, PUV); sin OCR del manuscrito (Q-22).
+- Diferencias respecto a la especificación, cuestiones abiertas e historial:
+  `OPEN_QUESTIONS.md`, `STATUS.md` y `CHANGELOG.md`.

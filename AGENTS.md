@@ -1,7 +1,7 @@
 # AGENTS.md — Instrucciones operativas para agentes de IA
 
 > Documento de lectura obligatoria al inicio de cada sesión.
-> Complementa y resume `PROJECT_SPEC.md` (especificación maestra, v1.0.0).
+> Complementa y resume `PROJECT_SPEC.md` (especificación maestra, v1.0.1).
 > Si hubiera conflicto, prevalece `PROJECT_SPEC.md` y, por encima de todo,
 > la decisión expresa del responsable del proyecto.
 
@@ -76,6 +76,12 @@ Los agentes **NO DEBEN**:
 
 - La API de **GPT-5.6 Terra** tiene un **cupo diario de 10 000 000 (10M) de
   tokens** que **no se puede sobrepasar**.
+- La unidad son **tokens de entrada + salida**; el «día» es el de la zona
+  horaria del responsable (**Europe/Madrid**) y el cupo **se reinicia a las
+  24:00** hora local (respuesta a Q-06, 2026-12-28).
+- La **clave API es común** con otros proyectos del responsable, que coordina
+  que no se usen a la vez (respuesta a Q-07, 2026-12-28). No lanzar
+  ejecuciones simultáneas con otros proyectos.
 - El cupo es **compartido por todo el proyecto**: pruebas, OCR, extracción,
   validación, traducción, investigación, reintentos, etc.
 - Ninguna tarea puede lanzar llamadas reales a la API sin autorización expresa
@@ -88,7 +94,9 @@ Los agentes **NO DEBEN**:
   5. Usar caché por hash de imagen + modelo + parámetros + prompt + esquema.
   6. Detenerse al alcanzar el límite; no reintentar indefinidamente.
 - Configuración canónica: `config/models.yaml` → `providers.openai.quota`
-  (`limit: 10000000`, `window: daily`, `unit: tokens`, `enforcement: hard`).
+  (`limit: 10000000`, `window: daily`, `unit: tokens`, `includes: [input,
+  output]`, `timezone: Europe/Madrid`, `reset_local_time: "24:00"`,
+  `enforcement: hard`).
 - Contabilidad operativa: `COSTS.md`, `logs/` (ignorado por Git) y
   `imitatio quota status`.
 - El límite es de tokens; los **precios en USD** no están fijados en el código:
@@ -106,8 +114,15 @@ Los agentes **NO DEBEN**:
 - Cualquier derivado (imágenes, OCR, transcripciones) va a `data/` y nunca
   sustituye al original.
 - Los facsímiles, escaneos y PDFs **no se versionan en Git** (ver `.gitignore`).
-- Los derechos (`rights`) de cada fuente empiezan en `pending`; la posesión de un
-  PDF no implica autorización de redistribución ni de envío a APIs externas.
+- Derechos (`rights`): el responsable autorizó el 2026-12-28 el uso de las 8
+  fuentes registradas (llevan años publicadas): todos los usos constan como
+  `allowed` (Q-05). Toda fuente nueva que se añada empieza en `pending` hasta
+  autorización expresa.
+- Fuentes y estado de uso (2026-12-28): **texto base HIR, edición de Hirsche de
+  1891 (editio altera, la buena; Q-21)**; PUA, PUV (completo), POH y ROS
+  (extra) activos; **ADG y ADP (De Advocatis) registrados pero sin usar por
+  ahora** (Q-01). **No se hace OCR del manuscrito** (MSK se usa como facsímil de
+  control visual; Q-22). El piloto OCR es el **Libro I, capítulos 1–3**.
 
 ## 6. Capas documentales (resumen de §7 de PROJECT_SPEC.md)
 
@@ -157,9 +172,13 @@ Plantilla de tarea: §42 de `PROJECT_SPEC.md`.
 
 ## 9. Estado de las fases (resumen; detalle en `ROADMAP.md`)
 
-- **Fase 0 — Fundación:** en curso / prácticamente completada.
+- **Fase 0 — Fundación:** completada en lo esencial (documentación, registro,
+  manifiestos, CLI, pruebas, Git y remoto GitHub `Kempis`).
 - **Fase 1 — Ingesta:** iniciada (registro de fuentes y comprobación de
-  integridad); extracción de imágenes y OCR preexistente en curso.
+  integridad); extracción de imágenes y OCR preexistente en curso; faltan
+  mapas de página.
+- **Piloto acordado (aún no ejecutado, Q-22):** Libro I, capítulos 1–3, fuentes
+  impresas HIR/PUA/PUV; sin OCR del manuscrito.
 - **Fases 2–10:** planificadas, no iniciadas.
 
 ## 10. Mapa rápido de documentos

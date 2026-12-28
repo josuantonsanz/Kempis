@@ -7,12 +7,23 @@
 # - Los campos desconocidos se dejan como null / unknown; no se rellenan por
 #   suposición.
 # - Los originales NO se mueven ni modifican: viven en PDFs/ (intake inmutable).
-# - `rights` comienza en pending: la posesión local no autoriza redistribución
-#   ni envío a APIs externas (PROJECT_SPEC.md §38).
+# - `rights`: el responsable del proyecto autorizó el 2026-12-28 el uso de
+#   todas las fuentes (llevan años publicadas): todos los usos figuran como
+#   `allowed` (Q-05). La autorización se registra por fuente y por uso.
+# - `usage_status`: `active` (en alcance) o `not_used_for_now` (registrada
+#   pero fuera de uso por decisión del responsable; p. ej. ADG y ADP).
 #
-# source_id nuevos (ADG, ADP, POH, ROS) son provisionales y estables; su
-# relación con los identificadores de PROJECT_SPEC.md (ADV, LUP, DEL) se
-# documenta en OPEN_QUESTIONS.md.
+# Resoluciones del responsable (2026-12-28):
+# - PUV está completo (Q-02).
+# - HIR: se usa el ejemplar de 1891 (editio altera) como texto base (Q-21).
+# - ADG y ADP (De Advocatis) quedan registrados pero SIN USAR por ahora;
+#   `ADV` no se asigna a ninguno (Q-01).
+# - POH y ROS los añadió el responsable como fuentes extra de contraste; no
+#   figuran en la tabla original de PROJECT_SPEC.md §3.2 (Q-04).
+# - El facsímil del autógrafo está en C. brusselensis (MSK) y empieza unas
+#   páginas más adelante del inicio del PDF (Q-09).
+#
+# Identificadores aún sin archivo en el intake: LUP, DEL, MSA, MSV (Q-03).
 
 schema_version: 1
 updated: 2026-12-28
@@ -42,14 +53,16 @@ sources:
       sha256: 7420a452ea10ae463b41b98acafd2ad1758eff48bbf97be042979cba44144085
       page_count: 431
     rights:
-      local_storage: assumed_allowed
-      local_processing: pending
-      external_api_processing: pending
-      public_metadata: pending
-      public_transcription: pending
-      public_facsimile: pending
+      # Autorización del responsable del proyecto (2026-12-28, Q-05):
+      # todas las fuentes son usables (llevan años publicadas).
+      local_storage: allowed
+      local_processing: allowed
+      external_api_processing: allowed
+      public_metadata: allowed
+      public_transcription: allowed
+      public_facsimile: allowed
     notes:
-      - "El ejemplar disponible es la EDITIO ALTERA (1891), no la edición de 1874 citada como ejemplo en PROJECT_SPEC.md §5.4."
+      - "TEXTO BASE. El responsable confirma (2026-12-28, Q-21) que el ejemplar bueno es la EDITIO ALTERA (1891), corregida; no se usa 1874 (era solo un ejemplo de metadatos en PROJECT_SPEC.md §5.4)."
       - "Incluye facsímil del autógrafo (según portada) y prefacio de Hirsche."
       - "Google Books PDF Converter; capa de texto preexistente presente (no usar como lectura visual independiente)."
 
@@ -76,12 +89,14 @@ sources:
       sha256: 84f884da0781de582c26bc0423d11ccf9161815c8a4633d3f2265b7506bbcb26
       page_count: 584
     rights:
-      local_storage: assumed_allowed
-      local_processing: pending
-      external_api_processing: pending
-      public_metadata: pending
-      public_transcription: pending
-      public_facsimile: pending
+      # Autorización del responsable del proyecto (2026-12-28, Q-05):
+      # todas las fuentes son usables (llevan años publicadas).
+      local_storage: allowed
+      local_processing: allowed
+      external_api_processing: allowed
+      public_metadata: allowed
+      public_transcription: allowed
+      public_facsimile: allowed
     notes:
       - "Internet Archive (University of Toronto, 2011); PDF con capa de texto escasa (principalmente imagen)."
       - "Verificar si el ejemplar es la edición completa y su relación con las Variantes (PUV)."
@@ -109,15 +124,18 @@ sources:
       sha256: 904b2213362610023419ddad3d396487ad40f2df0ed6dbd942d9441ae2af6edc
       page_count: 884
     rights:
-      local_storage: assumed_allowed
-      local_processing: pending
-      external_api_processing: pending
-      public_metadata: pending
-      public_transcription: pending
-      public_facsimile: pending
+      # Autorización del responsable del proyecto (2026-12-28, Q-05):
+      # todas las fuentes son usables (llevan años publicadas).
+      local_storage: allowed
+      local_processing: allowed
+      external_api_processing: allowed
+      public_metadata: allowed
+      public_transcription: allowed
+      public_facsimile: allowed
     notes:
-      - "PDF de 884 páginas. PROJECT_SPEC.md §3.3 habla de una muestra con páginas impresas 1-5 y 68-72; verificar si este ejemplar contiene las Variantes completas y localizar esas páginas."
+      - "COMPLETO: el responsable confirma (2026-12-28, Q-02) que este ejemplar de 884 páginas contiene las Variantes completas, incluidas las páginas impresas 1-5 y 68-72."
       - "Google Books PDF Converter; ejemplar con sellos de Harvard College Library."
+      - "Pendiente localizar la correspondencia página impresa ↔ página PDF (Q-14)."
       - "Las reglas de atribución implícita y expresiones colectivas quedan pendientes de estudio (Fase 3)."
 
   - source_id: MSK
@@ -143,21 +161,25 @@ sources:
       sha256: 21eaedee1da6c6225033bb93a8f6c67fd0011a9e08eedc08c9d544e2e31f8bb8
       page_count: 270
     rights:
-      local_storage: assumed_allowed
-      local_processing: pending
-      external_api_processing: pending
-      public_metadata: pending
-      public_transcription: pending
-      public_facsimile: pending
+      # Autorización del responsable del proyecto (2026-12-28, Q-05):
+      # todas las fuentes son usables (llevan años publicadas).
+      local_storage: allowed
+      local_processing: allowed
+      external_api_processing: allowed
+      public_metadata: allowed
+      public_transcription: allowed
+      public_facsimile: allowed
     notes:
-      - "Facsímil del manuscrito autógrafo (Bruxellensis / Kempensis) según la portada; confirmar signatura actual y correspondencia con W-KEMP."
+      - "Facsímil del manuscrito autógrafo (Bruxellensis / Kempensis) según la portada; confirmar signatura actual (Q-09)."
+      - "El responsable indica (2026-12-28) que el facsímil empieza unas páginas más adelante del inicio del PDF (después de la introducción de Ruelens); el desplazamiento exacto se fijará en el mapa de páginas."
       - "Internet Archive (University of Illinois Urbana-Champaign, 2017); capa de texto muy limitada (páginas introductorias + ruido OCR sobre el facsímil)."
-      - "El facsímil se usará para control manuscrito (paleografía) con umbrales experimentales independientes."
+      - "NO se hará OCR del manuscrito (decisión del responsable, 2026-12-28, Q-22). Se usa como facsímil de control/consulta visual."
 
   - source_id: ADG
     category: edition
     type: printed_edition
     priority: P1
+    usage_status: not_used_for_now   # Q-01: por ahora sin usar (decisión del responsable, 2026-12-28)
     role: printed_text_of_De_Advocatis
     title: "De imitatione Christi et contemptu mundi omniumque ejus vanitatum libri IV. Codex De-Advocatis saeculi XIII"
     creator: "Thomas à Kempis (atribuido)"
@@ -177,14 +199,16 @@ sources:
       sha256: ad9a31d32d1a8d2950e994257d40eb31bf8f6b02d2a5c703e08fd7354e2aa8b7
       page_count: 312
     rights:
-      local_storage: assumed_allowed
-      local_processing: pending
-      external_api_processing: pending
-      public_metadata: pending
-      public_transcription: pending
-      public_facsimile: pending
+      # Autorización del responsable del proyecto (2026-12-28, Q-05):
+      # todas las fuentes son usables (llevan años publicadas).
+      local_storage: allowed
+      local_processing: allowed
+      external_api_processing: allowed
+      public_metadata: allowed
+      public_transcription: allowed
+      public_facsimile: allowed
     notes:
-      - "ID provisional nuevo. PROJECT_SPEC.md lista ADV como 'Edición del De Advocatis'; decidir si ADV corresponde a esta edición, a ADP o a ambas (OPEN_QUESTIONS.md)."
+      - "De los dos impresos del De Advocatis en el intake (ADG y ADP). El responsable confirma (2026-12-28, Q-01) que por ahora se dejan SIN USAR; ADV no se asigna a ninguno."
       - "Editado por G. De Gregory; no es un facsímil del manuscrito. El facsímil MSV sigue pendiente."
       - "Escaneo Nitro Pro 13; verificar capa de texto/OCR antes de usar."
 
@@ -192,6 +216,7 @@ sources:
     category: edition
     type: printed_edition
     priority: P1
+    usage_status: not_used_for_now   # Q-01: por ahora sin usar (decisión del responsable, 2026-12-28)
     role: printed_text_of_De_Advocatis
     title: "De imitatione Christi et contemptu mundi omniumque ejus vanitatum libri IV. Codex De-Advocatis saeculi XIII"
     creator: "Thomas à Kempis (atribuido)"
@@ -211,16 +236,18 @@ sources:
       sha256: 248ad94ab459d8177d2d9a18befa9fcefcb006ff6e16c59dce52f6a13f3cf6e8
       page_count: 359
     rights:
-      local_storage: assumed_allowed
-      local_processing: pending
-      external_api_processing: pending
-      public_metadata: pending
-      public_transcription: pending
-      public_facsimile: pending
+      # Autorización del responsable del proyecto (2026-12-28, Q-05):
+      # todas las fuentes son usables (llevan años publicadas).
+      local_storage: allowed
+      local_processing: allowed
+      external_api_processing: allowed
+      public_metadata: allowed
+      public_transcription: allowed
+      public_facsimile: allowed
     notes:
-      - "ID provisional nuevo; ver relación con ADV en OPEN_QUESTIONS.md."
+      - "De los dos impresos del De Advocatis en el intake (ADG y ADP). El responsable confirma (2026-12-28, Q-01) que por ahora se dejan SIN USAR; ADV no se asigna a ninguno."
       - "Google Books PDF Converter; incluye Life of Thomas of Kempis en inglés y texto latino del Codex De-Advocatis."
-      - "El nombre del editor no aparece como tal en la portada: no atribuir autoría sin comprobación."
+      - "El nombre del editor no aparece como tal en la portada: no atribuir autoría sin comprobación (Q-10)."
 
   - source_id: POH
     category: edition
@@ -245,14 +272,16 @@ sources:
       sha256: e68499cf32b79547c758144fdfbe7c0b1cd57848834b36e32823986c37499375
       page_count: 544
     rights:
-      local_storage: assumed_allowed
-      local_processing: pending
-      external_api_processing: pending
-      public_metadata: pending
-      public_transcription: pending
-      public_facsimile: pending
+      # Autorización del responsable del proyecto (2026-12-28, Q-05):
+      # todas las fuentes son usables (llevan años publicadas).
+      local_storage: allowed
+      local_processing: allowed
+      external_api_processing: allowed
+      public_metadata: allowed
+      public_transcription: allowed
+      public_facsimile: allowed
     notes:
-      - "ID provisional nuevo; no figura en la tabla de fuentes prioritarias de PROJECT_SPEC.md §3.2."
+      - "Fuente EXTRA añadida por el responsable (no figura en la tabla de PROJECT_SPEC.md §3.2); confirmada como extra de contraste (2026-12-28, Q-04)."
       - "Edición crítica de Pohl (1904) con el texto 'ex autographo Bruxellensi'; útil como contraste crítico."
       - "Google Books PDF Converter; verificar volumen/copia exacta (páginas iniciales con signatura de biblioteca B 765 T6 1902)."
 
@@ -279,14 +308,16 @@ sources:
       sha256: 10ae354b74e7200f3d189a185e57607a5f28ae3ddc0beac1ea19c47ec5a4c9a2
       page_count: 275
     rights:
-      local_storage: assumed_allowed
-      local_processing: pending
-      external_api_processing: pending
-      public_metadata: pending
-      public_transcription: pending
-      public_facsimile: pending
+      # Autorización del responsable del proyecto (2026-12-28, Q-05):
+      # todas las fuentes son usables (llevan años publicadas).
+      local_storage: allowed
+      local_processing: allowed
+      external_api_processing: allowed
+      public_metadata: allowed
+      public_transcription: allowed
+      public_facsimile: allowed
     notes:
-      - "ID provisional nuevo; no figura en la tabla de fuentes prioritarias de PROJECT_SPEC.md §3.2."
+      - "Fuente EXTRA añadida por el responsable (no figura en la tabla de PROJECT_SPEC.md §3.2); confirmada como extra de contraste (2026-12-28, Q-04)."
       - "Pie de imprenta observado en el ejemplar: Lugduni, Ex Officina Elzeviriana, 1658. Verificar su relación con la edición Rosweydiana de 1617/1626 citada por Hirsche."
       - "Google Books PDF Converter; capa de texto OCR con errores (s, f, ligaduras)."
 
@@ -311,4 +342,4 @@ not_available:
   - source_id: ADV
     description: "Edición del De Advocatis (identificador de PROJECT_SPEC.md)"
     priority: P1
-    reason: "Identificador reservado; candidatos disponibles: ADG (De Gregory, 1833) y ADP (Pickering, 1851). Decisión pendiente."
+    reason: "Identificador reservado y NO asignado: el responsable confirma que hay dos impresos del De Advocatis (ADG, 1833; ADP, 1851) y que por ahora se dejan sin usar (Q-01, 2026-12-28)."

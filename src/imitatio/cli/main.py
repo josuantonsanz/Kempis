@@ -111,9 +111,10 @@ def cmd_status(ctx: typer.Context) -> None:
     for source in registry.sources:
         path = root / source.file.path
         state = "presente" if path.is_file() else "AUSENTE"
+        scope = "" if source.usage_status == "active" else "  [sin usar por ahora]"
         typer.echo(
             f"  {source.source_id:<5} {source.category:<22} {source.priority} "
-            f"{state:<9} {source.file.path}"
+            f"{state:<9} {source.file.path}{scope}"
         )
     if registry.not_available:
         typer.echo(
@@ -142,6 +143,7 @@ def cmd_source_list(
                         "category": s.category,
                         "type": s.type,
                         "priority": s.priority,
+                        "usage_status": s.usage_status,
                         "title": s.title,
                         "imprint_year": s.imprint.year,
                         "file": s.file.model_dump(),
@@ -160,7 +162,8 @@ def cmd_source_list(
             f"{s.source_id:<5} {s.category:<22} {s.priority:<4} {year:<5} {pages:>5}  "
             f"{s.title or '—'}"
         )
-        typer.echo(f"      → {s.file.path}")
+        scope = "" if s.usage_status == "active" else "  [sin usar por ahora]"
+        typer.echo(f"      → {s.file.path}{scope}")
     if registry.not_available:
         typer.echo("\nNo disponibles (mencionadas en PROJECT_SPEC.md):")
         for u in registry.not_available:
@@ -334,6 +337,8 @@ def cmd_quota_status(
         f"Cupo diario ({status.provider}, {status.window}, {status.unit}, "
         f"cumplimiento {status.enforcement}):"
     )
+    typer.echo(f"  Incluye:     {' + '.join(status.includes)}")
+    typer.echo(f"  Zona horaria: {status.timezone} (reinicio a las 24:00 locales)")
     typer.echo(f"  Límite:      {status.limit:,}")
     typer.echo(f"  Consumido:   {status.used_today:,}")
     typer.echo(f"  Restante:    {status.remaining:,}")

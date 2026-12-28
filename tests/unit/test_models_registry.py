@@ -36,11 +36,40 @@ def test_real_registry_loads_and_has_expected_sources(project_root):
     # Fuentes P0 exigidas por la especificación
     p0 = {s.source_id for s in registry.sources if s.priority == "P0"}
     assert p0 == {"HIR", "PUA", "PUV", "MSK"}
-    # Todas las fuentes tienen derechos pendientes (no se asumen permisos)
+    # El responsable autorizó el uso de todas las fuentes (2026-12-28, Q-05)
     for source in registry.sources:
-        assert source.rights.local_processing == "pending"
-        assert source.rights.external_api_processing == "pending"
+        assert source.rights.local_storage == "allowed"
+        assert source.rights.local_processing == "allowed"
+        assert source.rights.external_api_processing == "allowed"
+        assert source.rights.public_metadata == "allowed"
+        assert source.rights.public_transcription == "allowed"
+        assert source.rights.public_facsimile == "allowed"
         assert len(source.file.sha256) == 64
+
+    # De Advocatis (ADG, ADP) queda registrado pero sin usar por ahora (Q-01)
+    by_id = {s.source_id: s for s in registry.sources}
+    assert by_id["ADG"].usage_status == "not_used_for_now"
+    assert by_id["ADP"].usage_status == "not_used_for_now"
+    for sid in ("HIR", "PUA", "PUV", "MSK", "POH", "ROS"):
+        assert by_id[sid].usage_status == "active"
+    # POH y ROS son fuentes extra añadidas por el responsable (Q-04)
+    assert "EXTRA" in by_id["POH"].notes[0]
+    assert "EXTRA" in by_id["ROS"].notes[0]
+    # HIR es la editio altera de 1891 confirmada como texto base (Q-21)
+    assert by_id["HIR"].imprint.year == "1891"
+    # PUV está completo (Q-02)
+    assert by_id["PUV"].file.page_count == 884
+
+
+def test_usage_status_defaults_to_active_and_rejects_unknown():
+    entry = _base_entry()
+    registry = SourcesRegistry.model_validate(_registry_dict([entry]))
+    assert registry.get("TST").usage_status == "active"
+
+    bad = _base_entry()
+    bad["usage_status"] = "maybe"
+    with pytest.raises(ValidationError):
+        SourcesRegistry.model_validate(_registry_dict([bad]))
 
 
 def test_registry_rejects_duplicate_source_ids():

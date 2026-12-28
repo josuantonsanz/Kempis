@@ -3,6 +3,7 @@ kind: edition
 canonical_registry: config/sources.yaml
 file_id: HIR-F001
 priority: P0
+usage_status: active
 role: base_text
 related_witnesses: [W-KEMP]
 bibliographic_status: observed_on_title_page_pending_verification
@@ -11,7 +12,8 @@ original:
   stored_in_repo: false
   copied_into_corpus_dir: false   # ADR-007 (pendiente de ratificar, Q-20)
 derivatives: {}
-open_questions: [Q-21, Q-17, Q-18]
+open_questions: [Q-17, Q-18]
 notes:
   - "El registro canónico de hechos de archivo (sha256, bytes, páginas) y derechos es config/sources.yaml."
-  - "Texto base de la edición (EDR-001); ejemplar: editio altera, 1891, no 1874."
+  - "TEXTO BASE confirmado (EDR-001, Q-21, 2026-12-28): ejemplar de la editio altera de 1891 (corregida), no la de 1874."
+  - "Derechos: allowed en todos los ámbitos (Q-05, 2026-12-28)."

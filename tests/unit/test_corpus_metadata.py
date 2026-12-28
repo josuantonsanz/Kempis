@@ -87,6 +87,24 @@ def test_project_config_declares_python_uv_stack():
     assert not (ROOT / "package.json").exists()
 
 
+def test_pilot_scope_and_no_manuscript_ocr():
+    project = yaml.safe_load((ROOT / "config" / "project.yaml").read_text(encoding="utf-8"))
+    pilot = project["pilot"]
+    assert pilot["scope"] == "Libro I, capítulos 1-3"
+    assert pilot["books"] == [1]
+    assert pilot["chapters"] == [1, 2, 3]
+    assert pilot["manuscript_ocr"] is False
+    assert pilot["sources"] == ["HIR", "PUA", "PUV"]
+    assert project["policies"]["manuscript_ocr"] is False
+
+    ocr = yaml.safe_load((ROOT / "config" / "ocr.yaml").read_text(encoding="utf-8"))
+    assert ocr["manuscript_ocr"] is False
+    assert ocr["pilot"]["chapters"] == [1, 2, 3]
+
+    models = yaml.safe_load((ROOT / "config" / "models.yaml").read_text(encoding="utf-8"))
+    assert models["models"]["manuscript_transcription"]["enabled"] is False
+
+
 @pytest.mark.parametrize(
     "rel",
     [

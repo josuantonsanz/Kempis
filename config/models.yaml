@@ -9,19 +9,33 @@ providers:
     batch_supported: true
     # CUPO DIARIO Duro — informado por el responsable del proyecto el 2026-12-28.
     # No sobrepasar bajo ninguna circunstancia. Compartido por todo el proyecto.
+    #
+    # Aclaraciones del responsable (2026-12-28, respuestas a Q-06 y Q-07):
+    # - La unidad son tokens de ENTRADA + SALIDA.
+    # - El "día" es el de la zona horaria del responsable (Europe/Madrid) y se
+    #   reinicia a las 24:00 (medianoche local).
+    # - La clave API es común con otros proyectos del responsable; él mismo
+    #   coordina que varios proyectos no la usen a la vez (Q-07).
     quota:
       window: daily
       unit: tokens
+      includes: [input, output]
       limit: 10000000
       enforcement: hard
+      reset_local_time: "24:00"        # medianoche local: el día empieza a las 00:00
+      timezone: Europe/Madrid
       shared_across_tasks: true
+      shared_key_with_other_projects: true
+      concurrency_coordinated_by: project_owner
       informed_by: project_owner
       informed_on: 2026-12-28
       notes: >-
         Cupo diario de la API de GPT-5.6 Terra. Cubre todas las pruebas,
         OCR, extracción, validación, traducción e investigación. Ninguna
         ejecución puede superarlo. Sin autorización expresa no se hacen
-        llamadas reales.
+        llamadas reales. El consumo se contabiliza como tokens de entrada
+        más tokens de salida, por día local (Europe/Madrid, reinicio a las
+        24:00).
 
 models:
   printed_ocr:
@@ -48,9 +62,13 @@ models:
     experimental: false
 
   manuscript_transcription:
+    # NO USAR: el responsable ha decidido (2026-12-28, Q-22) que no se haga
+    # OCR del manuscrito (MSK). El rol se conserva deshabilitado para no
+    # reasignarlo por descuido; el prompt paleográfico queda como referencia.
     provider: openai
     model: gpt-5.6-terra
-    reason: Transcripción paleográfica asistida experimental (MSK)
+    enabled: false
+    reason: Transcripción paleográfica asistida experimental (MSK) — deshabilitada
     reasoning_effort: high
     experimental: true
     requires_human_review: true
