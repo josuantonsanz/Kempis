@@ -4,6 +4,22 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-28 - Página de experimentos más clara y compuesta
+
+- `scripts/build_ocr_experiment.py`: genera la página experimental combinando
+  runs (por defecto `20261228-pilot-v3-pass2-01` + `20261228-hir-v31-textonly-01`,
+  de modo que HIR usa v3.1 con corchetes corregidos y PUA/PUV usan v3). Presenta
+  primero la lectura derivada, deja el texto diplomático y los detalles técnicos
+  en desplegables, separa notas al margen/a pie, añade guía de lectura y
+  reduce la exposición de run IDs y nombres de archivo.
+- `publication/web/experimentos/index.html` y `experimentos.css`: nueva sección
+  «Experimentos disponibles» con tarjetas (texto del piloto OCR y demostración
+  de puntuación) y lenguaje más claro.
+- Página regenerada en `publication/web/experimentos/muestra-ocr-piloto.html`
+  con las 43 páginas (HIR v3.1 text-only + PUA/PUV v3); sigue marcada como
+  borrador sin revisión humana.
+- `uv run pytest`: **141 passed**.
+
 ## [Sin versión de paquete] - 2026-12-28 - Prueba HIR v3.1 text-only con concurrencia 2
 
 - Run `20261228-hir-v31-textonly-01` (autorización del responsable): 10 páginas

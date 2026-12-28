@@ -85,8 +85,10 @@
   para menú móvil, filtro de fuentes y sección actual) con estado real, fuentes,
   estado vacío honesto de la edición, `CNAME` y `.nojekyll`. Incluye
   `experimentos/` (prueba de puntuación EDR-002, espacio de pruebas del
-  responsable y página `muestra-ocr-piloto.html` con las 43 páginas del piloto
-  en lectura mecánica sin revisar, generada por `scripts/build_ocr_experiment.py`).
+  responsable, índice con tarjetas y página `muestra-ocr-piloto.html` con las
+  43 páginas del piloto en lectura mecánica sin revisar: HIR v3.1 text-only +
+  PUA/PUV v3, lectura derivada primero y detalles técnicos plegados; generada
+  por `scripts/build_ocr_experiment.py`).
   Publicado por GitHub Pages (origen «GitHub Actions»:
   `.github/workflows/pages.yml` ejecuta `imitatio web build` y despliega
   `publication/web/`) en <https://kempis.glosasdeguardia.es>.
@@ -383,12 +385,13 @@ registran SHA-256 del original y de cada derivado.
 1. Revisión visual humana de los mapas HIR/PUA/PUV (marcar
    `human_reviewed`/`human_verified` en `config/page-maps.yaml` y regenerar);
    offset del facsímil MSK si se retoma (Q-09), sin tocar MSK ahora.
-2. **Revisión humana del piloto v3:** revisar los 43 artefactos del run
-   `20261228-pilot-v3-pass2-01` (lectura derivada, `text` diplomático, notas
-   separadas y avisos), decidir con el responsable la promoción a L3; después,
-   extracción estructurada de variantes y revisión de discrepancias (requiere
-   presupuesto y autorización expresa nuevos). El runner ya admite
-   `--concurrency` (1–8) para futuras vueltas.
+2. **Revisión humana del piloto (gold standard):** revisar una muestra
+   representativa (p. ej. HIR 65, PUA 73, PUV 156) contra el facsímil y decidir
+   la promoción a L3; afinar residuales (ligaduras `æ` en HIR 64, avisos de
+   `lines`/`punctuation.signs`). Opcionalmente, reprocesar las 33 páginas
+   PUA/PUV en text-only con `--concurrency 6` (autorización y estimación
+   previas) para tener todo el piloto en una sola versión. Después, extracción
+   estructurada de variantes y revisión de discrepancias.
 3. Completar TASK-0004/0006: modelos Pydantic, validación con datos reales y
    gold standard del piloto (Libro I, caps. 1–3).
 4. Completar TASK-0003 (miniaturas, imágenes incrustadas, informe de páginas).

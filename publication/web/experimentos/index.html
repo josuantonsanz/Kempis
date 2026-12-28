@@ -32,6 +32,25 @@
     <li><a href="../">Inicio</a></li>
     <li class="active" aria-current="page">Experimentos</li>
   </ul>
+  <section aria-labelledby="disponibles-t">
+    <h2 id="disponibles-t">Experimentos disponibles</h2>
+    <p class="section-intro">Pruebas públicas del proyecto. Son borradores y demostraciones: nada de lo que hay aquí es la edición publicada ni sus datos definitivos.</p>
+    <div class="exp-grid">
+      <article class="exp-card exp-card--featured">
+        <p class="exp-kicker">Lectura mecánica · borrador sin revisar</p>
+        <h3><a href="muestra-ocr-piloto.html">Texto del piloto OCR (Libro I, capítulos 1–3)</a></h3>
+        <p>43 páginas de HIR, PUA y PUV transcritas por un modelo de IA para poder revisarlas y decidir criterios. La lectura va primero y los detalles técnicos quedan plegados.</p>
+        <p class="exp-meta">43 páginas · HIR, PUA, PUV · pendiente de revisión humana</p>
+      </article>
+      <article class="exp-card">
+        <p class="exp-kicker">Demostración sintética</p>
+        <h3><a href="#puntuacion-t">Puntuación visible y lectura moderna</a></h3>
+        <p>Cómo separamos la capa visible de la lectura editorial y etiquetamos cada signo según su función.</p>
+        <p class="exp-meta">Ejemplo inventado · no es texto de la obra</p>
+      </article>
+    </div>
+  </section>
+
   <section aria-labelledby="puntuacion-t">
     <h2 id="puntuacion-t">Puntuación visible y lectura moderna</h2>
     <p class="section-intro">Prueba del etiquetado de EDR-002: cada signo visible conserva su forma en la capa diplomática y recibe un valor moderno y una función. La frase es <strong>sintética</strong>; no es texto de <cite>De Imitatione Christi</cite> ni de Hirsche.</p>
@@ -96,12 +115,8 @@
   </section>
 
   <section aria-labelledby="espacio-t">
-    <h2 id="espacio-t">Espacio de pruebas</h2>
-    <p class="section-intro">Esta carpeta es un espacio de trabajo: los archivos HTML nuevos que se coloquen en <code>publication/web/experimentos/</code> se publican directamente y no los borra <code>imitatio web build</code>.</p>
-    <p class="note">Cada experimento debe indicar si su contenido es sintético o real y no debe presentarse como texto de la edición.</p>
-    <ul>
-      <li><a href="muestra-ocr-piloto.html"><strong>Piloto OCR del Libro I, capítulos 1–3 (43 páginas)</strong></a> — transcripción mecánica de GPT-5.6 Terra (HIR, PUA, PUV) con las convenciones EDR-005 (segunda pasada), <strong>sin revisión humana</strong>; no es texto de la edición.</li>
-    </ul>
+    <h2 id="espacio-t">Sobre este espacio</h2>
+    <p class="note">Esta carpeta es un espacio de trabajo: los archivos HTML nuevos que se coloquen en <code>publication/web/experimentos/</code> se publican directamente y no los borra <code>imitatio web build</code>. Cada experimento indica si su contenido es sintético o real y no se presenta como texto de la edición.</p>
   </section>
 </main>
 <footer class="site-footer">
