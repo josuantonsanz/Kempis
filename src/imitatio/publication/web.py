@@ -250,8 +250,8 @@ def collect_status(root: Path, registry: SourcesRegistry | None = None) -> dict[
                 None
                 if edition_available
                 else "Todavía no hay transcripciones revisadas. El piloto "
-                "(Libro I, capítulos 1–3: HIR, PUA, PUV) tiene una muestra inicial "
-                "de 15 páginas procesada mecánicamente, pendiente de revisión humana."
+                "(Libro I, capítulos 1–3: HIR, PUA, PUV) tiene 43 páginas "
+                "procesadas mecánicamente, pendientes de revisión humana."
             ),
             "modes_planned": [
                 "Texto latino de HIR con división rítmica conservada",
@@ -356,10 +356,12 @@ def _render_edition(status: dict[str, Any], web_cfg: dict[str, Any]) -> str:
     return f"""
 <p class="lede">Todavía no hay texto transcrito.</p>
 <p>El piloto cubre el <strong>{_e(pilot.get('scope'))}</strong> sobre las fuentes
-impresas {pilot_sources}. Se ha procesado una muestra inicial de 15 páginas
-(5 por fuente) con el adaptador de OCR; los artefactos son mecánicos y están
-pendientes de revisión humana, por lo que todavía no se publica texto. Las 28
-páginas restantes requieren nueva autorización expresa. No se muestra texto de
+impresas {pilot_sources}. Se han procesado mecánicamente las 43 páginas del
+piloto (10 HIR, 11 PUA, 22 PUV) con el adaptador de OCR; los artefactos son
+mecánicos y están pendientes de revisión humana, por lo que todavía no se
+publica texto de la edición. El texto sin corregir puede verse en la página
+experimental <a href="experimentos/muestra-ocr-piloto.html">muestra OCR del
+piloto</a>, marcada como no perteneciente a la edición. No se muestra texto de
 relleno ni lecturas inventadas.</p>
 <ul class="edition-plan">
 {planned}

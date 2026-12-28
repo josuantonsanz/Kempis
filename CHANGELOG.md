@@ -4,6 +4,43 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-28 - Piloto OCR completo (43 páginas) y página experimental
+
+### Ejecución real del resto del piloto
+- Run `20261228-pilot-rest28-01` (autorización del responsable para seguir
+  transcribiendo; `--max-tokens 560000 --max-usd 4.50`): 43 páginas
+  planificadas, **15 aciertos de caché** y **28 llamadas nuevas** (HIR PDF
+  63–67, PUA PDF 78–83, PUV PDF 161–171 + 192–197), 0 fallidas, **280 118
+  tokens** (entrada 197 108 + salida 83 010; 41 851 cacheados) y **$1.315004
+  USD**. Artefactos en `data/ocr-runs/20261228-pilot-rest28-01/` (ignorados
+  por Git).
+- Acumulado del piloto (43 páginas, 43 llamadas reales, 2 runs): **447 386
+  tokens** (entrada 314 135 + salida 133 251; 62 072 cacheados) = **4,474 % del
+  cupo diario** y **$2.115552 USD** estimados; cupo restante **9 552 614**.
+- Estado mecánico: las 28 páginas nuevas quedaron `needs_review` por los
+  avisos automáticos (`lines`/`punctuation.signs` vacíos) y las 15 cacheadas se
+  recalcularon igualmente como `needs_review`. **Las 43 páginas requieren
+  revisión humana**; ninguna es texto aprobado.
+- Página experimental: `publication/web/experimentos/muestra-ocr-piloto.html`
+  (43 páginas, texto diplomático sin corregir, avisos y estado mecánico),
+  generada por `scripts/build_ocr_experiment.py` y enlazada desde
+  `publication/web/experimentos/index.html`; marcada explícitamente como no
+  perteneciente a la edición publicada.
+- Q-29 registrada en `OPEN_QUESTIONS.md`: representación diplomática de marcas
+  de Hirsche (`ſ`, `b`, `4`), acentos y s alta, observada por el responsable y
+  pospuesta hasta avanzar en la transcripción.
+
+### Documentación
+- `COSTS.md` (§4.3, §5 y §6), `STATUS.md`, `ROADMAP.md`, `OPEN_QUESTIONS.md`
+  (Q-22, Q-14, Q-29), `DECISIONS.md`, `ADR-010`, `README.md`, `AGENTS.md` y
+  `config/{project,ocr}.yaml` actualizados al estado del piloto completo.
+
+### Verificado
+- `uv run pytest -o addopts="" -q`: **130 passed**.
+- `imitatio quota status`: consumido 447 386 / restante 9 552 614.
+- 43 artefactos validados contra `schemas/transcription.schema.json`: 0 errores
+  de esquema.
+
 ## [Sin versión de paquete] - 2026-12-28 - Muestra inicial del piloto OCR ejecutada (15 páginas)
 
 ### Ejecución real autorizada

@@ -29,7 +29,7 @@
 | Q-11 | Datos de impresión de ROS (1658, Lugduni, Elzeviriana) | bibliográfica | baja | abierta |
 | Q-12 | Ejemplar concreto de POH (vol. II, 1904) | bibliográfica | baja | abierta |
 | Q-13 | PUA: edición completa y relación con PUV | bibliográfica | media | abierta |
-| Q-14 | Correspondencia página impresa ↔ página PDF | técnica | alta | parcial: mapas HIR/PUA/PUV preparados y usados en la muestra (pendientes de revisión humana); falta MSK |
+| Q-14 | Correspondencia página impresa ↔ página PDF | técnica | alta | parcial: mapas HIR/PUA/PUV preparados y usados en el piloto (pendientes de revisión humana); falta MSK |
 | Q-15 | Catálogo de identificadores internos de testimonios (W-*) | técnica | media | abierta |
 | Q-16 | Tabla de correspondencia de sistemas de siglas | filológica | alta | abierta |
 | Q-17 | Política ortográfica y de puntuación de la edición (EDR-002) | filológica | alta | **resuelta 2026-12-28** |
@@ -44,6 +44,7 @@
 | Q-26 | Papel de la capa OCR preexistente en la evaluación | técnica | media | abierta |
 | Q-27 | Convención de identificadores para futuras fuentes | técnica | baja | abierta |
 | Q-28 | Obtención de la introducción de Puyol (apartados III, VII, IX) | alcance | media | abierta |
+| Q-29 | Representación diplomática de marcas de Hirsche, acentos y s alta | filológica | media | abierta (observada por el responsable) |
 
 ---
 
@@ -133,15 +134,19 @@
   156–160) en el run `20261228-pilot-sample15-01` con `--max-tokens 320000
   --max-usd 3.00`: 15/15 procesadas secuencialmente, 0 fallidas, **167 268
   tokens** (entrada 117 027 + salida 50 241; 20 221 cacheados) y **$0.800548
-  USD**; consumo = 1.673 % del cupo diario, restante 9 832 732. En el
-  manifiesto 8 páginas quedaron `completed` y 7 `needs_review`; una
-  comprobación posterior detectó `lines` vacío en 8 páginas con texto y
-  `punctuation.signs` vacío en 14 de 15 con signos de puntuación, por lo que
-  **las 15 páginas requieren revisión humana** y no se publican (se añadieron
-  avisos automáticos para futuras ejecuciones). Las **28 páginas restantes**
-  (HIR PDF 63–67, PUA PDF 78–83, PUV PDF 161–171 + 192–197; techo 553 976
-  tokens) **requieren nueva autorización expresa** y coordinación de la clave
-  común (Q-07).
+  USD**. Después, con la autorización del responsable para seguir transcribiendo
+  («puedes continuar […] mejor seguir transcribiendo», 2026-12-28), se ejecutó
+  el run `20261228-pilot-rest28-01` con `--max-tokens 560000 --max-usd 4.50`:
+  43 páginas planificadas (15 aciertos de caché, 28 nuevas) y 0 fallos,
+  **280 118 tokens** (entrada 197 108 + salida 83 010; 41 851 cacheados) y
+  **$1.315004 USD**. **Acumulado del piloto (43 páginas, 43 llamadas reales):
+  447 386 tokens (4.474 % del cupo diario; restante 9 552 614) y $2.115552
+  USD.** Las 28 páginas nuevas quedaron `needs_review` por los avisos
+  automáticos (`lines`/`punctuation.signs` vacíos), y las 15 cacheadas se
+  recalcularon igualmente como `needs_review`; **las 43 páginas están pendientes
+  de revisión humana** y se muestran solo en la página experimental
+  `publication/web/experimentos/muestra-ocr-piloto.html`, marcada como lectura
+  mecánica sin revisar. Criterios de representación pendientes (Q-29).
 - **Aplicado en:** `config/project.yaml` (`pilot`, `manuscript_ocr: false`),
   `config/ocr.yaml`, `config/models.yaml` (`manuscript_transcription.enabled:
   false`), `PROJECT_SPEC.md` (enmienda), `ROADMAP.md`.
@@ -290,10 +295,10 @@
     continuidad).
   - **MSK:** offset del facsímil aún sin determinar; no se toca (Q-09/Q-18).
 - **Estado.** Parcial (prioridad alta): HIR/PUA/PUV mapeados mecánicamente y
-  usados en la muestra inicial del piloto (15 páginas ejecutadas); falta la
-  revisión visual humana de los mapas y el offset de MSK (Q-09). Las páginas
-  concretas usadas en la muestra se verificaron en el manifiesto del run, pero
-  no se ha declarado `human_reviewed` para el mapa.
+  usados en las 43 páginas del piloto ya procesadas; falta la revisión visual
+  humana de los mapas y el offset de MSK (Q-09). Las páginas concretas usadas
+  constan en los manifiestos de los runs, pero no se ha declarado
+  `human_reviewed` para ningún mapa.
 
 ### Q-15 — Catálogo de identificadores internos de testimonios (W-*)
 
@@ -354,6 +359,21 @@
   orden de transcripción.
 - **Estado.** Abierta (prioridad media).
 
+### Q-29 — Representación diplomática de marcas de Hirsche, acentos y s alta
+
+- **Contexto.** Observado por el responsable del proyecto (2026-12-28) al
+  revisar la muestra inicial del piloto OCR en la página experimental: en
+  Hirsche aparecen marcas que a veces el modelo representa como s griega
+  (`ſ`), `b` o `4` según el caso; también plantea cómo tratar los acentos en
+  general y la s alta (`ſ`) donde aparece.
+- **Pregunta.** ¿Qué convención de representación utilizar en la capa
+  diplomática para esas marcas, acentos y s alta, y en qué casos debe
+  mantenerse el signo visible, describirse o marcarse para revisión humana?
+- **Decisión prevista:** pospuesta por el responsable hasta avanzar en la
+  transcripción; no se corrige ni normaliza nada mientras tanto.
+- **Estado.** Abierta (prioridad media); requiere criterio filológico del
+  responsable y, si procede, actualización de EDR-002/EDR-003 y de los prompts.
+
 ---
 
 ## Discrepancias detectadas entre la especificación y el intake (2026-12-28)
@@ -386,3 +406,13 @@
   ejecutada (15 páginas; run `20261228-pilot-sample15-01`; 167 268 tokens,
   $0.800548 USD). Artefactos mecánicos pendientes de revisión humana; las 28
   páginas restantes requieren nueva autorización expresa.
+- **2026-12-28** — Resto del piloto OCR ejecutado (28 páginas nuevas; run
+  `20261228-pilot-rest28-01`; 15 aciertos de caché; 280 118 tokens,
+  $1.315004 USD). Acumulado: 43 páginas, 447 386 tokens, $2.115552 USD; todas
+  en estado mecánico `needs_review`, pendientes de revisión humana.
+- **2026-12-28** — El responsable observa marcas de Hirsche (`ſ`, `b`, `4`),
+  acentos y s alta al revisar la página experimental; se registra **Q-29** como
+  cuestión filológica abierta, pospuesta hasta avanzar en la transcripción. Se
+  muestra la transcripción mecánica de las 43 páginas en
+  `publication/web/experimentos/muestra-ocr-piloto.html` (experimento, no
+  edición publicada).

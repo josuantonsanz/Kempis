@@ -75,11 +75,11 @@ editorial:
   apparatus_mode: negative_if_supported    # EDR-004 (condicional)
 
 # Piloto acordado (respuesta del responsable a Q-22, 2026-12-28).
-# Muestra inicial de 15 páginas ejecutada el 2026-12-28 con autorización
-# expresa (ver COSTS.md §5). Las 28 páginas restantes quedan pendientes de
-# nueva autorización; sin OCR del manuscrito.
+# Piloto de 43 páginas procesado mecánicamente el 2026-12-28 en dos runs
+# autorizados (ver COSTS.md §5). Todas las páginas quedan pendientes de
+# revisión humana; sin OCR del manuscrito.
 pilot:
-  status: sample_executed_remaining_pending_authorization
+  status: pilot_ocr_completed_pending_human_review
   decided_on: 2026-12-28
   scope: "Libro I, capítulos 1-3"
   books: [1]
@@ -91,4 +91,5 @@ pilot:
     - "No se hace OCR del manuscrito (MSK) ni se colaciona ahora: lo colacionará el responsable en la aplicación; el facsímil espera a la interfaz de trabajo (Q-18, Q-22)."
     - "EDR-002: OCR de GPT-5.6 Terra convierte cada signo visible a su valor moderno y lo etiqueta (orthographic / rhythm_pause / ambiguous); la capa visible L3 se conserva aparte."
     - "Toda llamada real a la API sigue requiriendo coordinación previa (Q-07) y estará limitada por el cupo duro."
-    - "2026-12-28: ejecutada la muestra inicial de 15 páginas (5 HIR + 5 PUA + 5 PUV) con autorización expresa, topes de 320 000 tokens y 3.00 USD; resultados en COSTS.md §4.3 y §5. Los artefactos son mecánicos y requieren revisión humana."
+    - "2026-12-28: ejecutada la muestra inicial de 15 páginas (5 HIR + 5 PUA + 5 PUV) con autorización expresa, topes de 320 000 tokens y 3.00 USD; resultados en COSTS.md §4.2 y §5. Los artefactos son mecánicos y requieren revisión humana."
+    - "2026-12-28: ejecutadas las 28 páginas restantes del piloto (run 20261228-pilot-rest28-01; 15 aciertos de caché y 28 llamadas nuevas; topes 560 000 tokens y 4.50 USD). Acumulado: 43 páginas, 447 386 tokens y $2.115552 USD; todas pendientes de revisión humana (COSTS.md §4.3 y §5)."

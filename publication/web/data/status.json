@@ -47,7 +47,7 @@
       "PUA",
       "PUV"
     ],
-    "status": "sample_executed_remaining_pending_authorization",
+    "status": "pilot_ocr_completed_pending_human_review",
     "manuscript_ocr": false
   },
   "editorial": {
@@ -68,7 +68,7 @@
   },
   "edition": {
     "available": false,
-    "reason": "Todavía no hay transcripciones revisadas. El piloto (Libro I, capítulos 1–3: HIR, PUA, PUV) tiene una muestra inicial de 15 páginas procesada mecánicamente, pendiente de revisión humana.",
+    "reason": "Todavía no hay transcripciones revisadas. El piloto (Libro I, capítulos 1–3: HIR, PUA, PUV) tiene 43 páginas procesadas mecánicamente, pendientes de revisión humana.",
     "modes_planned": [
       "Texto latino de HIR con división rítmica conservada",
       "Puntuación moderna etiquetada por función (EDR-002)",

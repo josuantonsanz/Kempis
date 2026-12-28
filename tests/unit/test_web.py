@@ -73,8 +73,9 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
     assert 'lang="es"' in html
     assert "IMITATIO" in html
     assert "Todavía no hay texto transcrito" in html
-    assert "muestra inicial de 15 páginas" in html
-    assert "pendiente de revisión humana" in html
+    assert "43 páginas" in html
+    assert "pendientes de revisión humana" in html
+    assert "experimentos/muestra-ocr-piloto.html" in html
     for source_id in ("HIR", "PUA", "PUV", "MSK", "ADG", "ADP", "POH", "ROS"):
         assert source_id in html
     assert 'href="experimentos/"' in html

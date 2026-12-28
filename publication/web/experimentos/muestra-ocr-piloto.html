@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muestra OCR del piloto — Experimento — IMITATIO</title>
-<meta name="description" content="Transcripción mecánica sin revisar de la muestra inicial del piloto OCR de IMITATIO. Contenido experimental, no es la edición publicada.">
+<title>Piloto OCR del Libro I — Experimento — IMITATIO</title>
+<meta name="description" content="Transcripción mecánica sin revisar del piloto OCR de IMITATIO. Contenido experimental, no es la edición publicada.">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="experimentos.css">
@@ -31,6 +31,7 @@
 .ocr-badge { display: inline-block; padding: 2px 5px; font-size: 11px; font-weight: bold; line-height: 14px; color: #ffffff; text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25); border-radius: 3px; }
 .ocr-badge--ok { background-color: #468847; }
 .ocr-badge--review { background-color: #b94a48; }
+.ocr-badge--cached { background-color: #3a87ad; }
 .ocr-text {
   margin: 0;
   padding: 15px;
@@ -61,7 +62,7 @@
 <header class="masthead masthead--small">
   <p class="wordmark" aria-label="IMITATIO">IMITATIO</p>
   <div class="masthead-info">
-    <p class="tagline">Experimento · Muestra OCR del piloto</p>
+    <p class="tagline">Experimento · Piloto OCR del Libro I</p>
     <p class="lede">Transcripción mecánica sin revisión humana. Contenido experimental: no forma parte de la edición publicada.</p>
   </div>
 </header>
@@ -78,45 +79,45 @@
   <ul class="breadcrumb" aria-label="Ruta de navegación">
     <li><a href="../">Inicio</a></li>
     <li><a href="./">Experimentos</a></li>
-    <li class="active" aria-current="page">Muestra OCR del piloto</li>
+    <li class="active" aria-current="page">Piloto OCR del Libro I</li>
   </ul>
 
   <section aria-labelledby="intro-t">
-    <h2 id="intro-t">Muestra inicial del piloto OCR (15 páginas)</h2>
+    <h2 id="intro-t">Piloto OCR del Libro I, capítulos 1–3 (43 páginas)</h2>
     <div class="ocr-warning" role="note">
-      <p><strong>Texto mecánico sin revisión humana.</strong> Esta página reproduce la capa diplomática <code>text</code> que devolvió el modelo para las páginas de la muestra inicial del piloto (Libro I, capítulos 1–3; fuentes impresas HIR, PUA y PUV). <strong>No es la edición publicada ni texto aprobado:</strong> no se ha corregido, modernizado, completado ni armonizado. Puede contener errores de lectura.</p>
-      <p>El manifiesto del run marca 8 páginas como <code>completed</code> y 7 como <code>needs_review</code>. Una comprobación posterior detectó <code>lines</code> vacío y/o <code>punctuation.signs</code> vacío en parte de los artefactos, por lo que <strong>las 15 páginas requieren revisión humana</strong>. No se muestran lecturas corregidas.</p>
+      <p><strong>Texto mecánico sin revisión humana.</strong> Esta página reproduce la capa diplomática <code>text</code> que devolvió el modelo para las páginas del piloto (Libro I, capítulos 1–3; fuentes impresas HIR, PUA y PUV). <strong>No es la edición publicada ni texto aprobado:</strong> no se ha corregido, modernizado, completado ni armonizado. Puede contener errores de lectura.</p>
+      <p>El manifiesto del run marca 0 páginas como <code>completed</code>, 28 como <code>needs_review</code> y 15 como <code>cached</code> (reutilizadas de la caché, sin nueva llamada). Una comprobación posterior detectó <code>lines</code> vacío y/o <code>punctuation.signs</code> vacío en parte de los artefactos, por lo que <strong>las 43 páginas requieren revisión humana</strong>. No se muestran lecturas corregidas.</p>
     </div>
 
     <div class="table-wrap ocr-summary" role="region" aria-label="Datos del run" tabindex="0">
       <table class="sources-table">
         <tbody>
-          <tr><th scope="row" class="src-id">Run</th><td><code>20261228-pilot-sample15-01</code> (real, completed)</td></tr>
+          <tr><th scope="row" class="src-id">Run</th><td><code>20261228-pilot-rest28-01</code> (real, completed)</td></tr>
           <tr><th scope="row" class="src-id">Modelo</th><td>openai / gpt-5.6-terra</td></tr>
-          <tr><th scope="row" class="src-id">Fecha</th><td>2026-12-28T18:44:25+00:00</td></tr>
-          <tr><th scope="row" class="src-id">Páginas</th><td>15 planificadas · 8 <code>completed</code> · 7 <code>needs_review</code> · 0 fallidas</td></tr>
-          <tr><th scope="row" class="src-id">Tokens</th><td>entrada 117.027 + salida 50.241 = <strong>167.268</strong> (cacheados 20.221)</td></tr>
-          <tr><th scope="row" class="src-id">Coste</th><td>$0.800548 USD estimados con <code>usage</code></td></tr>
-          <tr><th scope="row" class="src-id">Límites</th><td>autorización: responsable del proyecto (josuantonsanz) · 320.000 tokens · $3.00 USD</td></tr>
+          <tr><th scope="row" class="src-id">Fecha</th><td>2026-12-28T19:23:59+00:00</td></tr>
+          <tr><th scope="row" class="src-id">Páginas</th><td>43 planificadas · 0 <code>completed</code> · 28 <code>needs_review</code> · 15 <code>cached</code> · 0 fallidas</td></tr>
+          <tr><th scope="row" class="src-id">Tokens</th><td>entrada 197.108 + salida 83.010 = <strong>280.118</strong> (cacheados 41.851)</td></tr>
+          <tr><th scope="row" class="src-id">Coste</th><td>$1.315004 USD estimados con <code>usage</code></td></tr>
+          <tr><th scope="row" class="src-id">Límites</th><td>autorización: Josua Antón Sanz (responsable del proyecto) - continuacion de la transcripcion · 560.000 tokens · $4.50 USD</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="ocr-toc">
       <strong>Índice de páginas</strong>
-      <ul><li><strong>HIR</strong> (5 páginas): <a href="#hir-58">PDF 58</a> · <a href="#hir-59">PDF 59</a> · <a href="#hir-60">PDF 60</a> · <a href="#hir-61">PDF 61</a> · <a href="#hir-62">PDF 62</a></li><li><strong>PUA</strong> (5 páginas): <a href="#pua-73">PDF 73</a> · <a href="#pua-74">PDF 74</a> · <a href="#pua-75">PDF 75</a> · <a href="#pua-76">PDF 76</a> · <a href="#pua-77">PDF 77</a></li><li><strong>PUV</strong> (5 páginas): <a href="#puv-156">PDF 156</a> · <a href="#puv-157">PDF 157</a> · <a href="#puv-158">PDF 158</a> · <a href="#puv-159">PDF 159</a> · <a href="#puv-160">PDF 160</a></li></ul>
+      <ul><li><strong>HIR</strong> (10 páginas): <a href="#hir-58">PDF 58</a> · <a href="#hir-59">PDF 59</a> · <a href="#hir-60">PDF 60</a> · <a href="#hir-61">PDF 61</a> · <a href="#hir-62">PDF 62</a> · <a href="#hir-63">PDF 63</a> · <a href="#hir-64">PDF 64</a> · <a href="#hir-65">PDF 65</a> · <a href="#hir-66">PDF 66</a> · <a href="#hir-67">PDF 67</a></li><li><strong>PUA</strong> (11 páginas): <a href="#pua-73">PDF 73</a> · <a href="#pua-74">PDF 74</a> · <a href="#pua-75">PDF 75</a> · <a href="#pua-76">PDF 76</a> · <a href="#pua-77">PDF 77</a> · <a href="#pua-78">PDF 78</a> · <a href="#pua-79">PDF 79</a> · <a href="#pua-80">PDF 80</a> · <a href="#pua-81">PDF 81</a> · <a href="#pua-82">PDF 82</a> · <a href="#pua-83">PDF 83</a></li><li><strong>PUV</strong> (22 páginas): <a href="#puv-156">PDF 156</a> · <a href="#puv-157">PDF 157</a> · <a href="#puv-158">PDF 158</a> · <a href="#puv-159">PDF 159</a> · <a href="#puv-160">PDF 160</a> · <a href="#puv-161">PDF 161</a> · <a href="#puv-162">PDF 162</a> · <a href="#puv-163">PDF 163</a> · <a href="#puv-164">PDF 164</a> · <a href="#puv-165">PDF 165</a> · <a href="#puv-166">PDF 166</a> · <a href="#puv-167">PDF 167</a> · <a href="#puv-168">PDF 168</a> · <a href="#puv-169">PDF 169</a> · <a href="#puv-170">PDF 170</a> · <a href="#puv-171">PDF 171</a> · <a href="#puv-192">PDF 192</a> · <a href="#puv-193">PDF 193</a> · <a href="#puv-194">PDF 194</a> · <a href="#puv-195">PDF 195</a> · <a href="#puv-196">PDF 196</a> · <a href="#puv-197">PDF 197</a></li></ul>
     </div>
   </section>
 
     <section aria-labelledby="hir-t">
-      <h2 id="hir-t">HIR <span class="ocr-count">(5 páginas)</span></h2>
+      <h2 id="hir-t">HIR <span class="ocr-count">(10 páginas)</span></h2>
       
         <article class="ocr-page" id="hir-58">
           <header class="ocr-page-head">
             <h3>HIR · PDF 58
               <span class="ocr-printed">p. impresa 3</span></h3>
             <p class="ocr-meta">
-              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span class="ocr-badge ocr-badge--cached">caché (sin nueva llamada)</span>
               <span>estado del artefacto: <code>needs_review</code></span>
               <span>813 caracteres</span>
               <span>21 líneas</span>
@@ -156,7 +157,7 @@ Digitized by Google</pre>
             <h3>HIR · PDF 59
               <span class="ocr-printed">p. impresa 4</span></h3>
             <p class="ocr-meta">
-              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span class="ocr-badge ocr-badge--cached">caché (sin nueva llamada)</span>
               <span>estado del artefacto: <code>needs_review</code></span>
               <span>1.272 caracteres</span>
               <span>33 líneas</span>
@@ -196,15 +197,15 @@ quia non ſatiatur oculus viſu:
 nec auris impletur auditu.
 Stude ergo cor tuum ab amore viſibilium abstrahere:
 —  4  —</pre>
-          <details class="ocr-details"><summary>Avisos automáticos (31)</summary><ul><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: intervalo 1220..1273 fuera de text (longitud 1272)</li><li>lines[32]: intervalo 1274..1281 fuera de text (longitud 1272)</li></ul></details>
+          <details class="ocr-details"><summary>Avisos automáticos (32)</summary><ul><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: intervalo 1220..1273 fuera de text (longitud 1272)</li><li>lines[32]: intervalo 1274..1281 fuera de text (longitud 1272)</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
         </article>
         <article class="ocr-page" id="hir-60">
           <header class="ocr-page-head">
             <h3>HIR · PDF 60
               <span class="ocr-printed">p. impresa 5</span></h3>
             <p class="ocr-meta">
-              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
-              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span class="ocr-badge ocr-badge--cached">caché (sin nueva llamada)</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
               <span>1.701 caracteres</span>
               <span>0 líneas</span>
               <span>0 signos</span>
@@ -248,15 +249,15 @@ phos: 1) Qui ſequitur — meditari (1—8); 2) Doctrina Chriſti
 gratiam (40—46).
 
 — 5 —</pre>
-          
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
         </article>
         <article class="ocr-page" id="hir-61">
           <header class="ocr-page-head">
             <h3>HIR · PDF 61
               <span class="ocr-printed">p. impresa 6</span></h3>
             <p class="ocr-meta">
-              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
-              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span class="ocr-badge ocr-badge--cached">caché (sin nueva llamada)</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
               <span>1.120 caracteres</span>
               <span>0 líneas</span>
               <span>0 signos</span>
@@ -299,14 +300,14 @@ quid me juvaret coram Deo   qui me judicaturus eſt ex
 — 6 —
 
 Digitized by Google</pre>
-          
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
         </article>
         <article class="ocr-page" id="hir-62">
           <header class="ocr-page-head">
             <h3>HIR · PDF 62
               <span class="ocr-printed">p. impresa 7</span></h3>
             <p class="ocr-meta">
-              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span class="ocr-badge ocr-badge--cached">caché (sin nueva llamada)</span>
               <span>estado del artefacto: <code>needs_review</code></span>
               <span>1.173 caracteres</span>
               <span>36 líneas</span>
@@ -349,19 +350,258 @@ et penſor elementorum et negligens tui, qui omnia in menſura
 —  7  —
 
 Digitized by Google</pre>
-          <details class="ocr-details"><summary>Avisos automáticos (30)</summary><ul><li>lines[0]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[35]: intervalo 1159..1177 fuera de text (longitud 1173)</li></ul></details>
+          <details class="ocr-details"><summary>Avisos automáticos (31)</summary><ul><li>lines[0]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[35]: intervalo 1159..1177 fuera de text (longitud 1173)</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="hir-63">
+          <header class="ocr-page-head">
+            <h3>HIR · PDF 63
+              <span class="ocr-printed">p. impresa 8</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.683 caracteres</span>
+              <span>36 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">Lib. I. Cap. 2.
+
+et numero et pondere dispoſuiſti. — Ad vv. 7 et 8 I. Cor. 13, 2:
+Et ſi habuero prophetiam, et noverim myſteria omnia
+et omnem ſcientiam, et ſi habuero omnem fidem ita ut
+montes transferam, caritatem autem non habuero: nihil
+ſum. — Ad v 28 Rom. 11, 20: Noli altum ſapere, ſed time.
+— Ad v. 34 S. Bernard. opp Tom. I pag.782 (ed Mabill Paris.
+1690) serm. tert. in nativ. Dom. hab.: »Tu ergo, qui Chriſtum
+ſequeris, absconde theſaurum. Ama neſciri, laudet te os
+alienum, ſileat tuum « Dictum: ama neſciri apud fratres
+communis vitæ fere in proverbium abiit; vide Joann. Buſchii
+chronicon Windefemenſe (Antverp. 1621) pag. 242, Thomæ
+Kempenſis chron. mont. S. Agn. (Antverp. 1621) pag. 13.
+Cum. v. 28 ad literam concordat Thomæ Kemp Alphab. parv.
+monach. (ed. Somm. 1759 Tom. III Pars II S. 262): Ama
+neſciri: et pro nihilo reputari.
+
+Argumentum. Duæ diſtinguendæ ſunt cap. partes. Una
+agit de iis, quæ hominem movere debeant ad »humile ſentire
+ſui ipſius« et cohibere ab inordinato ſciendi deſiderio (1—25)
+Quæ quidem ſunt hæc: 1) ſcientia ſine timore Dei et caritate
+nihil juvat hominem coram Deo judice (1—9); 2) in nimio ſci-
+endi deſiderio magna invenitur diſtractio et deceptio (10—21);
+3) ſcientia inordinata quanto præclarior, tanto gravior pœna
+(22—25). — Altera pars cap. (26—45) docet, quomodo ab
+homine comprobandum ſit »humile ſentire ſui ipſius«: et qui-
+dem primum in iis, quæ pertinent ad ſcientiam (24—34), deinde
+in iis, quæ pertinent ad mores (35—45).
+
+Diſpoſitio Sommalii. S. dividit cap in has quatuor
+partes: 1) Omnis homo — ex facto (1—9); 2) Quieſce — con-
+fidentiam (10—21); 3) Quanto plus — reputari (22—34);
+4 Hæc eſt — tenebis (35—45).
+
+— 8 —</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (33)</summary><ul><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: intervalo 1649..1711 fuera de text (longitud 1683)</li><li>lines[32]: intervalo 1712..1770 fuera de text (longitud 1683)</li><li>lines[33]: intervalo 1771..1801 fuera de text (longitud 1683)</li><li>lines[34]: intervalo 1802..1802 fuera de text (longitud 1683)</li><li>lines[35]: intervalo 1803..1808 fuera de text (longitud 1683)</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="hir-64">
+          <header class="ocr-page-head">
+            <h3>HIR · PDF 64
+              <span class="ocr-printed">p. impresa 9</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>875 caracteres</span>
+              <span>32 líneas</span>
+              <span>37 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">Lib. I. Cap. 3.
+
+De doctrina veritatis.
+Cap. III.
+
+I. Felix quem veritas per se docet,
+non per figuras et voces tranſeuntes:
+ſed ſicut ſe habet.
+Noſtra opinio et noſter ſenſus ſæpe nos fallit:
+5  et modicum videt.
+Quid prodest magna cavillatio de occultis et ob-
+[ſcuris rebus?
+de quibus nec arguemur in judicio quia ignoravimus?
+Grandis inſipientia quod neglectis utilibus et neceſ-
+ultro intendimus curioſis et damnoſis. {ſariis :
+10  Oculos habentes non videmus?
+et quid curæ nobis de generibus et ſpeciebus?
+Cui æternum verbum loquitur:
+a multis opinionibus expeditur.
+Ex uno verbo omnia?
+15  .et unum loquuntur omnia:
+et hoc est principium,
+quod et loquitur nobis.
+Nemo ſine illo intelligit,
+aut recte judicat.
+20  Cui omnia unum ſunt,
+et omnia ad unum trahit,
+et omnia in uno videt?
+poteſt ſtabilis corde eſſe:
+et in Deo pacificus permanere.
+—  9  —
+Digitized by Google</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (50)</summary><ul><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>punctuation.signs[8]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[10]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[11]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[12]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[13]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[14]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[15]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[16]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[17]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[18]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[19]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[20]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[21]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[22]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[25]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[26]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[27]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[28]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[29]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[30]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[31]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[32]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[33]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[34]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[35]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[36]: visible no coincide con text[char_start:char_end]</li></ul></details>
+        </article>
+        <article class="ocr-page" id="hir-65">
+          <header class="ocr-page-head">
+            <h3>HIR · PDF 65
+              <span class="ocr-printed">p. impresa 10</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.057 caracteres</span>
+              <span>31 líneas</span>
+              <span>37 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">Lib. I. Cap. 3.
+
+25 O veritas Deus:
+fac me unum tecum in caritate perpetua.
+Tædet me sæpe multa legere et audire:
+in te eſt totum quod volo et deſidero.
+Taceant omnes doctores ſileant univerſæ creaturæ in
+30 tu mihi loquere ſolus. [conſpectu tuo:
+
+II. Quanto aliquis magis ſibi unitus et interius sim-
+[plicatus fueritʽ
+tanto plura et altiora ſine labore intelligit:
+quia deſuper lumen intelligentiæ accipit.
+Purus simplex et ſtabilis ſpiritus in multis operibus
+[non diſsipaturʽ
+35 quia omnia ad Dei honorem operatur:
+et in ſe otioſus ab omni propria exquiſitione eſſe ni-
+Quis te magis impedit et moleſtatʽ [titur.
+quam tua immortificata affectio cordis?
+Bonus et devotus homo opera ſua prius intus disponit:
+40 quæ foris agere debet.
+Nec illa trahunt eum ad deſideria vitioſæ inclinationis:
+ſed ipſe inſpectit ea ad arbitrium rectæ rationis.
+Quis habet fortius certamenʽ
+quam qui nititur vincere ſe ipſum?
+45 Et hoc deberet eſſe negotium noſtrum,
+vincere videlicet ſe ipſumʽ
+et quotidie ſe ipſo fortiorem fieri:
+atque in melius aliquid proficere.
+
+— 10 —</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (40)</summary><ul><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>punctuation.signs[4]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[5]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[6]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[19]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[20]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[21]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[22]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[23]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[24]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[25]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[26]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[27]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[28]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[29]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[30]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[31]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[32]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[33]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[34]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[35]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[36]: visible no coincide con text[char_start:char_end]</li></ul></details>
+        </article>
+        <article class="ocr-page" id="hir-66">
+          <header class="ocr-page-head">
+            <h3>HIR · PDF 66
+              <span class="ocr-printed">p. impresa 11</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.155 caracteres</span>
+              <span>34 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">Lib. I. Cap. 3.
+
+III. Omnis perfectio in hac vita,
+50 quandam imperfectionem sibi habet annexam:
+et omnis ſpeculatio noſtra quadam caligine non caret.
+Humilis tui cognitio,
+certior via eſt ad Deum:
+quam profunda ſcientiæ inquiſitio.
+55 Non eſt culpanda ſcientia,
+aut quælibet ſimplex rei notitia,
+quæ bona eſt in ſe conſiderata et a Deo ordinata:
+ſed præferenda eſt ſemper bona conſcientia et virtuofa vita.
+Quia vero plures magis ſtudent ſcire quam bene
+60 ideo ſæpe errant: [vivere⁴
+et pæne nullum vel modicum fructum ferunt.
+O ſi tantam adhiberent diligentiãm ad exſtirpanda
+vitia et virtutes inferendas ſicut ad moven-
+[das quæſtiones⁴
+non fierent tanta mala et ſcandala in populo:
+65 nec tanta diſſolutio in cœnobiis.
+Certe adveniente die judicii non quæretur a nobis
+[quid legimus ſed quid fecimus⁴
+nec quam bene diximus:
+ſed quam religioſe viximus.
+Dic mihi ubi ſunt modo omnes illi domini et ma-
+giſtri quos bene noviſti dum adhuc vive-
+70 et ſtudiis florerent? [rent,
+Jam eorum præbendas alii poſſident:
+et neſcio utrum de eis recogitant.
+In vita ſua aliquid eſſe videbantur:
+et modo de illis tacetur.
+75 O quam cito tranſit gloria mundi.
+
+— 11 —</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (31)</summary><ul><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: intervalo 1136..1172 fuera de text (longitud 1155)</li><li>lines[32]: intervalo 1173..1173 fuera de text (longitud 1155)</li><li>lines[33]: intervalo 1174..1180 fuera de text (longitud 1155)</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="hir-67">
+          <header class="ocr-page-head">
+            <h3>HIR · PDF 67
+              <span class="ocr-printed">p. impresa 12</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.419 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">Lib. I. Cap. 3.
+
+Utinam vita eorum ſcientiæ ipſorum concordaſſet:
+    tunc bene ſtuduiſſent et legiſſent.
+Quam multi pereunt per vanam ſcientiam in ſæculo:
+qui parum curant de Dei ſervitio.
+80  Et quia magis eligunt magni eſſe quam humiles:
+ideo evaneſcunt in cogitationibus ſuis.
+    Vere magnus eſt:
+qui magnam habet caritatem.
+Vere magnus eſt:
+85  qui in ſe parvus eſt,
+et pro nihilo omne culmen honoris ducit.
+Vere prudens eſt:
+qui omnia terrena arbitratur ut ſtercora,
+ut Chriſtum lucrifaciat.
+90  Et vere bene doctus eſt:
+qui Dei voluntatem facit,
+et ſuam voluntatem relinquit.
+
+    Confer ad v. 10 Jerem 5, 21: Audi, popule ſtulte, qui
+  non habes cor; qui habentes oculos, non videtis; et
+  aures, et non auditis. Cf. etiam Iſa. 6, 9 et 10; Matth. 13,
+  13—15; Marc. 4, 12; Joan 12, 40; Act. 28, 26 et 27. —
+  Ad v. 14—16 Joan. 1, 1 et 3: In principio erat verbum——
+  omnia per ipſum facta ſunt: Joan. 8, 25: Dicebant ergo ei:
+  Tu quis es? Dixit eis Jeſus: Principium, qui et loquor vobis.
+  — Ad v. 80 Rom. 1, 21: Quum cognoviſſent Deum, non
+  ſicut Deum glorificaverunt, aut gratias egerunt; ſed eva-
+  nuerunt in cogitationibus ſuis, et obſcuratum eſt in-
+  ſipiens cor eorum. — Ad vv. 87—89 Phil. 3, 8: Verumtamen
+  exiſtimo omnia detrimentum eſſe propter eminentem ſcien-
+  tiam Jeſu Chriſti, Domini mei, propter quem omnia detri-
+  mentum feci, et arbitror ut ſtercora, ut Chriſtum lucrifaciam.
+
+—  12  —</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
         </article>
     </section>
     <section aria-labelledby="pua-t">
-      <h2 id="pua-t">PUA <span class="ocr-count">(5 páginas)</span></h2>
+      <h2 id="pua-t">PUA <span class="ocr-count">(11 páginas)</span></h2>
       
         <article class="ocr-page" id="pua-73">
           <header class="ocr-page-head">
             <h3>PUA · PDF 73
               <span class="ocr-printed">p. impresa 1</span></h3>
             <p class="ocr-meta">
-              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
-              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span class="ocr-badge ocr-badge--cached">caché (sin nueva llamada)</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
               <span>906 caracteres</span>
               <span>0 líneas</span>
               <span>0 signos</span>
@@ -390,15 +630,15 @@ strior.
 a Joann. viii. 12.
 b Cæcitate cordis. Marc. iii. 5. Ephes. iv. 18.
 c Manna absconditum. Apoc. ii. 17.</pre>
-          
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
         </article>
         <article class="ocr-page" id="pua-74">
           <header class="ocr-page-head">
             <h3>PUA · PDF 74
               <span class="ocr-printed">p. impresa 2</span></h3>
             <p class="ocr-meta">
-              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
-              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span class="ocr-badge ocr-badge--cached">caché (sin nueva llamada)</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
               <span>1.593 caracteres</span>
               <span>0 líneas</span>
               <span>0 signos</span>
@@ -504,14 +744,14 @@ a Si quis autem spiritum Christi non habet. Rom. VIII. 9.
 b Eccl. 1. 2.
 c Dominum tuum timebis, et illi soli servies. Deut. VI. 13. Et soli servies.
 Ibid. X. 20.</pre>
-          
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
         </article>
         <article class="ocr-page" id="pua-75">
           <header class="ocr-page-head">
             <h3>PUA · PDF 75
               <span class="ocr-printed">p. impresa 3</span></h3>
             <p class="ocr-meta">
-              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span class="ocr-badge ocr-badge--cached">caché (sin nueva llamada)</span>
               <span>estado del artefacto: <code>needs_review</code></span>
               <span>1.777 caracteres</span>
               <span>40 líneas</span>
@@ -598,14 +838,14 @@ g Vidi in omnibus vanitatem... et nihil permanere sub sole. Eccl. II. 11.
 
 h Memento Creatoris tui, antequam... spiritus redeat ad Deum, qui dedit
 illum. Vanitas vanitatum, et omnia vanitas. Eccl. XII. 1—7. 8.</pre>
-          <details class="ocr-details"><summary>Avisos automáticos (40)</summary><ul><li>lines[0]: text no coincide con text[char_start:char_end]</li><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[34]: text no coincide con text[char_start:char_end]</li><li>lines[35]: text no coincide con text[char_start:char_end]</li><li>lines[36]: text no coincide con text[char_start:char_end]</li><li>lines[37]: text no coincide con text[char_start:char_end]</li><li>lines[38]: text no coincide con text[char_start:char_end]</li><li>lines[39]: text no coincide con text[char_start:char_end]</li></ul></details>
+          <details class="ocr-details"><summary>Avisos automáticos (41)</summary><ul><li>lines[0]: text no coincide con text[char_start:char_end]</li><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[34]: text no coincide con text[char_start:char_end]</li><li>lines[35]: text no coincide con text[char_start:char_end]</li><li>lines[36]: text no coincide con text[char_start:char_end]</li><li>lines[37]: text no coincide con text[char_start:char_end]</li><li>lines[38]: text no coincide con text[char_start:char_end]</li><li>lines[39]: text no coincide con text[char_start:char_end]</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
         </article>
         <article class="ocr-page" id="pua-76">
           <header class="ocr-page-head">
             <h3>PUA · PDF 76
               <span class="ocr-printed">p. impresa 4</span></h3>
             <p class="ocr-meta">
-              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span class="ocr-badge ocr-badge--cached">caché (sin nueva llamada)</span>
               <span>estado del artefacto: <code>needs_review</code></span>
               <span>1.488 caracteres</span>
               <span>33 líneas</span>
@@ -645,14 +885,14 @@ lib. I. cap. I; interprete Card. Bessarione Opp. to. 2. pag. 1260. edit. Lugd. 1
 c Timor Domini scientiæ religiositas. Eccli. I. 17.
 d Melior est homo... deficiens sensu in timore: quam qui abundat sensu,
 et transgrediuntur legem Altissimi. Eccli. xix. 21.</pre>
-          <details class="ocr-details"><summary>Avisos automáticos (33)</summary><ul><li>lines[0]: text no coincide con text[char_start:char_end]</li><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: intervalo 1485..1537 fuera de text (longitud 1488)</li></ul></details>
+          <details class="ocr-details"><summary>Avisos automáticos (34)</summary><ul><li>lines[0]: text no coincide con text[char_start:char_end]</li><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: intervalo 1485..1537 fuera de text (longitud 1488)</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
         </article>
         <article class="ocr-page" id="pua-77">
           <header class="ocr-page-head">
             <h3>PUA · PDF 77
               <span class="ocr-printed">p. impresa 5</span></h3>
             <p class="ocr-meta">
-              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span class="ocr-badge ocr-badge--cached">caché (sin nueva llamada)</span>
               <span>estado del artefacto: <code>needs_review</code></span>
               <span>1.512 caracteres</span>
               <span>69 líneas</span>
@@ -728,19 +968,494 @@ vi. 1. III. iv.
 1.—lviii. 32.
 (10) I. 10.—
 II. 2. 12.</pre>
-          <details class="ocr-details"><summary>Avisos automáticos (69)</summary><ul><li>lines[0]: text no coincide con text[char_start:char_end]</li><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[34]: text no coincide con text[char_start:char_end]</li><li>lines[35]: text no coincide con text[char_start:char_end]</li><li>lines[36]: text no coincide con text[char_start:char_end]</li><li>lines[37]: text no coincide con text[char_start:char_end]</li><li>lines[38]: text no coincide con text[char_start:char_end]</li><li>lines[39]: text no coincide con text[char_start:char_end]</li><li>lines[40]: text no coincide con text[char_start:char_end]</li><li>lines[41]: text no coincide con text[char_start:char_end]</li><li>lines[42]: text no coincide con text[char_start:char_end]</li><li>lines[43]: text no coincide con text[char_start:char_end]</li><li>lines[44]: text no coincide con text[char_start:char_end]</li><li>lines[45]: text no coincide con text[char_start:char_end]</li><li>lines[46]: text no coincide con text[char_start:char_end]</li><li>lines[47]: text no coincide con text[char_start:char_end]</li><li>lines[48]: text no coincide con text[char_start:char_end]</li><li>lines[49]: text no coincide con text[char_start:char_end]</li><li>lines[50]: text no coincide con text[char_start:char_end]</li><li>lines[51]: text no coincide con text[char_start:char_end]</li><li>lines[52]: text no coincide con text[char_start:char_end]</li><li>lines[53]: text no coincide con text[char_start:char_end]</li><li>lines[54]: text no coincide con text[char_start:char_end]</li><li>lines[55]: text no coincide con text[char_start:char_end]</li><li>lines[56]: text no coincide con text[char_start:char_end]</li><li>lines[57]: text no coincide con text[char_start:char_end]</li><li>lines[58]: text no coincide con text[char_start:char_end]</li><li>lines[59]: text no coincide con text[char_start:char_end]</li><li>lines[60]: text no coincide con text[char_start:char_end]</li><li>lines[61]: text no coincide con text[char_start:char_end]</li><li>lines[62]: text no coincide con text[char_start:char_end]</li><li>lines[63]: text no coincide con text[char_start:char_end]</li><li>lines[64]: text no coincide con text[char_start:char_end]</li><li>lines[65]: text no coincide con text[char_start:char_end]</li><li>lines[66]: text no coincide con text[char_start:char_end]</li><li>lines[67]: text no coincide con text[char_start:char_end]</li><li>lines[68]: text no coincide con text[char_start:char_end]</li></ul></details>
+          <details class="ocr-details"><summary>Avisos automáticos (70)</summary><ul><li>lines[0]: text no coincide con text[char_start:char_end]</li><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[34]: text no coincide con text[char_start:char_end]</li><li>lines[35]: text no coincide con text[char_start:char_end]</li><li>lines[36]: text no coincide con text[char_start:char_end]</li><li>lines[37]: text no coincide con text[char_start:char_end]</li><li>lines[38]: text no coincide con text[char_start:char_end]</li><li>lines[39]: text no coincide con text[char_start:char_end]</li><li>lines[40]: text no coincide con text[char_start:char_end]</li><li>lines[41]: text no coincide con text[char_start:char_end]</li><li>lines[42]: text no coincide con text[char_start:char_end]</li><li>lines[43]: text no coincide con text[char_start:char_end]</li><li>lines[44]: text no coincide con text[char_start:char_end]</li><li>lines[45]: text no coincide con text[char_start:char_end]</li><li>lines[46]: text no coincide con text[char_start:char_end]</li><li>lines[47]: text no coincide con text[char_start:char_end]</li><li>lines[48]: text no coincide con text[char_start:char_end]</li><li>lines[49]: text no coincide con text[char_start:char_end]</li><li>lines[50]: text no coincide con text[char_start:char_end]</li><li>lines[51]: text no coincide con text[char_start:char_end]</li><li>lines[52]: text no coincide con text[char_start:char_end]</li><li>lines[53]: text no coincide con text[char_start:char_end]</li><li>lines[54]: text no coincide con text[char_start:char_end]</li><li>lines[55]: text no coincide con text[char_start:char_end]</li><li>lines[56]: text no coincide con text[char_start:char_end]</li><li>lines[57]: text no coincide con text[char_start:char_end]</li><li>lines[58]: text no coincide con text[char_start:char_end]</li><li>lines[59]: text no coincide con text[char_start:char_end]</li><li>lines[60]: text no coincide con text[char_start:char_end]</li><li>lines[61]: text no coincide con text[char_start:char_end]</li><li>lines[62]: text no coincide con text[char_start:char_end]</li><li>lines[63]: text no coincide con text[char_start:char_end]</li><li>lines[64]: text no coincide con text[char_start:char_end]</li><li>lines[65]: text no coincide con text[char_start:char_end]</li><li>lines[66]: text no coincide con text[char_start:char_end]</li><li>lines[67]: text no coincide con text[char_start:char_end]</li><li>lines[68]: text no coincide con text[char_start:char_end]</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="pua-78">
+          <header class="ocr-page-head">
+            <h3>PUA · PDF 78
+              <span class="ocr-printed">p. impresa 6</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.530 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">Caput II.          6          DE IMITATIONE CHRISTI
+¹¹ Noli ergo extolli de multa arte vel
+scientia, sed potius time de data tibi notitia.
+¹² Si tibi videtur quod multa scis, et
+satis bene intelligis, scito tamen quia sunt
+multo plura quæ nescis.
+¹³ Noli altum sapereᵃ, sed ignorantiam
+tuam magis fatere.
+¹⁴ Quid te vis alicui præferre, cum plu-
+res doctiores te inveniantur, et magis in
+lege periti?
+¹⁵ Si vis utiliter alta scire et discere,
+ama nesciri, et pro nihilo reputari.
+¹⁶ Hæc est altissima et utilissima lectio,
+sui ipsius vera cognitio, et despectio.
+¹⁷ De se ipso nihil tenere, et de aliis
+semper bene et alta sentire, magna sapien-
+tia est, et perfectio.
+¹⁸ Si videris aliquem aperte peccare, vel
+aliqua gravia perpetrare; non debes te ta-
+men meliorem æstimare, quia nescis quan-
+diu in bono possis stare.
+¹⁹ Omnes fragiles sumus, sed tu neminem
+fragiliorem te ipso tenebis.
+a Noli altum sapere. Rom. xi. 20. et xii. 3.
+
+(13) III. IV.
+19. — LVIII.
+I. 7. IV. XXVIII.
+I.
+
+(15) II. V. 12.
+III. VIII. 3. —
+IV. 8.
+
+(16) I. III.
+22. III. XLIII.
+3. 13.
+
+(17) I. VIII. 9.
+III. IV. 8. —
+XLIII. 13.
+
+(18) I. VII. 9.
+
+(19) I. VII. 9.
+— XIV. 1. —
+XVI. 5. II. III.
+I. 12. III. V.
+11. — XXVIII.
+2. — I. V. 2.
+
+¹¹ Quid glo-
+riaris?
+
+¹² Scis mul-
+ta? Sed plura
+nescis.
+
+¹³ Et a plu-
+ribus supera-
+ris.
+
+¹⁵ Vis uti-
+lem scien-
+tiam? ama
+nesciri :
+
+¹⁶ Et te ip-
+sum nosse.
+
+¹⁷ Qui se
+nihil, alios
+magni facit,
+vere sapit.
+
+¹⁸ Etiam
+peccantem
+æstima teip-
+so meliorem;
+incertus de
+tuo casu.
+
+¹⁹ Et con-
+scius pro-
+priæ fragili-
+tatis.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="pua-79">
+          <header class="ocr-page-head">
+            <h3>PUA · PDF 79
+              <span class="ocr-printed">p. impresa 7</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.055 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">LIBER PRIMUS. 7 Caput II.
+CAPUT III.
+DE DOCTRINA VERITATIS.
+1 Veritas
+certa.
+I FELIX quem Veritas per se docet, non
+per figuras, et voces transeuntes, sed
+sícuti se habetᵃ.
+(1) III. 1. 2.
+— XLIII. 14.
+2 Opinio fal-
+lax.
+2 Nostra opinio et noster sensus, sepe
+nos fallunt et modicum vident.
+(2) I. III. 21.
+— XIV. 6.
+3 Quid de
+his argimur,
+de quibus in
+judicio non
+arguemur?
+3 Quid prodest modica cavillatio de oc-
+cultis et obscuris rebus, de quibus non
+arguemur in judicio quia ignoravimus?
+4 Quid stu-
+des curiosis,
+neglectis ne-
+cessariis?
+4 Grandis insipientia, quod neglectis uti-
+libus et necessariis, ultro intendimus cu-
+riosis et damnosís.
+(4) I. II. 2.
+§. — XV. 2.
+4. III. XXXII.
+10.
+5 Cur occu-
+pamur inani-
+bus?
+5 Oculus habéntes non vidémusᵇ.
+6 Nil opus
+multis verbis
+audienti ver-
+bum æter-
+num.
+II 6 Et quid nobis de generibus et spe-
+cíebus.
+7 Cui æternum Verbum loquitur, a mul-
+tis opinionibus expedítur.
+(7) III. XLIII.
+14.
+a Ore ad os loquor ei... non per ænigmata et figuras. Num. xii. 8.
+b Habentes oculos, non videtis. Jerem. v. 21.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="pua-80">
+          <header class="ocr-page-head">
+            <h3>PUA · PDF 80
+              <span class="ocr-printed">p. impresa 8</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.226 caracteres</span>
+              <span>56 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">Caput II.
+8
+DE IMITATIONE CHRISTI
+(8) III. xxi.
+1. 2. 4.
+8 Ex uno verbo omnia, et unum loquuntur
+ómnia; et hoc est Principium quod et loquitur
+nobis.ᵇ
+9 Nemo sine illo intelligit; aut recte ju-
+dicat.
+(10) III. xxi.
+18.— XLIII. 5.
+10 Cui ómnia unum sunt, et ómnia ad
+unum trahit; et ómnia in uno videt; potest
+stábilis corde esse; et in Deo pacíficus per-
+manére.
+10 Unum
+sunt, in om-
+nibus.
+(11) III. iii.
+33. — xxiii.
+18.
+11 O veritasᶜ Deus, fac me unum tecum
+in caritate perpétua.ᵈ
+(12) III. xxi.
+3.
+12 Toedet me sæpe multa legere et au-
+dire, in te totum est quod volo et desi-
+dero.
+12 In uno
+Deo invenies
+omnia.
+(13) I. xx.
+46. III. 11.
+16. IV. 1. 2.
+13 Táceant omnes Doctores, sileant uni-
+vérsæ creatúræ in conspéctu Tuo! Tu mihi
+loquére solus!
+(14) I. ii. 9.
+— v. 8. III.
+1. 6. — iv. 22.
+— xi.iii. 5. 9.
+14.
+14 Quanto quis magis unitus, et interius
+simplificátus fúerit, tanto plura et altiora
+sine labore intelligit, quia desuper lumen
+intelligentiæ accipit.
+14 Quo
+magis unitus,
+quo plurium
+capax.
+a Omnia per ipsum facta sunt. Joan. 1. 3.
+b Dicebant ei: Tu quis es? Dixit eis Jesus: Principium, qui et loquor-
+vobis. Joan. viii. 25.
+c Ego sum Veritas. Joan. xiv. 6.
+d In caritate perpetua dilexi te. Jerem. xxxi. 3</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (57)</summary><ul><li>lines[0]: text no coincide con text[char_start:char_end]</li><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[34]: text no coincide con text[char_start:char_end]</li><li>lines[35]: text no coincide con text[char_start:char_end]</li><li>lines[36]: text no coincide con text[char_start:char_end]</li><li>lines[37]: text no coincide con text[char_start:char_end]</li><li>lines[38]: text no coincide con text[char_start:char_end]</li><li>lines[39]: text no coincide con text[char_start:char_end]</li><li>lines[40]: text no coincide con text[char_start:char_end]</li><li>lines[41]: text no coincide con text[char_start:char_end]</li><li>lines[42]: text no coincide con text[char_start:char_end]</li><li>lines[43]: text no coincide con text[char_start:char_end]</li><li>lines[44]: text no coincide con text[char_start:char_end]</li><li>lines[45]: text no coincide con text[char_start:char_end]</li><li>lines[46]: text no coincide con text[char_start:char_end]</li><li>lines[47]: text no coincide con text[char_start:char_end]</li><li>lines[48]: text no coincide con text[char_start:char_end]</li><li>lines[49]: text no coincide con text[char_start:char_end]</li><li>lines[50]: text no coincide con text[char_start:char_end]</li><li>lines[51]: text no coincide con text[char_start:char_end]</li><li>lines[52]: text no coincide con text[char_start:char_end]</li><li>lines[53]: text no coincide con text[char_start:char_end]</li><li>lines[54]: text no coincide con text[char_start:char_end]</li><li>lines[55]: text no coincide con text[char_start:char_end]</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="pua-81">
+          <header class="ocr-page-head">
+            <h3>PUA · PDF 81
+              <span class="ocr-printed">p. impresa 9</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.504 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">LIBER PRIMUS.                              9     Caput III.
+15 Magna
+quies homi-
+nis, Deum,
+non se qua-
+rentis.
+15 Purus, simplex, et stabilis spiritus, in
+multis operibus non dissipatur, quia omnia
+ad Dei honorem operatur, et in se otio-
+sus ab omni propria exquisitione esse ni-
+titur.
+(15) I. II.
+9.III. I. 6.
+— IV. 22. —
+XXXII. 10. —
+XXXVII. 13. —
+XLIII. 5.9.14.
+16 Quis te magis impedit, et molestat,
+quam tua immortificata affectio cordis?
+(16) I. VI. 3.
+— XI. 8. 9.
+II. I. 38. —
+III. 3. III. I.
+7.8.
+17 Intus dis-
+pone quotidia-
+ris acturus
+es; duce ra-
+tione, non in-
+clinatione.
+17 Bonus et devotus homo, opera sua
+prius intus disponit quæ foris agere de-
+bet.
+(17) III.
+XXXII. 2.5.
+18 Nec illa trahunt eum ad desideria vi-
+tiosæ inclinationis, sed ipse inflectit ea ad
+arbitrium rectæ rationis.
+19 Quis habet fortius certamenᵃ, quam qui
+nititur vincere seipsum?
+(19) I. XI. 9.
+19. — XXII.
+26. — XXV.
+15. 51. II.
+III. 12. — VII.
+15. — IX. II.
+III. XLIII. 5.
+— XXXVII. I.
+— XLIII. 3. —
+LIII. II. 16.
+20 Hoc age
+quotidie ut
+teipsum vin-
+cas
+20 Et hoc debet esse negotium nostrum,
+vincere, videlicet, seipsum, et quotidie se-
+ipso fortiorem fieri, atque in melius ali-
+quid proficere.
+21 Nulla hic
+perfectio, si-
+ne defectu.
+IV 21 Omnis perfectio in hac vita, quam-
+dam imperfectionem habet sibi annexam.
+Et omnis speculatio nostra, quadam cali-
+gine non caret.
+(21) I. III.2.
+— IX. 8. —
+XLV. 7.
+a Certamen forte dedit illi ut vinceret, et sciret quoniam omnium potentior
+est sapientia. Sap. x. 12.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="pua-82">
+          <header class="ocr-page-head">
+            <h3>PUA · PDF 82
+              <span class="ocr-printed">p. impresa 10</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>2.212 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">Caput III.          IO          DE IMITATIONE CHRISTI
+
+(22) I. II.          22 Humilis tui cognitio, cértior via est ad
+16. III. XII,III.                 Deum, quam profundae sciéntiæ inquisitio.
+13.                              23 Non est culpanda sciéntia, aut quælibet
+                                 rei notitia, quæ bona in se considerata,
+(23) I. I. 5.                    est et a Deo ordinata, sed præferenda est
+— II. 9. — IV.                   semper bona conscientia, et virtuosa vita.
+7. III. IV.                      24 Quia vero plures magis scire desiderant,
+16. 19. —                        quam bene vivere, ideo sæpe errant, et
+XXXI. 13. IV.                    pene nullum vel modicum fructum ferunt.
+XVIII. 4.
+
+(24) I. I. 5.—                   V 25 O si tantam adhibérent diligentiam,
+III. 32. III.                    ad extirpanda vitia, et virtutes inseréndas,
+IV. 20. — XV.                    sícuti movéndi quæstiones, non fierent
+19. — XXXII.                     tanta mala et scándala in pópulo, nec tanta
+12. — XI,III.                    dissolutio in Cœnóbiis!
+8.— I,VIII. 38
+
+(25) III.                        26 Certe advéniente die Judicii, non quæ-
+XLI,III. 3. IV.                  rétur a nobis, quid légimus sed quid feci-
+XVIII. 5.                        mus, nec quam bene diximus, sed quam
+                                 religióse víximus.
+
+(26) I. XXXIV.                   27 Dic mihi, ubi sunt modo omnes illi
+29. III. XI,III.                 Magistri, quos novisti bene dum adhuc
+8.                                víverent, et in stúdiis florérent?
+
+                                 28 Jam eorum præbéndas álii póssident,
+                                 et néscio utrum de eis recogitent.
+
+                                 29 In vita sua áliquid vidébántur, et modo
+                                 de illis tacétur.
+
+.22 Humí-
+litas cértior
+ad Deum via
+quam subti-
+litas.
+
+23 Bona est
+sciéntia; sed
+potior con-
+sciéntia.
+
+24 Hoc pau-
+ci sápiunt: et
+hinc tot desi-
+píunt.
+
+25 Potuis
+virtútibus in-
+tende quam
+quæstioni-
+bus.
+
+.26 In judi-
+cio de factis
+quæstio erit.
+
+27 En do-
+cti olim ma-
+gni in secul-
+o, ubi jam
+sunt?
+
+28 Anie-
+mur e vita: et
+successo-
+rum memo-
+ria.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="pua-83">
+          <header class="ocr-page-head">
+            <h3>PUA · PDF 83
+              <span class="ocr-printed">p. impresa 11</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.236 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">LIBER PRIMVS.  II  Caput III
+30 O quam cito transiᵃ gloria mundi!
+31 Utinam vita eorum, scientiæ eorum
+concordásset, et tunc bene studuissent et
+legissent!
+32 Quam multi pereunt per vanam scien-
+tiam in hoc sæculo, qui parum curant de
+Dei servitio!
+33 Et quia eligunt magis esse magni quam
+humiles, ideo evanescunt in cogitationibus suisᵇ.
+34 Vere magnus est, qui in se parvus est,
+et pro nihilo omne culmen honoris du-
+citᶜ.
+35 Vere prudens est, qui ómnia terréna
+arbitrátur ut stércora, ut Christum lucrifaciatᵈ.
+36 Et vere bene doctus est, qui Dei vo-
+luntatem facit, et suam relinquit.
+30 Felices,
+si scientiæ
+respondisset
+vita.
+(31) I. I. 5
+IV. XI 36.
+32 Sed scien-
+tia multis oc-
+casio perdi-
+tionis.
+(32) I. I. 5. —
+III. 24. III.
+XXXII. 12. —
+XLIII. 7.
+33 Qui ma-
+lunt magni
+esse, quam
+humiles.
+(33) I. I. 9.
+III. IV. 17.
+— XXXI. 14.
+34 At ma-
+gnus est, qui
+sibi parvus.
+35 Prudens,
+qui spernit
+omnia pro
+Christo.
+36 Doctus,
+qui volunta-
+tem Dei præ-
+fert suæ.
+a Et mundus transit et concupiscentia ejus. Joan. I. 17.
+b Evanuerunt in cogitationibus suis. Rom. I. 21.
+c Qui autem se exaltaverit, humiliabitur: et qui se humiliaverit, exalta-
+bitur. Matth. XXIII. 12.
+d Arbitror ut stercora, ut Christum lucrifaciam. Philip III. 8.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
         </article>
     </section>
     <section aria-labelledby="puv-t">
-      <h2 id="puv-t">PUV <span class="ocr-count">(5 páginas)</span></h2>
+      <h2 id="puv-t">PUV <span class="ocr-count">(22 páginas)</span></h2>
       
         <article class="ocr-page" id="puv-156">
           <header class="ocr-page-head">
             <h3>PUV · PDF 156
               <span class="ocr-printed">p. impresa 68</span></h3>
             <p class="ocr-meta">
-              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
-              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span class="ocr-badge ocr-badge--cached">caché (sin nueva llamada)</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
               <span>1.336 caracteres</span>
               <span>0 líneas</span>
               <span>0 signos</span>
@@ -776,15 +1491,15 @@ nitatum mundi... Explicit libellus devotus de Imitatione Jesu
 Christi.
 Panor., d2. Explicit liber primus de l. C. et contemptu omnium
 vanitatum mundi... Explicit liber primus de contemptu mundi.</pre>
-          
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
         </article>
         <article class="ocr-page" id="puv-157">
           <header class="ocr-page-head">
             <h3>PUV · PDF 157
               <span class="ocr-printed">p. impresa 69</span></h3>
             <p class="ocr-meta">
-              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
-              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span class="ocr-badge ocr-badge--cached">caché (sin nueva llamada)</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
               <span>1.749 caracteres</span>
               <span>0 líneas</span>
               <span>0 signos</span>
@@ -832,15 +1547,15 @@ més antérieurs à l’Édit. de Sommalius. Valgrave ajoute : « CC.
 Mont., Car. et Allat. cum vetustioribus impressis, de I. C. inscri-
 ptionem, et nullam aliam, cunctis quatuor libris, simul vel
 seorsim, exhibent. » (Ibid., p. 35.)</pre>
-          
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
         </article>
         <article class="ocr-page" id="puv-158">
           <header class="ocr-page-head">
             <h3>PUV · PDF 158
               <span class="ocr-printed">p. impresa 70</span></h3>
             <p class="ocr-meta">
-              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
-              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span class="ocr-badge ocr-badge--cached">caché (sin nueva llamada)</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
               <span>2.056 caracteres</span>
               <span>0 líneas</span>
               <span>0 signos</span>
@@ -889,15 +1604,15 @@ in vita Jesu, ejus et doctrina meditari. Nam doctrina Christi, x2.
 Les variantes de ce membre de phrase méritent d&#x27;être étudiées
 avec soin : on y voit une distribution des textes peu commune.
 Habituellement, les textes du L. I se partagent de la manière</pre>
-          
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
         </article>
         <article class="ocr-page" id="puv-159">
           <header class="ocr-page-head">
             <h3>PUV · PDF 159
               <span class="ocr-printed">p. impresa 71</span></h3>
             <p class="ocr-meta">
-              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
-              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span class="ocr-badge ocr-badge--cached">caché (sin nueva llamada)</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
               <span>2.082 caracteres</span>
               <span>0 líneas</span>
               <span>0 signos</span>
@@ -944,14 +1659,14 @@ semblable ponctuation, que nous maintenons parce qu’elle se
 trouve, non seulement dans l’a1 et l’a2, mais encore dans la
 plupart des textes primitifs.
 7) Quid prodest = Dic quæso. Quid prodest, d1, d2, d3.</pre>
-          
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
         </article>
         <article class="ocr-page" id="puv-160">
           <header class="ocr-page-head">
             <h3>PUV · PDF 160
               <span class="ocr-printed">p. impresa 72</span></h3>
             <p class="ocr-meta">
-              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span class="ocr-badge ocr-badge--cached">caché (sin nueva llamada)</span>
               <span>estado del artefacto: <code>needs_review</code></span>
               <span>2.068 caracteres</span>
               <span>40 líneas</span>
@@ -998,11 +1713,934 @@ au lieu de, exterius. Je ne connais pas de ms. qui puisse se
 prêter à cette lecture.
 Loco hujus vocis, exterius, doctissimus et humanissimus
 D. Lebeuf legebat, et jus. Quæ lectio mire facit ad scopum</pre>
-          <details class="ocr-details"><summary>Avisos automáticos (37)</summary><ul><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[34]: text no coincide con text[char_start:char_end]</li><li>lines[35]: text no coincide con text[char_start:char_end]</li><li>lines[36]: text no coincide con text[char_start:char_end]</li><li>lines[37]: text no coincide con text[char_start:char_end]</li><li>lines[38]: intervalo 2019..2077 fuera de text (longitud 2068)</li><li>lines[39]: intervalo 2078..2139 fuera de text (longitud 2068)</li></ul></details>
+          <details class="ocr-details"><summary>Avisos automáticos (38)</summary><ul><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[34]: text no coincide con text[char_start:char_end]</li><li>lines[35]: text no coincide con text[char_start:char_end]</li><li>lines[36]: text no coincide con text[char_start:char_end]</li><li>lines[37]: text no coincide con text[char_start:char_end]</li><li>lines[38]: intervalo 2019..2077 fuera de text (longitud 2068)</li><li>lines[39]: intervalo 2078..2139 fuera de text (longitud 2068)</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-161">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 161
+              <span class="ocr-printed">p. impresa 73</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>2.173 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 73 —
+autoris, docentis disciplinas vel nobilissimas, theologiam, ju-
+risprudentiam et philosophiam nihil prodesse sine caritate.
+Quæ emendatio viri doctissimi eo fit verisimilior, quod codices
+manuscripti habent rarissime, exterius, sæpissime autem, exius,
+cum notula compendii. (Valart.)
+    Tota babilia et omnium philosophorum dicta. Ed. Cardon.
+La leçon serait excellente si, babils, pouvait se traduire en
+latin par, babilia, et si elle pouvait se valoir de quelque ms.
+autorisé.
+    — dicta quid totum = dicta mente retineres, d1, d2, d3.
+    — quid totum processet = quid totum proderent, d1; quid
+totum proderet, l1; quid tibi processet, r4; quid totum tibi pro-
+desset, r3; quid tibi totum processet, m1, m3.
+    — sine caritate et gratia = sine caritate Dei et gratia, c2, e1,
+e2, e3, e4, f1, f2, g1, g2, h1, h2, s1, s2, s3, s4, x5; et Dei
+gratia, r1, r2, r3, r4; et gratia Dei, n4, p3, u1, v1, v2, y3;
+sine caritate, d3; sine caritate Christi, x4.
+    11) Vanitas vanitatum = Vanitas vanitatum profecto, d1, d2,
+d3; Vanitas ergo vanitatum, r1, r2, r3, r4; Vanitas vanitatum
+est, x3, x4.
+    12) Ista est = hæc est, r4.
+    — ad cœlestia regna, a1, a2, b2, d1, d2, d3, e1, e2, e3, e4,
+f2, g1, g2, h1, h2, i1, m5, u1 = ad regna cœlorum, r3, r4; ad
+cœlestia, u2; ad regna cœlestia, ceteri.
+    13) Vanitas igitur est = Vanitas est igitur, f1, l1, l3; vanitas
+est divitias, x2, l2; vanitas igitur divitias, q1.
+    14) in altum se = in altum statum se, s1, s2.
+    in altum. Saint Augustin se sert d’une semblable ellipse :
+Primas (sous-entendu, sedes) tenere. Conf. L. IX, c. VII. L’I. C.
+emploie ailleurs les mots, in altum, sans leur adjoindre de
+substantif : sequar te dilectum meum in altum, III. v, 27; nec
+in altum te efferre, III. VII, 1. Il n’y avait donc pas lieu d’inter-
+poler le mot, statum, ainsi que l’a fait Kempis. Il est vrai que
+cette interpolation a été empruntée au Gœsd. et qu’elle a été,
+après coup, écrite au-dessus de la ligne, à l’encre rouge. Si
+Kempis a composé l’I. C., il n’a guère montré de spontanéité
+dans la copie de son œuvre qu’il a exécutée en 1441. Il n’a
+guère fait que suivre un texte copié par le Gœsd. 14 ans aupa-
+ravant.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-162">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 162
+              <span class="ocr-printed">p. impresa 74</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.937 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 74 —
+— se extollere = te extollere, d₂; honores ambire quos sine
+peccato non potes tenere et in altum te extollere ut gravius
+ruas, d₁, d₂, d3.
+— unde postmodum graviter punitur, a₁, a₂ = puniatur, b₂ ;
+quis puniatur, d₁, d₂, d3 ; oportet puniri, c₁, c₂, c3, e₄, f₁,
+f₂, g₁, g₂, h₁, h₂, i₁, o₁, o₂, p3, s₂, s3, s₄, u₁, v₁, v₂, x₂ ;
+unde graviter postea oportet puniri, s₁ ; oportet graviter puniri,
+e₁, e₂, e3, i₂, l₁, l3, m₂, n₁, n₂, n3, q₁, q₂, r₁, u₂, v₂, y3 ; unde
+oportet postmodum graviter pœnitere, m₁ ; unde oportet post-
+modum graviter puniri, m5, r₂, r3, r₄ ; unde et post modicum
+graviter oportet puniri, x5 ; post mortem, au lieu de, postmo-
+dum, dans n4.
+Exemple de la manière dont se produit la filiation des leçons.
+L&#x27;incertitude dans les textes primitifs produit la perturbation
+dans tous les textes secondaires. On saisit sur le fait la généra-
+tion des textes. On voit comment les transalpins dérivent des
+italiens.
+Au chapitre xxiv de ce même livre, n° 10, l&#x27;auteur a une
+manière de s&#x27;exprimer conforme à la leçon présente de l&#x27;Aron.
+Raven. : In quibus homo magis peccavit, in illis gravius pu-
+nietur.
+Volg. Ven. suit le texte a : onde poi l&#x27;homo si e grevemente
+punito.
+Volg. Tosc. suit le texte c : onde ci bisogna gravemente esser
+puniti.
+Volg. Bol. suit le même texte : per lo quale convenga grave-
+mente essere punito.
+Volg. Padov. ne diffère pas : per lo quale bisogni da poi gra-
+vemente essere punito.
+Lambert : dont après faut grièvement être puni; l&#x27;Int. Cons. :
+Il convient après très grièvement être puni.
+Cast. : quæ tibi deinde graves pœnas sint allatura.
+16) sperare vel optare, a₁, a₂, b₂, d₁, d₂, d3 ; vitam deside-
+rare, f₁ ; vitam sperare, p₁, u₂ ; vitam optare, ceteri.
+Le Volg. Ven. suit exactement la leçon de l&#x27;Aron. Raven. :
+Vanitade e a sperare o vero desiderare.
+— modicum curare, a₁, a₂, b₂, c₁, c₂, c3, d₁, d₂, d3 ; non
+curare, n₁, n₂, n4 ; parum curare, ceteri.
+Le n° 16 manque dans v₂.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-163">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 163
+              <span class="ocr-printed">p. impresa 75</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>2.017 caracteres</span>
+              <span>40 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 75 —
+17) præsentem vitam solum attendere = præsentia attendere,
+l1; præsentem vitam attendere, m1; solum præsentem vitam
+attendere, h1.
+18) et illuc, a1, a2, c1, c2, d1, e4, i2, n1, n2, n4, r1, r2,
+r3, r4, s1, u2, v2, v3 = illic, ceteri.
+Illic, est défectueux, grammaticalement parlant. L’auteur a dit
+partout ailleurs : illuc preces dirige, I. xxiii, 47; illuc pervenire,
+III. xxxi, 1. D. Quatremare remarque que Kempis n’a pas su,
+dans sa transcription, éviter ce solécisme qui n’existe pas dans
+un si grand nombre d’autres mss. Le mot, illic, ne se trouve
+qu’une seule fois dans l’I. C. et selon son acception ordinaire :
+ecce hic aut ecce illic, III. xlv, 21. L’auteur, d’ordinaire, em-
+ploie, illuc, comme un adverbe de mouvement et, illic, comme
+adverbe de stabilité. Kempis ne s’en est pas rendu compte.
+Mais il ne faut pas le lui reprocher, car, dans sa copie, il a
+cherché à faire œuvre non d’auteur ni de recenseur, mais de
+simple copiste.
+— gaudium est, a1, a2 = manet gaudium, c1; gaudium non
+manet, r1; gaudium manet, ceteri.
+Volg. Ven. suit l’excellente leçon de l’Aron. Raven. : dove e
+sempiterno gaudio.
+19) illius frequenter proverbii = illius proverbii frequenter,
+b2, i2; illius frequentis proverbii, f2, m1, p3, q2; frequenter
+illius proverbii, f1, g2, n1, n2, n4, r1, r2, v3, r4, u1, u2, v2,
+v3; frequenter illius propositi, c3; illius frequenter proverbii
+quo dicitur, x2; proverbii Salomonis, x4.
+— non satiatur = non satiabitur, a1, a2, m1, n1, n2, n4.
+Volg. Ven. suit la leçon de a : lochio non sara zamai satio de
+vedere.
+Cette leçon, satiabitur... impletur, ne saurait être maintenue.
+Il faut la ramener au texte communément suivi : satiatur...
+impletur, lequel correspond exactement à un passage de la
+Bible.
+Le n° 19 manque dans c1, c2. Il manque aussi dans le Volg.
+Bol.
+— invisibilia te transferre = invisibilia transferre, c2, c3, i2,
+l2, l3, m1, s3; invisibilia te transire, h1; e passare alle cose
+invisibili. Volg. Tosc.
+20) sequentes suam sensualitatem = suam sequentes sensuali-</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (40)</summary><ul><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[34]: text no coincide con text[char_start:char_end]</li><li>lines[35]: text no coincide con text[char_start:char_end]</li><li>lines[36]: text no coincide con text[char_start:char_end]</li><li>lines[37]: text no coincide con text[char_start:char_end]</li><li>lines[38]: text no coincide con text[char_start:char_end]</li><li>lines[39]: text no coincide con text[char_start:char_end]</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-164">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 164
+              <span class="ocr-printed">p. impresa 76</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>2.064 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 76 —
+tatem, m1; sequentes suam voluntatem et sensualitatem mun-
+danam seu libidinosam, x4.
+— maculant conscientiam = conscientiam maculant, r3, r4;
+maculant suam conscientiam, m5, o2.
+— Dei gratiam = divinam gratiam, u1; et Dei gratiam per-
+dunt, l3; et gratiam Dei perdunt, r3, r4.
+
+CAP. II.
+
+Titre) de humili sentire suiipsius, a1, d2, d3, e1, e3, e4, f1,
+f2, g1, g2, h1, h2, i1, r1, r4, s1, s2, s3, s4, u1, u2, v1, v2,
+x5 = scire, b2, c2, c3, d1, i2, l1, l3, m1, m2, m3, m4, m5,
+m6, n2, n4, o1, o2, p3, q1, q2, r3, x2, y2, y3.
+    a2 et c1 ont, scire, en tête du chapitre, et, sentire, à la table
+placée au commencement du L. I. Nous aurons souvent l&#x27;oc-
+casion de le faire remarquer, c&#x27;est ordinairement dans les textes
+primitifs que se dessine le partage des leçons.
+    De humilitate scire suiipsius, r2; De humili cognitione, e2,
+x4; quod homo sciat semetipsum, n1.
+    Volg. Ven. : de lo humile sentire e conoscere se medesimo.
+Ce titre ne se trouve dans aucun texte latin. Le titre véritable
+pourrait être : de humili scire et sentire suiipsius, car il est ques-
+tion, dans la premiere partie du chapitre, de l&#x27;humble savoir,
+et, dans la seconde, de l&#x27;humble appréciation de soi-même.
+    2) sine timore quid, a1, a2, b2, d1, m5, r3 = sine timore
+Domini, c2; sine timore Dei, ceteri.
+    La scienza senza el timore de Dio poco po valere. Volg.
+Venet. La scienza senza el timore di Dio che importa. Volg.
+Tosc. Senza il timore di Dio che utile fa. Volg. Bol.
+    Sed quid prodest scientia religionis expers? Cast.
+    Que vaut science sans la crainte de Dieu? Lambert. Science
+sans l&#x27;amour de Dieu ne vaut rien. Int. Cons.
+    Sine timore. (Rosw. Vind. Kemp., p. 461.) Ms. Aronensis non
+recte omittit, Dei, sensu ita flagitante.
+    (Valgr. Animadv. Apol., p. 64.) Si sensus flagitat, cur non æque
+bene intelligatur sicut in ista sententia, unde desumitur, Sap. 11:
+Fili accedens ad servitutem Dei sta in justitia et timore. Ubi
+fortasse non ponitur, timor, pro, timore Dei, sed pro, humili-
+tate, sicut ab auctore nostro, juxta verba immediate præceden-</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-165">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 165
+              <span class="ocr-printed">p. impresa 77</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>2.090 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 77 —
+tia in titulo capitis : De humili sentire suiipsius; et proxime
+sequentia : Melior est humilis rusticus qui Deo servit, etc.
+Que vient faire ici la crainte de Dieu ? L’auteur ne parle-t-il
+pas plutôt de cette science sans crainte, sans humilité, qui n’hé-
+site pas à aborder témérairement l’explication de tous les mys-
+tères ? Même dans le cas où il s’agirait de la crainte de Dieu,
+notre auteur a pu parler, comme l’Ecclésiastique, de la crainte,
+qui, par excellence, est la crainte de Dieu : Melior est homo,
+qui minuitur sapientia, et deficiens sensu in timore, quam qui
+abundat sensu, et transgrediur legem Altissimi. (C. xix, 21.)
+Science sans l’amour de Dieu ne vaut rien, dit l’Int. Cons.
+« Hic est amor ipse timoratus, dit Gence, idem quod apud
+Græcos THEOSEBEIA, pietas in Deum. » Scientia sine amore,
+serait une leçon conforme de tout point au génie de l’Imitation ;
+mais aucun manuscrit ne la donne.
+2) Melior est profecto = melius est profecto, d1, e3 ; melior
+est perfecte, p3, y2 ; melior est perfectus humilis rusticus, r4 ;
+Melius est perfectus humilis rusticus, x5 ; melior est perhumilis
+rusticus, q2.
+— qui Deo servit = qui Deo simpliciter servit, d1, l2.
+— qui se neglecto = qui neglecto se, r1.
+— cursum cœli considerat = cursum cœli desiderat, o2 ; cur-
+sum cœli considerat et agnoscit, l2 ; motum cœli cursumque
+solis ac siderum considerat, d1.
+3) bene seipsum cognoscit = seipsum bene cognoscit, b2, d1,
+e3, y2, y3 ; seipsum bene considerat, l2 ; bene seipsum consi-
+derat et cognoscit, n4.
+— sibiipsi vilescit = ipsi sibi vilescit, i1.
+— delectatur = delectat, e3.
+4) juvarent, a1, a2 = juvaret, ceteri.
+L’une et l’autre leçon peuvent être reçues ; juvarent, se rap-
+portant à, omnia, ou bien, juvaret, à, si scirem.
+Volg. Ven. : che me zovarebeno. Volg. Bol. : che ajutorio
+mi sarebbeno.
+5) Magna ibi invenitur = ibi magna incitatur, c1 ; ibi magna
+invenitur, l1 ; ibi invenitur magna, c2, h1, l3 ; magna invenitur
+ibi, m1, m2, m5, m6, n4, o2, q1, q2, y2, y3 ; magis ibi inveni-
+tur, r1, r2 ; magna habetur et invenitur ibi, x5 ; magna inve-
+nitur ibi, n2.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-166">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 166
+              <span class="ocr-printed">p. impresa 78</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>2.001 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 78 —
+Gregory, sur la leçon c1, quia ibi magna incitatur, etc., fait
+la remarque suivante, qui ne manque pas de justesse : « Nos
+lectionem nostram aptiorem ducimus. Nam distractio magis in
+cupiditate inordinata discendi, quam in scientia ipsa contra-
+hitur. »
+L’Adv. est un ms. trop incorrect pour qu’il soit permis de
+préférer sa leçon à celle de tous les autres mss. sans exception.
+6) volunt videri = scientes volunt libenter docti videri, c1 ; vo-
+lunt videri, sapientes dici, honore sublimari, quia nimirum ne-
+sciunt se occulare, d1 ; qui nimirum, d2 ; volunt videre... qui
+nimirum, d3.
+— et sapientes dici = et dici sapientes, s2.
+C’est une des très rares circonstances où Kempis a fait preuve
+d’initiative. Seul, il a écrit, dici sapientes, au lieu de, sapientes
+dici. S’il est l’auteur de l’I. C., il joue de malheur, car il n’est
+pas de copiste qui ait suivi sa leçon.
+7) Multa sunt = Multa ergo sunt, e1, e3, e4 ; adunque molte
+cose sono. Volg. Tosc.
+— quæ scire = quorum scire, u1 ; scire manque dans y2.
+— parum vel nihil = scire cupientes parum, r1 ; scire vel
+parum, s4 ; parum vel nihil scire, p3 ; parum aut nihil, x3.
+— Anima prosunt = prosunt animæ, y3 ; prosunt saluti ani-
+mæ, y4 ; prodest, c1, d4.
+8) aliquibus intendit = aliquibus magis intendit, c1 ; aliis
+intendit, d1, e3, e4, i2, m3, m4, r3 ; aliquibus intendit aliis,
+l2 ; aliquibus aliis, u1, v1 ; aliquibus vanis, n1, n2, n3, n4 ;
+aliis præ­tendit, r4 ; aliquando præ­tendit, r1.
+— quam iis, a1 = magis quam his, n1, n4 ; magis quod
+his, n2 ; quam his, ceteri.
+— quæ saluti = qui saluti, g1, g2.
+— saluti suæ = saluti sui, c2 ; saluti propriæ, f1 ; saluti
+animæ, h1, r4 ; saluti animæ suæ, m1, m3, m5.
+— deserviunt = expediunt et deserviunt, l3.
+Le Volg. Tosc. suit la leçon de e3, e4 : attente ad altre cose.
+9) non satiant animam = non satiant animum, b1, b2 ; non
+faciunt animam, h1 ; non satiant hominem, o2 ; non sanctificant
+animam, l2.
+— refrigerat mentem = refrigerat conscientiam, f1 ; refrige-
+rant mentem, r4.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-167">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 167
+              <span class="ocr-printed">p. impresa 79</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>2.017 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 79 —
+— præstat ad Deum = ad Deum præstat, c1, s2 ; præstat ad
+Dominum, d2, d3 ; apud Deum præstat, f1 ; præstat Deo, r4 ;
+præstat in Deo, u1, u3.
+10) judicaberis = judicaris, e3.
+— sancte vixeris, a1, a2, b1, b2, c1, c2, c3, x2 = sanctus
+vixeris, d3 ; nisi enim sanctius vixeris, n4 ; sanctius vixeris,
+ceteri.
+Grégory a raison de dire : « Quorsum hoc comparativum,
+sanctius? » Au moins Cast. avait-il eu soin de mettre dans son
+texte : « nisi eo sanctius vixeris. » On voit que les réviseurs du
+texte primitif ont voulu compléter les assonances, melius...
+gravius... sanctius. Ils l&#x27;ont fait au détriment du sens.
+11) de multa arte, a1 = de ulla arte, ceteri ; de nulla arte,
+e1, h1.
+La leçon de l&#x27;Aron. est excellente. Elle répond à, plus et
+melius scis, du n° précédent, et à, multa scis, du n° suivant. Il
+est, d&#x27;ailleurs, très exact de dire qu&#x27;il ne faut pas s&#x27;enorgueillir
+de beaucoup de science.
+— time = manque dans l2.
+— de data tibi notitia = de notitia tibi data, r4 ; de tibi data
+notitia, x5.
+12) scis... intelligis = scias... intelligas, c1, d1, d2, d3.
+— quia sunt = quod sunt, d2 ; quot sunt, m5.
+— sunt multo plura = multa sunt, c2, g2 ; sunt multa plura,
+c3, d3, e2, e3, f2, h1, m2, o1, o2, q1, y2 ; multa plura sunt,
+r1 ; multo plura sunt, l1, r2, r3, r4 ; sunt multa quæ nescis,
+u2, x2 ; quia sunt plura, m1 ; plura sunt multo, l3.
+— quæ nescis. Scio insuper, quod multi sunt, qui faciunt
+quæ tu scis, quod longe melius et utilius est, d1 ; quia multi
+sunt qui, d2 ; quia multi qui faciunt, d3.
+13) magis fatere = te magis fatere, d3 ; magis manque dans r3.
+14) te vis = vis te, e3, i1.
+— in lege periti, quibus si comparatus fueris, idiota appare-
+bis, d1, d2, d3.
+15) Si vis utiliter alta scire, a1, a2 = si vis utiliter aliqua scire,
+c2 ; si vis aliquid utiliter scire, c1, h1, i2, l1, l2, r2, v1 ; Si vis
+utiliter scire aliquid, f1, r1 ; si vis utiliter aliquid discere et
+scire, q2 ; si vis aliquid scire, l2 ; si vis utiliter aliquid scire, ceteri.
+— ama nesciri = ama nescire, v2, x2, x5.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-168">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 168
+              <span class="ocr-printed">p. impresa 80</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>2.121 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 80 —
+
+Notre auteur, continuant à s&#x27;occuper de la science profonde
+dont il ne faut pas s&#x27;enorgueillir : nulla scientia... nulla scis, a
+raison de dire que l&#x27;utilité d&#x27;une science élevée est d&#x27;arriver à
+cet enseignement sublime : « Aime à être ignoré, et réputé
+pour rien. » Plus on examine les leçons de l&#x27;Aron., plus on arrive
+à la conviction qu&#x27;elles représentent la pensée même de l&#x27;auteur.
+Au n° 16, poursuivant le même ordre d&#x27;idées, notre auteur dit :
+Hæc est altissima et verissima lectio.
+    Le Volg. Ven. suit la leçon de l&#x27;Aron. : Se tu voi utilmente
+imparare e sapere alte cose, desidera non essere cognosciuto e
+per niente essere reputato.
+    16) verissima lectio, a1, a2, b1, b2 = nobilissima lectio,
+l2; utilissima lectio, ceteri. Volg. Ven. suit a1 : Questa e l&#x27;al-
+tissima e verissima scientia.
+    — vera cognitio et despectio = cognitio vera et despectio,
+x3; suiipsius videlicet vera cognitio et despectio, l2; suiipsius
+cognitio et despectio, m1.
+    — et despectio. Hæc est vera philosophia, cujus studio jugiter
+insudare et invigilare debes, d1, d2, d3.
+    17) De scipso nihil tenere = timere, l1.
+    — tenere et de = tenere, de aliis, b2, m1; tenere sed de aliis,
+y2, y3.
+    — bene et alta, a1, a2, b1, b2, i2, m3, n1, n2, n3, n4, p3,
+x2, x3 = bene et alta sapere et sentire, m5; bene sentire et
+alte, l3; bene et alte tenere et sentire, l2; bene et alte sentire,
+ceteri. Alte sentire, semble une leçon défectueuse. Elle exprime
+l&#x27;état subjectif, dont il n&#x27;est pas ici question. Alta sentire, se rap-
+porte à l&#x27;état objectif : degli altri sempre tenere bene et alte
+cose. Volg. Tosc.
+    Le n° 17 manque dans u2.
+    18) Si videris aliquem = si videris alium, f1, f2, h2, r1, s1,
+u2; si videas alium, r3, r4, x3; si videres alium, d1, d2, d3,
+e1, e2, e3, g1, g2, h1, i1, i2, r2, s2, s4, u1, u3, v1, v2; si vi-
+deres aliquem, c1, c2, p3, q1.
+    — Aperte peccare = peccare aperte, c2, u2; perfecte peccare
+seu aperte, m5; aperte peccatorem, l2.
+    — non debes te = non deberes, c1, d2, d3, e1, e3, f1, f2,
+g1, g2, h2, i1, l1, l2, l3, m6, n1, q1, q2, s1, s2, s3, s4, u1;
+non tamen deberes, p3.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-169">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 169
+              <span class="ocr-printed">p. impresa 81</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.969 caracteres</span>
+              <span>39 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 81 —
+— meliorem æstimare = meliorem illo æstimare, d1; melio-
+rem illo reputare, d2, d3; meliorem existimare, a2, f1, h1.
+— in bono possis stare, a1, a2, b2, h2; quamdiu possis stare,
+b1, u3; possis in bono stare, ceteri. Ces mots manquent dans
+c1, c2, c3.
+Chifflet donne la leçon, in bono statu permanere. Il me
+semble qu’il était parfaitement inutile d’introduire cette inter-
+polation, car rien n’est plus conforme au génie de l’I. C. que
+l’expression, in bono. Ainsi : diu stare in bono non valebit...
+L’Int. Cons. ajoute au texte une pensée qui est bien dans l’es-
+prit du morceau : Et aussi tu ne sçays combien il demourera
+en ce péché, car s’il plaisait à Dieu de le regarder en pitié, tan-
+tost il se relevevrait.
+19) fragiliorem teipso tenebis = fragiliorem reputabis, d1, d2,
+d3; fragiliorem teipso, f1; teipso fragiliorem tenebis, e1, e2, e3,
+m1, m5, n1, n2, n4, o2, y2, y3; neminem teipso plus intuere
+tenebis, q1; neminem teipso tenebis, m2, q1; tenebis teipso
+fragiliorem, r3, r4; fragiliorem teipso tenebis vel judicabis, x5.
+
+CAP. III.
+
+1) Felix quem = Felix est quem, n1, n2, n3, n4, x3.
+— per se docet = per seipsam docet, c1, f1, r1.
+2) Nostra opinio = sed nostra opinio, m1, m3, n5.
+— fallunt... vident, a1, a2, b1, b2, n3 = fallit... videt, ceteri;
+fallit... valet, n1; modicum videt et sæpe nos fallit, r4.
+La nostra oppinione e el nostro senno assai volte cingannano
+e pocho te insegnano. Volg. Ven.
+La leçon, fallit... videt, est évidemment défectueuse. Il faut
+s’en tenir à la leçon de l’Aron. Raven.
+3) modica cavillatio, a1 = magna cavillatio, ceteri.
+(Rosw. Vind. Kemp., p. 462.) Male pro, magna, est, modica,
+in ms. Aronensi.
+(Valgr. Animadv. Apol., p. 64.) Codex Kemp. pro, modica,
+substituit, magna, ad variandam phrasim, ne bis repeteretur,
+modica, in eadem sententia.
+Valgrave dit encore : Modica, id est, levis et momentanea.
+Aron. est seul à donner la leçon, modica.
+Raven. : magna cavillatio. Volg. Ven. : grande cauillatione Ce-
+6</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (39)</summary><ul><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[34]: text no coincide con text[char_start:char_end]</li><li>lines[35]: text no coincide con text[char_start:char_end]</li><li>lines[36]: intervalo 1929..1971 fuera de text (longitud 1969)</li><li>lines[37]: intervalo 1972..2038 fuera de text (longitud 1969)</li><li>lines[38]: intervalo 2039..2040 fuera de text (longitud 1969)</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-170">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 170
+              <span class="ocr-printed">p. impresa 82</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.936 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 82 —
+pendant, comme la leçon de l’Aron. peut être maintenue et
+correspond à l’expression antécédente, modicum videt, nous
+ne la modifions pas, puisqu’il n’y a pas nécessité.
+— non arguennur = nec arguemur, c1, d1, d2, e1, e2, e3,
+e4, f2, g1, g2, h1, h2, i1, r1, r2, r3, r4, s2, s4, u1, u2, u3,
+v1, v2 ; nec arguemus, d3 ; non arguinur, m5.
+— quia ignoravimus = quia ignoramus, h1, h2, m1, m3, m5,
+n1, p3, r1, r3, u1, l2, x2, x3, x5 ; quia magna ignoravimus,
+v1 ; quia eas ignoravimus, r4.
+4) Grandis insipientia quod = grandis est, x2 ; insipientia est,
+h2, i2, l1, l3, x5.
+— quod neglectis = est neglectis, x3.
+— ultro intendimus = ultimo intendimus, y3 ; intendi cu-
+pimus, m1.
+5) non videmus = et non videntes, x5.
+6) Et quid nobis, a1, a2, b1, b2, c1, c2, c3 = et quid curæ
+nobis, ceteri ; et quid nobis curæ, r2 ; curæ est nobis, u3.
+(Rosw. Vind. Kemp., p. 462.) Non recte in Aronensi ms.
+omittitur, curæ.
+(Valgr. Animadv. Apol., p. 64.) Quidni rectius juxta illud
+Job 11 : Quid mihi et tibi est mulier?
+7) Cui æternum Verbum loquitur = Cui æternum loquitur,
+l2 ; Qui æternum verbum, p3, u2 ; Qui vel cui, m1, m3, m5.
+A chi lo uerbo eterno parla. Volg. Ven. Ueramente cholui
+al quale Idio parla. Volg. Tosc. Ma colui allo quale lo eterno
+Verbo parla. Volg. Bol.
+Celui à qui Dieu parle par dedans. Int. Cons. A qui parle la
+vraie parole et sapience éternelle. Lambert.
+Le n° 7 manque dans x5.
+9) intelligit aut recte judicat = intelliget et recte, m4 ; recte
+judicatur, l2.
+10) Cui omnia unum sunt = Cui omnia sunt, b1, b2, r1 ;
+Omnia sunt, c1.
+— Stabil is corde esse = stabilis esse, c1 ; esse stabilis corde,
+r4 ; stabilis cordis esse, u2 ; stabilis in corde potest esse, n2,
+n3, n4 ; stabilis in corde esse, h2, m1, m2, m5, o3.
+— et in Deo pacificus = et pacificus in deo, u1 ; in domino,
+d3 ; cum deo, x4 ; stabilis in deo esse et in deo pacificus, c2 ;
+stabilis deo esse et in deo pacificus permanere, c3.
+Digitized by Google</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-171">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 171
+              <span class="ocr-printed">p. impresa 83</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>2.155 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 83 —
+11) O veritas Deus = o veritas dominus, d3 ; o veritas unus
+deus, h1 ; o unitas deus, u1 ; o veritas deus æternc, n4.
+— tecum in caritate perpetua = tecum caritate, d3 ; tecum
+permanere, l2 ; in perpetua caritate, n4.
+12) Tædet me = tædet mihi, c1.
+— me sæpe multa = me multa, r1, r2, r3, r4, s1, u3, v1,
+v2 ; sæpe legere multa, x5.
+— et audire = et videre codices, l2.
+— in te totum est = in te est totum, d1, d2, d3, e1, e2, e3,
+e4, f1, f2, g1, g2, h1, h2, i1, i2, l1, l3, r1, r2, r3, r4, s1, s2,
+s3, s4, u1, u2, u3, v1, v2, x5.
+13) Taceant omnes doctores = taceant deus meus omnes do-
+ctores, d1, d2 ; taceant dominus meus, d3.
+14) quis magis = aliis magis, c3 ; aliquis magis, ceteri.
+— magis unitus, a1, a2, b1, b2, c2, c3, l1 = magis aliquis
+unitus, c1 ; magis unitus tibi, d1, d2, d3 ; magis unitus tibi
+fuerit, e3 ; magis tibi unitus, h2, m3, n4, n1, n2, n3, n4, x5 ;
+tibi magis unitus, m1, m2, m5, q1, q2 ; magis unitus sibi, e1,
+e2, e4 ; magis sibi unitus, f1, f2, g1, g2, h1, i2, l3, o1, o2, p3,
+r1, r2, r3, r4, s2, s3, s4, u1, u2, u3, v1, v2, x2, y2 ; sibi ma-
+gis unitus, i1, s1, y3.
+• Exemple remarquable de la genèse des variantes.
+(Rosw. Vind. Kemp., p. 462.) Ms. Aronensis imperfecte :
+Quanto quis magis unitus.
+(Valgr. Animadv. Apol., p. 64.) Potior lectio nostra quæ neu-
+trum ponit, nec, tibi, nec, sibi, quo quisque suo sensu abundet.
+Ailleurs l’I. C. a dit : Unitum te invenies et pacatum, IV.
+xv, 10. Si debes habere pacem et unionem veram, II. v, 13.
+« Nous croyons, dit le P. Bouix, qu’il y a ici erreur de copiste,
+et que le vrai texte est, unitus tibi, et non pas, unitus sibi. L’au-
+teur a dit, quatre lignes auparavant : O veritas Deus, fac me
+unum tecum in caritate perpetua. Il ajoute : Taceant doctores…
+tu mihi loquere solus. Quoi de plus logique que d’ajouter :
+Quanto aliquis magis unitus tibi fuerit ? Louis de Grenade,
+avant nous, avait été frappé de cette erreur, et il l’a corrigée
+dans sa traduction. Il dit : unido contigo : plus quelqu’un vous
+est uni. » (Bouix, Trad. de l’I. C.)
+Il suffit, pour faire tomber cette explication, de rappeler les
+deux passages que nous avons signalés plus haut : Te invenies</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-192">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 192
+              <span class="ocr-printed">p. impresa 84</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>2.354 caracteres</span>
+              <span>40 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 84 —
+unitum... habere unionem veram. Il y est question d&#x27;être uni,
+d&#x27;avoir l&#x27;union, c&#x27;est-à-dire, d&#x27;être unifié en général.
+En ce sens, l&#x27;union, ou l&#x27;unification, consiste dans le renon-
+cement à tout ce qui est terrestre, et dans la seule préoccupation
+de ce qui est bien et vertu. (V. II. v, 13.) C&#x27;est pourquoi nous
+pensons qu&#x27;il faut maintenir la leçon, unitus et simplificatus, à
+l&#x27;exclusion de la variante, unitus sibi, ou, unitus tibi.
+« Les expressions, unitus et simplificatus, dit fort bien Si-
+monnot, s&#x27;expliquent l&#x27;une par l&#x27;autre. Elles présentent l&#x27;idée
+d&#x27;une âme dont les sentiments ne sont point divisés et ne for-
+ment, pour ainsi dire, qu&#x27;une seule pensée sans divergence et
+sans complication. (Voir au L. III, c. XIII, n° 5, les expressions,
+concordans spiritus, qui rendent la même idée.) Les termes,
+simplex, simplicitas, sont fréquemment employés dans les livres
+de l&#x27;Imitation; mais, généralement, c&#x27;est pour exclure de l&#x27;état
+de l&#x27;âme la multiplicité et la confusion des pensées, des vues,
+des intentions, et la représenter comme soumise à un seul sen-
+timent, à un seul amour, qui se rapporte à Dieu seul, et comme
+detachée de toutes les affections terrestres. On comprendrait
+mal les passages nombreux où se trouvent ces expressions, si
+on ne leur donnait pas ce sens. »
+— unitus et = unitus est et, f1.
+— intelligit... accipit = intellegit, a2; intellegit... accipiet, f1.
+Valgrave (Animadv. Apol., p. 21) prend l&#x27;expression, sim-
+plicatus, pour un italïsme : elle est un terme mystique, très
+usité en toutes langues. Lebeuf prenait le même terme, égale-
+ment à tort, pour un gallicisme.
+intelligit... accipit. La logique demanderait le futur : intel-
+liget... accipiet, ainsi que porte le Mant. Sacy a traduit : Plus
+un homme sera recueilli en lui-même et sera devenu simple au
+fond de son cœur, plus il avancera sans peine dans la connais-
+sance des choses, et en comprendra de plus relevées, parce qu&#x27;il
+recevra d&#x27;en haut le don d&#x27;intelligence. Cependant le système
+d&#x27;assonance adopté par l&#x27;auteur nous parait exiger la forme du
+présent, accipit... intelligit, pour répondre au, fuerit, du premier
+membre de la période.
+15) in se otiosus = in se otiose, c1, c2, c3, m1, m2, m3, m4,
+m5, m6, n1, n2, n3, o1, o2, q1, l2, l3, x3, x4; et in se animose, l1;
+et in se otiosa, p3; et otiosus ab, r3, r4; et in se ab omni, b1, b2.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (40)</summary><ul><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[34]: text no coincide con text[char_start:char_end]</li><li>lines[35]: text no coincide con text[char_start:char_end]</li><li>lines[36]: text no coincide con text[char_start:char_end]</li><li>lines[37]: text no coincide con text[char_start:char_end]</li><li>lines[38]: intervalo 2314..2387 fuera de text (longitud 2354)</li><li>lines[39]: intervalo 2388..2459 fuera de text (longitud 2354)</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-193">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 193
+              <span class="ocr-printed">p. impresa 85</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.920 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 85 —
+— exquisitione = acquisitione, p3.
+16) Quis te. Tous les mss. donnent cette leçon.
+Cast., Fouler et Valart ont corrigé et imprimé, quid te.
+Volg. Ven. : Chi e colui. Int. Cons. : Qui est-ce ?
+— affectio cordis = cordis affectio, c1, c2, s1; immoderata
+cordis affectio, m4.
+— affectio cordis. Amor enim inordinatus pœna est sibi, d1,
+d2, d3.
+18) sed ipse inflectit ea = inflectat, c1; reflectit, n4; inflectit
+ad, x3; sed inflectit, l2.
+— rectæ rationis = rectæ intentionis rationis, c1.
+20) Et hoc debet esse, a1, a2, e3, n2, v2 = est negotium,
+m1, m3, m5; deceret esse, m2, q1, q2; deberet esse, ceteri.
+— negotium nostrum = nostrum et cujuslibet hominis, n4.
+— vincere videlicet seipsum = vincere scilicet seipsum, c1,
+m2, u2; vincere seipsum, e1, e2, e3, n2, n4, l2, x5; videlicet
+vincere seipsum, u1, o2; vincere oportet videlicet seipsum, v1;
+videre intelligere et cognoscere seipsum et quotidie, r4.
+— seipsum et quotidie seipso = seipsum quotidie et quotidie
+seipso, l2; et quotidie fortiorem seipso, d1, d2, d3, s1; quotidie
+se fortiorem ipso fieri, c1.
+— atque in melius proficere, a1, a2, c1 = atque aliquid in
+melius proficere, c2; atque melius proficere, e1; in melius ali-
+quid de die in diem proficere, r1; atque in melius aliquid pro-
+ficere, ceteri.
+21) Omnis perfectio = omnis profectio, c3; omnis profectus
+in hac vita sive perfectio, l2.
+— quamdam imperfectionem = aliquam imperfectionem, k1;
+quoddam imperfectionis habet sibi annexum, b1, b2.
+— habet sibi annexam, a1, a2, n2, n4, p3 = sibi habet anne-
+xam, ceteri. Manque dans m2.
+22) Humilis tui = humilis sui, s2; humilis cujus cognitio,
+n1; humilis cujusquam, n2.
+— profundæ scientiæ, a1, a2, b1, b2, c1, c3, c4; profundæ
+viæ, c2 = quam ad profunda scientia, y3; profunda scientiæ,
+ceteri.
+— inquisitio = acquisitio, p3, u1; quam profunda speculatio
+scientiæ inquisitio, x5.
+23) quælibet rei notitia, a1, a2, b1, b2, c1, o1, o2: aut cujus-</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-194">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 194
+              <span class="ocr-printed">p. impresa 86</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.939 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 86 —
+libet rei notitia, c2 ; quælibet aliter cuiuslibet rei notitia, c3
+= quælibet simplex notitia rerum, x3; aut quibus simplex rei
+notitia, x2; quælibet simplex rei notitia, ceteri.
+— quæ bona in se considerata, est et a Deo, a1, a2, b1, b2, c2,
+c3 = quæ bona est in se considerata et a deo, ceteri; et ad
+deum, n4.
+Qu’on remarque combien les leçons de l’Aron. présentent
+toujours un caractère supérieur. Les autres leçons ne sont pas
+de tout point répréhensibles. Mais, à y regarder de près, profun-
+da scientiæ inquisitio; quælibet rei notitia; in se considerata,
+est et a Deo ordinata; ne sont-ce pas des textes à préférer ?
+24) magis scire desiderant, a1, a2 = magis scire quam bene
+vivere desiderant, h2; magis student vivere, d2, f2, o2; stu-
+dent magis scire, l1, l3, m1, m3, s3, x5; magis student scire,
+ceteri.
+— ideo sæpe = ideo semper, a2.
+25) movendi quæstiones, a1, a2, b1, b2, c1, c2, c3 = ad
+movendas quæstiones, ceteri.
+(Rosw. Vind. Kemp., p. 462.) Ms. Aronensis non recte : sicut
+movendi quæstiones.
+(Valgr. Animadv. Apol., p. 65.) Nodum in scirpo quærit
+Rosweydus, dum apices grammaticales exigit ab auctore ne-
+glectas.
+Il semblerait difficile de retrouver, dans une traduction ita-
+lienne, la différence des deux leçons, movendi, et, ad moven-
+das : néanmoins, on peut la remarquer dans les anciennes
+traductions : como de mouere. Volg. Ven.; usano a mouere.
+Volg. Tosc.
+— nec tanta = et tanta, s2.
+— dissolutio in cœnobiis = in cœnobiis dissolutio, m1, m2,
+m5, n1, n2, n4; dissolutio in populis, l2.
+26) non quæretur a nobis = non a nobis quæretur, s4; non
+quæret a nobis deus, l2.
+— discimus, a1, a2, f1, f2 = diximus, ceteri.
+— legerimus... fecerimus... dixerimus... vixerimus, i2, l2, l3.
+Quanto bene noi hauemo imparato. Volg. Ven. Cette leçon du
+Volg. Ven. montre comment il faut interpréter la leçon fautive,
+discimus, de l’Aron. Raven. Il ne faut pas lire, diximus, mais
+bien, didicimus.
+Digitized by Google</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-195">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 195
+              <span class="ocr-printed">p. impresa 87</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>2.192 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 87 —
+Les éditions de Cajetan et de Valgrave ont donné la leçon,
+didicimus. Nous avons lu, discimus, dans l’Aron.
+(Rosw. Vind. Kemp., p. 462.) Ms. Aronensis pro, diximus,
+male exhibet, didiscimus.
+(Valgr. Animadv. Apol., p. 65.) Male fateor ad rithmum;
+melius forsitan ad auctoris mentem, qui in toto eo capite, non
+a dicendi, sed a discendi studio nimio conatur avertere.
+27) illi magistri, a1, a2, b1, b2 = illi domni et magistri, s3,
+u2; illi magni domini, x3; illi domini et magistri, ceteri.
+C’est faire beaucoup d’honneur aux maîtres en théologie que
+de les appeler des seigneurs. Le texte primitif était plus mo-
+deste et plus vrai quand il se contentait de dire : illi magistri.
+Volg. Ven. : quelli doctori. Volg. Tosc. et Bol. : quelli signori
+e maestri.
+— quos novisti bene, a1, a2, b1, b2 = quos bene nosti, c1, c2,
+f1, r2, r4; quos novisti dum, e1; quos bene novisti, ceteri.
+— et in studiis = et studiis, s2, s3, u2.
+Lectio C. Antuerp., et studiis, peculiari sensu (videlicet, suis),
+non est lectio antiqua. Nam Codd. veterrimi habent, et in stu-
+diis (scilicet in scholis, academiis, etc.), plenius, et cum distin-
+ctione facta, Domini et Magistri, magis congrue. Sensum etiam
+eumdem referunt interpp. vet. et Intern. Consol. (Gence.)
+La leçon du Kempis ne peut être défendue, ni par le nombre
+ou l’autorité des mss., ni par le sens. On voit, d’ailleurs, par
+le présent exemple, que Kempis, loin d’être l’auteur, ni même
+un recenseur de l’I. C., s’est borné à reproduire servilement le
+texte de l’espèce s. Ce n’est pas le Gram., ni le Gaesd., ni le
+They. qui lui ont servi de modèle, mais un ms. congénère, au-
+jourd’hui disparu.
+28) recogitent = recogitant, b1, b2, c2, c3, e1, e2, e3, e4, f2,
+g1, h1, m3, n1, n2, n4, o1, o2, p1, q1, q2, r1, r2, r3, s1, s2,
+s3, u3, v1, v2, x1; de eis cogitant, x2.
+recogitent, est la leçon qui s’impose grammaticalement et
+homophoniquement. Kempis n’a pas manqué de suivre le texte
+s, faisant acte, comme toujours, de copiste servile. s4 porte
+cependant la leçon, recogitent.
+29) aliquid videbantur = aliquid esse, i1, l3, n1, n2, r4, s2,
+s3; aliquid videbantur esse, n4; aliquid videbatur, r1; aliqui
+videbantur, y3; videbantur aliquid, m5.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-196">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 196
+              <span class="ocr-printed">p. impresa 88</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>2.045 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 88 —
+— de illis = de eis, d2, d3, e2, i2; de ipsis, l1, l3; et de il-
+lis modo, n4.
+30) gloria mundi = gloria mundi et concupiscentia ejus, n4.
+31) scientiæ eorum concordasset, a1, a2, b1, c2, c3, f1, l1,
+l3, m2, n1, n2, n4, p3, x2 = scientiæ concordasset eorum, c1,
+b2; vita eorum et scientia eorum concordassent, m1; vita et
+scientia eorum concordassent, m5; utinam vitam eorum peri-
+turam recogitassent, et vita scientiæ eorum concordasset, n4;
+eorum vita concordasset ipsorum scientiæ, r4; conscientiæ ip-
+sorum, u1; scientiæ ipsorum concordasset, ceteri.
+— et tunc, a1, a2, b1, b2, h2, u3 = quia tunc, e1; tunc,
+ceteri.
+— studuissent et legissent = legissent et studuissent, c1, c2.
+32) per vanam scientiam = per vanam lætitiam, l3; qui va-
+nam scientiam, c2; per vani scientiam, x3.
+— in hoc sæculo, a1, a2, b1, b2, c1, c2, c3, e4, i2, o1, o2
+= in seculo, ceteri.
+Ce n’est pas seulement dans le siècle, c’est-à-dire, parmi ceux
+qui mènent la vie séculière, que la vaine science est pernicieuse.
+Elle n’est pas moins préjudiciable aux réguliers qu’aux sécu-
+liers. Aussi doit-on préférer la leçon des primitifs : in hoc se-
+culo. « Combien, a dû s’écrier notre auteur, périssent, dans
+notre siècle, par vaine science! »
+33) Et quia eligunt magis esse magni, a1, a2, b1, b2 = magis
+diligunt magni esse, c1, c2, r1; magis elegerunt magni esse,
+d1; et magis eligunt magni esse, f1; et quia magis eligunt ma-
+gni esse, ceteri.
+34) Entre les nᵒs 33 et 34, on trouve dans plusieurs mss. la
+phrase suivante qui manque dans beaucoup d’autres : Vere ma-
+gnus est qui magnam habet caritatem.
+Elle manque dans a1, a2, b1, b2, c1, c2, c3, d1, d2, d3, h2,
+l2, x2, x3, Volg. Ven.
+Elle se trouve dans e1, e2, e3, e4, f1, f2, g1, g2, h1, i1, i2,
+l1, l3, m1, m2, m3, m4, m5, m6, n1, n2, n3, n4, o1, o2, p3,
+q1, q2, r1, r2, r3, r4, s1, s2, s3, s4, u1, u2, u3, v1, v2, x5,
+y2, y3, Volg. Tosc., Volg. Bol., Lamberti, Int. Cons.
+• — qui in se habet magnam caritatem, r3, r4; vere magnus est
+ille, u4.
+On voit que les primitifs ne portent pas la phrase susmen-</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
+        </article>
+        <article class="ocr-page" id="puv-197">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 197
+              <span class="ocr-printed">p. impresa 89</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>2.158 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 89 —
+tionnée. Elle a été introduite dans le texte de l’I. C. comme la
+leçon, exterius, du chapitre 1er, au moment où s’est opérée la
+révision, qui a engendré les secondaires, c’est-à-dire, à partir de
+l’apparition de l’espèce e et de l’espèce f.
+    L’interpolation est manifeste. La phrase ne concorde pas avec
+le système homophonique du passage. Elle ne concorde pas
+surtout avec ce qui précède et ce qui suit.
+    L’auteur fait un triple éloge : Celui qui se fait petit, dit-il,
+est vraiment grand; celui qui méprise la terre est prudent;
+celui qui fait la volonté de Dieu est savant. Cette énumération
+vise les doctes qui n’ont que trop de tendances à l’orgueil, à
+l’ambition et à la présomption. Mais que vient faire ici la cha-
+rité? Il est incontestable qu’il est grand celui qui a une grande
+charité. Mais la charité est une expression générique, qui n’a
+pas à intervenir dans une série de vertus spéciales au savant.
+    De plus, la progression s’établit ainsi : grandeur, prudence,
+science. Pourquoi mettre la grandeur en double? N’est-il pas
+logique d’indiquer seulement la grandeur de l’humble, comme
+la prudence de celui qui renonce aux biens terrestres, et la
+science de celui qui obéit à Dieu?
+    36) Et vere bene = et bene vere, i1.
+    — et suam relinquit, a1, a2, b1, b2, d1, f1, r1 = et suam vo-
+luntatem relinquit propriam, l3; et suam voluntatem propriam
+relinquit, h2; et propriam voluntatem relinquit, i2; et suam
+voluntatem derelinquit, e2, u1; et suam voluntatem delinquit,
+e1; et suam voluntatem reliquit, x2; et suam voluntatem re-
+linquit, ceteri.
+
+CAP. IV.
+
+Titre) De prudentia in agendis = de prudentia in legendis,
+b1, b2, d1; in agendo, l1; de doctrina prudentiæ in agendis,
+q1; de prudentiis in agendis, x5; de providentia in agendis,
+n4, r1, r4, s2, u1, u3, n1.
+    La leçon, de providentia, est évidemment répréhensible.
+Kempis et les quelques mss. d’ordre très inférieur qui la repro-
+duisent se sont mépris. Il faut dire, toutefois, que Kempis, dans
+la table des matières, a écrit, prudentia.
+    Les éditeurs, dits de l’autographe, n’ont pas remarqué cette
+correction, et ont adopté la leçon fautive : de providentia.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (2)</summary><ul><li>lines vacío aunque text contiene texto visible</li><li>punctuation.signs vacío aunque text contiene signos de puntuación</li></ul></details>
         </article>
     </section>
 
-  <p class="note">Página generada por <code>scripts/build_ocr_experiment.py</code> a partir de los artefactos locales del run (no versionados) el 2026-12-28T19:01:16+00:00. El texto se muestra tal cual; el HTML escapa el contenido.</p>
+  <p class="note">Página generada por <code>scripts/build_ocr_experiment.py</code> a partir de los artefactos locales del run (no versionados) el 2026-12-28T19:24:25+00:00. El texto se muestra tal cual; el HTML escapa el contenido.</p>
 </main>
 <footer class="site-footer">
   <p><strong>IMITATIO</strong> · Experimentos · <a href="../">Volver al inicio</a></p>

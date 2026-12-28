@@ -1,12 +1,12 @@
 # COSTS.md — Cupo de API, tarifas y control de consumo
 
 > Última actualización: 2026-12-28
-> Estado: muestra inicial del piloto ejecutada (15 páginas, run
-> `20261228-pilot-sample15-01`); 28 páginas restantes pendientes de nueva
-> autorización.
-> Consumo acumulado: **167 268 tokens** (entrada 117 027 + salida 50 241;
-> 20 221 de entrada cacheados) y **$0.800548 USD** estimados con `usage` real.
-> Cupo restante: **9 832 732 de 10 000 000 tokens**.
+> Estado: **43 páginas del piloto OCR procesadas mecánicamente** en dos runs
+> (`20261228-pilot-sample15-01` y `20261228-pilot-rest28-01`); todas pendientes
+> de revisión humana, ninguna publicada como texto de la edición.
+> Consumo acumulado: **447 386 tokens** (entrada 314 135 + salida 133 251;
+> 62 072 de entrada cacheados) y **$2.115552 USD** estimados con `usage` real.
+> Cupo restante: **9 552 614 de 10 000 000 tokens** (4.474 % consumido).
 
 ## 1. Límite duro conocido
 
@@ -84,9 +84,10 @@ coste =
 
 **Alcance acordado (Q-22, 2026-12-28):** Libro I, **capítulos 1–3**, sobre
 fuentes impresas (HIR, PUA, PUV). **Sin OCR del manuscrito** (MSK excluido).
-**Muestra inicial de 15 páginas ejecutada** el 2026-12-28 con autorización
-expresa del responsable (ver §4.2 y §5); **28 páginas restantes pendientes de
-nueva autorización**.
+**Piloto completo de 43 páginas procesado mecánicamente** el 2026-12-28 en dos
+runs autorizados por el responsable (ver §4.2, §4.3 y §5): 15 páginas iniciales
+y 28 restantes (estas con 15 aciertos de caché). **Todas las páginas quedan
+pendientes de revisión humana.**
 
 ### 4.1 Páginas preparadas (43) y estimación técnica de cupo
 
@@ -163,13 +164,52 @@ Techo de la muestra: **308 181 tokens** (entrada 128 181 + salida techo
   casos (`needs_review` en futuras ejecuciones); no se alteraron los artefactos
   del run. En consecuencia, **las 15 páginas de la muestra requieren revisión
   humana**.
-- Las 28 páginas restantes (HIR PDF 63–67, PUA PDF 78–83, PUV PDF
-  161–171 + 192–197) tienen un techo de 553 976 tokens (5.54 % del cupo) y
-  **requieren nueva autorización expresa**; no se ejecutaron.
+### 4.3 Continuación ejecutada (28 páginas restantes)
 
-Después se prevé una extracción estructurada de variantes y una revisión de
-discrepancias (roles `variant_extraction` y `discrepancy_review`), aún no
-estimadas.
+Con la autorización del responsable («puedes continuar […] mejor seguir
+transcribiendo», 2026-12-28), se ejecutó el run `20261228-pilot-rest28-01`
+sobre las 43 páginas del piloto: las 15 anteriores se reutilizaron de caché
+(0 tokens, 0 llamadas) y se transcribieron las 28 restantes:
+
+- HIR PDF 63–67 (pp. impresas 8–12).
+- PUA PDF 78–83 (pp. impresas 6–11).
+- PUV PDF 161–171 + 192–197 (pp. impresas 73–89, aparato).
+
+Techo pendiente de las 28 páginas: **553 976 tokens** (entrada 217 976 + salida
+techo 336 000) y **$4.467952**; límites autorizados del run:
+`--max-tokens 560000 --max-usd 4.50`.
+
+**Resultado del run `20261228-pilot-rest28-01` (2026-12-28, `completed`):**
+43 páginas planificadas: **15 cacheadas**, **28 nuevas** (`needs_review` con
+los avisos semánticos nuevos), 0 fallidas, 0 no procesadas. Artefactos en
+`data/ocr-runs/20261228-pilot-rest28-01/` (ignorados por Git).
+
+| Fuente | Páginas nuevas | Entrada | Salida | Caché | Total tokens | Coste (USD) |
+|---|---:|---:|---:|---:|---:|---:|
+| HIR | 5 | 24 679 | 25 626 | 6 316 | 50 305 | 0.345502 |
+| PUA | 6 | 77 370 | 14 840 | 9 270 | 92 210 | 0.316134 |
+| PUV | 17 | 95 059 | 42 544 | 26 265 | 137 603 | 0.653369 |
+| **Total** | **28** | **197 108** | **83 010** | **41 851** | **280 118** | **1.315004** |
+
+- Consumo real del run: **280 118 tokens** (entrada 197 108 + salida 83 010) =
+  **2.801 % del cupo diario** y **50.56 %** del techo pendiente (553 976).
+  Coste real estimado: **$1.315004 USD**, frente al techo de $4.467952.
+- Estado mecánico: las 28 páginas nuevas quedaron `needs_review` por los avisos
+  automáticos (`lines` vacío y/o `punctuation.signs` vacío); las 15 páginas
+  cacheadas también se recalcularon como `needs_review` en los artefactos de
+  este run. **Ninguna página está revisada por humanos ni es texto aprobado.**
+- **Acumulado del piloto (43 páginas, 43 llamadas reales, 2 runs):**
+  **447 386 tokens** (entrada 314 135 + salida 133 251; 62 072 cacheados) =
+  **4.474 % del cupo diario**, y **$2.115552 USD** estimados; el techo conjunto
+  era 862 157 tokens y $6.884314.
+- Las 43 páginas están disponibles en la página experimental
+  `publication/web/experimentos/muestra-ocr-piloto.html` (texto mecánico, sin
+  revisión humana y sin corregir).
+
+Después se prevé una revisión humana de los artefactos (incluidos los criterios
+de Q-29 sobre marcas de Hirsche, acentos y s alta), una extracción estructurada
+de variantes y una revisión de discrepancias (roles `variant_extraction` y
+`discrepancy_review`), aún no estimadas.
 
 (Muestra manuscrita: **no incluida**; sin OCR del manuscrito.)
 
@@ -181,10 +221,12 @@ hipotéticas como autorización de gasto.**
 | Fecha | Run ID | Tarea | Modelo | Páginas | Tokens entrada | Tokens salida | Tokens caché | Coste (USD) | Autorización |
 |---|---|---|---|---|---|---|---:|---|---|---:|---|
 | 2026-12-28 | `20261228-pilot-sample15-01` | Muestra inicial piloto OCR (5 HIR + 5 PUA + 5 PUV) | gpt-5.6-terra | 15 | 117 027 | 50 241 | 20 221 | 0.800548 | Responsable del proyecto, expresa y específica del run (`--max-tokens 320000`, `--max-usd 3.00`) |
+| 2026-12-28 | `20261228-pilot-rest28-01` | Resto del piloto OCR (28 páginas nuevas; 15 cacheadas) | gpt-5.6-terra | 28 nuevas (43 planificadas) | 197 108 | 83 010 | 41 851 | 1.315004 | Responsable del proyecto, continuación autorizada (`--max-tokens 560000`, `--max-usd 4.50`) |
 
-Total local de IMITATIO: **167 268 tokens** de entrada + salida (entrada
-117 027, salida 50 241) y **$0.800548 USD** estimados. El libro local no
-contabiliza el uso de otros proyectos que comparten la clave (Q-07).
+Total local de IMITATIO: **447 386 tokens** de entrada + salida (entrada
+314 135, salida 133 251; 62 072 cacheados) y **$2.115552 USD** estimados
+(43 llamadas reales, 0 fallidas). El libro local no contabiliza el uso de otros
+proyectos que comparten la clave (Q-07).
 
 ## 6. Registro de decisiones
 
@@ -216,6 +258,16 @@ contabiliza el uso de otros proyectos que comparten la clave (Q-07).
   $0.800548 USD; cupo restante 9 832 732 tokens. 8 páginas `completed` y 7
   `needs_review` en el manifiesto; una comprobación posterior detectó `lines`
   o `punctuation.signs` vacíos en parte de los artefactos, por lo que **las 15
-  páginas quedan pendientes de revisión humana** y no se publican. Las 28
-  páginas restantes requieren nueva autorización. La autorización no es
-  general para futuros runs.
+  páginas quedan pendientes de revisión humana** y no se publican como texto de
+  la edición (sí en la página experimental marcada como mecánica). La
+  autorización no es general para futuros runs.
+- **2026-12-28** — **Resto del piloto ejecutado (28 páginas):** con la
+  autorización del responsable para seguir transcribiendo, run
+  `20261228-pilot-rest28-01` con `--max-tokens 560000 --max-usd 4.50`; 43
+  planificadas (15 cacheadas, 28 nuevas), 0 fallos, 280 118 tokens y
+  $1.315004 USD. Acumulado del piloto: 447 386 tokens (4.474 % del cupo;
+  restante 9 552 614) y $2.115552 USD. Las 43 páginas quedan en estado mecánico
+  `needs_review` (avisos de `lines`/`punctuation.signs` vacíos) y pendientes de
+  revisión humana; publicadas solo como experimento web claramente marcado.
+  Se registra Q-29 (marcas de Hirsche, acentos y s alta) como criterio
+  pendiente del responsable.

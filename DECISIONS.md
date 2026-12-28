@@ -19,7 +19,7 @@ No se borran las decisiones obsoletas: se marcan como superadas.
 | [ADR-007](docs/decisions/ADR-007-originals-in-place-intake.md) | Intake inmutable en `PDFs/` y copias verificadas en `corpus/.../original/` | Aceptada (revisada, Q-20) | 2026-12-28 |
 | [ADR-008](docs/decisions/ADR-008-python-uv-stack.md) | Python + uv como único stack de desarrollo | Aceptada (instrucción del responsable) | 2026-12-28 |
 | [ADR-009](docs/decisions/ADR-009-public-repo-static-site.md) | Repositorio público con licencia de atribución y sitio estático en GitHub Pages | Aceptada (Q-24) | 2026-12-28 |
-| [ADR-010](docs/decisions/ADR-010-ocr-api-adapter.md) | Adaptador de OCR visual desacoplado, con salida estricta y ejecución gobernada | Aceptada (TASK-0005; primera ejecución real supervisada: muestra de 15 páginas) | 2026-12-28 |
+| [ADR-010](docs/decisions/ADR-010-ocr-api-adapter.md) | Adaptador de OCR visual desacoplado, con salida estricta y ejecución gobernada | Aceptada (TASK-0005; ejecución real supervisada del piloto completo de 43 páginas) | 2026-12-28 |
 
 ## Edición
 
@@ -55,8 +55,9 @@ No se borran las decisiones obsoletas: se marcan como superadas.
   proyectos del responsable, que coordina su uso no simultáneo. Ver ADR-006.
 - **2026-12-28** — **Piloto OCR (Q-22):** Libro I, capítulos 1–3, fuentes
   impresas (HIR, PUA, PUV); **sin OCR del manuscrito** (MSK queda como
-  facsímil de control/consulta visual). Acordado el alcance; muestra inicial de
-  15 páginas ejecutada el 2026-12-28 (28 restantes pendientes de autorización).
+  facsímil de control/consulta visual). Acordado el alcance; las 43 páginas del
+  piloto se procesaron mecánicamente el 2026-12-28 en dos runs, pendientes de
+  revisión humana.
 - **2026-12-28** — **PUV completo (Q-02)** y **HIR 1891 como texto base
   (Q-21)**, con `PROJECT_SPEC.md` actualizado a v1.0.1.
 - **2026-12-28** — **Repositorio GitHub `Kempis`**: repositorio remoto bajo
@@ -64,8 +65,9 @@ No se borran las decisiones obsoletas: se marcan como superadas.
   `.env` y derivados siguen ignorados por Git. Visibilidad y licencia
   definitivas pendientes (Q-24).
 - **2026-12-28** — La clave `OPENAI_API_KEY` (común, tomada de un proyecto
-  hermano) está solo en `.env` local (ignorado); **no se ha realizado ninguna
-  llamada a la API**.
+  hermano) está solo en `.env` local (ignorado). En el momento de ese registro
+  no se había realizado ninguna llamada; después se ejecutaron los dos runs
+  autorizados del piloto (ver entradas finales).
 - **2026-12-28** — **Puntuación y ritmo (Q-17/Q-18; EDR-002/003):** la grafía
   de HIR se conserva; la lectura editorial usa puntuación moderna y cada signo
   visible se etiqueta `orthographic` / `rhythm_pause` / `ambiguous` (capa L3
@@ -114,7 +116,20 @@ No se borran las decisiones obsoletas: se marcan como superadas.
   $0.800548 USD; 8 `completed`/7 `needs_review`. Comprobación posterior:
   `lines` vacío en 8 páginas y `punctuation.signs` vacío en 14 de 15, por lo
   que las 15 páginas requieren revisión humana; se añadieron avisos automáticos
-  para futuros runs. Las 28 páginas restantes requieren nueva autorización.
+  para futuros runs. Las 28 páginas restantes quedaron pendientes de nueva
+  autorización.
+- **2026-12-28** — **Resto del piloto OCR y página experimental:** con la
+  autorización del responsable para seguir transcribiendo, se ejecutó el run
+  `20261228-pilot-rest28-01` (`--max-tokens 560000 --max-usd 4.50`): 43 páginas
+  planificadas, 15 aciertos de caché, 28 llamadas nuevas, 0 fallos, 280 118
+  tokens y $1.315004 USD. Acumulado del piloto: 43 páginas, 43 llamadas reales,
+  447 386 tokens (4.474 % del cupo diario) y $2.115552 USD; todas las páginas
+  quedan `needs_review` y pendientes de revisión humana. Se publica la
+  transcripción mecánica sin corregir en la página experimental
+  `publication/web/experimentos/muestra-ocr-piloto.html` (generada por
+  `scripts/build_ocr_experiment.py`), marcada como no perteneciente a la
+  edición. Se registra Q-29 (marcas de Hirsche, acentos y s alta) como criterio
+  filológico pendiente del responsable.
 
 ## Plantilla para nuevas decisiones
 

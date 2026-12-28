@@ -203,9 +203,10 @@ Plantilla de tarea: §42 de `PROJECT_SPEC.md`.
   integridad); extracción de imágenes y OCR preexistente en curso; faltan
   mapas de página.
 - **Piloto OCR (Q-22):** Libro I, capítulos 1–3, fuentes impresas HIR/PUA/PUV;
-  sin OCR del manuscrito. Muestra inicial de 15 páginas ejecutada el
-  2026-12-28 (artefactos mecánicos pendientes de revisión humana); las 28
-  páginas restantes requieren nueva autorización expresa.
+  sin OCR del manuscrito. Las 43 páginas se procesaron mecánicamente el
+  2026-12-28 en dos runs autorizados (447 386 tokens, $2.115552 USD; todas
+  `needs_review` y pendientes de revisión humana; experimento web marcado).
+  Cualquier llamada nueva requiere autorización expresa.
 - **Fases 2–10:** planificadas, no iniciadas.
 
 ## 10. Mapa rápido de documentos

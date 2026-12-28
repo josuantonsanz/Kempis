@@ -8,7 +8,7 @@
 | Hito | Resultado tangible | Estado |
 |---:|---|---|
 | 1 | Todos los libros registrados, con sus páginas extraídas y localizables. | En curso (registro de fuentes y hashes hecho; extracción de imágenes iniciada; mapas de página pendientes) |
-| 2 | Una página de cada tipo documental transcrita por Terra y comparada con el original. | Muestra inicial de 15 páginas ejecutada con Terra (HIR/PUA/PUV); comparación con el original y revisión humana pendientes |
+| 2 | Una página de cada tipo documental transcrita por Terra y comparada con el original. | Piloto de 43 páginas procesado mecánicamente con Terra (HIR/PUA/PUV); comparación con el original y revisión humana pendientes |
 | 3 | Introducción de Puyol digitalizada y catálogo completo de testimonios. | No iniciado (catálogo inicial de 14 testimonios en `config/witnesses.yaml`) |
 | 4 | Primeras cinco páginas del aparato convertidas en datos consultables. | No iniciado |
 | 5 | Primer capítulo de Hirsche y Puyol alineado automáticamente. | No iniciado |
@@ -57,13 +57,13 @@
 - [ ] Detectores de duplicados entre fuentes.
 - [x] Derechos de las 8 fuentes registrados y autorizados (Q-05).
 
-### Fase 2 — OCR — **muestra inicial ejecutada**
-- [x] Adaptador de API con cupo duro de 10M tokens/día (entrada + salida, Europe/Madrid, reinicio 24:00), caché, dry-run, proveedor simulado y registro (TASK-0005, ADR-010). Validado contra la API real en la muestra de 15 páginas.
+### Fase 2 — OCR — **piloto completo procesado mecánicamente; pendiente de revisión humana**
+- [x] Adaptador de API con cupo duro de 10M tokens/día (entrada + salida, Europe/Madrid, reinicio 24:00), caché, dry-run, proveedor simulado y registro (TASK-0005, ADR-010). Validado contra la API real en el piloto de 43 páginas.
 - [x] Estimación técnica del piloto: 43 páginas renderizadas a 300 ppp; techo de 862 157 tokens (8,62 % del cupo diario); muestra de 15 páginas (techo 308 181 tokens).
 - [x] Tarifas oficiales verificadas y activadas (`config/pricing.yaml`, 2026-12-28).
 - [ ] Comparación de OCR (preexistente vs. Terra).
 - [ ] Primer gold standard (TASK-0004, TASK-0006).
-- [~] OCR piloto (TASK-0007): Libro I, capítulos 1–3 (HIR, PUA, PUV); sin OCR del manuscrito. **Muestra inicial de 15 páginas ejecutada** (run `20261228-pilot-sample15-01`; 167 268 tokens, $0.800548 USD; 8 `completed`/7 `needs_review`; 15 pendientes de revisión humana por `lines`/`punctuation.signs` vacíos en parte de los artefactos). **28 páginas restantes pendientes de nueva autorización expresa** y coordinación de la clave común (Q-07).
+- [~] OCR piloto (TASK-0007): Libro I, capítulos 1–3 (HIR, PUA, PUV); sin OCR del manuscrito. **43 páginas procesadas mecánicamente en dos runs** (`20261228-pilot-sample15-01` y `20261228-pilot-rest28-01`; 43 llamadas reales, 0 fallos; 447 386 tokens = 4,474 % del cupo diario; $2.115552 USD). Las 43 páginas quedan `needs_review` (avisos de `lines`/`punctuation.signs` vacíos) y **pendientes de revisión humana**; publicadas solo como experimento web marcado. Criterios pendientes de Q-29.
 
 ### Fase 3 — Metodología de Puyol — **planificada**
 - [ ] Digitalizar introducción (prioridad apartados III, VII, IX).
@@ -106,9 +106,9 @@
 | TASK-0002 | Registro de fuentes (Source, SourceFile, hash, verificación, mapa de páginas) | **Parcial**: modelos, registro, hash, verificación; mapas de página HIR/PUA/PUV preparados mecánicamente (pendientes de revisión humana; MSK pendiente) y duplicados internos de PUV registrados. Falta detector de duplicados entre fuentes |
 | TASK-0003 | Extracción de imágenes (PDF→imágenes, OCR preexistente, manifiestos) | **Parcial**: renderizado + texto preexistente + manifiestos. Faltan miniaturas, imágenes incrustadas y informe de páginas |
 | TASK-0004 | Esquema de OCR | **Parcial**: `transcription.schema.json` y `ocr-response.schema.json` (estricto para el modelo) listos; faltan modelos Pydantic y datos reales |
-| TASK-0005 | Adaptador GPT-5.6 Terra (interfaz, caché, costes, cupo) | **Implementado y validado en real** (ADR-010): interfaz de proveedor, OpenAI Responses, simulado, dry-run, salida estructurada, presupuesto, cupo y caché. Primera ejecución real: muestra de 15 páginas (167 268 tokens, $0.800548 USD) |
+| TASK-0005 | Adaptador GPT-5.6 Terra (interfaz, caché, costes, cupo) | **Implementado y validado en real** (ADR-010): interfaz de proveedor, OpenAI Responses, simulado, dry-run, salida estructurada, presupuesto, cupo y caché. Ejecución real: piloto de 43 páginas en 2 runs (447 386 tokens, $2.115552 USD) |
 | TASK-0006 | Muestra de referencia (gold standard) | Pendiente |
-| TASK-0007 | OCR piloto (con autorización): Libro I, caps. 1–3; sin manuscrito | **Parcial**: muestra inicial de 15 páginas ejecutada (run `20261228-pilot-sample15-01`; 167 268 tokens, $0.800548 USD; artefactos mecánicos pendientes de revisión humana). Las 28 páginas restantes requieren nueva autorización expresa |
+| TASK-0007 | OCR piloto (con autorización): Libro I, caps. 1–3; sin manuscrito | **Parcial (transcripción mecánica completa)**: 43/43 páginas procesadas en 2 runs (447 386 tokens, $2.115552 USD; todas `needs_review` y pendientes de revisión humana). Publicadas como experimento web sin corregir |
 | TASK-0008 | Introducción de Puyol | Pendiente |
 | TASK-0009 | Extracción de variantes | Pendiente |
 | TASK-0010 | Texto continuo | Pendiente |

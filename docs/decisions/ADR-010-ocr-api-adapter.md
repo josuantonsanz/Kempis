@@ -99,17 +99,27 @@ razonamiento privado mantiene los artefactos publicables y auditables.
   **167 268 tokens** (entrada 117 027 + salida 50 241; 20 221 cacheados) y
   **$0.800548 USD**; el adaptador OpenAI quedó validado contra el servicio real.
   El consumo quedó en 1.673 % del cupo diario (restante 9 832 732 tokens).
-- **Calidad y revisión:** en el manifiesto 8 páginas quedaron `completed` y 7
+- **Segundo run del piloto (2026-12-28):** con la autorización del responsable
+  para seguir transcribiendo se ejecutó `20261228-pilot-rest28-01` con
+  `--max-tokens 560000 --max-usd 4.50`: 43 páginas planificadas, 15 aciertos de
+  caché y 28 llamadas nuevas, 0 fallos, **280 118 tokens** (entrada 197 108 +
+  salida 83 010; 41 851 cacheados) y **$1.315004 USD**. Acumulado del piloto:
+  43 páginas, 43 llamadas reales, **447 386 tokens** (4.474 % del cupo diario;
+  restante 9 552 614) y **$2.115552 USD**.
+- **Calidad y revisión:** en el primer run 8 páginas quedaron `completed` y 7
   `needs_review`. Una comprobación posterior detectó `lines: []` en 8 páginas
   con texto visible y `punctuation.signs: []` en 14 de 15 pese a haber signos
   de puntuación en `text`; se añadieron avisos automáticos para futuros runs,
-  sin modificar los artefactos del run. **Las 15 páginas requieren revisión
-  humana** y no se publican como texto aprobado.
+  sin modificar los artefactos del primer run. En el segundo run las 28 páginas
+  nuevas quedaron `needs_review` y las 15 cacheadas se recalcularon igualmente
+  como `needs_review`. **Las 43 páginas del piloto requieren revisión humana** y
+  solo se muestran en la página experimental
+  `publication/web/experimentos/muestra-ocr-piloto.html`, marcada como lectura
+  mecánica sin revisar; no se publican como texto aprobado de la edición.
 - Para ejecutar de nuevo hace falta: (1) autorización expresa del responsable
   para el nuevo run, (2) presupuesto en tokens y USD, (3) tarifas activas
   vigentes registradas en `COSTS.md`, (4) confirmar que la clave compartida no
-  está en uso por otro proyecto (Q-07). Las 28 páginas restantes del piloto
-  requieren nueva autorización.
+  está en uso por otro proyecto (Q-07).
 - El techo de tokens usa una estimación conservadora de texto (1 token por
   cada 3 caracteres) y `max_output_tokens` por página como techo de salida;
   los importes reales se registrarán con el `usage` devuelto por la API.

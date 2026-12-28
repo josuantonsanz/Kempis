@@ -154,12 +154,13 @@ una capa separada que **no** debe usarse como lectura visual independiente.
 > con otros proyectos del responsable, que coordina su uso no simultáneo. El
 > adaptador está implementado (ADR-010) con dry-run por defecto y proveedor
 > simulado; `config/pricing.yaml` está **activo** con tarifa oficial verificada
-> el 2026-12-28. Se ejecutó la **muestra inicial de 15 páginas** (run
-> `20261228-pilot-sample15-01`: 167 268 tokens, $0.800548 USD; artefactos
-> mecánicos pendientes de revisión humana). Cualquier ejecución real (incluidas
-> las 28 páginas restantes) requiere autorización expresa, límites de tokens y
-> USD, tarifas activas y coordinación previa de la clave común. Ver
-> `COSTS.md`, ADR-006, ADR-010 y `config/models.yaml`.
+> el 2026-12-28. Se ejecutó el **piloto completo de 43 páginas** en dos runs
+> (`20261228-pilot-sample15-01` y `20261228-pilot-rest28-01`: 43 llamadas
+> reales, 447 386 tokens, $2.115552 USD; artefactos mecánicos `needs_review`,
+> pendientes de revisión humana). Cualquier ejecución real nueva requiere
+> autorización expresa, límites de tokens y USD, tarifas activas y coordinación
+> previa de la clave común. Ver `COSTS.md`, ADR-006, ADR-010 y
+> `config/models.yaml`.
 
 ## Fuentes registradas (2026-12-28)
 
@@ -183,16 +184,19 @@ una capa separada que **no** debe usarse como lectura visual independiente.
   (Q-05, 2026-12-28); las fuentes nuevas empezarán en `pending`.
 - No están disponibles todavía: `LUP`, `DEL`, `MSA`, `MSV`. `ADV` queda
   reservado y sin asignar (Q-01, Q-03).
-- **Piloto OCR (muestra inicial ejecutada):** Libro I, capítulos 1–3, sobre
-  fuentes impresas (HIR, PUA, PUV); sin OCR del manuscrito (Q-22). Mapas de
-  página en `manifests/page-maps/` (pendientes de revisión humana), 43 páginas
-  renderizadas a 300 ppp y estimación técnica de 862 157 tokens techo (8,62 %
-  del cupo diario). La **muestra inicial de 15 páginas** (5 HIR + 5 PUA + 5 PUV)
-  se ejecutó el 2026-12-28 con autorización expresa: 167 268 tokens (1,673 %
-  del cupo diario) y $0.800548 USD, 0 fallos; artefactos mecánicos en
-  `data/ocr-runs/20261228-pilot-sample15-01/` (no versionados), 8 páginas
-  `completed` y 7 `needs_review`, **pendientes de revisión humana**. Las 28
-  páginas restantes requieren nueva autorización expresa.
+- **Piloto OCR (43 páginas procesadas mecánicamente):** Libro I, capítulos 1–3,
+  sobre fuentes impresas (HIR, PUA, PUV); sin OCR del manuscrito (Q-22). Mapas
+  de página en `manifests/page-maps/` (pendientes de revisión humana), 43
+  páginas renderizadas a 300 ppp y estimación técnica de 862 157 tokens techo
+  (8,62 % del cupo diario). Las 43 páginas se procesaron el 2026-12-28 en dos
+  runs autorizados (`20261228-pilot-sample15-01`, 15 páginas, y
+  `20261228-pilot-rest28-01`, 28 páginas nuevas con 15 aciertos de caché):
+  43 llamadas reales, 0 fallos, **447 386 tokens** (4,474 % del cupo diario) y
+  **$2.115552 USD**. Artefactos mecánicos `needs_review` en
+  `data/ocr-runs/` (no versionados), **pendientes de revisión humana**; la
+  transcripción sin corregir se puede ver en la página experimental
+  `https://kempis.glosasdeguardia.es/experimentos/muestra-ocr-piloto.html`
+  (no es la edición publicada). Criterios de representación pendientes (Q-29).
 - **Criterios editoriales (2026-12-28):** grafía de HIR sin modernizar;
   puntuación moderna en la lectura editorial con cada signo visible etiquetado
   (`orthographic` / `rhythm_pause` / `ambiguous`; EDR-002, Q-17); capa

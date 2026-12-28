@@ -49,6 +49,7 @@ def build_html(root: Path, run_id: str) -> str:
         raise SystemExit("La página experimental solo admite runs reales.")
 
     pages = manifest.get("pages") or []
+    total_pages = len(pages)
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     usage = manifest.get("usage") or {}
     summary = manifest.get("summary") or {}
@@ -82,6 +83,9 @@ def build_html(root: Path, run_id: str) -> str:
             if status == "needs_review":
                 badge_class = "ocr-badge ocr-badge--review"
                 badge_label = "requiere revisión"
+            elif status == "cached":
+                badge_class = "ocr-badge ocr-badge--cached"
+                badge_label = "caché (sin nueva llamada)"
             else:
                 badge_class = "ocr-badge ocr-badge--ok"
                 badge_label = "procesada (mecánica)"
@@ -128,8 +132,8 @@ def build_html(root: Path, run_id: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muestra OCR del piloto — Experimento — IMITATIO</title>
-<meta name="description" content="Transcripción mecánica sin revisar de la muestra inicial del piloto OCR de IMITATIO. Contenido experimental, no es la edición publicada.">
+<title>Piloto OCR del Libro I — Experimento — IMITATIO</title>
+<meta name="description" content="Transcripción mecánica sin revisar del piloto OCR de IMITATIO. Contenido experimental, no es la edición publicada.">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="experimentos.css">
@@ -156,6 +160,7 @@ def build_html(root: Path, run_id: str) -> str:
 .ocr-badge {{ display: inline-block; padding: 2px 5px; font-size: 11px; font-weight: bold; line-height: 14px; color: #ffffff; text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25); border-radius: 3px; }}
 .ocr-badge--ok {{ background-color: #468847; }}
 .ocr-badge--review {{ background-color: #b94a48; }}
+.ocr-badge--cached {{ background-color: #3a87ad; }}
 .ocr-text {{
   margin: 0;
   padding: 15px;
@@ -186,7 +191,7 @@ def build_html(root: Path, run_id: str) -> str:
 <header class="masthead masthead--small">
   <p class="wordmark" aria-label="IMITATIO">IMITATIO</p>
   <div class="masthead-info">
-    <p class="tagline">Experimento · Muestra OCR del piloto</p>
+    <p class="tagline">Experimento · Piloto OCR del Libro I</p>
     <p class="lede">Transcripción mecánica sin revisión humana. Contenido experimental: no forma parte de la edición publicada.</p>
   </div>
 </header>
@@ -203,14 +208,14 @@ def build_html(root: Path, run_id: str) -> str:
   <ul class="breadcrumb" aria-label="Ruta de navegación">
     <li><a href="../">Inicio</a></li>
     <li><a href="./">Experimentos</a></li>
-    <li class="active" aria-current="page">Muestra OCR del piloto</li>
+    <li class="active" aria-current="page">Piloto OCR del Libro I</li>
   </ul>
 
   <section aria-labelledby="intro-t">
-    <h2 id="intro-t">Muestra inicial del piloto OCR (15 páginas)</h2>
+    <h2 id="intro-t">Piloto OCR del Libro I, capítulos 1–3 ({total_pages} páginas)</h2>
     <div class="ocr-warning" role="note">
-      <p><strong>Texto mecánico sin revisión humana.</strong> Esta página reproduce la capa diplomática <code>text</code> que devolvió el modelo para las páginas de la muestra inicial del piloto (Libro I, capítulos 1–3; fuentes impresas HIR, PUA y PUV). <strong>No es la edición publicada ni texto aprobado:</strong> no se ha corregido, modernizado, completado ni armonizado. Puede contener errores de lectura.</p>
-      <p>El manifiesto del run marca 8 páginas como <code>completed</code> y 7 como <code>needs_review</code>. Una comprobación posterior detectó <code>lines</code> vacío y/o <code>punctuation.signs</code> vacío en parte de los artefactos, por lo que <strong>las 15 páginas requieren revisión humana</strong>. No se muestran lecturas corregidas.</p>
+      <p><strong>Texto mecánico sin revisión humana.</strong> Esta página reproduce la capa diplomática <code>text</code> que devolvió el modelo para las páginas del piloto (Libro I, capítulos 1–3; fuentes impresas HIR, PUA y PUV). <strong>No es la edición publicada ni texto aprobado:</strong> no se ha corregido, modernizado, completado ni armonizado. Puede contener errores de lectura.</p>
+      <p>El manifiesto del run marca {_fmt_int(summary.get("completed"))} páginas como <code>completed</code>, {_fmt_int(summary.get("needs_review"))} como <code>needs_review</code> y {_fmt_int(summary.get("cached"))} como <code>cached</code> (reutilizadas de la caché, sin nueva llamada). Una comprobación posterior detectó <code>lines</code> vacío y/o <code>punctuation.signs</code> vacío en parte de los artefactos, por lo que <strong>las {total_pages} páginas requieren revisión humana</strong>. No se muestran lecturas corregidas.</p>
     </div>
 
     <div class="table-wrap ocr-summary" role="region" aria-label="Datos del run" tabindex="0">
@@ -219,7 +224,7 @@ def build_html(root: Path, run_id: str) -> str:
           <tr><th scope="row" class="src-id">Run</th><td><code>{_e(manifest.get("run_id"))}</code> ({_e(manifest.get("mode"))}, {_e(manifest.get("status"))})</td></tr>
           <tr><th scope="row" class="src-id">Modelo</th><td>{_e(provider)} / {_e(model_name)}</td></tr>
           <tr><th scope="row" class="src-id">Fecha</th><td>{_e(manifest.get("finished_at") or manifest.get("created_at"))}</td></tr>
-          <tr><th scope="row" class="src-id">Páginas</th><td>{_fmt_int(summary.get("planned"))} planificadas · {_fmt_int(summary.get("completed"))} <code>completed</code> · {_fmt_int(summary.get("needs_review"))} <code>needs_review</code> · {_fmt_int(summary.get("failed"))} fallidas</td></tr>
+          <tr><th scope="row" class="src-id">Páginas</th><td>{_fmt_int(summary.get("planned"))} planificadas · {_fmt_int(summary.get("completed"))} <code>completed</code> · {_fmt_int(summary.get("needs_review"))} <code>needs_review</code> · {_fmt_int(summary.get("cached"))} <code>cached</code> · {_fmt_int(summary.get("failed"))} fallidas</td></tr>
           <tr><th scope="row" class="src-id">Tokens</th><td>entrada {_fmt_int(usage.get("input_tokens"))} + salida {_fmt_int(usage.get("output_tokens"))} = <strong>{_fmt_int(usage.get("total_tokens"))}</strong> (cacheados {_fmt_int(usage.get("cached_tokens"))})</td></tr>
           <tr><th scope="row" class="src-id">Coste</th><td>{_fmt_money(usage.get("cost_usd"))} estimados con <code>usage</code></td></tr>
           <tr><th scope="row" class="src-id">Límites</th><td>autorización: {_e(manifest.get("authorized_by"))} · {_fmt_int((manifest.get("limits") or {}).get("max_tokens"))} tokens · ${float((manifest.get("limits") or {}).get("max_usd") or 0):.2f} USD</td></tr>
@@ -249,7 +254,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--run-id",
-        default="20261228-pilot-sample15-01",
+        default="20261228-pilot-rest28-01",
         help="Identificador del run en data/ocr-runs/<run_id>/",
     )
     parser.add_argument(

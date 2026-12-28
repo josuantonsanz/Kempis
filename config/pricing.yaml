@@ -2,8 +2,9 @@
 # PROJECT_SPEC.md §37.1: no codificar precios de forma permanente en el código;
 # mantener una tabla de tarifas fechada y verificable.
 #
-# Estado `active` (2026-12-28): el responsable autorizó la ejecución de la
-# muestra inicial de 15 páginas del piloto. Tarifa oficial de OpenAI consultada
+# Estado `active` (2026-12-28): el responsable autorizó la ejecución del piloto
+# (muestra inicial de 15 páginas y después las 28 restantes con topes por run).
+# Tarifa oficial de OpenAI consultada
 # el 2026-12-28 en https://platform.openai.com/docs/pricing, sección Standard,
 # contexto corto (hasta 272 000 tokens de entrada por petición): los importes
 # figuran también en COSTS.md §2. El contexto largo (>272 000 tokens de
