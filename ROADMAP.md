@@ -18,6 +18,50 @@
 | 9 | Primera edición digital interactiva. | No iniciado |
 | 10 | Libro I completo. | No iniciado |
 
+## Plan operativo acordado (2026-12-28): Libro I, TEI, variantes e interfaz
+
+Orden de trabajo acordado con el responsable (autorización marco para llamadas
+IA dentro de cupo y presupuesto; sin autorización por llamada):
+
+1. **Siglas de PUV y catálogo de testigos.** OCR de las páginas introductorias
+   necesarias (PDF 44–45 = pp. VI–VII, listas de siglas; PDF 66–69 = pp. 8–11,
+   «Documents collationnés»; PDF 103–104 = pp. 35–36, «Tableau des mss»).
+   Extraer la tabla completa de siglas de Puyol, nombres, bibliotecas,
+   signaturas y libros presentes; resolver concordancias y alias (p. ej. `p1`/
+   `u1` para Aven. 2); dejar estado `pending_verification`/`machine_extracted`.
+   Codificar cada testigo con `witness_id` estable, `siglum` literal de Puyol,
+   `siglum_system: puyol_1898`, alias y procedencia, y las variantes con los
+   esquemas `variant`/`attestation`/`commentary` (atestaciones explícitas,
+   expresiones colectivas sin expandir, excepciones, omisiones, presencia
+   desconocida).
+2. **Mapa de página y renderizado del Libro I completo**: HIR PDF 58–137
+   (~80 pp), PUA PDF 73–162 (~90 pp), PUV primarios PDF 156–358 (~111 pp;
+   excluir duplicados). Asignar capítulos 1–25 y marcar
+   `machine_prepared_pending_review`; renderizar a 300 ppp.
+3. **Subconjunto TEI mínimo** que cubra lo ya hablado y el spec: título,
+   subtítulo, argumento, marcas rítmicas (varias si las hay), saltos de línea y
+   de página, capítulos, encabezados, notas marginales/a pie, abreviaturas y
+   marcas de incertidumbre; exportar una transcripción medio limpia por
+   capítulo y fuente, con procedencia y validación contra esquema.
+4. **OCR del Libro I de HIR y PUA** por capítulos con prompts v3/v3.1 y segunda
+   pasada text-only; usar `--concurrency 6` cuando el presupuesto lo permita;
+   guardar artefactos y TEI por capítulo.
+5. **Limpieza, párrafos y fragmentos**: detectar párrafos/unidades, asignar
+   fragmentos numerados estables y concordarlos HIR↔PUA (con revisión humana y
+   sin inventar contenido).
+6. **Variantes de PUV del Libro I**: extracción estructurada con prompt que
+   explicite la estructura esperada y el catálogo completo de siglas; una o
+   varias pasadas con validación; codificación en variantes, atestaciones y
+   comentarios.
+7. **Colación y comprobación del Libro I por fragmentos**: alinear HIR–PUA de
+   forma independiente, contrastar con PUV, revisar discrepancias (posible
+   pasada de IA por fragmento); conservar evidencia, no confundir silencio con
+   acuerdo y mantener revisión humana final.
+8. **Interfaz de escritorio**: prototipo local ya iniciado (`imitatio review
+   serve`, ADR-011); ampliarlo para mostrar los fragmentos TEI numerados junto
+   a la imagen del PDF original y, cuando exista mapa/decisión, el facsímil MSK
+   en panel reservado. Después, edición/revisión y estado de verificación.
+
 ## Fases de `PROJECT_SPEC.md` §35
 
 ### Fase 0 — Fundación — **completada en lo esencial**

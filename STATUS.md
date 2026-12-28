@@ -381,25 +381,36 @@ registran SHA-256 del original y de cada derivado.
 5. **Q-10 / Q-11 / Q-12 / Q-15 / Q-25 / Q-26 / Q-27 / Q-28** — cuestiones
    bibliográficas, técnicas y de alcance de prioridad media/baja.
 
-## 10. Próximos pasos concretos
+## 10. Próximos pasos concretos (plan acordado 2026-12-28)
 
-1. Revisión visual humana de los mapas HIR/PUA/PUV (marcar
-   `human_reviewed`/`human_verified` en `config/page-maps.yaml` y regenerar);
-   offset del facsímil MSK si se retoma (Q-09), sin tocar MSK ahora.
-2. **Revisión humana del piloto (gold standard):** revisar una muestra
-   representativa (p. ej. HIR 65, PUA 73, PUV 156) contra el facsímil y decidir
-   la promoción a L3; afinar residuales (ligaduras `æ` en HIR 64, avisos de
-   `lines`/`punctuation.signs`). Opcionalmente, reprocesar las 33 páginas
-   PUA/PUV en text-only con `--concurrency 6` (autorización y estimación
-   previas) para tener todo el piloto en una sola versión. Después, extracción
-   estructurada de variantes y revisión de discrepancias.
-3. Completar TASK-0004/0006: modelos Pydantic, validación con datos reales y
-   gold standard del piloto (Libro I, caps. 1–3).
-4. Completar TASK-0003 (miniaturas, imágenes incrustadas, informe de páginas).
-5. Interfaz de trabajo para que el responsable colacione MSK (Q-18) y publique
-   la edición digital en el sitio cuando haya transcripciones revisadas.
-6. TASK-0008: introducción de Puyol (las pp. 1–5 de PUV ya están mapeadas en
-   PDF 29–33; renderizar y estimar si se incluye en el alcance).
+1. **Siglas PUV**: terminar OCR de intro (PDF 44–45, 66–69, 103–104), extraer
+   catálogo completo de siglas/nombres/bibliotecas/signaturas y libros, y
+   proponer la codificación de testigos y variantes (alias `p1`/`u1`, siglas
+   literales, expresiones colectivas, excepciones, esquemas `variant`/
+   `attestation`/`commentary`). Estado pendiente de verificación humana.
+2. **Mapa y render del Libro I completo**: HIR PDF 58–137 (~80 pp), PUA PDF
+   73–162 (~90 pp), PUV primarios PDF 156–358 (~111 pp, excluyendo duplicados);
+   asignar capítulos 1–25, renderizar a 300 ppp y dejar
+   `machine_prepared_pending_review`.
+3. **Subconjunto TEI mínimo** y exportador por capítulo/fuente: título,
+   subtítulo, argumento, marcas rítmicas, saltos de línea/página, capítulos,
+   notas, abreviaturas e incertidumbres; validación con esquema.
+4. **OCR Libro I HIR y PUA** por capítulos con prompts v3/v3.1 + segunda pasada
+   text-only y `--concurrency 6` cuando el presupuesto lo permita; artefactos y
+   TEI por capítulo.
+5. **Párrafos y fragmentos**: segmentación, fragmentos numerados estables y
+   concordancia HIR↔PUA con revisión humana.
+6. **Variantes PUV del Libro I**: extracción estructurada multi-pasada con
+   prompt que explicite la estructura esperada y el catálogo de siglas;
+   codificación y validación.
+7. **Colación y comprobación del Libro I** por fragmentos: HIR–PUA
+   independiente, contraste PUV y revisión de discrepancias (posible pasada IA
+   por fragmento).
+8. **Interfaz de escritorio**: ampliar el prototipo local (`imitatio review
+   serve`) con los fragmentos TEI numerados, imagen del PDF original y panel
+   reservado para MSK; después edición/revisión.
+9. **Revisión humana del piloto** (gold standard, ligaduras `æ`, avisos) y
+   offset de MSK si se retoma (Q-09), sin tocar MSK ahora.
 
 ## 11. Limitaciones conocidas
 
