@@ -4,6 +4,21 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-29 - Segmentación provisional y concordancia HIR↔PUA
+
+- `src/imitatio/alignment/segments.py`: parseo HIR por secciones romanas con
+  separación del aparato crítico y atribución de la cola previa a `Cap. X.` al
+  capítulo anterior; parseo PUA por versículos visibles; alineación dinámica
+  Dice de tokens normalizados para comparación.
+- `scripts/build_book1_fragments.py`: 64 fragmentos HIR
+  `IC-B01-CNNN-UUU` validados contra `schemas/passage.schema.json`, 63 bloques
+  de aparato HIR, 538 fragmentos PUA, 64 emparejamientos `one_to_many`, 0 sin
+  pareja (similitud 0,844–1,00). Salida detallada en
+  `data/structured/book-01/` (ignorada por Git); resumen en
+  `manifests/fragments/book-01.json`.
+- `docs/decisions/ADR-014-fragment-segmentation.md`; pruebas
+  `tests/unit/test_segments.py`; `uv run pytest`: **154 passed**.
+
 ## [Sin versión de paquete] - 2026-12-29 - OCR del Libro I completado y TEI exportado
 
 - Run `20261228-book1-ocr-v1-01` completado: 278 páginas (HIR 79, PUA 89,

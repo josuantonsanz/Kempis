@@ -28,7 +28,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 148 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 154 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -89,6 +89,15 @@
   presente en las 278 páginas. Exportado TEI por fuente y capítulo
   (`exports/book-01/tei/`, ignorado por Git; HIR/PUA/PUV 25 capítulos cada
   uno, 0 errores del subconjunto).
+- **Fragmentos y concordancia HIR↔PUA (ADR-014, 2026-12-29):**
+  `scripts/build_book1_fragments.py` + `src/imitatio/alignment/segments.py`;
+  64 fragmentos HIR `IC-B01-CNNN-UUU` validados contra
+  `schemas/passage.schema.json`, 63 bloques de aparato crítico HIR separados
+  del cuerpo, 538 fragmentos PUA por versículo, 64 emparejamientos
+  `one_to_many`, 0 HIR/PUA sin pareja (similitud Dice 0,844–1,00, media
+  0,9313). Todo `machine_prepared_pending_review`, `human_reviewed: false`;
+  textos completos en `data/structured/book-01/` (ignorados por Git), resumen
+  en `manifests/fragments/book-01.json`.
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con
@@ -208,6 +217,9 @@
   Libro I (278 páginas; manifiesto, peticiones, respuestas y transcripciones
   validadas contra esquema; ignorados por Git). 275 `needs_review`, 3
   `completed`, 0 fallos; ninguna página revisada por humanos.
+- `data/structured/book-01/` — fragmentos HIR/PUA, concordancia por capítulo y
+  metadatos de capítulo (incluido aparato crítico HIR separado); derivados
+  ignorados por Git. Resumen versionado en `manifests/fragments/book-01.json`.
 - `data/ocr-cache/` — caché real por hash; ignorada por Git.
   `logs/api_usage.jsonl` — libro local de consumo (389 entradas; ignorado por
   Git).

@@ -1,0 +1,271 @@
+{
+  "run_id": "20261228-book1-ocr-v1-01",
+  "generated_at": "2026-12-28T23:18:55+00:00",
+  "status": "machine_prepared_pending_review",
+  "human_reviewed": false,
+  "totals": {
+    "hir_fragments": 64,
+    "hir_apparatus_blocks": 63,
+    "pua_fragments": 538,
+    "matched_hir": 64,
+    "unmatched_hir": 0,
+    "unmatched_pua": 0
+  },
+  "chapters": {
+    "1": {
+      "hir_title": null,
+      "pua_title": "DE IMITATIONE CHRISTI, ET CONTEMPTU OMNIUM VANITATUM MUNDI.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 20,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "2": {
+      "hir_title": "De humili sentire sui ipsius.",
+      "pua_title": "DE HUMILI SENTIRE SUI IPSIUS.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 18,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "3": {
+      "hir_title": "De doctrina veritatis.",
+      "pua_title": "DE DOCTRINA VERITATIS.",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 35,
+      "matched_hir": 3,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "4": {
+      "hir_title": "De providentia in agendis.",
+      "pua_title": "DE PRUDENTIA IN AGENDIS.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 8,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "5": {
+      "hir_title": "De lectione sanctarum scripturarum.",
+      "pua_title": "DE LECTIONE SANCTARUM SCRIPTURARUM.",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 11,
+      "matched_hir": 3,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "6": {
+      "hir_title": "De inordinatis affectionibus.",
+      "pua_title": "DE INORDINATIS AFFECTIONIBUS.",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 8,
+      "matched_hir": 3,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "7": {
+      "hir_title": "De vana spe et elatione fugienda.",
+      "pua_title": "DE VANA SPE ET ELATIONE FUGIENDA.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 12,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "8": {
+      "hir_title": "De cavenda nimia familiaritate.",
+      "pua_title": "DE CAVENDA NIMIA FAMILIARITATE.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 9,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "9": {
+      "hir_title": "De obedientia et subjectione.",
+      "pua_title": "DE OBEDIENTIA ET SUBJECTIONE.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 12,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "10": {
+      "hir_title": "De cavenda superfluitate verborum.",
+      "pua_title": "DE CAVENDA SUPERFLUITATE VERBORUM.",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 12,
+      "matched_hir": 3,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "11": {
+      "hir_title": "De pace acquirenda et zelo proficiendi.",
+      "pua_title": "DE PACE ACQUIRENDA, ET ZELO PROFICIENDI.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 1,
+      "pua_fragments": 18,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "12": {
+      "hir_title": "De utilitate adversitatis.",
+      "pua_title": "DE UTILITATE ADVERSITATIS.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 9,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "13": {
+      "hir_title": "De tentationibus resistendis.",
+      "pua_title": "DE TENTATIONIBUS RESISTENDIS.",
+      "hir_fragments": 5,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 30,
+      "matched_hir": 5,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "14": {
+      "hir_title": "De temerario judicio vitando.",
+      "pua_title": "DE TEMERARIO JUDICIO VITANDO.",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 10,
+      "matched_hir": 3,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "15": {
+      "hir_title": "De operibus ex caritate factis.",
+      "pua_title": "DE OPERIBUS EX CARITATE FACTIS.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 1,
+      "pua_fragments": 11,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "16": {
+      "hir_title": "De sufferentia defectuum aliorum.",
+      "pua_title": "DE SUFFERENTIA DEFECTUUM ALIORUM.",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 1,
+      "pua_fragments": 14,
+      "matched_hir": 3,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "17": {
+      "hir_title": "De monastica vita.",
+      "pua_title": "DE MONASTICA VITA.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 12,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "18": {
+      "hir_title": "De exemplis sanctorum patrum.",
+      "pua_title": "DE EXEMPLIS SANCTORUM PATRUM.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 22,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "19": {
+      "hir_title": "De exercitiis boni religiosi.",
+      "pua_title": "DE EXERCITIIS BONI RELIGIOSI.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 4,
+      "pua_fragments": 28,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "20": {
+      "hir_title": "De amore solitudinis et silentii.",
+      "pua_title": "DE AMORE SOLITUDINIS ET SILENTII.",
+      "hir_fragments": 4,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 43,
+      "matched_hir": 4,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "21": {
+      "hir_title": "De compunctione cordis.",
+      "pua_title": "DE COMPUNCTIONE CORDIS.",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 1,
+      "pua_fragments": 25,
+      "matched_hir": 3,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "22": {
+      "hir_title": "De consideratione humanæ miseræ.",
+      "pua_title": "DE CONSIDERATIONE HUMANÆ MISERIÆ.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 36,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "23": {
+      "hir_title": "De meditatione mortis.",
+      "pua_title": "DE MEDITATIONE MORTIS.",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 4,
+      "pua_fragments": 44,
+      "matched_hir": 3,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "24": {
+      "hir_title": "De judicio et poenis peccatorum.",
+      "pua_title": "DE JUDICIO ET PŒNIS PECCATORUM.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 42,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "25": {
+      "hir_title": "De ferventi emendatione totius vitæ nostræ.",
+      "pua_title": "DE FERVENTI EMENDATIONE TOTIUS VITÆ NOSTRÆ.",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 4,
+      "pua_fragments": 49,
+      "matched_hir": 3,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    }
+  },
+  "warnings": [],
+  "notes": [
+    "Los fragmentos y textos completos quedan en data/structured/book-01/ (ignorado por Git).",
+    "Segmentación y alineación automáticas; pendientes de revisión humana."
+  ]
+}
