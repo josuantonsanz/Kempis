@@ -25,6 +25,9 @@ def sample_model_output() -> dict:
     text = "Oportet, a1 = Opta."
     return {
         "text": text,
+        "reading_text": text,
+        "marginalia": [],
+        "footnotes": [],
         "lines": [
             {
                 "line_id": "L1",
@@ -540,6 +543,33 @@ def test_text_with_punctuation_and_no_signs_is_flagged_for_review(tmp_path):
     page = manifest["pages"][0]
     assert page["status"] == "needs_review"
     assert any("punctuation.signs vacío" in warning for warning in page["warnings"])
+
+
+def test_long_s_in_text_is_flagged_for_review(tmp_path):
+    root = make_project(tmp_path)
+    output = sample_model_output()
+    output["text"] = "ſequitur"
+    output["reading_text"] = "sequitur"
+    output["lines"] = []
+    output["punctuation"] = {
+        "policy": "modern_values_with_function_label",
+        "text": "sequitur",
+        "signs": [],
+    }
+    provider = FakeVisionProvider(output=output)
+    manifest = run_ocr(
+        root,
+        real=True,
+        provider=provider,
+        run_id="real-long-s-001",
+        authorized_by="responsable de prueba",
+        max_tokens=20000,
+        max_usd=0.5,
+        now=NOW,
+    )
+    assert manifest["summary"]["needs_review"] == 1
+    page = manifest["pages"][0]
+    assert any("s larga sin normalizar en text" in warning for warning in page["warnings"])
 
 
 def test_pricing_formula_handles_cached_tokens(tmp_path):

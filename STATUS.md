@@ -1,11 +1,11 @@
 # STATUS.md — Estado actual del proyecto
 
 > Última actualización: 2026-12-28
-> Fase actual: **Fase 0 — Fundación (completada en lo esencial)** · **Fase 1 — Ingesta (iniciada)** · **Fase 2 — OCR (piloto de 43 páginas procesado mecánicamente; pendiente de revisión humana)**
-> Próximo hito: revisión visual humana de los mapas de página y de los
-> artefactos mecánicos del piloto completo (43 páginas: 10 HIR + 11 PUA +
-> 22 PUV; Libro I, caps. 1–3; sin MSK), incluidos los criterios de Q-29
-> (marcas de Hirsche, acentos y s alta); después, extracción de variantes.
+> Fase actual: **Fase 0 — Fundación (completada en lo esencial)** · **Fase 1 — Ingesta (iniciada)** · **Fase 2 — OCR (piloto de 43 páginas procesado mecánicamente; convenciones EDR-005 definidas y prueba A/B hecha; pendiente revisión humana)**
+> Próximo hito: integrar la segunda pasada correctora de EDR-005 en el runner,
+> estimar el reprocesado de las 43 páginas con prompts v3 y pedir autorización
+> expresa; mientras tanto, revisión visual humana de mapas y artefactos
+> (Libro I, caps. 1–3; sin MSK).
 
 ## 1. Resumen ejecutivo
 
@@ -30,7 +30,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 130 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 134 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -50,10 +50,18 @@
   estado mecánico `needs_review` (avisos de `lines`/`punctuation.signs` vacíos)
   y **pendientes de revisión humana**. Publicadas solo como experimento web
   marcado como mecánico (`publication/web/experimentos/muestra-ocr-piloto.html`,
-  43 páginas). Adaptador de API implementado y validado con datos reales
-  (TASK-0005, ADR-010): `dry-run` por defecto, proveedor simulado, `--real` con
-  autorización expresa, presupuesto, cupo, caché y registro; tarifas en
-  `config/pricing.yaml` **activas** (fechadas, tarifa oficial 2026-12-28).
+  43 páginas). **Convenciones EDR-005 (Q-29, 2026-12-28):** s alta → `s`,
+  acentos conservados, marcas de Hirsche → `⟨marca⟩`, notas marginales/a pie de
+  Puyol separadas (`marginalia`/`footnotes`) y `reading_text` derivado con
+  guiones resueltos; prompts v3 y esquema de respuesta 2.0.0 activos. Prueba
+  A/B `q29-ab-guiones-20261228` (3 páginas × 2 variantes, 6 llamadas, 84 276
+  tokens, $0.453399, 0 errores de esquema): la **segunda pasada** conserva
+  mejor acentos, ligaduras `æ`, número de página y líneas físicas; estrategia
+  adoptada pendiente de integrar en el runner. Adaptador de API implementado y
+  validado con datos reales (TASK-0005, ADR-010): `dry-run` por defecto,
+  proveedor simulado, `--real` con autorización expresa, presupuesto, cupo,
+  caché y registro; tarifas en `config/pricing.yaml` **activas** (fechadas,
+  tarifa oficial 2026-12-28).
 - **Originales:** 8 PDFs en `PDFs/` (intake inmutable) y copias verificadas
   byte a byte de las 6 fuentes en uso (HIR, PUA, PUV, MSK, POH, ROS) en
   `corpus/<categoría>/<ID>/original/`, versionadas en Git (Q-20, ADR-007
@@ -61,9 +69,9 @@
 - **Cupo de API:** límite duro diario de **10 000 000 de tokens de entrada +
   salida**; día local **Europe/Madrid** con reinicio a las **24:00**; clave
   común con proyectos hermanos coordinada por el responsable (Q-06, Q-07).
-  `imitatio quota status`: límite 10 000 000 / consumido **447 386** /
-  restante **9 552 614** (4.474 % del cupo diario). **Llamadas reales a la
-  API: 43** (una por página del piloto, 2026-12-28; 0 fallidas).
+  `imitatio quota status`: límite 10 000 000 / consumido **531 662** /
+  restante **9 468 338** (5.317 % del cupo diario). **Llamadas reales a la
+  API: 49** (43 del piloto + 6 de la prueba A/B, 2026-12-28; 0 fallidas).
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con
@@ -138,6 +146,7 @@
 | `ocr/runner.py` | Plan, `dry-run` por defecto, simulado, real con autorización/presupuesto/cupo, caché, artefactos y manifiesto de run; avisos semánticos que marcan `needs_review` (incluidos `lines` o `punctuation.signs` vacíos con texto/signos visibles) | Hecho |
 | `publication/web.py` + `publication/assets/{styles.css,site.js}` | Generador del sitio estático (estado, fuentes, edición, `data/status.json`, `CNAME`, `.nojekyll`), hoja de estilos de aire Bootstrap 2010 y mejora progresiva (menú móvil, filtro de fuentes, sección actual) | Hecho |
 | `cli/main.py` | Typer: `init`, `status`, `source …`, `images extract`, `embedded-ocr extract`, `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`, `manifests build`, `web build` | Hecho |
+| `scripts/ocr_q29_ab.py` | Experimento A/B Q-29 (una pasada vs. segunda pasada) con presupuesto, cupo, registro y artefactos propios | Hecho (6 llamadas reales, 84 276 tokens) |
 | Resto de módulos (`extraction`, `normalization`, `alignment`, `collation`, `validation`, `review`, `bibliography`, `translation`, `database`) | Paquetes placeholder con docstring | Pendiente por fase |
 
 ### Datos derivados generados en `data/` (ignorados por Git)
@@ -159,8 +168,11 @@
   Git). Estado mecánico: 0 `completed`, 28 `needs_review`, 15 `cached`; al
   recalcularse los avisos, los 43 artefactos quedan `needs_review`. **Ninguna
   página revisada por humanos ni publicada como texto de la edición.**
+- `data/ocr-experiments/q29-ab-guiones-20261228/` — artefactos locales de la
+  prueba A/B (manifiesto, peticiones, respuestas y salidas de las 6 llamadas;
+  ignorados por Git).
 - `data/ocr-cache/` — caché real (15 entradas por hash; ignorada por Git).
-  `logs/api_usage.jsonl` — libro local de consumo (43 entradas; ignorado por
+  `logs/api_usage.jsonl` — libro local de consumo (49 entradas; ignorado por
   Git).
 
 No hay transcripciones revisadas en `data/transcriptions/` ni texto editorial
@@ -189,21 +201,26 @@ registran SHA-256 del original y de cada derivado.
   2026-12-28: `gpt-5.6-terra`, Standard contexto corto, $2.00 entrada / $0.20
   entrada cacheada / $12.00 salida por 1M; la autorización de gasto es
   específica del run con `--max-tokens` y `--max-usd`, no general).
+- `config/ocr.yaml`: `processing_version: printed-diplomatic-v3`; reglas
+  EDR-005 (`long_s: normalize_to_s`, acentos `preserve_as_printed`, marcas de
+  Hirsche `⟨marca⟩`, campos `marginalia`, `footnotes`, `reading_text`); prompts
+  activos v3 (los v2 quedan `deprecated`); `response_schema` 2.0.0.
 - `config/page-maps.yaml` (mapas curados página impresa ↔ PDF para HIR, PUA y
   PUV, con duplicados marcados; fuente de `manifests/page-maps/`).
-- `config/ocr.yaml` (versión de procesamiento, `manuscript_ocr: false`,
-  alcance del piloto, reglas de puntuación EDR-002, reglas `msk` Q-18,
-  `response_schema` estricto). `config/normalization.yaml` (N0–N4),
-  `config/collation.yaml`, `config/validation.yaml`.
+- `config/ocr.yaml` (`processing_version: printed-diplomatic-v3`,
+  `manuscript_ocr: false`, alcance del piloto, reglas EDR-005 y de puntuación
+  EDR-002, reglas `msk` Q-18, `response_schema` 2.0.0 estricto).
+  `config/normalization.yaml` (N0–N4), `config/collation.yaml`,
+  `config/validation.yaml`.
 - `config/publication/{devotional,bilingual,philological,complete,web}.yaml`
   (`web.yaml`: dominio, repo, carpeta de experimentos, licencias).
 - **Prompts versionados** (frontmatter YAML + texto de `PROJECT_SPEC.md` §17):
-  - `prompts/ocr/printed-diplomatic-v2.md` (base activa; puntuación moderna
-    etiquetada) y `-v1.md` (`deprecated`).
-  - `prompts/ocr/printed-diplomatic-hirsche-v2.md` (extensión Hirsche activa) y
-    `-v1.md` (`deprecated`).
-  - `prompts/ocr/printed-diplomatic-puyol-v2.md` (extensión Puyol activa) y
-    `-v1.md` (`deprecated`).
+  - `prompts/ocr/printed-diplomatic-v3.md` (base activa; EDR-005 y puntuación
+    moderna etiquetada); `-v2.md` y `-v1.md` (`deprecated`).
+  - `prompts/ocr/printed-diplomatic-hirsche-v3.md` (extensión Hirsche activa,
+    marca `⟨marca⟩`); `-v2.md` y `-v1.md` (`deprecated`).
+  - `prompts/ocr/printed-diplomatic-puyol-v3.md` (extensión Puyol activa,
+    `marginalia`/`footnotes`); `-v2.md` y `-v1.md` (`deprecated`).
   - `prompts/extraction/puyol-variants-v1.md`.
   - `prompts/paleography/manuscript-diplomatic-v1.md` (`0.1.0-experimental`;
     solo referencia, no se usa por Q-22).
@@ -212,7 +229,8 @@ registran SHA-256 del original y de cada derivado.
   `punctuation` y funciones `orthographic`/`rhythm_pause`/`ambiguous`),
   `ocr-response` (subconjunto estricto de `transcription` que se envía al
   modelo: todos los campos en `required`, opcionales anulables y
-  `additionalProperties: false`), `passage`, `variant`, `attestation`,
+  `additionalProperties: false`; incluye `reading_text`, `marginalia` y
+  `footnotes` desde la versión 2.0.0), `passage`, `variant`, `attestation`,
   `commentary`, `decision`, `translation`.
 - **Mapas de página generados** en `manifests/page-maps/{HIR,PUA,PUV}.json`
   (`imitatio page-map build`): HIR 13 páginas mapeadas / 10 del piloto; PUA
@@ -251,6 +269,7 @@ registran SHA-256 del original y de cada derivado.
 | EDR-002 | Grafía fiel de HIR; lectura editorial con puntuación moderna etiquetada (`orthographic`/`rhythm_pause`/`ambiguous`); capa L3 intacta | Aceptada (Q-17) |
 | EDR-003 | División rítmica; MSK sin tocar ni colacionar ahora; facsímil diferido a la interfaz | Aceptada con puntos residuales (Q-18) |
 | EDR-004 | Aparato negativo condicionado | Propuesta condicional (Q-19) |
+| EDR-005 | Convenciones OCR: s alta→s, acentos, marcas de Hirsche `⟨marca⟩`, notas de Puyol separadas, `reading_text`; segunda pasada para guiones | Aceptada (Q-29; prueba A/B hecha) |
 
 ## 6. Tareas TASK-0001 … 0007
 
@@ -320,6 +339,9 @@ registran SHA-256 del original y de cada derivado.
 - **Q-22:** piloto = Libro I, caps. 1–3; **sin OCR del manuscrito**. Las 43
   páginas del piloto quedaron procesadas mecánicamente el 2026-12-28 (2 runs);
   pendientes de revisión humana.
+- **Q-29:** convenciones EDR-005 decididas el 2026-12-28 (s alta→s, acentos
+  conservados, marcas de Hirsche `⟨marca⟩`, notas de Puyol separadas, segunda
+  pasada para guiones).
 - **Q-24:** repositorio público CC BY 4.0 + MIT; sitio estático en
   `kempis.glosasdeguardia.es` (ADR-009).
 
@@ -328,14 +350,11 @@ registran SHA-256 del original y de cada derivado.
 1. **Q-14** — Correspondencia página impresa ↔ página PDF: mapas HIR/PUA/PUV
    preparados mecánicamente y usados en el piloto (pendientes de revisión
    visual humana); falta el offset de MSK.
-2. **Q-29** — Representación diplomática de marcas de Hirsche (`ſ`, `b`, `4`…),
-   acentos y s alta: observada por el responsable; pospuesta hasta avanzar en
-   la transcripción.
-3. **Q-19** — Criterio para aparato negativo (EDR-004).
-4. **Q-16** — Tabla de correspondencia de siglas entre editores.
-5. **Q-03 / Q-09 / Q-13 / Q-23** — Fuentes ausentes, offset de MSK, alcance de
+2. **Q-19** — Criterio para aparato negativo (EDR-004).
+3. **Q-16** — Tabla de correspondencia de siglas entre editores.
+4. **Q-03 / Q-09 / Q-13 / Q-23** — Fuentes ausentes, offset de MSK, alcance de
    PUA y verificación bibliográfica con catálogos.
-6. **Q-10 / Q-11 / Q-12 / Q-15 / Q-25 / Q-26 / Q-27 / Q-28** — cuestiones
+5. **Q-10 / Q-11 / Q-12 / Q-15 / Q-25 / Q-26 / Q-27 / Q-28** — cuestiones
    bibliográficas, técnicas y de alcance de prioridad media/baja.
 
 ## 10. Próximos pasos concretos
@@ -343,12 +362,12 @@ registran SHA-256 del original y de cada derivado.
 1. Revisión visual humana de los mapas HIR/PUA/PUV (marcar
    `human_reviewed`/`human_verified` en `config/page-maps.yaml` y regenerar);
    offset del facsímil MSK si se retoma (Q-09), sin tocar MSK ahora.
-2. **Revisión humana del piloto OCR (TASK-0007):** revisar los 43 artefactos
-   mecánicos (todos `needs_review` por `lines`/`punctuation.signs` vacíos),
-   fijar con el responsable los criterios de Q-29 (marcas de Hirsche, acentos,
-   s alta) y decidir la promoción a L3. Después, extracción estructurada de
-   variantes y revisión de discrepancias (requiere presupuesto y autorización
-   expresa nuevos).
+2. **Integrar la segunda pasada EDR-005 en el runner y reprocesar el piloto:**
+   estimar el coste de aplicar v3 con segunda pasada a las 43 páginas (o a una
+   muestra mayor), pedir autorización expresa y comparar con los artefactos v2.
+   Después, revisión humana de los artefactos y promoción a L3; extracción
+   estructurada de variantes y revisión de discrepancias (requiere presupuesto
+   y autorización expresa nuevos).
 3. Completar TASK-0004/0006: modelos Pydantic, validación con datos reales y
    gold standard del piloto (Libro I, caps. 1–3).
 4. Completar TASK-0003 (miniaturas, imágenes incrustadas, informe de páginas).

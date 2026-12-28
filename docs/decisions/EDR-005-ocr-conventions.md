@@ -1,0 +1,70 @@
+# EDR-005 — Convenciones de transcripción OCR (Q-29)
+
+- **Estado:** aceptada (decisión del responsable, Q-29; 2026-12-28; estrategia
+  de guiones fijada por la prueba A/B como segunda pasada)
+- **Fecha:** 2026-12-28
+- **Responsable:** Responsable del proyecto
+- **Complementa a:** EDR-002 (ortografía y puntuación) y EDR-003 (ritmo)
+- **Sustituye a:** la regla de conservación literal de la s alta de EDR-002 en la
+  transcripción OCR del piloto
+
+## Contexto
+Al revisar la muestra inicial del piloto OCR, el responsable observó que el
+modelo confunde a veces marcas tipográficas de Hirsche con `4`, `b` o `ſ`, que
+la s alta (`ſ`) aparece de forma desigual, que los acentos y diacríticos pueden
+perderse o alterarse, y que en Puyol las notas marginales (izquierda/derecha) y
+las notas a pie de página se mezclan con el cuerpo. También planteó que las
+palabras partidas con guion al final de línea se corrijan, y que conviene
+probar si es mejor hacerlo en la misma pasada o en una segunda pasada
+correctora.
+
+## Decisión (2026-12-28, Q-29)
+- **S alta o larga (`ſ`):** se normaliza siempre a `s` minúscula en `text` y en
+  `reading_text`. Si en el futuro se necesita conservar la forma alta, se
+  recuperará desde la imagen o desde una capa específica. Es la única
+  normalización ortográfica permitida en la respuesta OCR.
+- **Acentos y diacríticos:** se conservan tal como aparecen impresos; no se
+  eliminan, añaden ni sustituyen.
+- **Marcas tipográficas de Hirsche:** cualquier marca especial de Hirsche que
+  pueda parecer `4`, `b`, un gancho u otra forma se representa siempre con el
+  marcador único `⟨marca⟩` (U+27E8 + `marca` + U+27E9), tanto en `text` como en
+  `reading_text`, para poder localizarlas y revisarlas después. No se sustituyen
+  por `4`, `b`, `?`, `f` ni otro carácter; no se aplica a números o letras
+  reales.
+- **Notas de Puyol:** `text` y `lines` contienen solo el cuerpo principal. Las
+  notas marginales se guardan en `marginalia` (con `side`, `text` y `anchor`
+  cuando sea claro) y las notas a pie en `footnotes` (con `label` y `text`), sin
+  mezclarlas con el cuerpo latino.
+- **Palabras partidas con guion:** se conservan con su guion en `text` (capa
+  física) y se reúnen en `reading_text`, campo derivado que no sustituye a
+  `text`. La prueba A/B del 2026-12-28 (`q29-ab-guiones-20261228`) comparó
+  resolverlas en la misma pasada (A) o en una segunda pasada correctora con la
+  transcripción previa como apoyo (B), sobre HIR 64, PUA 73 y PUV 156: ambas
+  resolvieron los guiones y separaron las notas de Puyol, pero B conservó mejor
+  los acentos y ligaduras (`æ`), el número de página y las líneas físicas de
+  PUV (A devolvió `lines: []`). **Estrategia adoptada: segunda pasada
+  correctora**; su integración en el runner y el reprocesado de las 43 páginas
+  del piloto requieren nueva autorización y estimación.
+- **Resto de la fidelidad documental:** siguen vigentes las reglas de EDR-002 y
+  `PROJECT_SPEC.md` §17: no corregir errores, no armonizar, no desarrollar
+  abreviaturas, no inventar signos y conservar la puntuación visible y su
+  etiquetado de función.
+
+## Consecuencias
+- `config/ocr.yaml`: `processing_version: printed-diplomatic-v3`, reglas
+  `long_s: normalize_to_s`, `accents_and_diacritics: preserve_as_printed`,
+  `hirsche_marks: use_placeholder`, `hirsche_mark_placeholder: "⟨marca⟩"`,
+  campos `marginalia`, `footnotes` y `reading_text`.
+- `prompts/ocr/printed-diplomatic-v3.md`,
+  `printed-diplomatic-hirsche-v3.md` y `printed-diplomatic-puyol-v3.md` son los
+  prompts activos; los `-v2` quedan `deprecated`.
+- `schemas/ocr-response.schema.json` (versión 2.0.0) y
+  `schemas/transcription.schema.json` incorporan `reading_text`, `marginalia` y
+  `footnotes`.
+- Los artefactos y resultados del piloto anterior (v2) se conservan sin
+  modificar; los nuevos runs con v3 tendrán claves de caché distintas.
+- La prueba A/B (6 llamadas, 84 276 tokens, $0.453399) queda documentada en
+  `COSTS.md` §4.4; la segunda pasada deberá integrarse en el runner antes de
+  reprocesar el piloto.
+- Las transcripciones siguen siendo mecánicas y requieren revisión humana; el
+  cambio de convención no autoriza a publicarlas como texto aprobado.

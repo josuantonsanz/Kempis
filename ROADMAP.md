@@ -63,7 +63,10 @@
 - [x] Tarifas oficiales verificadas y activadas (`config/pricing.yaml`, 2026-12-28).
 - [ ] Comparación de OCR (preexistente vs. Terra).
 - [ ] Primer gold standard (TASK-0004, TASK-0006).
-- [~] OCR piloto (TASK-0007): Libro I, capítulos 1–3 (HIR, PUA, PUV); sin OCR del manuscrito. **43 páginas procesadas mecánicamente en dos runs** (`20261228-pilot-sample15-01` y `20261228-pilot-rest28-01`; 43 llamadas reales, 0 fallos; 447 386 tokens = 4,474 % del cupo diario; $2.115552 USD). Las 43 páginas quedan `needs_review` (avisos de `lines`/`punctuation.signs` vacíos) y **pendientes de revisión humana**; publicadas solo como experimento web marcado. Criterios pendientes de Q-29.
+- [~] OCR piloto (TASK-0007): Libro I, capítulos 1–3 (HIR, PUA, PUV); sin OCR del manuscrito. **43 páginas procesadas mecánicamente en dos runs v2** (`20261228-pilot-sample15-01` y `20261228-pilot-rest28-01`; 43 llamadas, 0 fallos; 447 386 tokens, $2.115552 USD), todas `needs_review` y pendientes de revisión humana.
+- [x] Convenciones EDR-005 (Q-29): s alta→`s`, acentos conservados, marcas de Hirsche como `⟨marca⟩`, notas de Puyol en `marginalia`/`footnotes`, `reading_text`; prompts v3 y esquema 2.0.0 activos.
+- [x] Prueba A/B Q-29 (`q29-ab-guiones-20261228`): 3 páginas × 2 variantes, 6 llamadas, 84 276 tokens, $0.453399; la segunda pasada conserva mejor acentos, ligaduras, líneas y número de página. Estrategia adoptada: segunda pasada.
+- [ ] Integrar la segunda pasada EDR-005 en el runner, estimar y, con nueva autorización, reprocesar las 43 páginas del piloto; después revisión humana y extracción de variantes.
 
 ### Fase 3 — Metodología de Puyol — **planificada**
 - [ ] Digitalizar introducción (prioridad apartados III, VII, IX).
@@ -105,10 +108,10 @@
 | TASK-0001 | Fundación del repositorio | **Completada** |
 | TASK-0002 | Registro de fuentes (Source, SourceFile, hash, verificación, mapa de páginas) | **Parcial**: modelos, registro, hash, verificación; mapas de página HIR/PUA/PUV preparados mecánicamente (pendientes de revisión humana; MSK pendiente) y duplicados internos de PUV registrados. Falta detector de duplicados entre fuentes |
 | TASK-0003 | Extracción de imágenes (PDF→imágenes, OCR preexistente, manifiestos) | **Parcial**: renderizado + texto preexistente + manifiestos. Faltan miniaturas, imágenes incrustadas y informe de páginas |
-| TASK-0004 | Esquema de OCR | **Parcial**: `transcription.schema.json` y `ocr-response.schema.json` (estricto para el modelo) listos; faltan modelos Pydantic y datos reales |
+| TASK-0004 | Esquema de OCR | **Parcial**: `transcription.schema.json` y `ocr-response.schema.json` 2.0.0 (estricto; `reading_text`, `marginalia`, `footnotes`) listos y validados con datos reales; faltan modelos Pydantic |
 | TASK-0005 | Adaptador GPT-5.6 Terra (interfaz, caché, costes, cupo) | **Implementado y validado en real** (ADR-010): interfaz de proveedor, OpenAI Responses, simulado, dry-run, salida estructurada, presupuesto, cupo y caché. Ejecución real: piloto de 43 páginas en 2 runs (447 386 tokens, $2.115552 USD) |
 | TASK-0006 | Muestra de referencia (gold standard) | Pendiente |
-| TASK-0007 | OCR piloto (con autorización): Libro I, caps. 1–3; sin manuscrito | **Parcial (transcripción mecánica completa)**: 43/43 páginas procesadas en 2 runs (447 386 tokens, $2.115552 USD; todas `needs_review` y pendientes de revisión humana). Publicadas como experimento web sin corregir |
+| TASK-0007 | OCR piloto (con autorización): Libro I, caps. 1–3; sin manuscrito | **Parcial**: 43/43 páginas procesadas con v2 (447 386 tokens, $2.115552 USD; `needs_review`). Convenciones EDR-005 y prueba A/B hechas (84 276 tokens, $0.453399; segunda pasada preferida); falta integrar la segunda pasada y reprocesar las 43 páginas con autorización nueva |
 | TASK-0008 | Introducción de Puyol | Pendiente |
 | TASK-0009 | Extracción de variantes | Pendiente |
 | TASK-0010 | Texto continuo | Pendiente |

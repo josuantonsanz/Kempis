@@ -2,7 +2,7 @@
 prompt_id: ocr.printed_diplomatic
 version: "2.0.0"
 date: 2026-12-28
-status: active
+status: deprecated
 model_role: printed_ocr
 schema: schemas/transcription.schema.json
 applies_to: [printed_edition, printed_apparatus]

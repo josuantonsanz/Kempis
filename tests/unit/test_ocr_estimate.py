@@ -108,7 +108,7 @@ def test_estimate_pilot_uses_real_images_maps_and_prompts(tmp_path):
     assert page["input_tokens"] == 1229 + page["text_tokens_estimate"]
     assert estimate["totals"]["total_token_cap"] == page["input_tokens"] + 12000
     assert estimate["quota"]["fits_within_daily_limit"] is True
-    assert estimate["sources"][0]["prompt"]["extension_prompt"].endswith("puyol-v2.md")
+    assert estimate["sources"][0]["prompt"]["extension_prompt"].endswith("puyol-v3.md")
 
 
 def test_estimate_pilot_rejects_tampered_rendered_image(tmp_path):

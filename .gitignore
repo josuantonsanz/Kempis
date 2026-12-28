@@ -35,6 +35,7 @@ data/crops/**
 data/embedded-ocr/**
 data/ocr-runs/**
 data/ocr-cache/**
+data/ocr-experiments/**
 data/normalized/**
 data/structured/**
 data/alignments/**

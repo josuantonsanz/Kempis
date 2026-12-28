@@ -4,6 +4,45 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-28 - Convenciones EDR-005, prompts v3 y prueba A/B Q-29
+
+### Convenciones y prompts
+- `docs/decisions/EDR-005-ocr-conventions.md` (Q-29 resuelta): s alta/larga
+  normalizada a `s`, acentos y diacríticos conservados tal como aparecen,
+  marcas tipográficas de Hirsche representadas como `⟨marca⟩`, notas marginales
+  y a pie de Puyol separadas en `marginalia`/`footnotes`, y `reading_text`
+  derivado con las palabras partidas reunidas.
+- Prompts activos v3: `prompts/ocr/printed-diplomatic-v3.md`,
+  `printed-diplomatic-hirsche-v3.md` y `printed-diplomatic-puyol-v3.md`; los
+  `-v2` pasan a `deprecated`.
+- `schemas/transcription.schema.json` y `schemas/ocr-response.schema.json`
+  (respuesta estricta 2.0.0): nuevos campos `reading_text`, `marginalia`
+  (`side`, `text`, `anchor`) y `footnotes` (`label`, `text`).
+- `config/ocr.yaml`: `processing_version: printed-diplomatic-v3`, reglas
+  EDR-005 y `hyphenation_strategy: second_pass` (integración pendiente).
+- `ocr/runner.py`: propaga los campos nuevos y avisa de s alta sin normalizar;
+  `api/simulated.py` actualizado al esquema nuevo.
+- `scripts/ocr_q29_ab.py`: experimento A/B con presupuesto, cupo, registro en
+  `logs/api_usage.jsonl` y artefactos locales en `data/ocr-experiments/`.
+  `.gitignore`: `data/ocr-experiments/**`.
+
+### Experimento A/B Q-29 (autorización expresa del responsable)
+- Run `q29-ab-guiones-20261228`: 3 páginas (HIR 64, PUA 73, PUV 156) × 2
+  variantes (A una pasada; B segunda pasada con la transcripción v2 previa como
+  apoyo), 6 llamadas, 0 errores de esquema, **84 276 tokens** (entrada 53 956 +
+  salida 30 320; 10 196 cacheados) y **$0.453399**; techo 120 112 tokens /
+  $0.840224. Ambas separaron las notas de PUA 73 (7 marginalia + 3 footnotes)
+  y resolvieron los guiones; **B conservó mejor acentos, ligaduras `æ`, número
+  de página y líneas físicas** (A devolvió `lines: []` en PUV 156). Estrategia
+  adoptada: segunda pasada, pendiente de integrar en el runner.
+- Acumulado local: **531 662 tokens** (5,317 % del cupo diario; restante
+  9 468 338) y **$2.568951 USD**; 49 llamadas reales, 0 fallidas.
+
+### Documentación y verificación
+- `COSTS.md` (§4.4, §5, §6), `STATUS.md`, `ROADMAP.md`, `OPEN_QUESTIONS.md`,
+  `DECISIONS.md`, `README.md` y `AGENTS.md` actualizados.
+- `uv run pytest -o addopts="" -q`: **134 passed**.
+
 ## [Sin versión de paquete] - 2026-12-28 - Piloto OCR completo (43 páginas) y página experimental
 
 ### Ejecución real del resto del piloto

@@ -11,10 +11,13 @@ CONFIG_DIR = Path(__file__).resolve().parents[2] / "config"
 PROMPT_FILES = [
     "ocr/printed-diplomatic-v1.md",
     "ocr/printed-diplomatic-v2.md",
+    "ocr/printed-diplomatic-v3.md",
     "ocr/printed-diplomatic-hirsche-v1.md",
     "ocr/printed-diplomatic-hirsche-v2.md",
+    "ocr/printed-diplomatic-hirsche-v3.md",
     "ocr/printed-diplomatic-puyol-v1.md",
     "ocr/printed-diplomatic-puyol-v2.md",
+    "ocr/printed-diplomatic-puyol-v3.md",
     "extraction/puyol-variants-v1.md",
     "paleography/manuscript-diplomatic-v1.md",
 ]
@@ -87,30 +90,48 @@ def test_printed_prompt_preserves_key_fidelity_rules():
         assert phrase in body
 
 
-def test_printed_v2_prompts_define_modern_punctuation_and_function_labels():
+def test_printed_v3_prompts_define_modern_punctuation_and_edr005_conventions():
     for rel in (
-        "ocr/printed-diplomatic-v2.md",
-        "ocr/printed-diplomatic-hirsche-v2.md",
-        "ocr/printed-diplomatic-puyol-v2.md",
+        "ocr/printed-diplomatic-v3.md",
+        "ocr/printed-diplomatic-hirsche-v3.md",
+        "ocr/printed-diplomatic-puyol-v3.md",
     ):
         meta, body = _split_frontmatter((PROMPTS_DIR / rel).read_text(encoding="utf-8"))
-        assert meta["version"] == "2.0.0"
+        assert meta["version"] == "3.0.0"
         assert meta["status"] == "active"
         assert "punctuation" in body
         assert "orthographic" in body and "rhythm_pause" in body and "ambiguous" in body
     _, base = _split_frontmatter(
-        (PROMPTS_DIR / "ocr" / "printed-diplomatic-v2.md").read_text(encoding="utf-8")
+        (PROMPTS_DIR / "ocr" / "printed-diplomatic-v3.md").read_text(encoding="utf-8")
     )
     assert "No añadas ningún signo de puntuación que no esté visible" in base
-    assert "capa L3" in base
-    assert "sin cambiar palabras, grafías ni espacios" in base
+    assert "Normaliza toda s alta" in base
+    assert "acentos y diacríticos" in base
+    assert "reading_text" in base
+    assert "marginalia" in base
+    assert "footnotes" in base
+    _, hirsche = _split_frontmatter(
+        (PROMPTS_DIR / "ocr" / "printed-diplomatic-hirsche-v3.md").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert "⟨marca⟩" in hirsche
+    _, puyol = _split_frontmatter(
+        (PROMPTS_DIR / "ocr" / "printed-diplomatic-puyol-v3.md").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert "marginalia" in puyol and "footnotes" in puyol
 
 
-def test_v1_printed_prompts_are_deprecated():
+def test_v1_and_v2_printed_prompts_are_deprecated():
     for rel in (
         "ocr/printed-diplomatic-v1.md",
         "ocr/printed-diplomatic-hirsche-v1.md",
         "ocr/printed-diplomatic-puyol-v1.md",
+        "ocr/printed-diplomatic-v2.md",
+        "ocr/printed-diplomatic-hirsche-v2.md",
+        "ocr/printed-diplomatic-puyol-v2.md",
     ):
         meta, _ = _split_frontmatter((PROMPTS_DIR / rel).read_text(encoding="utf-8"))
         assert meta["status"] == "deprecated"
@@ -124,7 +145,10 @@ def test_ocr_config_sets_punctuation_and_msk_rules():
     assert punct["label_each_visible_sign"] is True
     assert punct["functions"] == ["orthographic", "rhythm_pause", "ambiguous"]
     assert punct["allow_invented_signs"] is False
-    assert ocr["prompts"]["printed_diplomatic"]["path"].endswith("v2.md")
+    assert ocr["prompts"]["printed_diplomatic"]["path"].endswith("v3.md")
+    assert ocr["rules"]["long_s"] == "normalize_to_s"
+    assert ocr["rules"]["hirsche_mark_placeholder"] == "⟨marca⟩"
+    assert ocr["rules"]["accents_and_diacritics"] == "preserve_as_printed"
     assert ocr["msk"]["ocr"] is False
     assert ocr["msk"]["collation"] == "deferred_to_owner_in_app"
     assert ocr["msk"]["facsimile_publication"] == "deferred_until_working_interface"
@@ -188,6 +212,7 @@ def test_ocr_response_schema_is_strict_and_subset_of_transcription_schema():
     assert set(response["properties"]) <= set(transcription["properties"])
     assert "engine" not in response["properties"]
     assert "transcription_id" not in response["properties"]
+    assert {"reading_text", "marginalia", "footnotes"} <= set(response["required"])
 
     def assert_strict(node):
         if isinstance(node, dict):
@@ -229,7 +254,7 @@ def test_required_schemas_define_key_fidelity_fields():
     transcription = json.loads(
         (SCHEMAS_DIR / "transcription.schema.json").read_text(encoding="utf-8")
     )
-    assert {"text", "lines", "engine", "review_status"} <= set(
+    assert {"text", "reading_text", "marginalia", "footnotes", "lines", "engine", "review_status"} <= set(
         transcription["properties"]
     )
 

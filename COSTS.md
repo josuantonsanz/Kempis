@@ -2,11 +2,12 @@
 
 > Última actualización: 2026-12-28
 > Estado: **43 páginas del piloto OCR procesadas mecánicamente** en dos runs
-> (`20261228-pilot-sample15-01` y `20261228-pilot-rest28-01`); todas pendientes
-> de revisión humana, ninguna publicada como texto de la edición.
-> Consumo acumulado: **447 386 tokens** (entrada 314 135 + salida 133 251;
-> 62 072 de entrada cacheados) y **$2.115552 USD** estimados con `usage` real.
-> Cupo restante: **9 552 614 de 10 000 000 tokens** (4.474 % consumido).
+> (`20261228-pilot-sample15-01` y `20261228-pilot-rest28-01`) y **prueba A/B
+> Q-29** ejecutada (`q29-ab-guiones-20261228`); todas las transcripciones del
+> piloto siguen pendientes de revisión humana.
+> Consumo acumulado: **531 662 tokens** (entrada 368 091 + salida 163 571;
+> 72 268 de entrada cacheados) y **$2.568951 USD** estimados con `usage` real.
+> Cupo restante: **9 468 338 de 10 000 000 tokens** (5.317 % consumido).
 
 ## 1. Límite duro conocido
 
@@ -206,6 +207,40 @@ los avisos semánticos nuevos), 0 fallidas, 0 no procesadas. Artefactos en
   `publication/web/experimentos/muestra-ocr-piloto.html` (texto mecánico, sin
   revisión humana y sin corregir).
 
+### 4.4 Prueba A/B Q-29 (convenciones EDR-005)
+
+El responsable aprobó (2026-12-28) una prueba acotada para comparar dos formas
+de aplicar las convenciones EDR-005 y resolver los guiones de final de línea,
+con topes de **125 000 tokens** y **1,00 USD**:
+
+- **Variante A (una pasada):** prompt v3 completo sobre HIR PDF 64, PUA PDF 73
+  y PUV PDF 156 (3 llamadas).
+- **Variante B (segunda pasada):** mismo prompt v3 sobre las mismas páginas,
+  añadiendo como apoyo la transcripción previa v2 del piloto (ya pagada), con
+  la imagen como autoridad (3 llamadas).
+
+Resultado del experimento `q29-ab-guiones-20261228` (`completed`, 6 llamadas):
+
+| Variante | Llamadas | Entrada | Salida | Caché | Total tokens | Coste (USD) |
+|---|---:|---:|---:|---:|---:|---:|
+| A — una pasada | 3 | 26 321 | 13 252 | 2 554 | 39 573 | 0.207069 |
+| B — segunda pasada | 3 | 27 635 | 17 068 | 7 642 | 44 703 | 0.246331 |
+| **Total experimento** | **6** | **53 956** | **30 320** | **10 196** | **84 276** | **0.453399** |
+
+- 6/6 respuestas `completed`, 0 errores de esquema; techo estimado 120 112
+  tokens / $0.840224; consumo real 84 276 tokens / $0.453399.
+- **Resultado cualitativo:** B conserva mejor los acentos y ligaduras impresas
+  (HIR: 3 letras no ASCII y 3 `æ` frente a 1 y 2 en A; PUA: 27 letras no ASCII
+  frente a 20), conserva el número de página y devuelve 30 líneas en PUV 156
+  (A devolvió `lines: []`), mientras que ambas separan correctamente las 7
+  notas marginales y 3 notas a pie de PUA 73. B tiene más coste (incluye el
+  texto previo como entrada), pero recupera buena parte de la fidelidad. Se
+  registra **segunda pasada** como estrategia preferida (EDR-005); su
+  integración en el runner y el reprocesado de las 43 páginas requieren nueva
+  autorización y estimación.
+- Artefactos locales del experimento en
+  `data/ocr-experiments/q29-ab-guiones-20261228/` (ignorados por Git).
+
 Después se prevé una revisión humana de los artefactos (incluidos los criterios
 de Q-29 sobre marcas de Hirsche, acentos y s alta), una extracción estructurada
 de variantes y una revisión de discrepancias (roles `variant_extraction` y
@@ -222,10 +257,11 @@ hipotéticas como autorización de gasto.**
 |---|---|---|---|---|---|---|---:|---|---|---:|---|
 | 2026-12-28 | `20261228-pilot-sample15-01` | Muestra inicial piloto OCR (5 HIR + 5 PUA + 5 PUV) | gpt-5.6-terra | 15 | 117 027 | 50 241 | 20 221 | 0.800548 | Responsable del proyecto, expresa y específica del run (`--max-tokens 320000`, `--max-usd 3.00`) |
 | 2026-12-28 | `20261228-pilot-rest28-01` | Resto del piloto OCR (28 páginas nuevas; 15 cacheadas) | gpt-5.6-terra | 28 nuevas (43 planificadas) | 197 108 | 83 010 | 41 851 | 1.315004 | Responsable del proyecto, continuación autorizada (`--max-tokens 560000`, `--max-usd 4.50`) |
+| 2026-12-28 | `q29-ab-guiones-20261228` | Prueba A/B Q-29: 3 páginas × 2 variantes | gpt-5.6-terra | 6 llamadas | 53 956 | 30 320 | 10 196 | 0.453399 | Responsable del proyecto, prueba acotada autorizada (`--max-tokens 125000`, `--max-usd 1.00`) |
 
-Total local de IMITATIO: **447 386 tokens** de entrada + salida (entrada
-314 135, salida 133 251; 62 072 cacheados) y **$2.115552 USD** estimados
-(43 llamadas reales, 0 fallidas). El libro local no contabiliza el uso de otros
+Total local de IMITATIO: **531 662 tokens** de entrada + salida (entrada
+368 091, salida 163 571; 72 268 cacheados) y **$2.568951 USD** estimados
+(49 llamadas reales, 0 fallidas). El libro local no contabiliza el uso de otros
 proyectos que comparten la clave (Q-07).
 
 ## 6. Registro de decisiones
@@ -271,3 +307,12 @@ proyectos que comparten la clave (Q-07).
   revisión humana; publicadas solo como experimento web claramente marcado.
   Se registra Q-29 (marcas de Hirsche, acentos y s alta) como criterio
   pendiente del responsable.
+- **2026-12-28** — **Convenciones EDR-005 y prueba A/B Q-29:** el responsable
+  decide normalizar la s alta a `s`, conservar acentos, representar las marcas
+  de Hirsche como `⟨marca⟩`, separar notas marginales/a pie de Puyol y probar
+  la corrección de guiones en una pasada o en segunda pasada. Experimento
+  `q29-ab-guiones-20261228`: 6 llamadas, 0 errores de esquema, 84 276 tokens y
+  $0.453399; la segunda pasada (B) conserva mejor acentos, ligaduras y líneas.
+  Acumulado: 531 662 tokens (5.317 % del cupo; restante 9 468 338) y $2.568951.
+  Integración de la segunda pasada y reprocesado de 43 páginas pendientes de
+  nueva autorización.

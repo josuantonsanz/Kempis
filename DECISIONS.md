@@ -29,6 +29,7 @@ No se borran las decisiones obsoletas: se marcan como superadas.
 | [EDR-002](docs/decisions/EDR-002-orthography.md) | Ortografía y puntuación de la edición | Aceptada (Q-17): grafía fiel, puntuación moderna etiquetada | 2026-12-28 |
 | [EDR-003](docs/decisions/EDR-003-rhythmic-division.md) | División rítmica: manuscrito, Hirsche y castellano | Aceptada con puntos residuales (Q-18) | 2026-12-28 |
 | [EDR-004](docs/decisions/EDR-004-negative-apparatus.md) | Aparato negativo solo si está respaldado | Propuesta condicional | 2026-12-28 |
+| [EDR-005](docs/decisions/EDR-005-ocr-conventions.md) | Convenciones de transcripción OCR: s alta→s, acentos, marcas de Hirsche como `⟨marca⟩`, notas de Puyol separadas y `reading_text` | Aceptada (Q-29; segunda pasada elegida en prueba A/B) | 2026-12-28 |
 
 ## Decisiones operativas registradas fuera de ADR/EDR
 
@@ -130,6 +131,16 @@ No se borran las decisiones obsoletas: se marcan como superadas.
   `scripts/build_ocr_experiment.py`), marcada como no perteneciente a la
   edición. Se registra Q-29 (marcas de Hirsche, acentos y s alta) como criterio
   filológico pendiente del responsable.
+- **2026-12-28** — **Convenciones EDR-005 y prueba A/B Q-29:** el responsable
+  decide normalizar la s alta a `s`, conservar acentos y diacríticos, usar
+  `⟨marca⟩` para las marcas de Hirsche, separar notas marginales/a pie de Puyol
+  y probar la corrección de guiones en una pasada o en segunda pasada. Se
+  activan prompts v3 y esquema de respuesta 2.0.0. La prueba
+  `q29-ab-guiones-20261228` (6 llamadas, 84 276 tokens, $0.453399; 0 errores de
+  esquema) muestra que la segunda pasada conserva mejor acentos, ligaduras `æ`,
+  número de página y líneas físicas. Se adopta la segunda pasada; su
+  integración en el runner y el reprocesado de las 43 páginas requieren nueva
+  autorización y estimación.
 
 ## Plantilla para nuevas decisiones
 

@@ -206,7 +206,9 @@ Plantilla de tarea: §42 de `PROJECT_SPEC.md`.
   sin OCR del manuscrito. Las 43 páginas se procesaron mecánicamente el
   2026-12-28 en dos runs autorizados (447 386 tokens, $2.115552 USD; todas
   `needs_review` y pendientes de revisión humana; experimento web marcado).
-  Cualquier llamada nueva requiere autorización expresa.
+  Convenciones EDR-005 (Q-29) decididas y prompts v3 activos; prueba A/B hecha
+  (segunda pasada preferida, pendiente de integrar). Cualquier llamada nueva
+  requiere autorización expresa.
 - **Fases 2–10:** planificadas, no iniciadas.
 
 ## 10. Mapa rápido de documentos

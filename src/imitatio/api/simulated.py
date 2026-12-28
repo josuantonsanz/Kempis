@@ -15,7 +15,10 @@ from imitatio.api.base import ProviderResponse, VisionProvider, VisionRequest
 def simulated_output() -> dict:
     return {
         "text": "",
+        "reading_text": "",
         "lines": [],
+        "marginalia": [],
+        "footnotes": [],
         "illegible": [],
         "abbreviations": [],
         "punctuation": {

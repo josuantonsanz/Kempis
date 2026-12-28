@@ -4,7 +4,7 @@
 version: 1
 updated: 2026-12-28
 # Versión lógica del procesamiento (entra en la clave de caché; §37.4).
-processing_version: printed-diplomatic-v2
+processing_version: printed-diplomatic-v3
 
 # Decisión del responsable (2026-12-28, Q-22): no se hace OCR del manuscrito.
 manuscript_ocr: false
@@ -30,11 +30,21 @@ pilot:
 rules:
   fidelity: documentary          # L3: no corregir, no modernizar, no armonizar
   keep_line_breaks: true
-  keep_hyphenation: true
+  keep_hyphenation: true         # en `text`; `reading_text` reúne las palabras partidas
   keep_punctuation: true         # la capa visible L3 conserva los signos exactos
   keep_abbreviations: true
   keep_sigla_verbatim: true
   keep_historical_spelling: true
+  # EDR-005 / Q-29 (decisión del responsable, 2026-12-28).
+  long_s: normalize_to_s  # toda s alta/larga (ſ) se escribe como s minúscula
+  accents_and_diacritics: preserve_as_printed
+  hirsche_marks: use_placeholder  # marca tipográfica de Hirsche -> ⟨marca⟩
+  hirsche_mark_placeholder: "⟨marca⟩"
+  marginalia_field: marginalia    # notas marginales separadas del cuerpo
+  footnotes_field: footnotes      # notas a pie separadas del cuerpo
+  reading_text_field: reading_text  # palabras partidas reunidas; no sustituye a text
+  hyphenation_strategy: second_pass  # EDR-005: preferida en la prueba A/B
+  hyphenation_integration_status: pending_runner_integration
   mark_illegible: true
   store_uncertainty_as_attributes: true
   character_intervals:
@@ -83,18 +93,18 @@ comparison:
 # schemas/transcription.schema.json; ver schemas/ocr-response.schema.json).
 response_schema:
   path: schemas/ocr-response.schema.json
-  version: "1.0.0"
+  version: "2.0.0"
 
 prompts:
   printed_diplomatic:
-    path: prompts/ocr/printed-diplomatic-v2.md
-    version: "2.0.0"
+    path: prompts/ocr/printed-diplomatic-v3.md
+    version: "3.0.0"
   printed_diplomatic_hirsche:
-    path: prompts/ocr/printed-diplomatic-hirsche-v2.md
-    version: "2.0.0"
+    path: prompts/ocr/printed-diplomatic-hirsche-v3.md
+    version: "3.0.0"
   printed_diplomatic_puyol:
-    path: prompts/ocr/printed-diplomatic-puyol-v2.md
-    version: "2.0.0"
+    path: prompts/ocr/printed-diplomatic-puyol-v3.md
+    version: "3.0.0"
   variant_extraction:
     path: prompts/extraction/puyol-variants-v1.md
     version: "1.0.0"

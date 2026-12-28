@@ -2,49 +2,216 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "schemas/transcription.schema.json",
   "title": "Transcription",
-  "description": "Transcripción documental (L3) de una página, producida por un motor (visual, humano o capa de texto preexistente). Conserva grafías, líneas físicas, abreviaturas, siglas y errores. Las incertidumbres se guardan como atributos, nunca dentro del texto.",
+  "description": "Transcripci?n documental (L3) de una p?gina, producida por un motor (visual, humano o capa de texto preexistente). Conserva graf?as, l?neas f?sicas, abreviaturas, siglas y errores, con las convenciones EDR-005 (Q-29): s alta normalizada a s, acentos conservados, marcas de Hirsche como ?marca?, notas marginales y a pie separadas. Las incertidumbres se guardan como atributos, nunca dentro del texto.",
   "type": "object",
-  "required": ["transcription_id", "source_id", "file_id", "pdf_page", "version", "engine", "text", "review_status"],
+  "required": [
+    "transcription_id",
+    "source_id",
+    "file_id",
+    "pdf_page",
+    "version",
+    "engine",
+    "text",
+    "review_status"
+  ],
   "additionalProperties": false,
   "properties": {
-    "transcription_id": {"type": "string", "pattern": "^TR-[A-Z][A-Z0-9]{1,7}-P[0-9]{4}-[0-9a-z-]+$"},
-    "source_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}$"},
-    "file_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}-F[0-9]{3}$"},
-    "pdf_page": {"type": "integer", "minimum": 1},
-    "page_label": {"type": ["string", "null"]},
-    "version": {"type": "integer", "minimum": 1},
-    "type": {"enum": ["diplomatic", "expanded", "embedded_ocr", "normalized"]},
+    "transcription_id": {
+      "type": "string",
+      "pattern": "^TR-[A-Z][A-Z0-9]{1,7}-P[0-9]{4}-[0-9a-z-]+$"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]{1,7}$"
+    },
+    "file_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]{1,7}-F[0-9]{3}$"
+    },
+    "pdf_page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "page_label": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "type": {
+      "enum": [
+        "diplomatic",
+        "expanded",
+        "embedded_ocr",
+        "normalized"
+      ]
+    },
     "engine": {
       "type": "object",
-      "required": ["kind"],
+      "required": [
+        "kind"
+      ],
       "additionalProperties": false,
       "properties": {
-        "kind": {"enum": ["visual_model", "human", "embedded_pdf_text"]},
-        "model": {"type": ["string", "null"]},
-        "prompt_id": {"type": ["string", "null"]},
-        "prompt_version": {"type": ["string", "null"]},
-        "image_sha256": {"type": ["string", "null"]},
-        "run_id": {"type": ["string", "null"]}
+        "kind": {
+          "enum": [
+            "visual_model",
+            "human",
+            "embedded_pdf_text"
+          ]
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
     "text": {
       "type": "string",
-      "description": "Texto diplomático UTF-8 con saltos de línea \\n. Los intervalos (start/end) son de base cero, extremo final exclusivo, en puntos de código Unicode de esta cadena."
+      "description": "Texto diplom?tico UTF-8 del cuerpo principal, con saltos de l?nea \\n. Los intervalos (start/end) son de base cero, extremo final exclusivo, en puntos de c?digo Unicode de esta cadena."
     },
     "lines": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["line_id", "text", "char_start", "char_end"],
+        "required": [
+          "line_id",
+          "text",
+          "char_start",
+          "char_end"
+        ],
         "additionalProperties": false,
         "properties": {
-          "line_id": {"type": "string"},
-          "line_role": {"enum": ["body", "heading", "rubric", "apparatus", "note", "margin", "numbering", "catchword", "signature", "other"]},
-          "text": {"type": "string"},
-          "char_start": {"type": "integer", "minimum": 0},
-          "char_end": {"type": "integer", "minimum": 0},
-          "bbox": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
-          "uncertain": {"type": "boolean", "default": false}
+          "line_id": {
+            "type": "string"
+          },
+          "line_role": {
+            "enum": [
+              "body",
+              "heading",
+              "rubric",
+              "apparatus",
+              "note",
+              "margin",
+              "numbering",
+              "catchword",
+              "signature",
+              "other"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "char_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "char_end": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bbox": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "uncertain": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    "reading_text": {
+      "type": "string",
+      "description": "Lectura derivada del cuerpo con las palabras partidas al final de l?nea reunidas (sin el guion de partici?n); no sustituye a `text`."
+    },
+    "marginalia": {
+      "type": "array",
+      "description": "Notas o textos marginales separados del cuerpo principal (EDR-005).",
+      "items": {
+        "type": "object",
+        "required": [
+          "side",
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "side": {
+            "enum": [
+              "left",
+              "right",
+              "top",
+              "bottom",
+              "interlinear",
+              "other"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "footnotes": {
+      "type": "array",
+      "description": "Notas a pie de p?gina separadas del cuerpo principal (EDR-005).",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "text": {
+            "type": "string"
+          }
         }
       }
     },
@@ -52,12 +219,23 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["char_start", "char_end"],
+        "required": [
+          "char_start",
+          "char_end"
+        ],
         "additionalProperties": false,
         "properties": {
-          "char_start": {"type": "integer", "minimum": 0},
-          "char_end": {"type": "integer", "minimum": 0},
-          "reason": {"type": "string"}
+          "char_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "char_end": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string"
+          }
         }
       }
     },
@@ -65,56 +243,160 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["char_start", "char_end", "visible"],
+        "required": [
+          "char_start",
+          "char_end",
+          "visible"
+        ],
         "additionalProperties": false,
         "properties": {
-          "char_start": {"type": "integer", "minimum": 0},
-          "char_end": {"type": "integer", "minimum": 0},
-          "visible": {"type": "string"},
-          "proposed_expansion": {"type": ["string", "null"], "description": "Nunca forma parte de la transcripción diplomática."}
+          "char_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "char_end": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "visible": {
+            "type": "string"
+          },
+          "proposed_expansion": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Nunca forma parte de la transcripción diplomática."
+          }
         }
       }
     },
     "punctuation": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "description": "Lectura editorial derivada con puntuación moderna (EDR-002, Q-17). El texto diplomático de `text` no se altera; cada signo visible se etiqueta para distinguir puntuación ortográfica de pausa rítmica. `policy` debe ser 'modern_values_with_function_label'.",
-      "required": ["policy", "text", "signs"],
+      "required": [
+        "policy",
+        "text",
+        "signs"
+      ],
       "additionalProperties": false,
       "properties": {
-        "policy": {"const": "modern_values_with_function_label"},
-        "text": {"type": "string", "description": "Texto derivado con los signos visibles sustituidos por su valor moderno; no se añaden signos no visibles ni se cambian grafías."},
+        "policy": {
+          "const": "modern_values_with_function_label"
+        },
+        "text": {
+          "type": "string",
+          "description": "Texto derivado con los signos visibles sustituidos por su valor moderno; no se añaden signos no visibles ni se cambian grafías."
+        },
         "signs": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["char_start", "char_end", "visible", "modern", "function"],
+            "required": [
+              "char_start",
+              "char_end",
+              "visible",
+              "modern",
+              "function"
+            ],
             "additionalProperties": false,
             "properties": {
-              "char_start": {"type": "integer", "minimum": 0, "description": "Intervalo del signo visible en `text` (base cero, fin exclusivo)."},
-              "char_end": {"type": "integer", "minimum": 0},
-              "visible": {"type": "string", "description": "Signo exactamente como aparece impreso."},
-              "modern": {"type": "string", "description": "Valor moderno asignado; si es ambiguo se conserva el visible."},
-              "function": {"enum": ["orthographic", "rhythm_pause", "ambiguous"]},
-              "confidence": {"enum": ["certain", "probable", "uncertain"]},
-              "review_required": {"type": "boolean", "default": false},
-              "note": {"type": ["string", "null"]}
+              "char_start": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Intervalo del signo visible en `text` (base cero, fin exclusivo)."
+              },
+              "char_end": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "visible": {
+                "type": "string",
+                "description": "Signo exactamente como aparece impreso."
+              },
+              "modern": {
+                "type": "string",
+                "description": "Valor moderno asignado; si es ambiguo se conserva el visible."
+              },
+              "function": {
+                "enum": [
+                  "orthographic",
+                  "rhythm_pause",
+                  "ambiguous"
+                ]
+              },
+              "confidence": {
+                "enum": [
+                  "certain",
+                  "probable",
+                  "uncertain"
+                ]
+              },
+              "review_required": {
+                "type": "boolean",
+                "default": false
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
             }
           }
         }
       }
     },
-    "review_status": {"enum": ["unprocessed", "machine_processed", "machine_checked", "needs_review", "human_reviewed", "human_verified", "approved", "superseded", "disputed"]},
+    "review_status": {
+      "enum": [
+        "unprocessed",
+        "machine_processed",
+        "machine_checked",
+        "needs_review",
+        "human_reviewed",
+        "human_verified",
+        "approved",
+        "superseded",
+        "disputed"
+      ]
+    },
     "review": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
       "properties": {
-        "reviewer": {"type": "string"},
-        "date": {"type": "string", "format": "date"},
-        "version": {"type": "string"}
+        "reviewer": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "version": {
+          "type": "string"
+        }
       }
     },
-    "created_at": {"type": "string", "format": "date-time"},
-    "supersedes": {"type": ["string", "null"]},
-    "notes": {"type": "array", "items": {"type": "string"}}
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
   }
 }

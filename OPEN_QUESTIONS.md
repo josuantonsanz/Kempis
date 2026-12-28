@@ -44,7 +44,7 @@
 | Q-26 | Papel de la capa OCR preexistente en la evaluación | técnica | media | abierta |
 | Q-27 | Convención de identificadores para futuras fuentes | técnica | baja | abierta |
 | Q-28 | Obtención de la introducción de Puyol (apartados III, VII, IX) | alcance | media | abierta |
-| Q-29 | Representación diplomática de marcas de Hirsche, acentos y s alta | filológica | media | abierta (observada por el responsable) |
+| Q-29 | Representación diplomática de marcas de Hirsche, acentos y s alta | filológica | media | **resuelta 2026-12-28** (EDR-005; segunda pasada elegida en prueba A/B) |
 
 ---
 
@@ -359,20 +359,40 @@
   orden de transcripción.
 - **Estado.** Abierta (prioridad media).
 
-### Q-29 — Representación diplomática de marcas de Hirsche, acentos y s alta
+### Q-29 — Representación diplomática de marcas de Hirsche, acentos y s alta — RESUELTA
 
 - **Contexto.** Observado por el responsable del proyecto (2026-12-28) al
   revisar la muestra inicial del piloto OCR en la página experimental: en
   Hirsche aparecen marcas que a veces el modelo representa como s griega
   (`ſ`), `b` o `4` según el caso; también plantea cómo tratar los acentos en
-  general y la s alta (`ſ`) donde aparece.
-- **Pregunta.** ¿Qué convención de representación utilizar en la capa
-  diplomática para esas marcas, acentos y s alta, y en qué casos debe
-  mantenerse el signo visible, describirse o marcarse para revisión humana?
-- **Decisión prevista:** pospuesta por el responsable hasta avanzar en la
-  transcripción; no se corrige ni normaliza nada mientras tanto.
-- **Estado.** Abierta (prioridad media); requiere criterio filológico del
-  responsable y, si procede, actualización de EDR-002/EDR-003 y de los prompts.
+  general y la s alta (`ſ`) donde aparece; en Puyol hay notas marginales
+  (izquierda/derecha) y notas a pie mezcladas con el cuerpo; y las palabras
+  partidas con guion al final de línea necesitan corrección.
+- **Respuesta del responsable (2026-12-28):**
+  - La s alta o larga (`ſ`) se normaliza siempre a `s` minúscula; si algún día
+    se necesita la forma alta, se pasará entonces.
+  - Los acentos y diacríticos se dejan tal como aparecen.
+  - Las marcas de Hirsche, cuando aparezca lo que aparezca (a veces parece `4`
+    o `b`), se representan con el marcador único `⟨marca⟩` para poder
+    marcarlas y revisarlas después.
+  - En Puyol, las notas marginales y a pie de página se separan del cuerpo y
+    se guardan en campos propios.
+  - Para los guiones de final de línea, se prueba si funciona mejor corregirlos
+    en la misma pasada o en una segunda pasada correctora.
+- **Decisión registrada:** `docs/decisions/EDR-005-ocr-conventions.md`;
+  prompts v3, esquema de respuesta 2.0.0 y `processing_version:
+  printed-diplomatic-v3`.
+- **Prueba A/B (2026-12-28, `q29-ab-guiones-20261228`):** 3 páginas (HIR 64,
+  PUA 73, PUV 156) × 2 variantes, 6 llamadas, 0 errores de esquema, 84 276
+  tokens y $0.453399. La variante B (segunda pasada con la transcripción previa
+  como apoyo) conservó mejor acentos y ligaduras `æ`, el número de página y las
+  líneas físicas de PUV 156 (A devolvió `lines: []`); ambas separaron las 7
+  notas marginales y las 3 notas a pie de PUA 73 y resolvieron los guiones en
+  `reading_text`. **Estrategia adoptada: segunda pasada correctora.**
+- **Estado.** Resuelta (prioridad media): convenciones EDR-005 adoptadas y
+  estrategia de guiones decidida. Los 43 artefactos v2 existentes se conservan
+  sin modificar; la integración de la segunda pasada en el runner y el
+  reprocesado de las 43 páginas requieren nueva autorización y estimación.
 
 ---
 
@@ -416,3 +436,11 @@
   muestra la transcripción mecánica de las 43 páginas en
   `publication/web/experimentos/muestra-ocr-piloto.html` (experimento, no
   edición publicada).
+- **2026-12-28** — **Q-29 resuelta:** el responsable decide normalizar la s
+  alta a `s`, conservar acentos, representar las marcas de Hirsche como
+  `⟨marca⟩`, separar las notas de Puyol en `marginalia`/`footnotes` y probar la
+  corrección de guiones en una pasada o en segunda pasada. Se adopta EDR-005,
+  prompts v3 y esquema de respuesta 2.0.0. La prueba A/B
+  `q29-ab-guiones-20261228` (84 276 tokens, $0.453399) favorece la segunda
+  pasada; pendiente su integración en el runner y nueva autorización para
+  reprocesar las 43 páginas.

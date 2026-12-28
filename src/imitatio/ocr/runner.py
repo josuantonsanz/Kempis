@@ -372,6 +372,11 @@ def _semantic_warnings(transcription: dict[str, Any]) -> list[str]:
         # El esquema permite listas vacías; una página con texto visible debe
         # traer sus líneas físicas. Es un aviso para revisión, no se corrige.
         warnings.append("lines vacío aunque text contiene texto visible")
+    if "\u017f" in text:
+        warnings.append("s larga sin normalizar en text (EDR-005)")
+    reading_text = transcription.get("reading_text")
+    if isinstance(reading_text, str) and "\u017f" in reading_text:
+        warnings.append("s larga sin normalizar en reading_text (EDR-005)")
 
     def _check_range(where: str, start: Any, end: Any) -> bool:
         if not isinstance(start, int) or not isinstance(end, int):
@@ -460,7 +465,10 @@ def _build_transcription(
             "run_id": run_id,
         },
         "text": body.get("text", ""),
+        "reading_text": body.get("reading_text", ""),
         "lines": body.get("lines", []),
+        "marginalia": body.get("marginalia", []),
+        "footnotes": body.get("footnotes", []),
         "illegible": body.get("illegible", []),
         "abbreviations": body.get("abbreviations", []),
         "punctuation": body.get("punctuation"),
