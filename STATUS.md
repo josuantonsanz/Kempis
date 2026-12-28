@@ -39,7 +39,8 @@
   `imitatio quota status`: límite 10 000 000 / consumido 0 / restante
   10 000 000. **Llamadas reales a la API: 0**.
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
-  (neobrutalista sobrio, sin recursos externos) con estado real, fuentes,
+  (neobrutalista sobrio según `estilo-neobrutalista.md`: amarillo `#FFE500`,
+  Archivo Black, bordes negros y sombras duras) con estado real, fuentes,
   estado vacío honesto de la edición, `CNAME` y `.nojekyll`. Incluye
   `experimentos/` (prueba de puntuación EDR-002 y espacio de pruebas del
   responsable). Publicado por GitHub Pages en <https://kempis.glosasdeguardia.es>.

@@ -17,8 +17,9 @@ versiones publicadas.
   `kempis.glosasdeguardia.es`, repo, rama `main`, `experimentos/`, licencias).
 - `src/imitatio/publication/web.py` y `src/imitatio/publication/assets/styles.css`:
   generador del sitio estático y hoja de estilos propia **neobrutalista
-  sobria** (cajas con borde grueso y sombra dura, planos de color tinta/papel/
-  rojo de rúbrica/ocre, sin recursos externos ni JavaScript en la portada).
+  sobria** según `estilo-neobrutalista.md` (amarillo `#FFE500`, títulos en
+  Archivo Black, bordes negros de 3 px, sombras duras, fondo `#FFFDF0`, acento
+  puntual rojo de rúbrica; sin JavaScript en la portada).
 - CLI `imitatio web build` (opción `--output`): genera
   `publication/web/{index.html,styles.css,data/status.json,CNAME,.nojekyll}`
   a partir de `config/`, `manifests/` y datos reales de `data/`; no borra ni

@@ -1,7 +1,7 @@
-/* Experimentos: complementos de la hoja principal (neobrutalista sobrio). */
+/* Experimentos: complementos de la hoja principal (estilo neobrutalista). */
 
 .masthead--small .wordmark {
-  font-size: clamp(3rem, 11vw, 9rem);
+  font-size: clamp(2.6rem, 11vw, 8.5rem);
 }
 
 .masthead--small .masthead-info {
@@ -10,8 +10,8 @@
 
 .demo {
   margin: 0 0 2.25rem;
-  border: var(--rule);
-  background: var(--panel);
+  border: var(--border);
+  background: var(--white);
   box-shadow: var(--shadow-lg);
 }
 
@@ -26,28 +26,28 @@
 }
 
 .demo-text p + p {
-  border-top: var(--rule);
-  background: #faf9f5;
+  border-top: var(--border);
+  background: var(--paper);
 }
 
 .demo-label {
   display: inline-block;
   margin-bottom: 0.65rem;
-  padding: 0.12rem 0.4rem;
-  border: 1px solid var(--ink);
-  background: var(--paper);
+  padding: 0.16rem 0.42rem;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
   font-family: var(--mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 
 .demo-line {
   display: block;
-  font-size: clamp(1.35rem, 3vw, 2.3rem);
+  font-size: clamp(1.3rem, 2.8vw, 2.1rem);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .demo-line mark {
@@ -58,84 +58,86 @@
 
 .demo-line .fn-orthographic {
   padding: 0 0.12em;
-  background: var(--accent-2);
+  background: var(--yellow);
   color: var(--ink);
 }
 
 .demo-line .fn-pause {
   padding: 0 0.12em;
-  background: var(--accent);
-  color: #fff;
+  background: var(--rubric);
+  color: var(--white);
 }
 
 .demo-line .fn-ambiguous {
   padding: 0 0.12em;
   background: var(--ink);
-  color: var(--paper);
+  color: var(--white);
 }
 
 .demo-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  padding: 0.9rem 1.35rem 1.2rem;
-  border-top: var(--rule);
+  gap: 0.7rem;
+  padding: 0.95rem 1.35rem 1.25rem;
+  border-top: var(--border);
   background: var(--wash);
 }
 
 .demo-controls button {
-  padding: 0.55rem 0.8rem;
-  border: var(--rule);
-  background: var(--panel);
+  padding: 0.55rem 0.82rem;
+  border: var(--border);
+  background: var(--white);
   color: var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  box-shadow: var(--shadow-sm);
+  font-family: var(--display);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s, background-color 0.08s;
 }
 
 .demo-controls button:hover {
-  background: var(--accent-2);
+  background: var(--yellow);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .demo-controls button[aria-pressed="true"] {
   background: var(--ink);
-  color: var(--paper);
+  color: var(--yellow);
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--ink);
+  box-shadow: none;
 }
 
-.demo-controls button:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+.demo-controls button:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
 }
 
 .fn {
   display: inline-block;
-  padding: 0.12rem 0.4rem;
-  border: 1.5px solid var(--ink);
+  padding: 0.12rem 0.42rem;
+  border: 2px solid var(--ink);
   font-family: var(--mono);
-  font-size: 0.76rem;
-  font-weight: 600;
+  font-size: 0.74rem;
+  font-weight: 700;
   line-height: 1.3;
 }
 
 .fn-orthographic {
-  background: var(--accent-2);
+  background: var(--yellow);
   color: var(--ink);
 }
 
 .fn-pause {
-  background: var(--accent);
-  color: #fff;
+  background: var(--rubric);
+  color: var(--white);
 }
 
 .fn-ambiguous {
   background: var(--ink);
-  color: var(--paper);
+  color: var(--white);
 }
 
 @media (max-width: 640px) {
@@ -150,7 +152,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .demo-controls button[aria-pressed="true"]:hover {
+  .demo-controls button,
+  .demo-controls button:hover,
+  .demo-controls button[aria-pressed="true"] {
     transform: none;
   }
 }

@@ -50,6 +50,11 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
     assert hir["intake_path"] == "PDFs/Hirsche - Kempensis.pdf"
     assert hir["repository_dir"].endswith("/corpus/editions/HIR")
 
+    css = (out / "styles.css").read_text(encoding="utf-8")
+    assert "#FFE500" in css
+    assert "Archivo Black" in css
+    assert "https://fonts.googleapis.com/css2?family=Archivo+Black" in css
+
     html = (out / "index.html").read_text(encoding="utf-8")
     assert 'lang="es"' in html
     assert "IMITATIO" in html

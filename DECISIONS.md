@@ -75,10 +75,12 @@ No se borran las decisiones obsoletas: se marcan como superadas.
   intake inmutable. ADG/ADP siguen solo en `PDFs/`.
 - **2026-12-28** — **Repositorio público y sitio (Q-24; ADR-009):** repo
   público, contenido y documentación CC BY 4.0, código MIT; sitio estático
-  neobrutalista sobrio generado por `imitatio web build` en
-  `publication/web/`, servido por GitHub Pages en
+  neobrutalista sobrio (guía `estilo-neobrutalista.md`: amarillo `#FFE500`,
+  Archivo Black, bordes negros de 3 px y sombras duras) generado por
+  `imitatio web build` en `publication/web/`, servido por GitHub Pages en
   <https://kempis.glosasdeguardia.es>, con `experimentos/` propio del
-  responsable que el generador no borra.
+  responsable que el generador no borra. `estilo-neobrutalista.md` se
+  incorpora al repositorio como guía de estilo.
 - **2026-12-28** — `docs/LLM_UI_SMELLS.md` se incorpora al repositorio como
   guía de diseño de interfaces (texto de dominio público); el sitio web sigue
   sus reglas.

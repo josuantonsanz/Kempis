@@ -103,8 +103,9 @@ uv run imitatio web build                    # sitio estático en publication/we
 `imitatio web build` genera `publication/web/{index.html,styles.css,data/status.json,CNAME,.nojekyll}`
 a partir de `config/`, `manifests/` y los datos reales de `data/`. No borra ni
 sobrescribe `publication/web/experimentos/`, el espacio de pruebas HTML del
-responsable. El diseño es propio (neobrutalista sobrio, sin recursos externos)
-y sigue `docs/LLM_UI_SMELLS.md`. El sitio se publica en
+responsable. El diseño es propio (neobrutalista sobrio según
+`estilo-neobrutalista.md`: amarillo `#FFE500`, Archivo Black, bordes negros
+gruesos y sombras duras) y sigue `docs/LLM_UI_SMELLS.md`. El sitio se publica en
 <https://kempis.glosasdeguardia.es> mediante GitHub Pages desde `main` /
 `publication/web`; la configuración está en `config/publication/web.yaml` y en
 ADR-009.

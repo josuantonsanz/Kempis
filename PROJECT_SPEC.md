@@ -3428,10 +3428,12 @@ Los campos no comprobados no se rellenarán con valores inventados.
   lecturas inventadas.
 - `publication/web/experimentos/` es el espacio de pruebas HTML del
   responsable: `imitatio web build` no lo borra ni lo sobrescribe.
-- El diseño es propio, **neobrutalista sobrio**: cajas con borde grueso y
-  sombra dura, planos de color (tinta, papel, rojo de rúbrica y ocre) usados
-  con intención, sin recursos externos; cada elemento visual comunica estado o
-  jerarquía. Se siguen las reglas de `docs/LLM_UI_SMELLS.md`.
+- El diseño es propio, **neobrutalista sobrio** según
+  `estilo-neobrutalista.md`: bloques sólidos con borde negro de 3 px y sombra
+  dura sin desenfoque, amarillo `#FFE500` como color principal, títulos en
+  Archivo Black (con fallback local Arial Black) sobre fondo `#FFFDF0` y acento
+  puntual rojo de rúbrica. Cada elemento visual comunica estado o jerarquía y
+  se siguen las reglas de `docs/LLM_UI_SMELLS.md`.
 
 ---
 

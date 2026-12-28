@@ -36,10 +36,12 @@ sin añadir Node.js ni dependencias externas (ADR-008)?
   edición mientras no haya transcripciones revisadas, y una carpeta
   `publication/web/experimentos/` para pruebas HTML del responsable que el
   generador **no borra ni sobrescribe**.
-- **Diseño:** propio, **neobrutalista sobrio** —cajas con borde grueso y
-  sombra dura, planos de color (tinta, papel, rojo de rúbrica y ocre) usados
-  con intención, sin fuentes ni recursos externos, sin degradados ni emojis y
-  sin tarjetas genéricas de plantilla—; cada elemento comunica estado o
+- **Diseño:** propio, **neobrutalista sobrio** según
+  `estilo-neobrutalista.md`: bloques sólidos con borde negro de 3 px y sombra
+  dura sin desenfoque, amarillo `#FFE500` como color principal, títulos en
+  Archivo Black (Google Fonts con fallback local Arial Black) sobre fondo
+  `#FFFDF0`, blanco y negro, y acento puntual rojo de rúbrica; sin degradados,
+  emojis ni tarjetas genéricas de plantilla. Cada elemento comunica estado o
   jerarquía. Reglas en `docs/LLM_UI_SMELLS.md`.
 - **Datos:** nada se inventa. Las cifras y fichas salen de `config/`,
   `manifests/` y los archivos reales de `data/`; el HTML escapa todos los
