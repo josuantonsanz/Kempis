@@ -68,7 +68,8 @@
 - [x] Prueba A/B Q-29 (`q29-ab-guiones-20261228`): 3 páginas × 2 variantes, 6 llamadas, 84 276 tokens, $0.453399; la segunda pasada conserva mejor acentos, ligaduras, líneas y número de página. Estrategia adoptada: segunda pasada.
 - [x] Integrar la segunda pasada EDR-005 en el runner: `imitatio ocr run --previous-run <run>` añade la transcripción previa como apoyo, incluye su hash en la clave de caché y presupuesta los tokens extra.
 - [x] Reprocesar las 43 páginas del piloto con v3 y segunda pasada EDR-005: run `20261228-pilot-v3-pass2-01` (43/43, 0 fallos, 583 202 tokens, $2.945733; todas `needs_review`). Página experimental actualizada con lectura derivada, `text` y notas separadas.
-- [ ] Revisión humana de los artefactos v3 y promoción a L3; después, extracción de variantes. Opcional: concurrencia modesta (`--concurrency`) en el runner para futuras vueltas.
+- [x] Concurrencia modesta en el runner: `imitatio ocr run --concurrency N` (1–8), reserva de cupo/presupuesto y parada al primer fallo; probada con proveedor simulado/fake (sin llamadas reales).
+- [ ] Revisión humana de los artefactos v3 y promoción a L3; después, extracción de variantes.
 
 ### Fase 3 — Metodología de Puyol — **planificada**
 - [ ] Digitalizar introducción (prioridad apartados III, VII, IX).

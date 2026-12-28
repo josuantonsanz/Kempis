@@ -1,5 +1,7 @@
 import json
 import shutil
+import threading
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -129,7 +131,9 @@ def write_pending_pricing(root: Path) -> None:
     )
 
 
-def make_project(tmp_path: Path, *, active_pricing: bool = True) -> Path:
+def make_project(
+    tmp_path: Path, *, active_pricing: bool = True, pages: int = 1
+) -> Path:
     (tmp_path / "config").mkdir(parents=True)
     shutil.copy(ROOT / "config" / "models.yaml", tmp_path / "config" / "models.yaml")
     ocr = yaml.safe_load((ROOT / "config" / "ocr.yaml").read_text(encoding="utf-8"))
@@ -146,21 +150,27 @@ def make_project(tmp_path: Path, *, active_pricing: bool = True) -> Path:
 
     image_dir = tmp_path / "data" / "images" / "PUA" / "300dpi"
     image_dir.mkdir(parents=True)
-    image_path = image_dir / "page-0073.png"
-    Image.new("RGB", (1024, 1024), "white").save(image_path)
-    image_sha = sha256_file(image_path)
-    (image_dir / "manifest.json").write_text(
-        json.dumps(
+    image_manifest: dict[str, dict] = {}
+    map_pages: list[dict] = []
+    for offset in range(pages):
+        pdf_page = 73 + offset
+        image_path = image_dir / f"page-{pdf_page:04d}.png"
+        Image.new("RGB", (1024, 1024), "white").save(image_path)
+        image_manifest[str(pdf_page)] = {
+            "pdf_page": pdf_page,
+            "file": f"page-{pdf_page:04d}.png",
+            "sha256": sha256_file(image_path),
+        }
+        map_pages.append(
             {
-                "pages": {
-                    "73": {
-                        "pdf_page": 73,
-                        "file": "page-0073.png",
-                        "sha256": image_sha,
-                    }
-                }
+                "pdf_page": pdf_page,
+                "printed_page": str(1 + offset),
+                "chapters": [1],
+                "in_pilot_scope": True,
             }
-        ),
+        )
+    (image_dir / "manifest.json").write_text(
+        json.dumps({"pages": image_manifest}),
         encoding="utf-8",
     )
     maps_dir = tmp_path / "manifests" / "page-maps"
@@ -171,15 +181,10 @@ def make_project(tmp_path: Path, *, active_pricing: bool = True) -> Path:
                 "kind": "page_map",
                 "source_id": "PUA",
                 "file_id": "PUA-F001",
-                "pages": [
-                    {
-                        "pdf_page": 73,
-                        "printed_page": "1",
-                        "chapters": [1],
-                        "in_pilot_scope": True,
-                    }
-                ],
-                "summary": {"pilot_transcription_pdf_pages": [73]},
+                "pages": map_pages,
+                "summary": {
+                    "pilot_transcription_pdf_pages": [p["pdf_page"] for p in map_pages]
+                },
             }
         ),
         encoding="utf-8",
@@ -225,6 +230,129 @@ class FakeVisionProvider(VisionProvider):
             elapsed_ms=5,
             error=self.error,
         )
+
+
+class ConcurrentFakeProvider(VisionProvider):
+    name = "fake-concurrent"
+
+    def __init__(self, *, delay: float = 0.05, fail: bool = False):
+        self.output = sample_model_output()
+        self.delay = delay
+        self.fail = fail
+        self.calls = 0
+        self.active = 0
+        self.max_active = 0
+        self.requests: list[VisionRequest] = []
+        self._lock = threading.Lock()
+
+    def transcribe_vision(self, request: VisionRequest) -> ProviderResponse:
+        with self._lock:
+            self.calls += 1
+            call_id = self.calls
+            self.active += 1
+            self.max_active = max(self.max_active, self.active)
+            self.requests.append(request)
+        time.sleep(self.delay)
+        with self._lock:
+            self.active -= 1
+        status = "incomplete" if self.fail else "completed"
+        return ProviderResponse(
+            provider=self.name,
+            requested_model=request.model,
+            response_model=request.model,
+            response_id=f"fake-{call_id}",
+            status=status,
+            output_text=json.dumps(self.output, ensure_ascii=False),
+            input_tokens=1000,
+            output_tokens=200,
+            cached_tokens=0,
+            raw={"id": f"fake-{call_id}", "status": status, "model": request.model},
+            attempts=1,
+            elapsed_ms=int(self.delay * 1000),
+            error="Respuesta incompleta: max_output_tokens" if self.fail else None,
+        )
+
+
+def test_concurrent_run_processes_pages_and_respects_limit(tmp_path):
+    root = make_project(tmp_path, pages=4)
+    provider = ConcurrentFakeProvider(delay=0.05)
+    manifest = run_ocr(
+        root,
+        real=True,
+        provider=provider,
+        run_id="concurrent-001",
+        authorized_by="responsable de prueba",
+        max_tokens=100000,
+        max_usd=1.0,
+        concurrency=3,
+        now=NOW,
+    )
+    assert manifest["status"] == "completed"
+    assert manifest["concurrency"] == 3
+    assert manifest["summary"]["completed"] == 4
+    assert manifest["summary"]["failed"] == 0
+    assert manifest["usage"]["total_tokens"] == 4800
+    assert provider.calls == 4
+    assert 2 <= provider.max_active <= 3
+    assert [p["pdf_page"] for p in manifest["pages"]] == [73, 74, 75, 76]
+    for page in manifest["pages"]:
+        assert (root / page["artifact"]).is_file()
+    entries = [
+        json.loads(line)
+        for line in (root / "logs" / "api_usage.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert len(entries) == 4
+    assert sum(e["total_tokens"] for e in entries) == 4800
+    assert not manifest["errors"]
+
+
+def test_concurrent_run_stops_scheduling_on_failure(tmp_path):
+    root = make_project(tmp_path, pages=4)
+    provider = ConcurrentFakeProvider(delay=0.02, fail=True)
+    manifest = run_ocr(
+        root,
+        real=True,
+        provider=provider,
+        run_id="concurrent-fail-001",
+        authorized_by="responsable de prueba",
+        max_tokens=100000,
+        max_usd=1.0,
+        concurrency=2,
+        now=NOW,
+    )
+    assert manifest["status"] == "stopped_on_error"
+    assert manifest["summary"]["failed"] == 2
+    assert manifest["summary"]["not_processed"] == 2
+    assert provider.calls == 2
+    statuses = [p["status"] for p in manifest["pages"]]
+    assert statuses.count("incomplete") == 2
+    assert statuses.count("not_processed") == 2
+    entries = [
+        json.loads(line)
+        for line in (root / "logs" / "api_usage.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert len(entries) == 2
+
+
+def test_concurrency_validation_and_cli_dry_run(tmp_path):
+    from typer.testing import CliRunner
+
+    from imitatio.cli.main import app
+
+    root = make_project(tmp_path)
+    with pytest.raises(OcrRunError, match="concurrency"):
+        run_ocr(root, simulated=True, concurrency=0, now=NOW)
+    with pytest.raises(OcrRunError, match="máximo"):
+        run_ocr(root, simulated=True, concurrency=9, now=NOW)
+    result = CliRunner().invoke(
+        app,
+        ["--root", str(root), "ocr", "run", "--concurrency", "2", "--json"],
+    )
+    assert result.exit_code == 0, result.output
+    data = json.loads(result.stdout)
+    assert data["mode"] == "dry_run"
 
 
 def test_build_plan_dry_run_has_no_side_effects(tmp_path):

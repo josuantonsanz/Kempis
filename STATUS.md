@@ -29,7 +29,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 136 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 139 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -148,7 +148,7 @@
 | `images/pdf.py` | Inspección PDF, rangos de páginas, render PNG/TIFF con manifiesto, extracción de texto preexistente | Hecho |
 | `api/base.py`, `api/openai_responses.py`, `api/simulated.py` | Interfaz de proveedor de visión; OpenAI Responses (salida estructurada estricta, imagen `detail: original`, reintentos acotados, sin razonamiento privado) y proveedor simulado | Hecho y validado contra el servicio real en el piloto de 43 páginas |
 | `ocr/prompting.py`, `ocr/estimate.py` | Carga de prompt base + extensión y esquemas; estimación de tokens por parches (sin API) | Hecho |
-| `ocr/runner.py` | Plan, `dry-run` por defecto, simulado, real con autorización/presupuesto/cupo, caché, artefactos y manifiesto de run; avisos semánticos que marcan `needs_review` (incluidos `lines` o `punctuation.signs` vacíos con texto/signos visibles) | Hecho |
+| `ocr/runner.py` | Plan, `dry-run` por defecto, simulado, real con autorización/presupuesto/cupo, `--previous-run`, `--concurrency` 1–8 con reserva de cupo/presupuesto por llamada en vuelo, caché, artefactos y manifiesto de run; avisos semánticos que marcan `needs_review` | Hecho |
 | `publication/web.py` + `publication/assets/{styles.css,site.js}` | Generador del sitio estático (estado, fuentes, edición, `data/status.json`, `CNAME`, `.nojekyll`), hoja de estilos de aire Bootstrap 2010 y mejora progresiva (menú móvil, filtro de fuentes, sección actual) | Hecho |
 | `cli/main.py` | Typer: `init`, `status`, `source …`, `images extract`, `embedded-ocr extract`, `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`, `manifests build`, `web build` | Hecho |
 | `scripts/ocr_q29_ab.py` | Experimento A/B Q-29 (una pasada vs. segunda pasada) con presupuesto, cupo, registro y artefactos propios | Hecho (6 llamadas reales, 84 276 tokens) |
@@ -377,8 +377,8 @@ registran SHA-256 del original y de cada derivado.
    `20261228-pilot-v3-pass2-01` (lectura derivada, `text` diplomático, notas
    separadas y avisos), decidir con el responsable la promoción a L3; después,
    extracción estructurada de variantes y revisión de discrepancias (requiere
-   presupuesto y autorización expresa nuevos). Opcionalmente, añadir
-   concurrencia modesta (`--concurrency`) al runner para futuras vueltas.
+   presupuesto y autorización expresa nuevos). El runner ya admite
+   `--concurrency` (1–8) para futuras vueltas.
 3. Completar TASK-0004/0006: modelos Pydantic, validación con datos reales y
    gold standard del piloto (Libro I, caps. 1–3).
 4. Completar TASK-0003 (miniaturas, imágenes incrustadas, informe de páginas).

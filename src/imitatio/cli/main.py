@@ -533,6 +533,13 @@ def cmd_ocr_run(
         "--previous-run",
         help="Run anterior cuyas transcripciones se envían como apoyo en una segunda pasada correctora.",
     ),
+    concurrency: int = typer.Option(
+        1,
+        "--concurrency",
+        min=1,
+        max=8,
+        help="Páginas simultáneas (1 = secuencial; máximo 8; la clave API es compartida).",
+    ),
     dpi: int = typer.Option(300, "--dpi", min=72, max=1200, help="Resolución de las imágenes."),
     real: bool = typer.Option(
         False,
@@ -565,6 +572,7 @@ def cmd_ocr_run(
         sources=source_list,
         sample_per_source=sample,
         previous_run=previous_run,
+        concurrency=concurrency,
         real=real,
         simulated=simulated,
         run_id=run_id,
@@ -580,7 +588,7 @@ def cmd_ocr_run(
         model = result["model"]
         typer.echo(
             f"Plan OCR (dry-run, sin llamadas ni escritura) — {model['provider']}/{model['model']} "
-            f"— {dpi} ppp, detail={model['detail']}"
+            f"— {dpi} ppp, detail={model['detail']}, concurrencia={concurrency}"
         )
         selection = result.get("selection") or {}
         if selection.get("previous_run"):

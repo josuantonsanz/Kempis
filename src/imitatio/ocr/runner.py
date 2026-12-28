@@ -16,6 +16,7 @@ import copy
 import json
 import re
 import secrets
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -32,7 +33,7 @@ from imitatio.api.simulated import SimulatedProvider
 from imitatio.core.config import ConfigError, load_models_config
 from imitatio.core.hashing import sha256_file, sha256_text
 from imitatio.core.pricing import ModelPricing, PricingError, get_model_pricing
-from imitatio.core.quota import check_quota, quota_status, record_usage
+from imitatio.core.quota import QuotaExceeded, check_quota, quota_status, record_usage
 from imitatio.ingest.page_maps import load_page_map
 from imitatio.ocr.estimate import estimate_pilot
 from imitatio.ocr.prompting import (
@@ -623,12 +624,17 @@ def execute_plan(
     authorized_by: str | None = None,
     max_tokens: int | None = None,
     max_usd: float | None = None,
+    concurrency: int = 1,
     now: datetime | None = None,
 ) -> dict[str, Any]:
     """Ejecuta (o simula) un plan ya construido y devuelve el manifiesto del run."""
     root = Path(root)
     if mode not in {"real", "simulated"}:
         raise OcrRunError(f"Modo de ejecución inválido: {mode}")
+    if not isinstance(concurrency, int) or concurrency < 1:
+        raise OcrRunError("--concurrency debe ser un entero positivo")
+    if concurrency > 8:
+        raise OcrRunError("--concurrency máximo: 8 (la clave API es compartida, Q-07)")
     instant = now or _utc_now()
     created_at = _iso(instant)
     run_id = _validate_run_id(run_id or _default_run_id(instant))
@@ -696,6 +702,7 @@ def execute_plan(
             "max_tokens": max_tokens if mode == "real" else None,
             "max_usd": max_usd if mode == "real" else None,
         },
+        "concurrency": concurrency,
         "model": plan["model"],
         "pilot": plan["pilot"],
         "selection": plan["selection"],
@@ -741,25 +748,8 @@ def execute_plan(
     def _update_manifest() -> None:
         _atomic_write_json(run_dir / "run.json", manifest)
 
-    for page in plan["pages"]:
-        stem = f"{page['source_id']}-P{page['pdf_page']:04d}"
-        if stopped:
-            manifest["pages"].append(
-                {
-                    "source_id": page["source_id"],
-                    "pdf_page": page["pdf_page"],
-                    "printed_page": page.get("printed_page"),
-                    "status": "not_processed",
-                    "cache_hit": False,
-                }
-            )
-            continue
-        bundle = bundles[page["source_id"]]
-        # En modo simulado no se reutiliza la caché: la simulación debe ser
-        # autocontenida y no mezclar transcripciones reales con artefactos
-        # simulados. la caché real se reutiliza en modo --real.
-        cache_hit = bool(page["cache_hit"]) and mode == "real"
-        page_record: dict[str, Any] = {
+    def _base_page_record(page: dict[str, Any], cache_hit: bool) -> dict[str, Any]:
+        record: dict[str, Any] = {
             "source_id": page["source_id"],
             "pdf_page": page["pdf_page"],
             "printed_page": page.get("printed_page"),
@@ -781,9 +771,16 @@ def execute_plan(
             "error": None,
         }
         if page.get("previous_run"):
-            page_record["previous_run"] = page["previous_run"]
-            page_record["previous_artifact"] = page.get("previous_artifact")
+            record["previous_run"] = page["previous_run"]
+            record["previous_artifact"] = page.get("previous_artifact")
+        return record
 
+    def _process_page(page: dict[str, Any], allow_cache: bool) -> dict[str, Any]:
+        """Procesa una página; devuelve su registro y el consumo real realizado."""
+        stem = f"{page['source_id']}-P{page['pdf_page']:04d}"
+        bundle = bundles[page["source_id"]]
+        cache_hit = bool(page["cache_hit"]) and allow_cache
+        page_record = _base_page_record(page, cache_hit)
         cached_entry: dict[str, Any] | None = None
         if cache_hit:
             cached_entry = _read_cache(root, page["cache_key"])
@@ -791,6 +788,8 @@ def execute_plan(
                 cache_hit = False
                 page_record["cache_hit"] = False
 
+        actual_tokens = 0
+        actual_cost = 0.0
         if cached_entry is not None:
             model_output = cached_entry["model_output"]
             response_model = cached_entry.get("response_model")
@@ -850,56 +849,22 @@ def execute_plan(
             }
             _atomic_write_json(run_dir / "requests" / f"{stem}.json", request_meta)
 
-            if mode == "real" and pricing is not None:
-                worst_input = page["input_tokens"]
-                worst_output = page["output_token_cap"]
-                worst_cost = pricing.estimate_cost(
-                    input_tokens=worst_input, output_tokens=worst_output
-                )
-                if spent_tokens + page["total_token_cap"] > (max_tokens or 0) + 1e-9:
-                    stopped = True
-                    page_record["status"] = "budget_exhausted"
-                    page_record["error"] = "Límite de tokens del run alcanzado"
-                    manifest["summary"]["failed"] += 1
-                    manifest["errors"].append(
-                        {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": page_record["error"]}
-                    )
-                    manifest["pages"].append(page_record)
-                    _update_manifest()
-                    continue
-                if spent_cost + worst_cost > (max_usd or 0.0) + 1e-9:
-                    stopped = True
-                    page_record["status"] = "budget_exhausted"
-                    page_record["error"] = "Límite de USD del run alcanzado"
-                    manifest["summary"]["failed"] += 1
-                    manifest["errors"].append(
-                        {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": page_record["error"]}
-                    )
-                    manifest["pages"].append(page_record)
-                    _update_manifest()
-                    continue
-                check_quota(
-                    root, page["total_token_cap"], provider=provider_name, now=now
-                )
-
             try:
                 result = provider.transcribe_vision(request)  # type: ignore[union-attr]
             except ProviderError as exc:
                 page_record["status"] = "provider_error"
                 page_record["error"] = str(exc)
                 page_record["attempts"] = exc.attempts
-                manifest["summary"]["failed"] += 1
-                manifest["errors"].append(
-                    {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": str(exc)}
-                )
                 _atomic_write_json(
                     run_dir / "errors" / f"{stem}.json",
                     {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": str(exc)},
                 )
-                manifest["pages"].append(page_record)
-                stopped = True
-                _update_manifest()
-                continue
+                return {
+                    "record": page_record,
+                    "failed": True,
+                    "actual_tokens": 0,
+                    "actual_cost": 0.0,
+                }
 
             response_model = result.response_model
             response_id = result.response_id
@@ -950,57 +915,44 @@ def execute_plan(
                             "authorized_by": authorized_by,
                         },
                     )
-                cost = pricing.estimate_cost(
+                cost = pricing.estimate_cost(  # type: ignore[union-attr]
                     input_tokens=result.input_tokens,
                     output_tokens=result.output_tokens,
                     cached_input_tokens=result.cached_tokens,
                 )
                 page_record["cost_usd"] = round(cost, 6)
-                spent_cost += cost
-                spent_tokens += result.total_tokens
-                manifest["usage"]["input_tokens"] += result.input_tokens
-                manifest["usage"]["output_tokens"] += result.output_tokens
-                manifest["usage"]["cached_tokens"] += result.cached_tokens
-                manifest["usage"]["total_tokens"] += result.total_tokens
-                manifest["usage"]["cost_usd"] = round(spent_cost, 6)
+                actual_tokens = result.total_tokens
+                actual_cost = cost
 
             if result.status != "completed" or not result.output_text:
                 page_record["status"] = result.status if result.status != "completed" else "empty_response"
                 page_record["error"] = result.error or "Respuesta sin texto de salida"
-                manifest["summary"]["failed"] += 1
-                manifest["errors"].append(
-                    {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": page_record["error"]}
-                )
                 _atomic_write_json(
                     run_dir / "errors" / f"{stem}.json",
                     {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": page_record["error"]},
                 )
-                manifest["pages"].append(page_record)
-                stopped = True
-                _update_manifest()
-                continue
+                return {
+                    "record": page_record,
+                    "failed": True,
+                    "actual_tokens": actual_tokens,
+                    "actual_cost": actual_cost,
+                }
             try:
                 model_output = json.loads(result.output_text)
             except json.JSONDecodeError as exc:
                 page_record["status"] = "invalid_json"
                 page_record["error"] = f"Salida no JSON: {exc}"
-                manifest["summary"]["failed"] += 1
-                manifest["errors"].append(
-                    {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": page_record["error"]}
-                )
-                manifest["pages"].append(page_record)
-                stopped = True
-                _update_manifest()
-                continue
+                return {
+                    "record": page_record,
+                    "failed": True,
+                    "actual_tokens": actual_tokens,
+                    "actual_cost": actual_cost,
+                }
 
             errors = _schema_errors(model_output, bundle.response_schema, "respuesta")
             if not isinstance(model_output, dict) or errors:
                 page_record["status"] = "response_schema_failed"
                 page_record["error"] = "; ".join(errors) or "la respuesta no es un objeto"
-                manifest["summary"]["failed"] += 1
-                manifest["errors"].append(
-                    {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": page_record["error"]}
-                )
                 _atomic_write_json(
                     run_dir / "errors" / f"{stem}.json",
                     {
@@ -1010,10 +962,12 @@ def execute_plan(
                         "model_output": model_output,
                     },
                 )
-                manifest["pages"].append(page_record)
-                stopped = True
-                _update_manifest()
-                continue
+                return {
+                    "record": page_record,
+                    "failed": True,
+                    "actual_tokens": actual_tokens,
+                    "actual_cost": actual_cost,
+                }
 
         warnings = _semantic_warnings(model_output) if isinstance(model_output, dict) else []
         transcription = _build_transcription(
@@ -1033,14 +987,12 @@ def execute_plan(
         if internal_errors:
             page_record["status"] = "transcription_schema_failed"
             page_record["error"] = "; ".join(internal_errors)
-            manifest["summary"]["failed"] += 1
-            manifest["errors"].append(
-                {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": page_record["error"]}
-            )
-            manifest["pages"].append(page_record)
-            stopped = True
-            _update_manifest()
-            continue
+            return {
+                "record": page_record,
+                "failed": True,
+                "actual_tokens": actual_tokens,
+                "actual_cost": actual_cost,
+            }
 
         artifact_rel = (
             Path("data") / "ocr-runs" / run_id / "pages" / f"{stem}.json"
@@ -1050,15 +1002,10 @@ def execute_plan(
         page_record["warnings"] = warnings
         if cache_hit:
             page_record["status"] = "cached"
-            manifest["summary"]["cached"] += 1
             reused_usage = cached_entry.get("usage") if cached_entry else None
             page_record["reused_usage"] = reused_usage
         else:
             page_record["status"] = "needs_review" if warnings else "completed"
-            if warnings:
-                manifest["summary"]["needs_review"] += 1
-            else:
-                manifest["summary"]["completed"] += 1
             if mode == "real":
                 key_payload = _cache_key_payload(
                     page,
@@ -1079,18 +1026,153 @@ def execute_plan(
                     run_id=run_id,
                     created_at=created_at,
                 )
-        manifest["pages"].append(page_record)
+        return {
+            "record": page_record,
+            "failed": False,
+            "actual_tokens": actual_tokens,
+            "actual_cost": actual_cost,
+        }
+
+    def _append_record(record: dict[str, Any]) -> None:
+        manifest["pages"].append(record)
+        manifest["pages"].sort(key=lambda p: (p["source_id"], p["pdf_page"]))
         _update_manifest()
 
+    def _mark_budget_exhausted(page: dict[str, Any], message: str) -> None:
+        nonlocal stopped
+        record = _base_page_record(page, False)
+        record["status"] = "budget_exhausted"
+        record["error"] = message
+        manifest["summary"]["failed"] += 1
+        manifest["errors"].append(
+            {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": message}
+        )
+        _append_record(record)
+        stopped = True
+
+    queue = list(enumerate(plan["pages"]))
+    futures: dict[Any, dict[str, Any]] = {}
+    reserved_tokens = 0
+    reserved_cost = 0.0
+
+    def _submit_next(executor: Any) -> None:
+        nonlocal reserved_tokens, reserved_cost
+        while queue and not stopped and len(futures) < concurrency:
+            idx, page = queue.pop(0)
+            reserve_tokens = 0
+            reserve_cost = 0.0
+            will_call = mode == "real" and (not page["cache_hit"])
+            if will_call and pricing is not None:
+                worst_total = page["total_token_cap"]
+                worst_cost = pricing.estimate_cost(
+                    input_tokens=page["input_tokens"],
+                    output_tokens=page["output_token_cap"],
+                )
+                if spent_tokens + reserved_tokens + worst_total > (max_tokens or 0) + 1e-9:
+                    _mark_budget_exhausted(page, "Límite de tokens del run alcanzado")
+                    break
+                if spent_cost + reserved_cost + worst_cost > (max_usd or 0.0) + 1e-9:
+                    _mark_budget_exhausted(page, "Límite de USD del run alcanzado")
+                    break
+                try:
+                    check_quota(
+                        root,
+                        reserved_tokens + worst_total,
+                        provider=provider_name,
+                        now=now,
+                    )
+                except QuotaExceeded as exc:
+                    _mark_budget_exhausted(page, str(exc))
+                    break
+                reserve_tokens = worst_total
+                reserve_cost = worst_cost
+                reserved_tokens += reserve_tokens
+                reserved_cost += reserve_cost
+            future = executor.submit(_process_page, page, mode == "real")
+            futures[future] = {
+                "index": idx,
+                "page": page,
+                "reserve_tokens": reserve_tokens,
+                "reserve_cost": reserve_cost,
+            }
+
+    def _collect(done: set[Any]) -> None:
+        nonlocal stopped, spent_tokens, spent_cost, reserved_tokens, reserved_cost
+        for future in done:
+            info = futures.pop(future)
+            page = info["page"]
+            reserved_tokens -= info["reserve_tokens"]
+            reserved_cost -= info["reserve_cost"]
+            try:
+                outcome = future.result()
+            except OcrRunError as exc:
+                record = _base_page_record(page, False)
+                record["status"] = "run_error"
+                record["error"] = str(exc)
+                outcome = {
+                    "record": record,
+                    "failed": True,
+                    "actual_tokens": 0,
+                    "actual_cost": 0.0,
+                }
+            record = outcome["record"]
+            status = record.get("status")
+            if mode == "real":
+                if outcome["actual_tokens"]:
+                    spent_tokens += outcome["actual_tokens"]
+                    manifest["usage"]["input_tokens"] += record["usage"]["input_tokens"]
+                    manifest["usage"]["output_tokens"] += record["usage"]["output_tokens"]
+                    manifest["usage"]["cached_tokens"] += record["usage"]["cached_tokens"]
+                    manifest["usage"]["total_tokens"] += outcome["actual_tokens"]
+                spent_cost += outcome["actual_cost"]
+                manifest["usage"]["cost_usd"] = round(spent_cost, 6)
+            if outcome["failed"]:
+                manifest["summary"]["failed"] += 1
+                manifest["errors"].append(
+                    {
+                        "source_id": page["source_id"],
+                        "pdf_page": page["pdf_page"],
+                        "error": record.get("error") or "error desconocido",
+                    }
+                )
+                stopped = True
+            elif status == "cached":
+                manifest["summary"]["cached"] += 1
+            elif status == "needs_review":
+                manifest["summary"]["needs_review"] += 1
+            elif status == "completed":
+                manifest["summary"]["completed"] += 1
+            _append_record(record)
+
+    executor = ThreadPoolExecutor(max_workers=concurrency, thread_name_prefix="imitatio-ocr")
+    try:
+        _submit_next(executor)
+        while futures:
+            done, _ = wait(list(futures.keys()), return_when=FIRST_COMPLETED)
+            _collect(done)
+            _submit_next(executor)
+    finally:
+        executor.shutdown(wait=True)
+
+    for _idx, page in queue:
+        manifest["pages"].append(
+            {
+                "source_id": page["source_id"],
+                "pdf_page": page["pdf_page"],
+                "printed_page": page.get("printed_page"),
+                "status": "not_processed",
+                "cache_hit": False,
+            }
+        )
     manifest["summary"]["not_processed"] = sum(
         1 for p in manifest["pages"] if p.get("status") == "not_processed"
     )
     manifest["status"] = "stopped_on_error" if stopped else "completed"
     manifest["finished_at"] = _iso(now or _utc_now())
     manifest["pages"].sort(key=lambda p: (p["source_id"], p["pdf_page"]))
+    manifest["errors"].sort(key=lambda e: (e.get("source_id", ""), e.get("pdf_page", 0)))
     _update_manifest()
     return manifest
-
 
 def run_ocr(
     root: Path,
@@ -1099,6 +1181,7 @@ def run_ocr(
     sources: list[str] | None = None,
     sample_per_source: int | None = None,
     previous_run: str | None = None,
+    concurrency: int = 1,
     real: bool = False,
     simulated: bool = False,
     provider: VisionProvider | None = None,
@@ -1134,6 +1217,7 @@ def run_ocr(
         authorized_by=authorized_by,
         max_tokens=max_tokens,
         max_usd=max_usd,
+        concurrency=concurrency,
         now=now,
     )
     return manifest

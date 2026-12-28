@@ -131,6 +131,12 @@ No se borran las decisiones obsoletas: se marcan como superadas.
   `scripts/build_ocr_experiment.py`), marcada como no perteneciente a la
   edición. Se registra Q-29 (marcas de Hirsche, acentos y s alta) como criterio
   filológico pendiente del responsable.
+- **2026-12-28** — **Concurrencia modesta del OCR:** el runner admite
+  `--concurrency` 1–8 (por defecto 1, secuencial), con reserva previa de cupo
+  y presupuesto por llamada en vuelo, comprobación de cupo con las reservas y
+  bloqueo del libro de consumo; al primer fallo deja de programar páginas
+  nuevas. Sin llamadas reales nuevas; coste 0. Ver `ocr/runner.py` y
+  `core/quota.py`.
 - **2026-12-28** — **Convenciones EDR-005 y prueba A/B Q-29:** el responsable
   decide normalizar la s alta a `s`, conservar acentos y diacríticos, usar
   `⟨marca⟩` para las marcas de Hirsche, separar notas marginales/a pie de Puyol

@@ -4,6 +4,28 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-28 - Concurrencia modesta en el runner OCR
+
+### Añadido
+- `ocr/runner.py`: `run_ocr`/`execute_plan` aceptan `concurrency` (1–8; por
+  defecto 1 = secuencial). El plan se ejecuta con `ThreadPoolExecutor`;
+  antes de lanzar cada llamada real se reservan tokens y USD del peor caso y
+  se comprueba el cupo incluyendo las llamadas en vuelo. Al primer fallo se
+  dejan de programar páginas nuevas, se esperan las que ya estaban en vuelo y
+  las restantes quedan `not_processed`. El manifiesto registra `concurrency` y
+  conserva el orden determinista de páginas.
+- `core/quota.py`: bloqueo de hilo para lectura y escritura del libro
+  `logs/api_usage.jsonl`.
+- `cli/main.py`: opción `imitatio ocr run --concurrency N` (1–8).
+- Pruebas nuevas en `tests/unit/test_ocr_runner.py`: ejecución concurrente de
+  4 páginas con máximo de 3 en vuelo, parada al primer fallo con 2 en vuelo y
+  2 `not_processed`, validación de rango y dry-run de CLI. `uv run pytest`:
+  **139 passed**.
+
+### Documentación
+- `README.md`, `STATUS.md`, `ROADMAP.md` y `DECISIONS.md` actualizados. Sin
+  llamadas reales nuevas ni consumo adicional.
+
 ## [Sin versión de paquete] - 2026-12-28 - Piloto reprocesado con v3 y segunda pasada EDR-005 (43 páginas)
 
 ### Ejecución autorizada

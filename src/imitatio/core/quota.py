@@ -24,6 +24,7 @@ El consumo se registra en un libro JSONL local (por defecto
 from __future__ import annotations
 
 import json
+import threading
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -33,6 +34,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from imitatio.core.config import ConfigError, load_models_config
 
 DEFAULT_TIMEZONE = "UTC"
+_LEDGER_LOCK = threading.Lock()
 
 
 @dataclass(frozen=True)
@@ -120,23 +122,24 @@ def _used_tokens_for_date(ledger: Path, day: str) -> int:
     if not ledger.is_file():
         return 0
     used = 0
-    with ledger.open("r", encoding="utf-8") as fh:
-        for line_no, line in enumerate(fh, start=1):
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                entry = json.loads(line)
-            except json.JSONDecodeError as exc:
-                raise ConfigError(
-                    f"Línea {line_no} inválida en {ledger}: {exc}"
-                ) from exc
-            if entry.get("date") == day:
-                total = entry.get("total_tokens")
-                if total is None:
-                    # Compatibilidad: entradas que solo detallan input/output
-                    total = int(entry.get("input_tokens", 0)) + int(entry.get("output_tokens", 0))
-                used += int(total)
+    with _LEDGER_LOCK:
+        with ledger.open("r", encoding="utf-8") as fh:
+            for line_no, line in enumerate(fh, start=1):
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    entry = json.loads(line)
+                except json.JSONDecodeError as exc:
+                    raise ConfigError(
+                        f"Línea {line_no} inválida en {ledger}: {exc}"
+                    ) from exc
+                if entry.get("date") == day:
+                    total = entry.get("total_tokens")
+                    if total is None:
+                        # Compatibilidad: entradas que solo detallan input/output
+                        total = int(entry.get("input_tokens", 0)) + int(entry.get("output_tokens", 0))
+                    used += int(total)
     return used
 
 
@@ -233,6 +236,7 @@ def record_usage(
 
     ledger = _ledger_path(root, models_cfg)
     ledger.parent.mkdir(parents=True, exist_ok=True)
-    with ledger.open("a", encoding="utf-8", newline="\n") as fh:
-        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    with _LEDGER_LOCK:
+        with ledger.open("a", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
     return entry
