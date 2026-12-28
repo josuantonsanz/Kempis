@@ -1,0 +1,153 @@
+"""Servidor local mínimo de la interfaz de revisión (prototipo de escritorio).
+
+Usa solo la biblioteca estándar de Python (`http.server`): no añade Node ni
+dependencias externas. Sirve una página local en 127.0.0.1, expone las páginas
+del piloto y las imágenes renderizadas de los PDFs originales, y no modifica
+ningún dato ni llama a la API.
+"""
+
+from __future__ import annotations
+
+import json
+import mimetypes
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+from urllib.parse import unquote, urlparse
+import webbrowser
+
+from imitatio.review.library import (
+    get_page,
+    list_pages,
+    page_image_path,
+    resolve_runs,
+)
+
+ASSETS_DIR = Path(__file__).resolve().parent / "assets"
+ALLOWED_ASSETS = {"index.html": "text/html; charset=utf-8", "app.css": "text/css; charset=utf-8", "app.js": "application/javascript; charset=utf-8"}
+
+
+class ReviewRequestHandler(BaseHTTPRequestHandler):
+    """Manejador HTTP con acceso de solo lectura al proyecto local."""
+
+    server_version = "ImitatioReview/0.1"
+
+    @property
+    def project_root(self) -> Path:
+        return self.server.project_root  # type: ignore[attr-defined]
+
+    @property
+    def run_ids(self) -> list[str] | None:
+        return self.server.run_ids  # type: ignore[attr-defined]
+
+    def log_message(self, fmt: str, *args: Any) -> None:  # noqa: A003
+        # Silencio en consola para no ensuciar la sesión de trabajo.
+        return
+
+    def _send_bytes(self, status: int, body: bytes, content_type: str) -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _send_json(self, status: int, payload: Any) -> None:
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self._send_bytes(status, body, "application/json; charset=utf-8")
+
+    def _send_text(self, status: int, message: str) -> None:
+        self._send_bytes(status, message.encode("utf-8"), "text/plain; charset=utf-8")
+
+    def do_GET(self) -> None:  # noqa: N802
+        path = unquote(urlparse(self.path).path)
+        if path in {"", "/"}:
+            path = "/assets/index.html"
+        if path.startswith("/assets/"):
+            name = path[len("/assets/") :]
+            if name in ALLOWED_ASSETS:
+                asset = ASSETS_DIR / name
+                if asset.is_file():
+                    self._send_bytes(200, asset.read_bytes(), ALLOWED_ASSETS[name])
+                    return
+            self._send_text(404, "Asset no encontrado")
+            return
+        if path == "/api/pages":
+            try:
+                pages = list_pages(self.project_root, self.run_ids)
+            except FileNotFoundError as exc:
+                self._send_json(500, {"error": str(exc)})
+                return
+            self._send_json(200, {"pages": pages})
+            return
+        if path.startswith("/api/page/"):
+            parts = path[len("/api/page/") :].split("/")
+            if len(parts) == 2 and parts[1].isdigit():
+                try:
+                    page = get_page(
+                        self.project_root, parts[0], int(parts[1]), self.run_ids
+                    )
+                except FileNotFoundError as exc:
+                    self._send_json(500, {"error": str(exc)})
+                    return
+                if page is not None:
+                    self._send_json(200, page)
+                else:
+                    self._send_json(404, {"error": "Página no encontrada"})
+                return
+            self._send_text(404, "Ruta de página inválida")
+            return
+        if path.startswith("/media/page/"):
+            parts = path[len("/media/page/") :].split("/")
+            if len(parts) == 2 and parts[1].isdigit():
+                image = page_image_path(self.project_root, parts[0], int(parts[1]))
+                if image is not None and image.is_file():
+                    mimetype = mimetypes.guess_type(image.name)[0] or "image/png"
+                    self._send_bytes(200, image.read_bytes(), mimetype)
+                else:
+                    self._send_text(404, "Imagen no encontrada")
+                return
+            self._send_text(404, "Ruta de imagen inválida")
+            return
+        if path == "/api/health":
+            self._send_json(200, {"status": "ok", "root": str(self.project_root)})
+            return
+        self._send_text(404, "No encontrado")
+
+
+def make_server(
+    root: Path,
+    *,
+    host: str = "127.0.0.1",
+    port: int = 0,
+    run_ids: list[str] | None = None,
+) -> ThreadingHTTPServer:
+    root = Path(root).resolve()
+    resolved_runs = resolve_runs(root, run_ids)
+    server = ThreadingHTTPServer((host, port), ReviewRequestHandler)
+    server.project_root = root  # type: ignore[attr-defined]
+    server.run_ids = resolved_runs  # type: ignore[attr-defined]
+    return server
+
+
+def serve_review(
+    root: Path,
+    *,
+    host: str = "127.0.0.1",
+    port: int = 8765,
+    open_browser: bool = True,
+    run_ids: list[str] | None = None,
+) -> None:
+    server = make_server(root, host=host, port=port, run_ids=run_ids)
+    actual_host, actual_port = server.server_address[:2]
+    url = f"http://{actual_host}:{actual_port}/"
+    print(f"Interfaz local de revisión: {url}")
+    print("Pulsa Ctrl+C para cerrar.")
+    if open_browser:
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nCerrando interfaz local…")
+    finally:
+        server.server_close()

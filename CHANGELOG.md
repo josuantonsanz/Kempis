@@ -4,6 +4,26 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-28 - Prototipo de interfaz local de revisión (escritorio)
+
+- `src/imitatio/review/library.py`: carga local de la composición HIR v3.1 +
+  PUA/PUV v3, lista de páginas, detalle, fragmentos provisionales (bloques de
+  lectura y unidades numeradas PUA), imágenes de página y aviso de manuscrito no
+  disponible.
+- `src/imitatio/review/server.py` + `assets/{index.html,app.css,app.js}`:
+  servidor HTTP local de solo lectura con Python estándar; API `/api/pages`,
+  `/api/page/...`, `/media/page/...`; interfaz con navegador de páginas, imagen
+  del PDF original con zoom, fragmentos seleccionables, texto diplomático y
+  detalles plegables, notas y panel reservado para MSK.
+- `src/imitatio/cli/main.py`: `imitatio review serve [--host --port
+  --no-browser --run-id ...]`.
+- `tests/unit/test_review_ui.py`: pruebas de composición, fragmentos, API y
+  servidor HTTP (sin API de pago). `uv run pytest`: **143 passed**.
+- Documentación: ADR-011, README y STATUS.
+- **Pendiente:** pipeline de Libro I (mapas de página, OCR completo, TEI por
+  capítulo, fragmentos numerados y concordancia), extracción de variantes PUV y
+  colación; la interfaz es el punto de partida para revisar todo eso.
+
 ## [Sin versión de paquete] - 2026-12-28 - Página de experimentos más clara y compuesta
 
 - `scripts/build_ocr_experiment.py`: genera la página experimental combinando

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMITATIO · Revisión local</title>
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="wordmark">IMITATIO</span>
+    <span class="subtitle">Revisión local · prototipo</span>
+  </div>
+  <span class="status-chip">Borrador mecánico · sin revisión humana</span>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Fuentes y páginas">
+    <div class="sidebar-head">
+      <h1>Páginas del piloto</h1>
+      <p class="muted">Libro I, capítulos 1–3</p>
+    </div>
+    <div id="page-list" class="page-list"></div>
+    <details class="help">
+      <summary>Cómo usar esta ventana</summary>
+      <ul>
+        <li>Elige una página a la izquierda.</li>
+        <li>La imagen de la izquierda es la página renderizada del PDF original.</li>
+        <li>A la derecha tienes los fragmentos provisionales, el texto diplomático y las notas.</li>
+        <li>Las flechas ← y → cambian de página.</li>
+        <li>El botón «Manuscrito» muestra el hueco reservado para MSK; aún no está disponible.</li>
+      </ul>
+    </details>
+  </aside>
+
+  <main class="workspace">
+    <div id="empty-state" class="empty-state">
+      <h2>Selecciona una página</h2>
+      <p>Esta es una interfaz local de revisión. Muestra el borrador mecánico junto a la imagen de la página original para poder compararlos.</p>
+    </div>
+
+    <div id="page-view" hidden>
+      <div class="page-header">
+        <div>
+          <h2 id="page-title">—</h2>
+          <p id="page-meta" class="muted">—</p>
+        </div>
+        <div class="toolbar" role="group" aria-label="Controles de vista">
+          <button id="btn-manuscript" type="button" aria-pressed="false">Manuscrito (MSK)</button>
+          <button id="btn-diplomatic" type="button" aria-pressed="false">Texto diplomático</button>
+          <button id="btn-technical" type="button" aria-pressed="false">Detalles</button>
+        </div>
+      </div>
+
+      <div id="technical-panel" class="technical-panel" hidden></div>
+
+      <div id="compare-grid" class="compare-grid">
+        <section class="panel image-panel" aria-labelledby="image-title">
+          <div class="panel-head">
+            <h3 id="image-title">Imagen del PDF original</h3>
+            <div class="zoom-controls" role="group" aria-label="Zoom de la imagen">
+              <button id="zoom-out" type="button" aria-label="Reducir">−</button>
+              <span id="zoom-label">100%</span>
+              <button id="zoom-in" type="button" aria-label="Ampliar">+</button>
+              <button id="zoom-fit" type="button">Ajustar</button>
+            </div>
+          </div>
+          <div id="image-scroll" class="image-scroll">
+            <img id="page-image" alt="Página original renderizada del PDF" hidden>
+            <p id="image-missing" class="muted" hidden>No hay imagen renderizada para esta página.</p>
+          </div>
+        </section>
+
+        <section class="panel text-panel" aria-labelledby="text-title">
+          <div class="panel-head">
+            <h3 id="text-title">Lectura mecánica</h3>
+            <span class="hint">Haz clic en un fragmento para aislarlo</span>
+          </div>
+          <div class="text-tabs">
+            <button id="tab-fragments" class="tab active" type="button">Fragmentos</button>
+            <button id="tab-full" class="tab" type="button">Página completa</button>
+          </div>
+          <div id="fragment-view" class="fragment-view"></div>
+          <div id="full-view" class="full-view" hidden></div>
+          <div id="notes-view"></div>
+          <div id="diplomatic-view" class="diplomatic-view" hidden></div>
+        </section>
+
+        <section id="manuscript-panel" class="panel manuscript-panel" aria-labelledby="manuscript-title" hidden>
+          <div class="panel-head">
+            <h3 id="manuscript-title">Manuscrito (MSK)</h3>
+          </div>
+          <div class="manuscript-placeholder">
+            <p><strong>Pendiente de integrar.</strong></p>
+            <p id="manuscript-note" class="muted"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

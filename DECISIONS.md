@@ -20,6 +20,7 @@ No se borran las decisiones obsoletas: se marcan como superadas.
 | [ADR-008](docs/decisions/ADR-008-python-uv-stack.md) | Python + uv como único stack de desarrollo | Aceptada (instrucción del responsable) | 2026-12-28 |
 | [ADR-009](docs/decisions/ADR-009-public-repo-static-site.md) | Repositorio público con licencia de atribución y sitio estático en GitHub Pages | Aceptada (Q-24) | 2026-12-28 |
 | [ADR-010](docs/decisions/ADR-010-ocr-api-adapter.md) | Adaptador de OCR visual desacoplado, con salida estricta y ejecución gobernada | Aceptada (TASK-0005; ejecución real supervisada del piloto completo de 43 páginas) | 2026-12-28 |
+| [ADR-011](docs/decisions/ADR-011-local-review-ui.md) | Interfaz local de revisión en Python (servidor estándar + navegador), solo lectura, con panel reservado para MSK | Aceptada (prototipo inicial) | 2026-12-28 |
 
 ## Edición
 
@@ -131,6 +132,11 @@ No se borran las decisiones obsoletas: se marcan como superadas.
   `scripts/build_ocr_experiment.py`), marcada como no perteneciente a la
   edición. Se registra Q-29 (marcas de Hirsche, acentos y s alta) como criterio
   filológico pendiente del responsable.
+- **2026-12-28** — **Autorización marco de llamadas IA:** el responsable indica
+  que no se le pida autorización para cada llamada de IA; si hay presupuesto y
+  cupo, puede ejecutarse. Se conservan la estimación previa, los topes por
+  ejecución, el cupo diario duro y el registro; los procesos masivos que no
+  quepan en el presupuesto/cupo se consultan antes.
 - **2026-12-28** — **Concurrencia modesta del OCR:** el runner admite
   `--concurrency` 1–8 (por defecto 1, secuencial), con reserva previa de cupo
   y presupuesto por llamada en vuelo, comprobación de cupo con las reservas y

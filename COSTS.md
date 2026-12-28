@@ -32,8 +32,11 @@
   proyectos del responsable; él mismo coordina que no se ejecuten a la vez. El
   libro local de IMITATIO solo contabiliza el consumo de IMITATIO, no el total
   de la cuenta.
-- **No hay aprobación automática de gasto.** Cualquier llamada real requiere
-  coordinación previa con el responsable y estimación de consumo.
+- **Autorización marco (2026-12-28):** el responsable indicó que no se le pida
+  autorización para cada llamada de IA; si hay presupuesto y cupo, se ejecuta.
+  Se mantienen la estimación previa, los límites de tokens/USD por ejecución,
+  el cupo diario duro y el registro de consumo; los procesos masivos que no
+  quepan en el cupo restante o en el presupuesto estimado se consultan antes.
 
 ## 2. Tarifas
 

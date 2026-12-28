@@ -107,6 +107,7 @@ uv run imitatio ocr run --previous-run <run> --text-only  # segunda pasada sin i
 uv run imitatio ocr run --concurrency 2      # dry-run con 2 páginas en paralelo (máx. 8)
 uv run imitatio manifests build              # inventario, derechos, testimonios, bibliografía
 uv run imitatio web build                    # sitio estático en publication/web/ (sin Node.js)
+uv run imitatio review serve                 # interfaz local de revisión (imagen + transcripción)
 ```
 
 `imitatio page-map build` valida `config/page-maps.yaml` y genera
@@ -147,6 +148,13 @@ Actions»: `.github/workflows/pages.yml` ejecuta `imitatio web build` en cada
 push a `main` y despliega `publication/web/` (el origen por rama solo admite
 `/` o `/docs`). La configuración está en `config/publication/web.yaml` y en
 ADR-009.
+
+`imitatio review serve` abre en `http://127.0.0.1:8765/` una interfaz local de
+revisión (prototipo de escritorio, solo lectura, sin Node.js): permite elegir
+una página del piloto, ver a la izquierda la imagen renderizada del PDF original
+y a la derecha los fragmentos provisionales, la lectura, el texto diplomático y
+las notas; incluye un panel reservado para el manuscrito MSK (todavía no
+disponible por Q-09/Q-18). Ver ADR-011.
 
 `imitatio manifests build` verifica los 8 originales y regenera
 `manifests/sources/inventory.json`, `manifests/rights/rights.json`,

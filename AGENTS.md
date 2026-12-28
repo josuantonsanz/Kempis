@@ -86,8 +86,12 @@ Los agentes **NO DEBEN**:
   ejecuciones simultáneas con otros proyectos.
 - El cupo es **compartido por todo el proyecto**: pruebas, OCR, extracción,
   validación, traducción, investigación, reintentos, etc.
-- Ninguna tarea puede lanzar llamadas reales a la API sin autorización expresa
-  y sin estimación previa de consumo.
+- **Autorización marco del responsable (2026-12-28):** no hace falta pedir
+  autorización para cada llamada de IA; si hay presupuesto y cupo disponible,
+  puede ejecutarse. Se mantienen la estimación previa, el `dry-run` por
+  defecto, los límites de tokens/USD por ejecución, el cupo diario duro y el
+  registro de consumo. No lanzar procesos masivos que superen el cupo restante
+  o el presupuesto estimado sin informar antes.
 - Toda tarea que use la API debe:
   1. Ser `dry-run` por defecto; las llamadas reales requieren flag explícito.
   2. Estimar tokens y coste antes de ejecutar.

@@ -61,6 +61,9 @@ page_map_app = typer.Typer(
 )
 ocr_app = typer.Typer(help="Preparación y ejecución controlada del OCR.", no_args_is_help=True)
 web_app = typer.Typer(help="Sitio web estático de estado y edición.", no_args_is_help=True)
+review_app = typer.Typer(
+    help="Interfaz local de revisión (prototipo de escritorio).", no_args_is_help=True
+)
 app.add_typer(source_app, name="source")
 app.add_typer(images_app, name="images")
 app.add_typer(embedded_app, name="embedded-ocr")
@@ -69,6 +72,7 @@ app.add_typer(manifests_app, name="manifests")
 app.add_typer(page_map_app, name="page-map")
 app.add_typer(ocr_app, name="ocr")
 app.add_typer(web_app, name="web")
+app.add_typer(review_app, name="review")
 
 
 def _version_callback(value: bool) -> None:
@@ -682,6 +686,36 @@ def cmd_web_build(
         f"páginas transcritas: {stats['transcription_pages']}; "
         f"edición disponible: {'sí' if status['edition']['available'] else 'no'}."
     )
+
+
+@review_app.command("serve")
+def cmd_review_serve(
+    ctx: typer.Context,
+    host: str = typer.Option("127.0.0.1", "--host", help="Interfaz local (por defecto solo loopback)."),
+    port: int = typer.Option(8765, "--port", min=1, max=65535, help="Puerto local."),
+    no_browser: bool = typer.Option(False, "--no-browser", help="No abrir el navegador automáticamente."),
+    run_id: list[str] | None = typer.Option(
+        None,
+        "--run-id",
+        help="Run a mostrar (repetible; los posteriores sobrescriben páginas del mismo source_id/pdf_page).",
+    ),
+) -> None:
+    """Abre la interfaz local de revisión (imagen + transcripción por página)."""
+    from imitatio.review.server import serve_review
+
+    root = _root(ctx)
+    try:
+        serve_review(
+            root,
+            host=host,
+            port=port,
+            open_browser=not no_browser,
+            run_ids=run_id or None,
+        )
+    except FileNotFoundError as exc:
+        raise ConfigError(str(exc)) from exc
+    except OSError as exc:
+        raise ConfigError(f"No se pudo abrir la interfaz local en {host}:{port}: {exc}") from exc
 
 
 def run() -> None:

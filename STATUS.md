@@ -29,7 +29,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 141 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 143 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -153,6 +153,7 @@
 | `ocr/prompting.py`, `ocr/estimate.py` | Carga de prompt base + extensión y esquemas; estimación de tokens por parches (sin API) | Hecho |
 | `ocr/runner.py` | Plan, `dry-run` por defecto, simulado, real con autorización/presupuesto/cupo, `--previous-run`, `--text-only`, `--concurrency` 1–8 con reserva de cupo/presupuesto por llamada en vuelo, caché, artefactos y manifiesto de run; avisos semánticos que marcan `needs_review` | Hecho |
 | `publication/web.py` + `publication/assets/{styles.css,site.js}` | Generador del sitio estático (estado, fuentes, edición, `data/status.json`, `CNAME`, `.nojekyll`), hoja de estilos de aire Bootstrap 2010 y mejora progresiva (menú móvil, filtro de fuentes, sección actual) | Hecho |
+| `review/library.py`, `review/server.py` + `review/assets/{index.html,app.css,app.js}` | Interfaz local de revisión (prototipo de escritorio, `imitatio review serve`): imagen del PDF original + fragmentos provisionales/lectura/notas, zoom, texto diplomático y detalles plegables, panel reservado para MSK; solo lectura, sin API | Prototipo inicial |
 | `cli/main.py` | Typer: `init`, `status`, `source …`, `images extract`, `embedded-ocr extract`, `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`, `manifests build`, `web build` | Hecho |
 | `scripts/ocr_q29_ab.py` | Experimento A/B Q-29 (una pasada vs. segunda pasada) con presupuesto, cupo, registro y artefactos propios | Hecho (6 llamadas reales, 84 276 tokens) |
 | Resto de módulos (`extraction`, `normalization`, `alignment`, `collation`, `validation`, `review`, `bibliography`, `translation`, `database`) | Paquetes placeholder con docstring | Pendiente por fase |
