@@ -41,13 +41,16 @@ sin añadir Node.js ni dependencias externas (ADR-008)?
   edición mientras no haya transcripciones revisadas, y una carpeta
   `publication/web/experimentos/` para pruebas HTML del responsable que el
   generador **no borra ni sobrescribe**.
-- **Diseño:** propio, **neobrutalista sobrio** según
-  `estilo-neobrutalista.md`: bloques sólidos con borde negro de 3 px y sombra
-  dura sin desenfoque, amarillo `#FFE500` como color principal, títulos en
-  Archivo Black (Google Fonts con fallback local Arial Black) sobre fondo
-  `#FFFDF0`, blanco y negro, y acento puntual rojo de rúbrica; sin degradados,
-  emojis ni tarjetas genéricas de plantilla. Cada elemento comunica estado o
-  jerarquía. Reglas en `docs/LLM_UI_SMELLS.md`.
+- **Diseño:** propio, de aire **Bootstrap clásico circa 2010 (2.3)**
+  —contenedor de 940 px, barra superior gris con degradado sutil, enlaces
+  azules `#0088cc`, tablas rayadas, bloques «well», etiquetas y botones con
+  degradado y esquinas redondeadas, tipografía del sistema—, sin fuentes ni
+  recursos externos. Responsive actual con flex/grid y media queries; mejora
+  progresiva en `site.js` (menú móvil, filtro de fuentes y resaltado de la
+  sección actual) y la página funciona sin JavaScript. Cada elemento comunica
+  estado o jerarquía. Reglas en `docs/LLM_UI_SMELLS.md`; la propuesta
+  neobrutalista anterior (`estilo-neobrutalista.md`) se conserva como
+  referencia histórica y no se aplica.
 - **Datos:** nada se inventa. Las cifras y fichas salen de `config/`,
   `manifests/` y los archivos reales de `data/`; el HTML escapa todos los
   metadatos.

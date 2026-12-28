@@ -104,9 +104,13 @@ uv run imitatio web build                    # sitio estático en publication/we
 `imitatio web build` genera `publication/web/{index.html,styles.css,data/status.json,CNAME,.nojekyll}`
 a partir de `config/`, `manifests/` y los datos reales de `data/`. No borra ni
 sobrescribe `publication/web/experimentos/`, el espacio de pruebas HTML del
-responsable. El diseño es propio (neobrutalista sobrio según
-`estilo-neobrutalista.md`: amarillo `#FFE500`, Archivo Black, bordes negros
-gruesos y sombras duras) y sigue `docs/LLM_UI_SMELLS.md`. El sitio se publica en
+responsable. El diseño es propio y evoca el Bootstrap clásico de 2010
+(contenedor de 940 px, barra gris con degradado sutil, enlaces azules
+`#0088cc`, tablas rayadas, bloques «well» y botones con degradado), con
+responsive actual (flex/grid y media queries) y mejora progresiva en `site.js`
+(menú móvil, filtro de fuentes y sección actual) sin dependencias externas;
+sigue `docs/LLM_UI_SMELLS.md`. La propuesta neobrutalista anterior
+(`estilo-neobrutalista.md`) no se aplica. El sitio se publica en
 <https://kempis.glosasdeguardia.es> mediante GitHub Pages con origen «GitHub
 Actions»: `.github/workflows/pages.yml` ejecuta `imitatio web build` en cada
 push a `main` y despliega `publication/web/` (el origen por rama solo admite

@@ -221,7 +221,7 @@ Plantilla de tarea: §42 de `PROJECT_SPEC.md`.
 | `CONTRIBUTING.md` | Normas de desarrollo y revisión |
 | `CHANGELOG.md` | Historial de cambios del repositorio |
 | `docs/LLM_UI_SMELLS.md` | Guía de diseño de interfaces (reglas del sitio web) |
-| `estilo-neobrutalista.md` | Guía de estilo visual neobrutalista del sitio |
+| `estilo-neobrutalista.md` | Propuesta de estilo neobrutalista anterior, no aplicada al sitio actual |
 | `config/` | Configuración del proyecto, fuentes, modelos, publicación |
 | `corpus/` | Fichas y estructura de fuentes, estudios y materiales |
 | `manifests/` | Inventarios generados (hashes, mapas de página, derechos) |

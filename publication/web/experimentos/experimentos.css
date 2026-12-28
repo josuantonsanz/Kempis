@@ -1,146 +1,191 @@
-/* Experimentos: complementos de la hoja principal (estilo neobrutalista). */
+/* Experimentos: complementos de la hoja principal (aire Bootstrap 2010). */
 
 .masthead--small .wordmark {
-  font-size: clamp(2.6rem, 11vw, 8.5rem);
+  font-size: 40px;
+  letter-spacing: -1px;
 }
 
 .masthead--small .masthead-info {
   grid-template-columns: 1fr;
 }
 
+.breadcrumb {
+  margin: 20px 0;
+  padding: 8px 15px;
+  list-style: none;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 #ffffff;
+  font-size: 13px;
+  color: #999999;
+}
+
+.breadcrumb li {
+  display: inline-block;
+  text-shadow: 0 1px 0 #ffffff;
+}
+
+.breadcrumb li + li:before {
+  content: "/\00a0";
+  padding: 0 5px;
+  color: #cccccc;
+}
+
+.breadcrumb .active {
+  color: #999999;
+}
+
 .demo {
-  margin: 0 0 2.25rem;
-  border: var(--border);
-  background: var(--white);
-  box-shadow: var(--shadow-lg);
+  margin: 0 0 20px;
+  padding: 19px;
+  background-color: #f5f5f5;
+  border: 1px solid #e3e3e3;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
 }
 
 .demo-text {
-  display: grid;
-  gap: 0;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.055);
 }
 
 .demo-text p {
   margin: 0;
-  padding: 1.25rem 1.35rem;
+  padding: 15px;
 }
 
 .demo-text p + p {
-  border-top: var(--border);
-  background: var(--paper);
+  border-top: 1px solid #dddddd;
+  background-color: #f9f9f9;
 }
 
 .demo-label {
   display: inline-block;
-  margin-bottom: 0.65rem;
-  padding: 0.16rem 0.42rem;
-  border: 2px solid var(--ink);
-  background: var(--yellow);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  margin-bottom: 8px;
+  padding: 2px 5px;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 14px;
+  color: #ffffff;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+  background-color: #3a87ad;
+  border-radius: 3px;
 }
 
 .demo-line {
   display: block;
-  font-size: clamp(1.3rem, 2.8vw, 2.1rem);
-  font-weight: 700;
-  line-height: 1.35;
+  font-size: 22px;
+  font-weight: normal;
+  line-height: 1.45;
+  color: #333333;
 }
 
 .demo-line mark {
-  background: transparent;
+  padding: 1px 3px;
   color: inherit;
-  font-weight: 800;
+  border-radius: 2px;
 }
 
 .demo-line .fn-orthographic {
-  padding: 0 0.12em;
-  background: var(--yellow);
-  color: var(--ink);
+  background-color: #fcf8e3;
+  color: #8a6d3b;
+  box-shadow: inset 0 0 0 1px #fbeed5;
 }
 
 .demo-line .fn-pause {
-  padding: 0 0.12em;
-  background: var(--rubric);
-  color: var(--white);
+  background-color: #d9edf7;
+  color: #3a87ad;
+  box-shadow: inset 0 0 0 1px #bce8f1;
 }
 
 .demo-line .fn-ambiguous {
-  padding: 0 0.12em;
-  background: var(--ink);
-  color: var(--white);
+  background-color: #eeeeee;
+  color: #555555;
+  box-shadow: inset 0 0 0 1px #dddddd;
 }
 
 .demo-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem;
-  padding: 0.95rem 1.35rem 1.25rem;
-  border-top: var(--border);
-  background: var(--wash);
+  gap: 8px;
+  margin-top: 15px;
 }
 
 .demo-controls button {
-  padding: 0.55rem 0.82rem;
-  border: var(--border);
-  background: var(--white);
-  color: var(--ink);
-  box-shadow: var(--shadow-sm);
-  font-family: var(--display);
-  font-size: 0.72rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: #333333;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);
   cursor: pointer;
-  transition: transform 0.08s, box-shadow 0.08s, background-color 0.08s;
+  background-color: #f5f5f5;
+  background-image: linear-gradient(to bottom, #ffffff, #e6e6e6);
+  background-repeat: repeat-x;
+  border: 1px solid #cccccc;
+  border-bottom-color: #b3b3b3;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-.demo-controls button:hover {
-  background: var(--yellow);
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink);
+.demo-controls button:hover,
+.demo-controls button:focus {
+  color: #333333;
+  background-color: #e6e6e6;
+  background-position: 0 -15px;
+  transition: background-position 0.1s linear;
 }
 
 .demo-controls button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--yellow);
-  transform: translate(2px, 2px);
-  box-shadow: none;
-}
-
-.demo-controls button:active {
-  transform: translate(2px, 2px);
-  box-shadow: none;
+  color: #333333;
+  background-color: #e6e6e6;
+  background-image: none;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15), inset 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .fn {
   display: inline-block;
-  padding: 0.12rem 0.42rem;
-  border: 2px solid var(--ink);
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  line-height: 1.3;
+  padding: 2px 5px;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 14px;
+  color: #ffffff;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  border-radius: 3px;
 }
 
 .fn-orthographic {
-  background: var(--yellow);
-  color: var(--ink);
+  background-color: #f89406;
 }
 
 .fn-pause {
-  background: var(--rubric);
-  color: var(--white);
+  background-color: #3a87ad;
 }
 
 .fn-ambiguous {
-  background: var(--ink);
-  color: var(--white);
+  background-color: #999999;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
+  .masthead--small .wordmark {
+    font-size: 32px;
+  }
+
+  .demo {
+    padding: 12px;
+  }
+
+  .demo-text p {
+    padding: 12px;
+  }
+
+  .demo-line {
+    font-size: 18px;
+  }
+
   .demo-controls {
     flex-direction: column;
   }
@@ -152,9 +197,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .demo-controls button,
-  .demo-controls button:hover,
-  .demo-controls button[aria-pressed="true"] {
-    transform: none;
+  .demo-controls button {
+    transition: none !important;
   }
 }

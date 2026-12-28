@@ -15,19 +15,25 @@ versiones publicadas.
   repositorio (antes `LLM_UI_SMELLS.md` en la raíz).
 - `config/publication/web.yaml`: configuración del sitio (dominio
   `kempis.glosasdeguardia.es`, repo, rama `main`, `experimentos/`, licencias).
-- `src/imitatio/publication/web.py` y `src/imitatio/publication/assets/styles.css`:
-  generador del sitio estático y hoja de estilos propia **neobrutalista
-  sobria** según `estilo-neobrutalista.md` (amarillo `#FFE500`, títulos en
-  Archivo Black, bordes negros de 3 px, sombras duras, fondo `#FFFDF0`, acento
-  puntual rojo de rúbrica; sin JavaScript en la portada).
+- `src/imitatio/publication/web.py` y
+  `src/imitatio/publication/assets/{styles.css,site.js}`: generador del sitio
+  estático, hoja de estilos propia de aire **Bootstrap clásico circa 2010
+  (2.3)** —contenedor de 940 px, barra gris con degradado sutil, enlaces azules
+  `#0088cc`, tablas rayadas, «well», etiquetas y botones con degradado,
+  tipografía del sistema y sin recursos externos— y mejora progresiva en
+  `site.js` (menú móvil, filtro de fuentes y sección actual). Responsive actual
+  con flex/grid y media queries; la página funciona sin JavaScript. La
+  propuesta neobrutalista anterior (`estilo-neobrutalista.md`) no se aplica.
 - CLI `imitatio web build` (opción `--output`): genera
-  `publication/web/{index.html,styles.css,data/status.json,CNAME,.nojekyll}`
+  `publication/web/{index.html,styles.css,site.js,data/status.json,CNAME,.nojekyll}`
   a partir de `config/`, `manifests/` y datos reales de `data/`; no borra ni
   sobrescribe `experimentos/`. Estado vacío honesto de la edición mientras no
-  haya transcripciones revisadas.
+  haya transcripciones revisadas. La portada incluye filtro de fuentes por
+  texto y uso y navegación móvil desplegable.
 - `publication/web/experimentos/`: página de prueba del etiquetado de
-  puntuación EDR-002 (frase sintética, conmutador de capas visible/moderna) y
-  espacio para nuevas pruebas HTML del responsable.
+  puntuación EDR-002 (frase sintética, conmutador de capas visible/moderna),
+  con el mismo aire Bootstrap 2010 y migas de pan, y espacio para nuevas
+  pruebas HTML del responsable.
 - `tests/unit/test_web.py`, `tests/unit/test_license_and_copies.py`.
 
 ### Añadido — Copias verificadas y decisiones editoriales

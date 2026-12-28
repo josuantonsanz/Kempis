@@ -15,7 +15,14 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
     out = tmp_path / "site"
     result = render_site(ROOT, output_dir=out)
     written = set(result["files"])
-    assert {"index.html", "styles.css", "data/status.json", "CNAME", ".nojekyll"} <= written
+    assert {
+        "index.html",
+        "styles.css",
+        "site.js",
+        "data/status.json",
+        "CNAME",
+        ".nojekyll",
+    } <= written
     assert (out / "CNAME").read_text(encoding="utf-8").strip() == "kempis.glosasdeguardia.es"
     assert (out / ".nojekyll").is_file()
 
@@ -51,9 +58,16 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
     assert hir["repository_dir"].endswith("/corpus/editions/HIR")
 
     css = (out / "styles.css").read_text(encoding="utf-8")
-    assert "#FFE500" in css
-    assert "Archivo Black" in css
-    assert "https://fonts.googleapis.com/css2?family=Archivo+Black" in css
+    assert "#0088cc" in css
+    assert "Helvetica Neue" in css
+    assert "linear-gradient" in css
+    assert "@media (max-width: 767px)" in css
+    assert "fonts.googleapis" not in css
+    assert "Archivo Black" not in css
+
+    js = (out / "site.js").read_text(encoding="utf-8")
+    assert "source-filter" in js
+    assert "IntersectionObserver" in js
 
     html = (out / "index.html").read_text(encoding="utf-8")
     assert 'lang="es"' in html
@@ -62,9 +76,10 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
     for source_id in ("HIR", "PUA", "PUV", "MSK", "ADG", "ADP", "POH", "ROS"):
         assert source_id in html
     assert 'href="experimentos/"' in html
-    assert "<script" not in html  # la portada no necesita JavaScript
+    assert '<script src="site.js" defer></script>' in html
+    assert 'id="source-filter"' in html
+    assert 'data-usage="active"' in html
     assert "https://fonts." not in html and "cdn." not in html
-    assert "Todavía no hay texto transcrito" in html
     assert "3.659" in html
 
 
@@ -76,9 +91,11 @@ def test_render_site_is_idempotent_and_preserves_experiments(tmp_path):
     render_site(ROOT, output_dir=out)
     first = (out / "index.html").read_text(encoding="utf-8")
     first_status = (out / "data" / "status.json").read_text(encoding="utf-8")
+    first_js = (out / "site.js").read_text(encoding="utf-8")
     render_site(ROOT, output_dir=out)
     assert (out / "index.html").read_text(encoding="utf-8") == first
     assert (out / "data" / "status.json").read_text(encoding="utf-8") == first_status
+    assert (out / "site.js").read_text(encoding="utf-8") == first_js
     assert experiment.is_file(), "web build no debe borrar los experimentos del responsable"
 
 

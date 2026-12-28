@@ -39,8 +39,10 @@
   `imitatio quota status`: límite 10 000 000 / consumido 0 / restante
   10 000 000. **Llamadas reales a la API: 0**.
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
-  (neobrutalista sobrio según `estilo-neobrutalista.md`: amarillo `#FFE500`,
-  Archivo Black, bordes negros y sombras duras) con estado real, fuentes,
+  (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
+  degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con
+  degradado; responsive actual con flex/grid y mejora progresiva en `site.js`
+  para menú móvil, filtro de fuentes y sección actual) con estado real, fuentes,
   estado vacío honesto de la edición, `CNAME` y `.nojekyll`. Incluye
   `experimentos/` (prueba de puntuación EDR-002 y espacio de pruebas del
   responsable). Publicado por GitHub Pages (origen «GitHub Actions»:
@@ -101,7 +103,7 @@
 | `ingest/registry.py` | Carga del registro, verificación real (bytes, SHA-256, páginas) | Hecho |
 | `ingest/manifests.py` | Inventario, matriz de derechos, catálogo de testigos, bibliografía observada | Hecho |
 | `images/pdf.py` | Inspección PDF, rangos de páginas, render PNG/TIFF con manifiesto, extracción de texto preexistente | Hecho |
-| `publication/web.py` + `publication/assets/styles.css` | Generador del sitio estático (estado, fuentes, edición, `data/status.json`, `CNAME`, `.nojekyll`) y hoja de estilos neobrutalista sobria | Hecho |
+| `publication/web.py` + `publication/assets/{styles.css,site.js}` | Generador del sitio estático (estado, fuentes, edición, `data/status.json`, `CNAME`, `.nojekyll`), hoja de estilos de aire Bootstrap 2010 y mejora progresiva (menú móvil, filtro de fuentes, sección actual) | Hecho |
 | `cli/main.py` | Typer: `init`, `status`, `source …`, `images extract`, `embedded-ocr extract`, `quota status`, `manifests build`, `web build` | Hecho |
 | Resto de módulos (`ocr`, `extraction`, `normalization`, `alignment`, `collation`, `validation`, `review`, `bibliography`, `translation`, `database`, `api`) | Paquetes placeholder con docstring | Pendiente por fase |
 
@@ -160,9 +162,9 @@ filológicos. Los manifiestos registran SHA-256 del original y de cada derivado.
   `manifests/witnesses/witnesses.json`,
   `manifests/bibliography/bibliography.json`.
 - **Sitio estático** generado por `imitatio web build` en `publication/web/`:
-  `index.html`, `styles.css`, `data/status.json`, `CNAME`, `.nojekyll` y
-  `experimentos/{index.html,experimentos.css,experimentos.js}` (este último no
-  lo toca el generador).
+  `index.html`, `styles.css`, `site.js`, `data/status.json`, `CNAME`,
+  `.nojekyll` y `experimentos/{index.html,experimentos.css,experimentos.js}`
+  (la carpeta `experimentos/` no la toca el generador).
 
 ## 5. Decisiones registradas
 

@@ -3,7 +3,10 @@
 Genera `publication/web/` a partir de la configuración y los manifiestos:
 
 - `index.html`: estado del proyecto, fuentes y estado vacío honesto de la edición.
-- `styles.css`: hoja de estilos propia (sin fuentes externas ni dependencias).
+- `styles.css`: hoja de estilos propia de aire clásico (Bootstrap circa 2010),
+  sin fuentes ni recursos externos.
+- `site.js`: mejora progresiva propia (menú móvil, filtro de fuentes y sección
+  actual); la página funciona sin JavaScript.
 - `data/status.json`: datos que alimentan la página (trazables).
 - `CNAME`: dominio personalizado de GitHub Pages (`kempis.glosasdeguardia.es`).
 - `.nojekyll`: evita el procesado Jekyll de GitHub Pages.
@@ -314,7 +317,7 @@ def _render_sources(status: dict[str, Any]) -> str:
         label, css = _source_status(source)
         year = source.get("imprint", {}).get("year")
         rows.append(
-            "<tr>"
+            f'<tr data-usage="{_e(source["usage_status"])}">'
             f'<th scope="row" class="src-id">{id_html}</th>'
             f'<td>{_source_citation(source)}</td>'
             f'<td class="num">{_e(year)}</td>'
@@ -409,7 +412,7 @@ def render_index_html(status: dict[str, Any], web_cfg: dict[str, Any]) -> str:
         )
 
     return f"""<!doctype html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -429,7 +432,14 @@ def render_index_html(status: dict[str, Any], web_cfg: dict[str, Any]) -> str:
   </div>
 </header>
 <nav class="main-nav" aria-label="Secciones">
-  <ul>
+  <a class="brand" href="#contenido">IMITATIO</a>
+  <button class="navbar-toggle js-only" type="button" aria-expanded="false" aria-controls="menu-principal">
+    <span class="sr-only">Mostrar u ocultar navegación</span>
+    <span class="icon-bar"></span>
+    <span class="icon-bar"></span>
+    <span class="icon-bar"></span>
+  </button>
+  <ul id="menu-principal">
     <li><a href="#estado">Estado</a></li>
     <li><a href="#fuentes">Fuentes</a></li>
     <li><a href="#edicion">Edición</a></li>
@@ -472,8 +482,18 @@ def render_index_html(status: dict[str, Any], web_cfg: dict[str, Any]) -> str:
   <section id="fuentes" aria-labelledby="fuentes-t">
     <h2 id="fuentes-t">Fuentes</h2>
     <p class="section-intro">Fuentes registradas en <code>config/sources.yaml</code> con sus hechos de archivo verificados. Los datos bibliográficos se observaron en portada y siguen pendientes de verificación con catálogos.</p>
+    <div class="source-tools js-only" role="group" aria-label="Filtros de fuentes">
+      <label for="source-filter">Filtrar fuentes</label>
+      <input type="search" id="source-filter" placeholder="ID, editor, título…" autocomplete="off">
+      <div class="btn-group" role="group" aria-label="Filtrar por uso">
+        <button type="button" class="btn is-active" data-filter="all" aria-pressed="true">Todas</button>
+        <button type="button" class="btn" data-filter="active" aria-pressed="false">En uso</button>
+        <button type="button" class="btn" data-filter="not_used_for_now" aria-pressed="false">Sin usar</button>
+      </div>
+      <span id="source-count" aria-live="polite">{len(status['sources'])} de {len(status['sources'])} fuentes</span>
+    </div>
     <div class="table-wrap" role="region" aria-label="Tabla de fuentes registradas" tabindex="0">
-      <table class="sources-table">
+      <table class="sources-table" id="sources-table">
         <thead>
           <tr>
             <th scope="col">ID</th>
@@ -485,6 +505,7 @@ def render_index_html(status: dict[str, Any], web_cfg: dict[str, Any]) -> str:
         </thead>
         <tbody>
 {_render_sources(status)}
+          <tr id="sources-empty" hidden><td colspan="5">Ninguna fuente coincide con el filtro.</td></tr>
         </tbody>
       </table>
     </div>
@@ -508,6 +529,7 @@ def render_index_html(status: dict[str, Any], web_cfg: dict[str, Any]) -> str:
   <p>Contenido y edición: <a href="{_e(repo_url)}/blob/{_e(repo_branch)}/LICENSE">{_e(license_content)}</a>. Código: <a href="{_e(repo_url)}/blob/{_e(repo_branch)}/LICENSE-MIT.txt">{_e(license_code)}</a>.</p>
   {manifest_note}
 </footer>
+<script src="site.js" defer></script>
 </body>
 </html>
 """
@@ -539,6 +561,12 @@ def render_site(
         (ASSETS_DIR / "styles.css").read_text(encoding="utf-8"), encoding="utf-8", newline="\n"
     )
     written.append("styles.css")
+
+    js_path = out / "site.js"
+    js_path.write_text(
+        (ASSETS_DIR / "site.js").read_text(encoding="utf-8"), encoding="utf-8", newline="\n"
+    )
+    written.append("site.js")
 
     data_dir = out / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
