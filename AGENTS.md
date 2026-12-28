@@ -126,8 +126,10 @@ Los agentes **NO DEBEN**:
   versionan (ver `.gitignore`).
 - El repositorio `josuantonsanz/Kempis` es **público** (Q-24): contenido y
   documentación CC BY 4.0, código MIT. El sitio estático se sirve en
-  <https://kempis.glosasdeguardia.es> desde `publication/web/`; los archivos
-  de `publication/web/experimentos/` son del responsable y no deben borrarse.
+  <https://kempis.glosasdeguardia.es> con GitHub Pages y origen «GitHub
+  Actions» (`.github/workflows/pages.yml` ejecuta `imitatio web build` y
+  despliega `publication/web/`); los archivos de
+  `publication/web/experimentos/` son del responsable y no deben borrarse.
 - Derechos (`rights`): el responsable autorizó el 2026-12-28 el uso de las 8
   fuentes registradas (llevan años publicadas): todos los usos constan como
   `allowed` (Q-05). Toda fuente nueva que se añada empieza en `pending` hasta

@@ -46,6 +46,11 @@
   responsable). Publicado por GitHub Pages (origen «GitHub Actions»:
   `.github/workflows/pages.yml` ejecuta `imitatio web build` y despliega
   `publication/web/`) en <https://kempis.glosasdeguardia.es>.
+  **Verificado en vivo (2026-12-28):** HTTPS 200 con certificado aprobado
+  (caduca 2027-03-28) y `https_enforced: true`; portada, `styles.css`,
+  `data/status.json`, `CNAME`, `experimentos/`, `experimentos.css` y
+  `experimentos.js` responden 200. Flujo de despliegue: build 15 s, deploy
+  16 s.
 
 ## 2. Fuentes del intake (hechos observados y verificados)
 

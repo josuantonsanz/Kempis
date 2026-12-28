@@ -82,6 +82,12 @@ versiones publicadas.
   ejecuta `uv sync --frozen` e `imitatio web build` y despliega
   `publication/web/` (la API de Pages rechaza `/publication/web` como origen
   por rama; solo admite `/` o `/docs`).
+- Primera ejecución del flujo en `main` (run 52352164859): build 15 s y deploy
+  16 s, ambos en verde.
+- Verificación en vivo (2026-12-28): <https://kempis.glosasdeguardia.es/>
+  responde HTTPS 200 con certificado aprobado (caduca 2027-03-28) y
+  `https_enforced: true`; también 200 para `styles.css`, `data/status.json`,
+  `CNAME`, `experimentos/`, `experimentos.css` y `experimentos.js`.
 
 ### Pendiente / no incluido
 

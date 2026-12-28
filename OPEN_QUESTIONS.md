@@ -186,7 +186,9 @@
 - **Aplicado en:** `docs/decisions/ADR-009-public-repo-static-site.md`,
   `LICENSE`, `LICENSE-MIT.txt`, `pyproject.toml`, `config/publication/web.yaml`,
   `src/imitatio/publication/web.py`, `publication/web/`,
-  `PROJECT_SPEC.md` (§29.6, §36.7, §38.3, §39.1), este documento y `README.md`.
+  `.github/workflows/pages.yml` (despliegue en Pages; el origen por rama no
+  admite `/publication/web`), `PROJECT_SPEC.md` (§29.6, §36.7, §38.3, §39.1),
+  este documento y `README.md`.
 
 ---
 
