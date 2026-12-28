@@ -195,7 +195,18 @@ class OpenAIResponsesProvider(VisionProvider):
         return f"OpenAIResponsesProvider(base_url={self._base_url!r})"
 
     def _build_payload(self, request: VisionRequest) -> dict[str, Any]:
-        b64 = base64.b64encode(request.image_bytes).decode("ascii")
+        user_content: list[dict[str, Any]] = [
+            {"type": "input_text", "text": request.user_text}
+        ]
+        if request.include_image:
+            b64 = base64.b64encode(request.image_bytes).decode("ascii")
+            user_content.append(
+                {
+                    "type": "input_image",
+                    "image_url": f"data:{request.image_mime_type};base64,{b64}",
+                    "detail": request.detail,
+                }
+            )
         payload: dict[str, Any] = {
             "model": request.model,
             "max_output_tokens": request.max_output_tokens,
@@ -207,14 +218,7 @@ class OpenAIResponsesProvider(VisionProvider):
                 },
                 {
                     "role": "user",
-                    "content": [
-                        {"type": "input_text", "text": request.user_text},
-                        {
-                            "type": "input_image",
-                            "image_url": f"data:{request.image_mime_type};base64,{b64}",
-                            "detail": request.detail,
-                        },
-                    ],
+                    "content": user_content,
                 },
             ],
             "text": {

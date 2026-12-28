@@ -28,6 +28,7 @@ class VisionRequest:
     max_output_tokens: int = 12000
     reasoning_effort: str | None = None
     store: bool = False
+    include_image: bool = True
 
 
 @dataclass

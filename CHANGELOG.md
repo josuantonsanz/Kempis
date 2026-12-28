@@ -4,6 +4,25 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-28 - Segunda pasada sin imagen (--text-only)
+
+### Añadido
+- `api/base.py` y `api/openai_responses.py`: `VisionRequest.include_image`
+  (por defecto `True`); con `include_image=False` la petición solo lleva
+  `input_text` (prompt + texto previo), sin `input_image` ni base64.
+- `ocr/runner.py`: `build_plan`/`run_ocr` aceptan `text_only` (exige
+  `previous_run`); el plan excluye los tokens de imagen, la clave de caché
+  incluye `include_image`, y el manifiesto/petición registran `text_only`/
+  `image_included` y `image_size_bytes: 0`.
+- `cli/main.py`: opción `imitatio ocr run --previous-run <run> --text-only`.
+- Pruebas nuevas: petición OpenAI sin `input_image` y segunda pasada text-only
+  con proveedor fake (presupuesto reducido, `include_image=False`). `uv run
+  pytest`: **141 passed**.
+- Estimación local: HIR 10 páginas text-only con prompt Hirsche 3.1.0: techo
+  164 753 tokens / $1.529506 (frente a 197 981 / $1.595962 con imagen); las 43
+  páginas text-only: 703 523 tokens / $6.567046 (frente a 949 432 / $7.058864).
+  **No ejecutado.**
+
 ## [Sin versión de paquete] - 2026-12-28 - Continuaciones entre corchetes de Hirsche (Q-29)
 
 ### Corregido

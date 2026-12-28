@@ -103,6 +103,7 @@ uv run imitatio ocr estimate                 # estimación de tokens del piloto 
 uv run imitatio ocr run                      # plan dry-run del OCR (sin llamadas ni escritura)
 uv run imitatio ocr run --simulated          # pipeline completo con proveedor simulado (0 tokens)
 uv run imitatio ocr run --previous-run <run> # dry-run de segunda pasada correctora (EDR-005)
+uv run imitatio ocr run --previous-run <run> --text-only  # segunda pasada sin imagen (solo texto)
 uv run imitatio ocr run --concurrency 2      # dry-run con 2 páginas en paralelo (máx. 8)
 uv run imitatio manifests build              # inventario, derechos, testimonios, bibliografía
 uv run imitatio web build                    # sitio estático en publication/web/ (sin Node.js)
@@ -118,7 +119,9 @@ responsable los revise visualmente.
 la caché y el techo estimado de tokens sin llamar a la API ni escribir
 archivos. `--previous-run <run>` prepara una segunda pasada correctora EDR-005:
 añade la transcripción previa como apoyo, incluye su hash en la clave de caché
-y suma sus tokens al techo. `--concurrency N` (1–8; por defecto 1) permite
+y suma sus tokens al techo. `--text-only` (con `--previous-run`) hace esa
+segunda pasada sin enviar imagen: solo prompt, esquema y texto previo.
+`--concurrency N` (1–8; por defecto 1) permite
 varias páginas en vuelo con reserva de cupo y presupuesto por llamada; al
 primer fallo deja de programar páginas nuevas. `--simulated` recorre el pipeline
 con un proveedor simulado (0 tokens, artefactos marcados como no procesados).

@@ -750,6 +750,71 @@ def test_previous_run_sends_context_and_uses_distinct_cache_key(tmp_path):
     assert run_meta["previous_artifact"].endswith("PUA-P0073.json")
 
 
+def test_previous_run_text_only_omits_image_and_reduces_budget(tmp_path):
+    root = make_project(tmp_path)
+    first = run_ocr(
+        root,
+        real=True,
+        provider=FakeVisionProvider(),
+        run_id="text-only-first-001",
+        authorized_by="responsable de prueba",
+        max_tokens=20000,
+        max_usd=0.5,
+        now=NOW,
+    )
+    assert first["status"] == "completed"
+    with pytest.raises(OcrRunError, match="--text-only exige --previous-run"):
+        build_plan(root, text_only=True, now=NOW)
+    plan_vision = build_plan(root, previous_run="text-only-first-001", now=NOW)
+    plan_text = build_plan(
+        root, previous_run="text-only-first-001", text_only=True, now=NOW
+    )
+    vision_page = plan_vision["pages"][0]
+    text_page = plan_text["pages"][0]
+    assert vision_page["image_tokens"] > 0
+    assert text_page["image_tokens"] == 0
+    assert text_page["input_tokens"] < vision_page["input_tokens"]
+    assert text_page["total_token_cap"] < vision_page["total_token_cap"]
+    assert text_page["image_included"] is False
+
+    provider = FakeVisionProvider()
+    manifest = run_ocr(
+        root,
+        real=True,
+        provider=provider,
+        run_id="text-only-second-001",
+        previous_run="text-only-first-001",
+        text_only=True,
+        authorized_by="responsable de prueba",
+        max_tokens=20000,
+        max_usd=0.5,
+        now=NOW,
+    )
+    assert manifest["status"] == "completed"
+    assert manifest["text_only"] is True
+    assert manifest["selection"]["text_only"] is True
+    assert provider.calls == 1
+    request = provider.requests[0]
+    assert request.include_image is False
+    assert request.image_bytes == b""
+    assert "Oportet, a1 = Opta." in request.user_text
+    request_meta = json.loads(
+        (
+            root
+            / "data"
+            / "ocr-runs"
+            / "text-only-second-001"
+            / "requests"
+            / "PUA-P0073.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert request_meta["image_included"] is False
+    assert request_meta["image_size_bytes"] == 0
+    assert (
+        manifest["pages"][0]["cache_key"] != first["pages"][0]["cache_key"]
+    )
+
+
 def test_previous_run_requires_existing_artifacts(tmp_path):
     root = make_project(tmp_path)
     with pytest.raises(OcrRunError, match="No existe el run anterior"):

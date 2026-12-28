@@ -533,6 +533,11 @@ def cmd_ocr_run(
         "--previous-run",
         help="Run anterior cuyas transcripciones se envían como apoyo en una segunda pasada correctora.",
     ),
+    text_only: bool = typer.Option(
+        False,
+        "--text-only",
+        help="Segunda pasada sin imagen: solo prompt y transcripción previa (exige --previous-run).",
+    ),
     concurrency: int = typer.Option(
         1,
         "--concurrency",
@@ -572,6 +577,7 @@ def cmd_ocr_run(
         sources=source_list,
         sample_per_source=sample,
         previous_run=previous_run,
+        text_only=text_only,
         concurrency=concurrency,
         real=real,
         simulated=simulated,
@@ -592,8 +598,10 @@ def cmd_ocr_run(
         )
         selection = result.get("selection") or {}
         if selection.get("previous_run"):
+            mode_label = "sin imagen (solo texto)" if selection.get("text_only") else "con imagen"
             typer.echo(
-                f"  Segunda pasada correctora sobre el run anterior: {selection['previous_run']}"
+                f"  Segunda pasada correctora sobre el run anterior: {selection['previous_run']} "
+                f"({mode_label})"
             )
         typer.echo(
             f"  Páginas seleccionadas: {totals['pages']} "

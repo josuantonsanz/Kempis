@@ -96,6 +96,37 @@ def test_openai_provider_builds_strict_structured_request_and_parses_usage():
     assert all(item["type"] == "message" for item in response.raw["output"])
 
 
+def test_openai_provider_text_only_request_omits_input_image():
+    captured = {}
+
+    def transport(url, headers, body, timeout):
+        captured["payload"] = json.loads(body.decode("utf-8"))
+        return 200, json.dumps(_completed_body()).encode("utf-8")
+
+    request = VisionRequest(
+        model=REQUEST.model,
+        system_prompt=REQUEST.system_prompt,
+        user_text=REQUEST.user_text,
+        image_bytes=b"",
+        image_mime_type=REQUEST.image_mime_type,
+        image_sha256=REQUEST.image_sha256,
+        response_schema=REQUEST.response_schema,
+        detail=REQUEST.detail,
+        max_output_tokens=REQUEST.max_output_tokens,
+        reasoning_effort=REQUEST.reasoning_effort,
+        store=False,
+        include_image=False,
+    )
+    provider = OpenAIResponsesProvider(
+        "sk-test-secret", transport=transport, sleep=lambda _: None
+    )
+    provider.transcribe_vision(request)
+    content = captured["payload"]["input"][1]["content"]
+    assert len(content) == 1
+    assert content[0]["type"] == "input_text"
+    assert all(part.get("type") != "input_image" for part in content)
+
+
 def test_openai_provider_retries_retryable_errors_and_stops():
     statuses = [429, 503, 200]
     sleeps = []

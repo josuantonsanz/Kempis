@@ -166,6 +166,7 @@ def _cache_key_payload(
         "detail": role.get("detail", "original"),
         "max_output_tokens": int(role["max_output_tokens"]),
         "store": False,
+        "include_image": bool(page.get("image_included", True)),
     }
     context = {
         "source_id": page["source_id"],
@@ -241,6 +242,7 @@ def build_plan(
     sources: list[str] | None = None,
     sample_per_source: int | None = None,
     previous_run: str | None = None,
+    text_only: bool = False,
     role_name: str = "printed_ocr",
     now: datetime | None = None,
 ) -> dict[str, Any]:
@@ -248,6 +250,8 @@ def build_plan(
     root = Path(root)
     if sample_per_source is not None and sample_per_source < 1:
         raise OcrRunError("--sample debe ser un entero positivo")
+    if text_only and previous_run is None:
+        raise OcrRunError("--text-only exige --previous-run (segunda pasada sin imagen)")
     if previous_run is not None:
         if not RUN_ID_RE.fullmatch(str(previous_run)):
             raise OcrRunError(f"run anterior inválido: {previous_run!r}")
@@ -306,11 +310,18 @@ def build_plan(
                 "width_px": page["width_px"],
                 "height_px": page["height_px"],
                 "patches": page["patches"],
-                "image_tokens": page["image_tokens"],
+                "image_tokens": 0 if text_only else page["image_tokens"],
                 "text_tokens_estimate": page["text_tokens_estimate"],
-                "input_tokens": page["input_tokens"],
+                "input_tokens": page["text_tokens_estimate"]
+                if text_only
+                else page["input_tokens"],
                 "output_token_cap": page["output_token_cap"],
-                "total_token_cap": page["total_token_cap"],
+                "total_token_cap": (
+                    page["text_tokens_estimate"] + page["output_token_cap"]
+                    if text_only
+                    else page["total_token_cap"]
+                ),
+                "image_included": not text_only,
             }
             stem = f"{source_id}-P{page['pdf_page']:04d}"
             previous_text: str | None = None
@@ -333,10 +344,10 @@ def build_plan(
                         "previous_artifact": previous_rel,
                         "previous_text_sha256": sha256_text(previous_text),
                         "extra_input_tokens": context_tokens,
-                        "input_tokens": page["input_tokens"] + context_tokens,
-                        "total_token_cap": page["input_tokens"]
+                        "input_tokens": page_entry["input_tokens"] + context_tokens,
+                        "total_token_cap": page_entry["input_tokens"]
                         + context_tokens
-                        + page["output_token_cap"],
+                        + page_entry["output_token_cap"],
                     }
                 )
             user_text = _user_text_for(
@@ -416,6 +427,8 @@ def build_plan(
             "sample_per_source": sample_per_source,
             "previous_run": previous_run,
             "pass": "correction" if previous_run else "transcription",
+            "text_only": text_only,
+            "image_included": not text_only,
             "dpi": dpi,
         },
         "pricing": pricing_state,
@@ -429,6 +442,7 @@ def build_plan(
         "_processing_version": processing_version,
         "_previous_run": previous_run,
         "_previous_texts": previous_texts,
+        "_text_only": text_only,
     }
 
 
@@ -660,6 +674,7 @@ def execute_plan(
     processing_version = plan["_processing_version"]
     previous_texts: dict[str, str] = plan.get("_previous_texts") or {}
     previous_run = plan.get("_previous_run")
+    text_only = bool(plan.get("_text_only", False))
     provider_name = str(role["provider"])
     requested_model = str(role["model"])
     pending = [p for p in plan["pages"] if not p["cache_hit"]]
@@ -715,6 +730,7 @@ def execute_plan(
         "pilot": plan["pilot"],
         "selection": plan["selection"],
         "previous_run": plan.get("_previous_run"),
+        "text_only": bool(plan.get("_text_only", False)),
         "pricing": plan["pricing"],
         "plan_totals": plan["totals"],
         "cache_key_fields": [
@@ -803,17 +819,22 @@ def execute_plan(
             response_model = cached_entry.get("response_model")
             response_id = cached_entry.get("response_id")
         else:
+            image_included = bool(page.get("image_included", True))
             image_path = root / page["image"]
-            try:
-                image_bytes = image_path.read_bytes()
-            except OSError as exc:
-                raise OcrRunError(f"No se puede leer la imagen {image_path}: {exc}") from exc
-            actual_sha = sha256_file(image_path)
-            if actual_sha != page["image_sha256"]:
-                raise OcrRunError(
-                    f"La imagen {page['image']} no coincide con el hash verificado del plan"
-                )
-            mime = "image/png" if image_path.suffix.lower() == ".png" else "image/tiff"
+            if image_included:
+                try:
+                    image_bytes = image_path.read_bytes()
+                except OSError as exc:
+                    raise OcrRunError(f"No se puede leer la imagen {image_path}: {exc}") from exc
+                actual_sha = sha256_file(image_path)
+                if actual_sha != page["image_sha256"]:
+                    raise OcrRunError(
+                        f"La imagen {page['image']} no coincide con el hash verificado del plan"
+                    )
+                mime = "image/png" if image_path.suffix.lower() == ".png" else "image/tiff"
+            else:
+                image_bytes = b""
+                mime = "image/png"
             previous_text = previous_texts.get(stem)
             user_text = _user_text_for(
                 previous_text,
@@ -833,6 +854,7 @@ def execute_plan(
                 max_output_tokens=int(role["max_output_tokens"]),
                 reasoning_effort=role.get("reasoning_effort"),
                 store=False,
+                include_image=image_included,
             )
             request_meta = {
                 "run_id": run_id,
@@ -849,6 +871,7 @@ def execute_plan(
                 "schema_sha256": bundle.response_schema_sha256,
                 "image": page["image"],
                 "image_sha256": page["image_sha256"],
+                "image_included": image_included,
                 "image_size_bytes": len(image_bytes),
                 "cache_key": page["cache_key"],
                 "user_text_sha256": sha256_text(user_text),
@@ -1189,6 +1212,7 @@ def run_ocr(
     sources: list[str] | None = None,
     sample_per_source: int | None = None,
     previous_run: str | None = None,
+    text_only: bool = False,
     concurrency: int = 1,
     real: bool = False,
     simulated: bool = False,
@@ -1208,6 +1232,7 @@ def run_ocr(
         sources=sources,
         sample_per_source=sample_per_source,
         previous_run=previous_run,
+        text_only=text_only,
         now=now,
     )
     if not real and not simulated:
