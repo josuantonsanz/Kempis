@@ -43,7 +43,9 @@
   Archivo Black, bordes negros y sombras duras) con estado real, fuentes,
   estado vacío honesto de la edición, `CNAME` y `.nojekyll`. Incluye
   `experimentos/` (prueba de puntuación EDR-002 y espacio de pruebas del
-  responsable). Publicado por GitHub Pages en <https://kempis.glosasdeguardia.es>.
+  responsable). Publicado por GitHub Pages (origen «GitHub Actions»:
+  `.github/workflows/pages.yml` ejecuta `imitatio web build` y despliega
+  `publication/web/`) en <https://kempis.glosasdeguardia.es>.
 
 ## 2. Fuentes del intake (hechos observados y verificados)
 

@@ -1,6 +1,7 @@
 # Publicación web estática (ADR-009; decisión del responsable 2026-12-28).
-# La genera `imitatio web build` en publication/web/ y se sirve por GitHub
-# Pages en kempis.glosasdeguardia.es. Sin Node.js ni dependencias externas.
+# La genera `imitatio web build` en publication/web/ y la publica GitHub Pages
+# (origen GitHub Actions: .github/workflows/pages.yml) en
+# kempis.glosasdeguardia.es. Sin Node.js ni dependencias externas.
 
 id: web
 label: Sitio público de estado y edición

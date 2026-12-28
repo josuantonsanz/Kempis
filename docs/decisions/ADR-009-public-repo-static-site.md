@@ -19,7 +19,8 @@ sin añadir Node.js ni dependencias externas (ADR-008)?
 1. Mantener el repositorio privado, sin sitio público.
 2. Publicar solo el código con licencia permisiva y separar los datos.
 3. Repositorio público con licencia de atribución y sitio estático generado
-   con Python y servido por GitHub Pages desde `main` → `/publication/web`.
+   con Python y publicado en GitHub Pages mediante una acción que construye
+   `publication/web/`.
 
 ## Decisión (opción 3, 2026-12-28)
 - El repositorio `josuantonsanz/Kempis` es **público**.
@@ -29,8 +30,12 @@ sin añadir Node.js ni dependencias externas (ADR-008)?
 - **Sitio:** `imitatio web build` (Python, sin Node.js) genera de forma
   reproducible `publication/web/`: `index.html`, `styles.css`,
   `data/status.json`, `CNAME` (`kempis.glosasdeguardia.es`) y `.nojekyll`.
-- **Publicación:** GitHub Pages desde la rama `main`, carpeta
-  `/publication/web`, dominio personalizado `kempis.glosasdeguardia.es`.
+- **Publicación:** GitHub Pages con origen «GitHub Actions»: el flujo
+  `.github/workflows/pages.yml` se dispara en cada push a `main`, ejecuta
+  `uv sync --frozen` e `imitatio web build` y publica `publication/web/` como
+  artefacto. Se eligió así porque el origen por rama de Pages solo admite `/`
+  o `/docs` (la API rechaza `/publication/web`). Dominio personalizado
+  `kempis.glosasdeguardia.es`.
 - **Contenido:** estado real del proyecto (fuentes, verificación, derechos,
   testimonios, recuento de transcripciones), estado vacío honesto de la
   edición mientras no haya transcripciones revisadas, y una carpeta

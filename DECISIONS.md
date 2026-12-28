@@ -77,7 +77,8 @@ No se borran las decisiones obsoletas: se marcan como superadas.
   público, contenido y documentación CC BY 4.0, código MIT; sitio estático
   neobrutalista sobrio (guía `estilo-neobrutalista.md`: amarillo `#FFE500`,
   Archivo Black, bordes negros de 3 px y sombras duras) generado por
-  `imitatio web build` en `publication/web/`, servido por GitHub Pages en
+  `imitatio web build` en `publication/web/`, publicado por GitHub Pages
+  (origen GitHub Actions: `.github/workflows/pages.yml`) en
   <https://kempis.glosasdeguardia.es>, con `experimentos/` propio del
   responsable que el generador no borra. `estilo-neobrutalista.md` se
   incorpora al repositorio como guía de estilo.

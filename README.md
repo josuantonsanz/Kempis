@@ -40,6 +40,7 @@ de ella.
 ├── schemas/                 # esquemas JSON
 ├── src/imitatio/            # código fuente
 ├── tests/                   # pruebas automatizadas (sin API ni coste)
+├── .github/workflows/       # pages.yml: build y despliegue en GitHub Pages
 ├── publication/web/         # sitio estático público (GitHub Pages) + experimentos/
 ├── editor/                  # futura interfaz de trabajo
 ├── exports/, reports/       # salidas e informes
@@ -106,8 +107,10 @@ sobrescribe `publication/web/experimentos/`, el espacio de pruebas HTML del
 responsable. El diseño es propio (neobrutalista sobrio según
 `estilo-neobrutalista.md`: amarillo `#FFE500`, Archivo Black, bordes negros
 gruesos y sombras duras) y sigue `docs/LLM_UI_SMELLS.md`. El sitio se publica en
-<https://kempis.glosasdeguardia.es> mediante GitHub Pages desde `main` /
-`publication/web`; la configuración está en `config/publication/web.yaml` y en
+<https://kempis.glosasdeguardia.es> mediante GitHub Pages con origen «GitHub
+Actions»: `.github/workflows/pages.yml` ejecuta `imitatio web build` en cada
+push a `main` y despliega `publication/web/` (el origen por rama solo admite
+`/` o `/docs`). La configuración está en `config/publication/web.yaml` y en
 ADR-009.
 
 `imitatio manifests build` verifica los 8 originales y regenera

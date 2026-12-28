@@ -77,9 +77,11 @@ versiones publicadas.
 - `uv run imitatio manifests build`: 4 manifiestos regenerados; 8 fuentes OK.
 - `uv run imitatio web build`: sitio generado en `publication/web/`; edición no
   disponible (0 páginas transcritas); `experimentos/` preservado.
-- Repositorio hecho público; GitHub Pages configurado desde `main` /
-  `publication/web` con dominio `kempis.glosasdeguardia.es` (verificación HTTP
-  en `STATUS.md`).
+- Repositorio hecho público; GitHub Pages configurado con origen «GitHub
+  Actions» y dominio `kempis.glosasdeguardia.es`: `.github/workflows/pages.yml`
+  ejecuta `uv sync --frozen` e `imitatio web build` y despliega
+  `publication/web/` (la API de Pages rechaza `/publication/web` como origen
+  por rama; solo admite `/` o `/docs`).
 
 ### Pendiente / no incluido
 

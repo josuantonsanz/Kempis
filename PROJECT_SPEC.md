@@ -3419,8 +3419,10 @@ Los campos no comprobados no se rellenarán con valores inventados.
 
 - `imitatio web build` genera `publication/web/` de forma reproducible y sin
   Node.js: `index.html`, `styles.css`, `data/status.json`, `CNAME`, `.nojekyll`.
-- Se sirve con GitHub Pages en <https://kempis.glosasdeguardia.es> desde la
-  rama `main`, carpeta `/publication/web`.
+- Se publica en <https://kempis.glosasdeguardia.es> con GitHub Pages y origen
+  «GitHub Actions»: `.github/workflows/pages.yml` ejecuta `uv sync --frozen` e
+  `imitatio web build` en cada push a `main` y despliega `publication/web/`
+  (el origen por rama de Pages solo admite `/` o `/docs`).
 - El sitio muestra el estado real del proyecto (fuentes, verificación,
   derechos, testimonios, avance) a partir de `config/`, `manifests/` y los
   datos reales de `data/`. Mientras no haya transcripciones revisadas, la
