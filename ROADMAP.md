@@ -9,7 +9,7 @@
 |---:|---|---|
 | 1 | Todos los libros registrados, con sus páginas extraídas y localizables. | En curso (registro de fuentes y hashes hecho; extracción de imágenes iniciada; mapas de página pendientes) |
 | 2 | Una página de cada tipo documental transcrita por Terra y comparada con el original. | No iniciado (requiere autorización de API) |
-| 3 | Introducción de Puyol digitalizada y catálogo completo de testimonios. | No iniciado (catálogo inicial de 13 testimonios en `config/witnesses.yaml`) |
+| 3 | Introducción de Puyol digitalizada y catálogo completo de testimonios. | No iniciado (catálogo inicial de 14 testimonios en `config/witnesses.yaml`) |
 | 4 | Primeras cinco páginas del aparato convertidas en datos consultables. | No iniciado |
 | 5 | Primer capítulo de Hirsche y Puyol alineado automáticamente. | No iniciado |
 | 6 | Primer capítulo contrastado con el facsímil del Bruxellensis. | No iniciado (contraste visual; sin OCR del manuscrito) |
@@ -22,7 +22,7 @@
 
 ### Fase 0 — Fundación — **completada en lo esencial**
 - [x] Crear repositorio y estructura de directorios (96 directorios; Git inicializado; remoto GitHub `Kempis`).
-- [x] Extraer `PROJECT_SPEC.md` desde `ideas_iniciales.md` y aplicar enmiendas (v1.0.1).
+- [x] Extraer `PROJECT_SPEC.md` desde `ideas_iniciales.md` y aplicar enmiendas (v1.0.1 y v1.0.2).
 - [x] Crear documentación inicial (`AGENTS.md`, `ROADMAP.md`, `STATUS.md`, `CHANGELOG.md`, `DECISIONS.md`, `CONTRIBUTING.md`, `GLOSSARY.md`, `BIBLIOGRAPHY.md`, `OPEN_QUESTIONS.md`, `COSTS.md`, `README.md`).
 - [x] Configurar entorno reproducible (`uv`, `pyproject.toml`, `uv.lock`, Python ≥3.12).
 - [x] Configurar Git (`.gitignore`, rama `main`, remoto `origin`).
@@ -31,7 +31,7 @@
 - [x] Configuración inicial (`config/*.yaml`, perfiles de publicación).
 - [x] Prompts versionados iniciales (`prompts/`).
 - [x] Esquemas iniciales (`schemas/`).
-- [x] CLI local mínima + pruebas sin API (`imitatio`, `pytest`: 71 pruebas).
+- [x] CLI local mínima + pruebas sin API (`imitatio`, `pytest`).
 - [x] Manifiestos inventariables (`imitatio manifests build`: inventario, derechos, testimonios, bibliografía).
 - [x] Stack único Python + uv (ADR-008, instrucción del responsable).
 - [x] Política de originales (ADR-007) y de cupo de API (ADR-006 con aclaraciones Q-06/Q-07).
@@ -39,12 +39,14 @@
 - [x] Derechos de las 8 fuentes autorizados en todos los ámbitos (Q-05).
 - [x] Texto base confirmado: Hirsche 1891 (Q-21).
 - [x] Alcance del piloto acordado: Libro I, caps. 1–3; sin OCR del manuscrito (Q-22).
-- [ ] Ratificar ADR-007 (`OPEN_QUESTIONS.md` Q-20).
+- [x] ADR-007 revisado (Q-20): copias verificadas en `corpus/.../original/`.
 - [ ] Completar fichas bibliográficas verificadas con catálogos (Q-23).
-- [ ] Definir licencia y visibilidad definitiva del repositorio GitHub (Q-24).
+- [x] Licencia y visibilidad (Q-24, ADR-009): repositorio público CC BY 4.0 + MIT y sitio estático en GitHub Pages (`kempis.glosasdeguardia.es`).
+- [x] Criterios editoriales de puntuación y ritmo (Q-17/Q-18, EDR-002/003): grafía fiel, puntuación moderna etiquetada; MSK sin colacionar ahora.
 
 ### Fase 1 — Ingesta — **iniciada**
 - [x] Registro de archivos (8 PDFs) y hashes SHA-256.
+- [x] Copias verificadas en `corpus/<categoría>/<ID>/original/` de las fuentes en uso (Q-20).
 - [x] Extracción de metadatos PDF básicos (`pdfinfo`, `imitatio source inspect`).
 - [x] Comando `imitatio images extract` (render PNG/TIFF con manifiesto).
 - [x] Comando `imitatio embedded-ocr extract` (texto preexistente separado).

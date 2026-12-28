@@ -9,8 +9,9 @@ related_witnesses: [W-ADV]
 bibliographic_status: observed_on_title_page_pending_verification
 original:
   location: PDFs/De Gregory - De Advocatis.pdf
+  intake_path: PDFs/De Gregory - De Advocatis.pdf
   stored_in_repo: false
-  copied_into_corpus_dir: false   # ADR-007 (pendiente de ratificar, Q-20)
+  copied_into_corpus_dir: false   # ADR-007 revisado (Q-20): sin usar por ahora; 108,8 MB supera el límite de 100 MB por archivo de GitHub
 derivatives: {}
 open_questions: [Q-10]
 notes:

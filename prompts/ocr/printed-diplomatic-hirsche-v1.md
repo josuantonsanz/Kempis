@@ -2,7 +2,7 @@
 prompt_id: ocr.printed_diplomatic.hirsche
 version: "1.0.0"
 date: 2026-12-28
-status: active
+status: deprecated          # sustituido por v2 (EDR-002, Q-17)
 model_role: printed_ocr
 schema: schemas/transcription.schema.json
 extends: prompts/ocr/printed-diplomatic-v1.md

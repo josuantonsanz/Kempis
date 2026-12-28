@@ -32,14 +32,14 @@
 | Q-14 | Correspondencia página impresa ↔ página PDF | técnica | alta | abierta |
 | Q-15 | Catálogo de identificadores internos de testimonios (W-*) | técnica | media | abierta |
 | Q-16 | Tabla de correspondencia de sistemas de siglas | filológica | alta | abierta |
-| Q-17 | Política ortográfica y de puntuación de la edición (EDR-002) | filológica | alta | abierta |
-| Q-18 | División rítmica y control MSK (EDR-003) | filológica | alta | abierta |
+| Q-17 | Política ortográfica y de puntuación de la edición (EDR-002) | filológica | alta | **resuelta 2026-12-28** |
+| Q-18 | División rítmica y control MSK (EDR-003) | filológica | alta | **resuelta 2026-12-28** (puntos residuales) |
 | Q-19 | Criterio para aparato negativo (EDR-004) | filológica | media | abierta |
-| Q-20 | Ratificación de ADR-007 (originales en `PDFs/`) | técnica | media | abierta |
+| Q-20 | Ratificación de ADR-007 (originales en `PDFs/`) | técnica | media | **resuelta 2026-12-28** |
 | Q-21 | Ejemplar de Hirsche: editio altera 1891 frente a 1874 | bibliográfica / editorial | alta | **resuelta 2026-12-28** |
 | Q-22 | Alcance del piloto OCR y OCR del manuscrito | alcance | alta | **resuelta 2026-12-28** |
 | Q-23 | Catálogos bibliográficos para verificar las fichas | bibliográfica | media | abierta |
-| Q-24 | Licencia, visibilidad y publicación del repositorio | alcance / derechos | media | abierta |
+| Q-24 | Licencia, visibilidad y publicación del repositorio | alcance / derechos | media | **resuelta 2026-12-28** |
 | Q-25 | Versión mínima de Python (3.12 frente a 3.13) | técnica | baja | abierta |
 | Q-26 | Papel de la capa OCR preexistente en la evaluación | técnica | media | abierta |
 | Q-27 | Convención de identificadores para futuras fuentes | técnica | baja | abierta |
@@ -131,6 +131,63 @@
   `config/ocr.yaml`, `config/models.yaml` (`manuscript_transcription.enabled:
   false`), `PROJECT_SPEC.md` (enmienda), `ROADMAP.md`.
 
+### Q-17 — Política ortográfica y de puntuación de la edición (EDR-002) — RESUELTA
+
+- **Respuesta:** La grafía de HIR se conserva sin modernizar. La lectura
+  editorial usa **puntuación moderna** (coma, punto, punto y coma, dos puntos,
+  interrogación, exclamación). El OCR de GPT-5.6 Terra convierte cada signo
+  visible a su valor moderno y lo etiqueta como `orthographic`,
+  `rhythm_pause` o `ambiguous`; la capa visible L3 (`text`) se conserva aparte
+  y sin alterar. No se añaden signos no visibles; si hay duda se conserva el
+  visible y se marca revisión humana.
+- **Aplicado en:** `docs/decisions/EDR-002-orthography.md` (aceptada),
+  `config/ocr.yaml` (`rules.punctuation`), `config/project.yaml`
+  (`punctuation_policy`, `punctuation_functions`),
+  `prompts/ocr/printed-diplomatic-v2.md` y extensiones `-v2` (los `-v1` quedan
+  `deprecated`), `schemas/transcription.schema.json` (campo `punctuation`),
+  `PROJECT_SPEC.md` (§14.5, §17).
+
+### Q-18 — División rítmica y control MSK (EDR-003) — RESUELTA (puntos residuales)
+
+- **Respuesta:** El manuscrito MSK **no se toca ni se colaciona ahora**: el
+  responsable lo colacionará en la aplicación cuando exista la interfaz de
+  trabajo. El facsímil se publicará cuando exista esa interfaz. Hasta entonces
+  la división rítmica de Hirsche se conserva y etiqueta (pausas/signos según
+  EDR-002), sin presentarla como documentada en el manuscrito; estado por
+  defecto `not_examined`.
+- **Punto residual:** si el control se hará sobre todo el Libro I o una muestra
+  se decidirá al colacionar en la aplicación.
+- **Aplicado en:** `docs/decisions/EDR-003-rhythmic-division.md` (aceptada),
+  `config/project.yaml` (`manuscript_collation_now: false`,
+  `facsimile_publication`, `rhythm_policy`), `config/ocr.yaml` (`msk`),
+  `PROJECT_SPEC.md` §16.7–§16.8.
+
+### Q-20 — Originales en `PDFs/` y copias en `corpus/` (ADR-007) — RESUELTA
+
+- **Respuesta:** Copiar los PDFs que se van a usar dentro de
+  `corpus/<categoría>/<ID>/original/`, manteniendo `PDFs/` como intake
+  inmutable. Se copiaron y verificaron por SHA-256 HIR, PUA, PUV, MSK, POH y
+  ROS; ADG (108,8 MB, límite de GitHub) y ADP quedan solo en `PDFs/` por ahora.
+- **Aplicado en:** `docs/decisions/ADR-007-originals-in-place-intake.md`
+  (revisado), `config/sources.yaml` (`file.path` copia canónica,
+  `file.intake_path` intake), `.gitignore` (excepción
+  `corpus/**/original/*.pdf`), `corpus/**/metadata.yaml` y `README.md`,
+  `schemas/source.schema.json`, `PROJECT_SPEC.md` §5.5/§39.1.
+
+### Q-24 — Licencia, visibilidad y publicación del repositorio — RESUELTA
+
+- **Respuesta:** Repositorio **público** con licencia de atribución:
+  **CC BY 4.0** para contenido, edición, metadatos y documentación (`LICENSE`)
+  y **MIT** para el código (`LICENSE-MIT.txt`). Sitio estático en GitHub Pages
+  con dominio `kempis.glosasdeguardia.es` (CNAME ya existente), generado con
+  `imitatio web build` sin Node.js, con estado del proyecto, estado vacío
+  honesto de la edición y carpeta `experimentos/` para pruebas HTML del
+  responsable.
+- **Aplicado en:** `docs/decisions/ADR-009-public-repo-static-site.md`,
+  `LICENSE`, `LICENSE-MIT.txt`, `pyproject.toml`, `config/publication/web.yaml`,
+  `src/imitatio/publication/web.py`, `publication/web/`,
+  `PROJECT_SPEC.md` (§29.6, §36.7, §38.3, §39.1), este documento y `README.md`.
+
 ---
 
 ## Abiertas
@@ -212,34 +269,11 @@
 - **Pregunta.** ¿Qué fuentes se cotejan y en qué orden? (TASK-0008.)
 - **Estado.** Abierta (prioridad alta).
 
-### Q-17 — Política ortográfica y de puntuación de la edición (EDR-002)
-
-- **Contexto.** Ver `docs/decisions/EDR-002-orthography.md`.
-- **Pregunta.** ¿Se conserva la ortografía de Hirsche tal cual (opción 3
-  propuesta) y cómo se tratan mayúsculas, ligaduras, abreviaturas y puntuación?
-- **Estado.** Abierta (prioridad alta).
-
-### Q-18 — División rítmica y control MSK (EDR-003)
-
-- **Contexto.** Ver `docs/decisions/EDR-003-rhythmic-division.md`. Sin OCR del
-  manuscrito (Q-22), el control MSK se hará por consulta visual del facsímil.
-- **Pregunta.** Confirmar los niveles propuestos (`documented_in_manuscript`…
-  `not_examined`) y el alcance del control MSK (¿todo el Libro I? ¿muestra?).
-- **Estado.** Abierta (prioridad alta).
-
 ### Q-19 — Criterio para aparato negativo (EDR-004)
 
 - **Contexto.** Ver `docs/decisions/EDR-004-negative-apparatus.md`.
 - **Pregunta.** Confirmar los criterios de cobertura documental para permitir
   `negative_if_supported`.
-- **Estado.** Abierta (prioridad media).
-
-### Q-20 — Ratificación de ADR-007 (originales en `PDFs/`)
-
-- **Contexto.** Ver `docs/decisions/ADR-007-originals-in-place-intake.md`. Los
-  originales no se movieron ni copiaron.
-- **Pregunta.** ¿Se ratifica mantener los originales solo en `PDFs/` (ignorado
-  por Git) o se desea además una copia verificada en `corpus/.../original/`?
 - **Estado.** Abierta (prioridad media).
 
 ### Q-23 — Catálogos bibliográficos para verificar las fichas
@@ -248,17 +282,6 @@
   proceden de la portada visible del ejemplar (`pending_verification`).
 - **Pregunta.** ¿Qué catálogos (BNF, ICCU, WorldCat, etc.) se usan para
   verificar títulos, editores, años y signaturas?
-- **Estado.** Abierta (prioridad media).
-
-### Q-24 — Licencia, visibilidad y publicación del repositorio
-
-- **Contexto.** El repositorio se ha creado en GitHub como `Kempis`
-  (`josuantonsanz/Kempis`, rama `main`); de momento se creó **privado** para no
-  publicar sin decisión expresa. `pyproject.toml` declara
-  `license = Proprietary` de forma provisional.
-- **Pregunta.** ¿Qué licencia tendrá el código y los datos derivados? ¿Se hace
-  público el repositorio? (Pasarlo a público es reversible mediante
-  `gh repo edit josuantonsanz/Kempis --visibility public`.)
 - **Estado.** Abierta (prioridad media).
 
 ### Q-25 — Versión mínima de Python (3.12 frente a 3.13)
@@ -309,3 +332,7 @@
 - **2026-12-28** — Respuestas del responsable a Q-01, Q-02, Q-04, Q-05, Q-06,
   Q-07, Q-08, Q-21 y Q-22; documentación y `PROJECT_SPEC.md` (v1.0.1)
   actualizados.
+- **2026-12-28** — Respuestas del responsable a Q-17, Q-18, Q-20 y Q-24
+  (puntuación moderna etiquetada, MSK sin colacionar ahora, copias verificadas
+  en `corpus/`, repositorio público CC BY 4.0 + MIT con sitio estático);
+  `PROJECT_SPEC.md` v1.0.2, ADR-007 revisado, ADR-009, EDR-002/003 aceptadas.

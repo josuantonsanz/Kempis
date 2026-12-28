@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experimentos — IMITATIO</title>
+<meta name="description" content="Experimentos HTML del proyecto IMITATIO. Su contenido no forma parte de la edición.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="experimentos.css">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead masthead--small">
+  <p class="wordmark" aria-label="IMITATIO">IMITATIO</p>
+  <div class="masthead-info">
+    <p class="tagline">Experimentos</p>
+    <p class="lede">Zona de pruebas HTML del proyecto. Nada de lo que aparece aquí forma parte de la edición publicada ni de sus datos.</p>
+  </div>
+</header>
+<nav class="main-nav" aria-label="Navegación">
+  <ul>
+    <li><a href="../">Volver al inicio</a></li>
+    <li><a href="../#estado">Estado</a></li>
+    <li><a href="../#fuentes">Fuentes</a></li>
+    <li><a href="../#edicion">Edición</a></li>
+  </ul>
+</nav>
+<main id="contenido">
+  <section aria-labelledby="puntuacion-t">
+    <h2 id="puntuacion-t">Puntuación visible y lectura moderna</h2>
+    <p class="section-intro">Prueba del etiquetado de EDR-002: cada signo visible conserva su forma en la capa diplomática y recibe un valor moderno y una función. La frase es <strong>sintética</strong>; no es texto de <cite>De Imitatione Christi</cite> ni de Hirsche.</p>
+
+    <div class="demo" id="demo">
+      <div class="demo-text">
+        <p id="visible-text">
+          <span class="demo-label">Signos visibles (capa L3)</span>
+          <output class="demo-line">Nota<mark class="fn-orthographic" title="orthographic">,</mark> prueba<mark class="fn-pause" title="rhythm_pause">·</mark> ejemplo. Otra nota<mark class="fn-ambiguous" title="ambiguous">:</mark> fin.</output>
+        </p>
+        <p id="modern-text">
+          <span class="demo-label">Lectura moderna (derivada)</span>
+          <output class="demo-line">Nota<mark class="fn-orthographic" title="orthographic">,</mark> prueba<mark class="fn-pause" title="rhythm_pause">;</mark> ejemplo. Otra nota<mark class="fn-ambiguous" title="ambiguous">:</mark> fin.</output>
+        </p>
+      </div>
+      <div class="demo-controls" role="group" aria-label="Vista del ejemplo">
+        <button type="button" data-view="both" aria-pressed="true">Ambas capas</button>
+        <button type="button" data-view="visible" aria-pressed="false">Solo visibles</button>
+        <button type="button" data-view="modern" aria-pressed="false">Solo lectura moderna</button>
+      </div>
+    </div>
+
+    <div class="table-wrap" role="region" aria-label="Signos del ejemplo" tabindex="0">
+      <table class="sources-table">
+        <thead>
+          <tr>
+            <th scope="col">Visible</th>
+            <th scope="col">Moderno</th>
+            <th scope="col">Función</th>
+            <th scope="col">Motivo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="src-id"><code>,</code></th>
+            <td><code>,</code></td>
+            <td><span class="fn fn-orthographic">orthographic</span></td>
+            <td>Coma sintáctica; se conserva.</td>
+          </tr>
+          <tr>
+            <th scope="row" class="src-id"><code>·</code></th>
+            <td><code>;</code></td>
+            <td><span class="fn fn-pause">rhythm_pause</span></td>
+            <td>Signo de pausa del ejemplo; se convierte a punto y coma moderno.</td>
+          </tr>
+          <tr>
+            <th scope="row" class="src-id"><code>.</code></th>
+            <td><code>.</code></td>
+            <td><span class="fn fn-orthographic">orthographic</span></td>
+            <td>Punto sintáctico; se conserva.</td>
+          </tr>
+          <tr>
+            <th scope="row" class="src-id"><code>:</code></th>
+            <td><code>:</code></td>
+            <td><span class="fn fn-ambiguous">ambiguous</span></td>
+            <td>Sin evidencia suficiente: se conserva el visible y se marca revisión humana.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Regla de la prueba: no se añade ningún signo que no esté visible; un signo dudoso no se convierte y queda pendiente de revisión. En Hirsche, coma, punto y punto y coma pueden marcar pausa rítmica además de su valor sintáctico.</p>
+  </section>
+
+  <section aria-labelledby="espacio-t">
+    <h2 id="espacio-t">Espacio de pruebas</h2>
+    <p class="section-intro">Esta carpeta es un espacio de trabajo: los archivos HTML nuevos que se coloquen en <code>publication/web/experimentos/</code> se publican directamente y no los borra <code>imitatio web build</code>.</p>
+    <p class="note">Cada experimento debe indicar si su contenido es sintético o real y no debe presentarse como texto de la edición.</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <p><strong>IMITATIO</strong> · Experimentos · <a href="../">Volver al inicio</a></p>
+</footer>
+<script src="experimentos.js"></script>
+</body>
+</html>

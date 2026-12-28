@@ -3,10 +3,11 @@
 Plataforma de edición filológica digital, colación textual y publicación bilingüe
 de *De Imitatione Christi*.
 
-- **Especificación maestra:** [`PROJECT_SPEC.md`](PROJECT_SPEC.md) (v1.0.1, 2026-12-28)
+- **Especificación maestra:** [`PROJECT_SPEC.md`](PROJECT_SPEC.md) (v1.0.2, 2026-12-28)
 - **Instrucciones para agentes:** [`AGENTS.md`](AGENTS.md)
 - **Estado actual:** [`STATUS.md`](STATUS.md)
 - **Hoja de ruta:** [`ROADMAP.md`](ROADMAP.md)
+- **Sitio público:** <https://kempis.glosasdeguardia.es> (GitHub Pages; `publication/web/`)
 
 > La **fidelidad documental** y la **trazabilidad** tienen prioridad sobre la
 > velocidad, el coste y la comodidad. La IA no es la autoridad textual.
@@ -15,8 +16,10 @@ de *De Imitatione Christi*.
 
 `ideas_iniciales.md` contiene el documento fundacional recibido. La
 especificación que contiene fue extraída a `PROJECT_SPEC.md` (v1.0.0) y
-enmendada el 2026-12-28 con las decisiones del responsable (v1.0.1: enmiendas
-señaladas en el encabezado y en las secciones afectadas). El resto de
+enmendada el 2026-12-28 con las decisiones del responsable (v1.0.1: fuentes,
+piloto, derechos y cupo; v1.0.2: puntuación moderna etiquetada, copias
+verificadas en `corpus/`, repositorio público y sitio estático). Las enmiendas
+están señaladas en el encabezado y en las secciones afectadas. El resto de
 documentos (`AGENTS.md`, `STATUS.md`, etc.) son documentos operativos derivados
 de ella.
 
@@ -24,30 +27,48 @@ de ella.
 
 ```text
 .
-├── PROJECT_SPEC.md          # especificación maestra (v1.0.1)
+├── PROJECT_SPEC.md          # especificación maestra (v1.0.2)
 ├── AGENTS.md, STATUS.md, ROADMAP.md, DECISIONS.md, OPEN_QUESTIONS.md, ...
+├── LICENSE                  # contenido y documentación: CC BY 4.0
+├── LICENSE-MIT.txt          # código: MIT
 ├── config/                  # configuración no secreta (fuentes, modelos, OCR, publicación)
-├── docs/                    # arquitectura, decisiones (ADR/EDR), metodología, bibliografía
-├── corpus/                  # fichas de fuentes, estudios, artículos, traducciones, referencia
+├── docs/                    # arquitectura, decisiones (ADR/EDR), guía de diseño (LLM_UI_SMELLS.md)
+├── corpus/                  # fichas de fuentes + copias verificadas en <ID>/original/
 ├── manifests/               # inventarios (fuentes, testimonios, derechos, mapas de página)
 ├── data/                    # derivados de procesamiento (ignorado por Git)
 ├── prompts/                 # prompts versionados
 ├── schemas/                 # esquemas JSON
 ├── src/imitatio/            # código fuente
 ├── tests/                   # pruebas automatizadas (sin API ni coste)
-├── publication/, editor/    # composición y futura interfaz
+├── publication/web/         # sitio estático público (GitHub Pages) + experimentos/
+├── editor/                  # futura interfaz de trabajo
 ├── exports/, reports/       # salidas e informes
-├── PDFs/                    # ORIGINALES recibidos (inmutables, ignorados por Git)
+├── PDFs/                    # intake original inmutable (ignorado por Git)
 ├── .env                     # secretos locales (ignorado por Git)
 └── pyproject.toml / uv.lock
 ```
 
-Los PDFs originales permanecen en `PDFs/` sin mover, renombrar ni modificar. Se
-registran en `config/sources.yaml` con SHA-256, tamaño y páginas.
+Los PDFs originales permanecen en `PDFs/` sin mover, renombrar ni modificar
+(intake inmutable, ignorado por Git). Las fuentes en uso (HIR, PUA, PUV, MSK,
+POH, ROS) tienen una copia byte a byte verificada por SHA-256 en
+`corpus/<categoría>/<ID>/original/`, versionada en Git (Q-20, ADR-007
+revisado). `config/sources.yaml` registra `file.path` (copia canónica) y
+`file.intake_path` (intake). ADG y ADP, sin usar por ahora, quedan solo en
+`PDFs/`. Se registran con SHA-256, tamaño y páginas y se verifican con
+`imitatio source verify --all`.
 
-Repositorio remoto: <https://github.com/josuantonsanz/Kempis> (el nombre del
-proyecto en GitHub es `Kempis`; creado **privado** a la espera de la decisión
-sobre licencia y visibilidad, Q-24). Los PDFs, `.env` y derivados no se suben.
+Repositorio remoto: <https://github.com/josuantonsanz/Kempis> (**público** desde
+2026-12-28, Q-24). El `.env` y los derivados de `data/` no se suben.
+
+## Licencia
+
+- **Contenido, edición, metadatos y documentación:** [CC BY 4.0](LICENSE)
+  (atribución 4.0 Internacional).
+- **Código fuente** (`src/`, `tests/`, configuración de herramientas):
+  [MIT](LICENSE-MIT.txt).
+
+Al reutilizar el proyecto, cita «Proyecto IMITATIO (Kempis), edición
+filológica digital de *De Imitatione Christi*» e indica los cambios.
 
 ## Puesta en marcha
 
@@ -76,7 +97,17 @@ uv run imitatio quota status                 # cupo diario de API (límite duro 
 uv run imitatio images extract HIR --pages 1-2 --dpi 300
 uv run imitatio embedded-ocr extract PUV --pages 1-10
 uv run imitatio manifests build              # inventario, derechos, testimonios, bibliografía
+uv run imitatio web build                    # sitio estático en publication/web/ (sin Node.js)
 ```
+
+`imitatio web build` genera `publication/web/{index.html,styles.css,data/status.json,CNAME,.nojekyll}`
+a partir de `config/`, `manifests/` y los datos reales de `data/`. No borra ni
+sobrescribe `publication/web/experimentos/`, el espacio de pruebas HTML del
+responsable. El diseño es propio (neobrutalista sobrio, sin recursos externos)
+y sigue `docs/LLM_UI_SMELLS.md`. El sitio se publica en
+<https://kempis.glosasdeguardia.es> mediante GitHub Pages desde `main` /
+`publication/web`; la configuración está en `config/publication/web.yaml` y en
+ADR-009.
 
 `imitatio manifests build` verifica los 8 originales y regenera
 `manifests/sources/inventory.json`, `manifests/rights/rights.json`,
@@ -102,7 +133,7 @@ una capa separada que **no** debe usarse como lectura visual independiente.
 | HIR | Hirsche, *De imitatione Christi libri quatuor*, editio altera (Berlín, Carl Habel) | 1891 | 431 | P0 | **Texto base** (1891 confirmada) |
 | PUA | Puyol, edición del Aronensis (París, Retaux-Bray) | 1886 | 584 | P0 | Activo |
 | PUV | Puyol, *Variantes du livre De imitatione Christi* (París, Victor Retaux) | 1898 | 884 | P0 | Activo (ejemplar completo) |
-| MSK | Facsímil del autógrafo (Bruxellensis/Kempensis), intr. Ruelens (Londres, Elliot Stock) | 1885 | 270 | P0 | Facsímil de control/consulta visual; **sin OCR** |
+| MSK | Facsímil del autógrafo (Bruxellensis/Kempensis), intr. Ruelens (Londres, Elliot Stock) | 1885 | 270 | P0 | Facsímil de control/consulta visual; **sin OCR ni colación ahora** |
 | ADG | De Gregory, *Codex De-Advocatis*, editio secunda (París, Firmin Didot) | 1833 | 312 | P1 | **Sin usar por ahora** |
 | ADP | *Codex De-Advocatis* (Londres, Guil. Pickering) | 1851 | 359 | P1 | **Sin usar por ahora** |
 | POH | Pohl, *Opera omnia* II (Friburgo, Herder) | 1904 | 544 | P2 | Extra de contraste |
@@ -119,5 +150,10 @@ una capa separada que **no** debe usarse como lectura visual independiente.
   reservado y sin asignar (Q-01, Q-03).
 - **Piloto acordado (aún no ejecutado):** Libro I, capítulos 1–3, sobre fuentes
   impresas (HIR, PUA, PUV); sin OCR del manuscrito (Q-22).
+- **Criterios editoriales (2026-12-28):** grafía de HIR sin modernizar;
+  puntuación moderna en la lectura editorial con cada signo visible etiquetado
+  (`orthographic` / `rhythm_pause` / `ambiguous`; EDR-002, Q-17); capa
+  diplomática L3 intacta. MSK no se toca ni se colaciona ahora: lo colacionará
+  el responsable en la aplicación (EDR-003, Q-18).
 - Diferencias respecto a la especificación, cuestiones abiertas e historial:
   `OPEN_QUESTIONS.md`, `STATUS.md` y `CHANGELOG.md`.

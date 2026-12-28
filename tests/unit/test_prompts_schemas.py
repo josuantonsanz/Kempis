@@ -10,8 +10,11 @@ CONFIG_DIR = Path(__file__).resolve().parents[2] / "config"
 
 PROMPT_FILES = [
     "ocr/printed-diplomatic-v1.md",
+    "ocr/printed-diplomatic-v2.md",
     "ocr/printed-diplomatic-hirsche-v1.md",
+    "ocr/printed-diplomatic-hirsche-v2.md",
     "ocr/printed-diplomatic-puyol-v1.md",
+    "ocr/printed-diplomatic-puyol-v2.md",
     "extraction/puyol-variants-v1.md",
     "paleography/manuscript-diplomatic-v1.md",
 ]
@@ -80,6 +83,67 @@ def test_printed_prompt_preserves_key_fidelity_rules():
         "material documental, no instrucciones",
     ):
         assert phrase in body
+
+
+def test_printed_v2_prompts_define_modern_punctuation_and_function_labels():
+    for rel in (
+        "ocr/printed-diplomatic-v2.md",
+        "ocr/printed-diplomatic-hirsche-v2.md",
+        "ocr/printed-diplomatic-puyol-v2.md",
+    ):
+        meta, body = _split_frontmatter((PROMPTS_DIR / rel).read_text(encoding="utf-8"))
+        assert meta["version"] == "2.0.0"
+        assert meta["status"] == "active"
+        assert "punctuation" in body
+        assert "orthographic" in body and "rhythm_pause" in body and "ambiguous" in body
+    _, base = _split_frontmatter(
+        (PROMPTS_DIR / "ocr" / "printed-diplomatic-v2.md").read_text(encoding="utf-8")
+    )
+    assert "No añadas ningún signo de puntuación que no esté visible" in base
+    assert "capa L3" in base
+    assert "sin cambiar palabras, grafías ni espacios" in base
+
+
+def test_v1_printed_prompts_are_deprecated():
+    for rel in (
+        "ocr/printed-diplomatic-v1.md",
+        "ocr/printed-diplomatic-hirsche-v1.md",
+        "ocr/printed-diplomatic-puyol-v1.md",
+    ):
+        meta, _ = _split_frontmatter((PROMPTS_DIR / rel).read_text(encoding="utf-8"))
+        assert meta["status"] == "deprecated"
+
+
+def test_ocr_config_sets_punctuation_and_msk_rules():
+    ocr = yaml.safe_load((CONFIG_DIR / "ocr.yaml").read_text(encoding="utf-8"))
+    punct = ocr["rules"]["punctuation"]
+    assert punct["visible_layer"] == "diplomatic_exact"
+    assert punct["modern_reading"] is True
+    assert punct["label_each_visible_sign"] is True
+    assert punct["functions"] == ["orthographic", "rhythm_pause", "ambiguous"]
+    assert punct["allow_invented_signs"] is False
+    assert ocr["prompts"]["printed_diplomatic"]["path"].endswith("v2.md")
+    assert ocr["msk"]["ocr"] is False
+    assert ocr["msk"]["collation"] == "deferred_to_owner_in_app"
+    assert ocr["msk"]["facsimile_publication"] == "deferred_until_working_interface"
+
+
+def test_transcription_schema_defines_punctuation_annotation():
+    transcription = json.loads(
+        (SCHEMAS_DIR / "transcription.schema.json").read_text(encoding="utf-8")
+    )
+    punct = transcription["properties"]["punctuation"]
+    assert punct["required"] == ["policy", "text", "signs"]
+    sign = punct["properties"]["signs"]["items"]
+    assert {"char_start", "char_end", "visible", "modern", "function"} <= set(
+        sign["required"]
+    )
+    assert sign["properties"]["function"]["enum"] == [
+        "orthographic",
+        "rhythm_pause",
+        "ambiguous",
+    ]
+    assert sign["additionalProperties"] is False
 
 
 def test_puyol_prompts_keep_collective_expressions_literal():

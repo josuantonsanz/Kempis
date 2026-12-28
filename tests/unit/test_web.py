@@ -1,0 +1,195 @@
+import json
+from pathlib import Path
+
+import yaml
+from typer.testing import CliRunner
+
+from imitatio.cli.main import app
+from imitatio.publication.web import collect_status, render_site
+
+ROOT = Path(__file__).resolve().parents[2]
+runner = CliRunner()
+
+
+def test_render_site_generates_expected_files_and_status(tmp_path):
+    out = tmp_path / "site"
+    result = render_site(ROOT, output_dir=out)
+    written = set(result["files"])
+    assert {"index.html", "styles.css", "data/status.json", "CNAME", ".nojekyll"} <= written
+    assert (out / "CNAME").read_text(encoding="utf-8").strip() == "kempis.glosasdeguardia.es"
+    assert (out / ".nojekyll").is_file()
+
+    status = json.loads((out / "data/status.json").read_text(encoding="utf-8"))
+    assert status["site"]["custom_domain"] == "kempis.glosasdeguardia.es"
+    assert status["site"]["repository_url"] == "https://github.com/josuantonsanz/Kempis"
+    stats = status["stats"]
+    assert stats["sources_registered"] == 8
+    assert stats["sources_verified"] == 8
+    assert stats["sources_active"] == 6
+    assert stats["sources_not_used_for_now"] == 2
+    assert stats["pages_registered"] == 3659
+    assert stats["rights_all_allowed"] is True
+    assert stats["witnesses_total"] == 14
+    # No hay transcripciones L3/L4 todavía: la edición debe permanecer vacía.
+    assert stats["transcription_pages"] == 0
+    assert status["edition"]["available"] is False
+    assert len(status["sources"]) == 8
+    assert {s["source_id"] for s in status["sources"]} == {
+        "HIR",
+        "PUA",
+        "PUV",
+        "MSK",
+        "ADG",
+        "ADP",
+        "POH",
+        "ROS",
+    }
+    hir = next(s for s in status["sources"] if s["source_id"] == "HIR")
+    assert hir["role"] == "base_text"
+    assert hir["path"].startswith("corpus/editions/HIR/original/")
+    assert hir["intake_path"] == "PDFs/Hirsche - Kempensis.pdf"
+    assert hir["repository_dir"].endswith("/corpus/editions/HIR")
+
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert 'lang="es"' in html
+    assert "IMITATIO" in html
+    assert "Todavía no hay texto transcrito" in html
+    for source_id in ("HIR", "PUA", "PUV", "MSK", "ADG", "ADP", "POH", "ROS"):
+        assert source_id in html
+    assert 'href="experimentos/"' in html
+    assert "<script" not in html  # la portada no necesita JavaScript
+    assert "https://fonts." not in html and "cdn." not in html
+    assert "Todavía no hay texto transcrito" in html
+    assert "3.659" in html
+
+
+def test_render_site_is_idempotent_and_preserves_experiments(tmp_path):
+    out = tmp_path / "site"
+    experiment = out / "experimentos" / "propio.html"
+    experiment.parent.mkdir(parents=True)
+    experiment.write_text("<!doctype html><title>prueba propia</title>", encoding="utf-8")
+    render_site(ROOT, output_dir=out)
+    first = (out / "index.html").read_text(encoding="utf-8")
+    first_status = (out / "data" / "status.json").read_text(encoding="utf-8")
+    render_site(ROOT, output_dir=out)
+    assert (out / "index.html").read_text(encoding="utf-8") == first
+    assert (out / "data" / "status.json").read_text(encoding="utf-8") == first_status
+    assert experiment.is_file(), "web build no debe borrar los experimentos del responsable"
+
+
+def _synthetic_project(tmp_path: Path) -> Path:
+    (tmp_path / "config" / "publication").mkdir(parents=True)
+    (tmp_path / "config" / "project.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "project": {
+                    "id": "imitatio-christi",
+                    "name": "IMITATIO",
+                    "work": "De Imitatione Christi",
+                    "version": "0.1.0",
+                    "spec_version": "1.0.2",
+                    "status": "foundation",
+                },
+                "editorial": {"base_text": "HIR"},
+                "policies": {"manuscript_ocr": False},
+                "pilot": {
+                    "scope": "Libro I, capítulos 1-3",
+                    "sources": ["HIR"],
+                    "manuscript_ocr": False,
+                    "status": "scope_agreed_not_yet_executed",
+                },
+            },
+            allow_unicode=True,
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "config" / "publication" / "web.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "id": "web",
+                "site": {
+                    "output_dir": "publication/web",
+                    "custom_domain": "kempis.glosasdeguardia.es",
+                    "repository_url": "https://github.com/josuantonsanz/Kempis",
+                    "repository_branch": "main",
+                    "experiments_dir": "experimentos",
+                    "edition_enabled": False,
+                },
+                "license": {"content": "CC-BY-4.0", "code": "MIT"},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "config" / "sources.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "updated": "2026-12-28",
+                "intake_root": "PDFs",
+                "sources": [
+                    {
+                        "source_id": "TST",
+                        "category": "edition",
+                        "type": "printed_edition",
+                        "priority": "P2",
+                        "title": "<script>alert('x')</script>",
+                        "editor": "Editor <b>falso</b>",
+                        "imprint": {"year": "1900"},
+                        "file": {
+                            "file_id": "TST-F001",
+                            "path": "PDFs/test.pdf",
+                            "bytes": 10,
+                            "sha256": "0" * 64,
+                            "page_count": 1,
+                        },
+                    }
+                ],
+            },
+            allow_unicode=True,
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "config" / "witnesses.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "witnesses": [
+                    {"witness_id": "W-TST", "status": "pending_verification"}
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    return tmp_path
+
+
+def test_render_site_escapes_untrusted_metadata(tmp_path):
+    root = _synthetic_project(tmp_path)
+    out = tmp_path / "out"
+    render_site(root, output_dir=out)
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert "<script>alert" not in html
+    assert "&lt;script&gt;alert" in html
+    assert "<b>falso</b>" not in html
+    status = json.loads((out / "data" / "status.json").read_text(encoding="utf-8"))
+    assert status["stats"]["sources_registered"] == 1
+    assert status["edition"]["available"] is False
+
+
+def test_cli_web_build(tmp_path):
+    out = tmp_path / "site"
+    result = runner.invoke(
+        app, ["--root", str(ROOT), "web", "build", "--output", str(out)]
+    )
+    assert result.exit_code == 0, result.output
+    assert "Sitio generado" in result.output
+    assert "edición disponible: no" in result.output
+    assert (out / "index.html").is_file()
+
+
+def test_collect_status_uses_real_counts():
+    status = collect_status(ROOT)
+    assert status["stats"]["pages_active"] == sum(
+        s["pages"] for s in status["sources"] if s["usage_status"] == "active"
+    )
+    assert status["editorial"]["punctuation_policy"] == "modern_values_with_function_label"
+    assert status["editorial"]["manuscript_collation"] == "deferred_to_owner_in_app"

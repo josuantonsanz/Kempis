@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "site": {
+    "base_url": "https://kempis.glosasdeguardia.es",
+    "custom_domain": "kempis.glosasdeguardia.es",
+    "repository_url": "https://github.com/josuantonsanz/Kempis",
+    "repository_branch": "main",
+    "experiments_dir": "experimentos",
+    "license": {
+      "content": "CC-BY-4.0",
+      "code": "MIT"
+    }
+  },
+  "project": {
+    "id": "imitatio-christi",
+    "name": "IMITATIO",
+    "work": "De Imitatione Christi",
+    "version": "0.1.0",
+    "spec_version": "1.0.2",
+    "status": "foundation"
+  },
+  "stats": {
+    "sources_registered": 8,
+    "sources_verified": 8,
+    "sources_active": 6,
+    "sources_not_used_for_now": 2,
+    "pages_registered": 3659,
+    "pages_active": 2988,
+    "rights_all_allowed": true,
+    "witnesses_total": 14,
+    "witnesses_pending_verification": 14,
+    "transcription_pages": 0,
+    "edition_passages": 0
+  },
+  "pilot": {
+    "scope": "Libro I, capítulos 1-3",
+    "books": [
+      1
+    ],
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "sources": [
+      "HIR",
+      "PUA",
+      "PUV"
+    ],
+    "status": "scope_agreed_not_yet_executed",
+    "manuscript_ocr": false
+  },
+  "editorial": {
+    "base_text": "HIR",
+    "base_text_copy": "HIR editio altera, correcta et aucta (Berolini, Carl Habel, 1891). Confirmada por el responsable (2026-12-28, Q-21): es el ejemplar bueno.",
+    "base_text_copy_year": 1891,
+    "orthography": "preserve_base",
+    "punctuation_policy": "modern_values_with_function_label",
+    "punctuation_functions": [
+      "orthographic",
+      "rhythm_pause",
+      "ambiguous"
+    ],
+    "rhythm_policy": "preserve_hirsche_and_tag_pauses",
+    "apparatus_mode": "negative_if_supported",
+    "manuscript_collation": "deferred_to_owner_in_app",
+    "facsimile_publication": "deferred_until_working_interface"
+  },
+  "edition": {
+    "available": false,
+    "reason": "Todavía no hay transcripciones revisadas. El piloto (Libro I, capítulos 1–3: HIR, PUA, PUV) está acordado y aún no se ha ejecutado.",
+    "modes_planned": [
+      "Texto latino de HIR con división rítmica conservada",
+      "Puntuación moderna etiquetada por función (EDR-002)",
+      "Aparato de variantes de PUV y texto continuo de PUA",
+      "Traducción castellana",
+      "Facsímil de control de MSK solo cuando exista la interfaz de trabajo"
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "HIR",
+      "category": "edition",
+      "type": "printed_edition",
+      "priority": "P0",
+      "usage_status": "active",
+      "role": "base_text",
+      "role_label": "Texto base",
+      "title": "Thomae Kempensis De imitatione Christi libri quatuor",
+      "creator": "Thomas à Kempis",
+      "editor": "Karl Hirsche",
+      "edition_statement": "Editio altera, correcta et aucta",
+      "imprint": {
+        "place": "Berolini",
+        "publisher": "Carl Habel (Libraria Carolus Habel)",
+        "year": "1891"
+      },
+      "languages": [
+        "la",
+        "de"
+      ],
+      "pages": 431,
+      "bytes": 7646924,
+      "sha256": "7420a452ea10ae463b41b98acafd2ad1758eff48bbf97be042979cba44144085",
+      "path": "corpus/editions/HIR/original/Hirsche - Kempensis.pdf",
+      "intake_path": "PDFs/Hirsche - Kempensis.pdf",
+      "bibliographic_status": "observed_on_title_page_pending_verification",
+      "rights": {
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
+      },
+      "rights_all_allowed": true,
+      "verified": true,
+      "repository_dir": "https://github.com/josuantonsanz/Kempis/tree/main/corpus/editions/HIR",
+      "notes": [
+        "TEXTO BASE. El responsable confirma (2026-12-28, Q-21) que el ejemplar bueno es la EDITIO ALTERA (1891), corregida; no se usa 1874 (era solo un ejemplo de metadatos en PROJECT_SPEC.md §5.4).",
+        "Incluye facsímil del autógrafo (según portada) y prefacio de Hirsche.",
+        "Google Books PDF Converter; capa de texto preexistente presente (no usar como lectura visual independiente)."
+      ]
+    },
+    {
+      "source_id": "PUA",
+      "category": "edition",
+      "type": "printed_edition",
+      "priority": "P0",
+      "usage_status": "active",
+      "role": "continuous_text_of_Aronensis",
+      "role_label": "Texto continuo del Aronensis",
+      "title": "De imitatione Christi libri quatuor novis curis edidit et ad fidem codicis aronensis recognovit",
+      "creator": "Thomas à Kempis",
+      "editor": "Pierre Édouard Puyol",
+      "edition_statement": null,
+      "imprint": {
+        "place": "Lutetiae Parisiorum",
+        "publisher": "Retaux-Bray",
+        "year": "1886"
+      },
+      "languages": [
+        "la"
+      ],
+      "pages": 584,
+      "bytes": 39352636,
+      "sha256": "84f884da0781de582c26bc0423d11ccf9161815c8a4633d3f2265b7506bbcb26",
+      "path": "corpus/editions/PUA/original/Puyol - Aronensis.pdf",
+      "intake_path": "PDFs/Puyol - Aronensis.pdf",
+      "bibliographic_status": "observed_on_title_page_pending_verification",
+      "rights": {
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
+      },
+      "rights_all_allowed": true,
+      "verified": true,
+      "repository_dir": "https://github.com/josuantonsanz/Kempis/tree/main/corpus/editions/PUA",
+      "notes": [
+        "Internet Archive (University of Toronto, 2011); PDF con capa de texto escasa (principalmente imagen).",
+        "Verificar si el ejemplar es la edición completa y su relación con las Variantes (PUV)."
+      ]
+    },
+    {
+      "source_id": "PUV",
+      "category": "apparatus",
+      "type": "printed_apparatus",
+      "priority": "P0",
+      "usage_status": "active",
+      "role": "collation_apparatus",
+      "role_label": "Aparato de variantes",
+      "title": "Variantes du livre De imitatione Christi",
+      "creator": "Thomas à Kempis (atribuido)",
+      "editor": "Pierre Édouard Puyol",
+      "edition_statement": null,
+      "imprint": {
+        "place": "Paris",
+        "publisher": "Victor Retaux",
+        "year": "1898"
+      },
+      "languages": [
+        "fr",
+        "la"
+      ],
+      "pages": 884,
+      "bytes": 27189644,
+      "sha256": "904b2213362610023419ddad3d396487ad40f2df0ed6dbd942d9441ae2af6edc",
+      "path": "corpus/apparatus/PUV/original/Variantes_du_livre_De_imitatione_Christi.pdf",
+      "intake_path": "PDFs/Variantes_du_livre_De_imitatione_Christi.pdf",
+      "bibliographic_status": "observed_on_title_page_pending_verification",
+      "rights": {
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
+      },
+      "rights_all_allowed": true,
+      "verified": true,
+      "repository_dir": "https://github.com/josuantonsanz/Kempis/tree/main/corpus/apparatus/PUV",
+      "notes": [
+        "COMPLETO: el responsable confirma (2026-12-28, Q-02) que este ejemplar de 884 páginas contiene las Variantes completas, incluidas las páginas impresas 1-5 y 68-72.",
+        "Google Books PDF Converter; ejemplar con sellos de Harvard College Library.",
+        "Pendiente localizar la correspondencia página impresa ↔ página PDF (Q-14).",
+        "Las reglas de atribución implícita y expresiones colectivas quedan pendientes de estudio (Fase 3)."
+      ]
+    },
+    {
+      "source_id": "MSK",
+      "category": "manuscript_facsimile",
+      "type": "facsimile_edition",
+      "priority": "P0",
+      "usage_status": "active",
+      "role": "manuscript_control_Kempensis",
+      "role_label": "Facsímil de control visual",
+      "title": "The Imitation of Christ: being the autograph manuscript of Thomas à Kempis, De imitatione Christi, reproduced in facsimile from the original preserved in the Royal Library at Brussels",
+      "creator": "Thomas à Kempis",
+      "editor": null,
+      "edition_statement": null,
+      "imprint": {
+        "place": "London",
+        "publisher": "Elliot Stock, 62 Paternoster Row",
+        "year": "1885"
+      },
+      "languages": [
+        "la",
+        "en"
+      ],
+      "pages": 270,
+      "bytes": 14710922,
+      "sha256": "21eaedee1da6c6225033bb93a8f6c67fd0011a9e08eedc08c9d544e2e31f8bb8",
+      "path": "corpus/manuscripts/MSK/original/C. brusselensis.pdf",
+      "intake_path": "PDFs/C. brusselensis.pdf",
+      "bibliographic_status": "observed_on_title_page_pending_verification",
+      "rights": {
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
+      },
+      "rights_all_allowed": true,
+      "verified": true,
+      "repository_dir": "https://github.com/josuantonsanz/Kempis/tree/main/corpus/manuscripts/MSK",
+      "notes": [
+        "Facsímil del manuscrito autógrafo (Bruxellensis / Kempensis) según la portada; confirmar signatura actual (Q-09).",
+        "El responsable indica (2026-12-28) que el facsímil empieza unas páginas más adelante del inicio del PDF (después de la introducción de Ruelens); el desplazamiento exacto se fijará en el mapa de páginas.",
+        "Internet Archive (University of Illinois Urbana-Champaign, 2017); capa de texto muy limitada (páginas introductorias + ruido OCR sobre el facsímil).",
+        "NO se hará OCR del manuscrito (decisión del responsable, 2026-12-28, Q-22). Se usa como facsímil de control/consulta visual."
+      ]
+    },
+    {
+      "source_id": "ADG",
+      "category": "edition",
+      "type": "printed_edition",
+      "priority": "P1",
+      "usage_status": "not_used_for_now",
+      "role": "printed_text_of_De_Advocatis",
+      "role_label": "Impreso del De Advocatis",
+      "title": "De imitatione Christi et contemptu mundi omniumque ejus vanitatum libri IV. Codex De-Advocatis saeculi XIII",
+      "creator": "Thomas à Kempis (atribuido)",
+      "editor": "G. De Gregory",
+      "edition_statement": "Editio secunda, cum notis et variis lectionibus",
+      "imprint": {
+        "place": "Parisiis",
+        "publisher": "Typis Fratrum Firmin Didot",
+        "year": "1833"
+      },
+      "languages": [
+        "la"
+      ],
+      "pages": 312,
+      "bytes": 108818463,
+      "sha256": "ad9a31d32d1a8d2950e994257d40eb31bf8f6b02d2a5c703e08fd7354e2aa8b7",
+      "path": "PDFs/De Gregory - De Advocatis.pdf",
+      "intake_path": "PDFs/De Gregory - De Advocatis.pdf",
+      "bibliographic_status": "observed_on_title_page_pending_verification",
+      "rights": {
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
+      },
+      "rights_all_allowed": true,
+      "verified": true,
+      "repository_dir": null,
+      "notes": [
+        "De los dos impresos del De Advocatis en el intake (ADG y ADP). El responsable confirma (2026-12-28, Q-01) que por ahora se dejan SIN USAR; ADV no se asigna a ninguno.",
+        "Editado por G. De Gregory; no es un facsímil del manuscrito. El facsímil MSV sigue pendiente.",
+        "Escaneo Nitro Pro 13; verificar capa de texto/OCR antes de usar."
+      ]
+    },
+    {
+      "source_id": "ADP",
+      "category": "edition",
+      "type": "printed_edition",
+      "priority": "P1",
+      "usage_status": "not_used_for_now",
+      "role": "printed_text_of_De_Advocatis",
+      "role_label": "Impreso del De Advocatis",
+      "title": "De imitatione Christi et contemptu mundi omniumque ejus vanitatum libri IV. Codex De-Advocatis saeculi XIII",
+      "creator": "Thomas à Kempis (atribuido)",
+      "editor": null,
+      "edition_statement": null,
+      "imprint": {
+        "place": "Londini",
+        "publisher": "Apud Guil. Pickering",
+        "year": "1851"
+      },
+      "languages": [
+        "la",
+        "en"
+      ],
+      "pages": 359,
+      "bytes": 6748709,
+      "sha256": "248ad94ab459d8177d2d9a18befa9fcefcb006ff6e16c59dce52f6a13f3cf6e8",
+      "path": "PDFs/Pickering - De-Advocatis.pdf",
+      "intake_path": "PDFs/Pickering - De-Advocatis.pdf",
+      "bibliographic_status": "observed_on_title_page_pending_verification",
+      "rights": {
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
+      },
+      "rights_all_allowed": true,
+      "verified": true,
+      "repository_dir": null,
+      "notes": [
+        "De los dos impresos del De Advocatis en el intake (ADG y ADP). El responsable confirma (2026-12-28, Q-01) que por ahora se dejan SIN USAR; ADV no se asigna a ninguno.",
+        "Google Books PDF Converter; incluye Life of Thomas of Kempis en inglés y texto latino del Codex De-Advocatis.",
+        "El nombre del editor no aparece como tal en la portada: no atribuir autoría sin comprobación (Q-10)."
+      ]
+    },
+    {
+      "source_id": "POH",
+      "category": "edition",
+      "type": "printed_edition",
+      "priority": "P2",
+      "usage_status": "active",
+      "role": "critical_reference_edition",
+      "role_label": "Contraste crítico",
+      "title": "Thomae Hemerken a Kempis Opera omnia, volumen alterum: De imitatione Christi cum novem tractatulis",
+      "creator": "Thomas à Kempis",
+      "editor": "Michael Joseph Pohl",
+      "edition_statement": "Opera omnia vol. II",
+      "imprint": {
+        "place": "Friburgi Brisigavorum",
+        "publisher": "Herder",
+        "year": "1904"
+      },
+      "languages": [
+        "la"
+      ],
+      "pages": 544,
+      "bytes": 6735283,
+      "sha256": "e68499cf32b79547c758144fdfbe7c0b1cd57848834b36e32823986c37499375",
+      "path": "corpus/editions/POH/original/Pohl - Kempensis.pdf",
+      "intake_path": "PDFs/Pohl - Kempensis.pdf",
+      "bibliographic_status": "observed_on_title_page_pending_verification",
+      "rights": {
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
+      },
+      "rights_all_allowed": true,
+      "verified": true,
+      "repository_dir": "https://github.com/josuantonsanz/Kempis/tree/main/corpus/editions/POH",
+      "notes": [
+        "Fuente EXTRA añadida por el responsable (no figura en la tabla de PROJECT_SPEC.md §3.2); confirmada como extra de contraste (2026-12-28, Q-04).",
+        "Edición crítica de Pohl (1904) con el texto 'ex autographo Bruxellensi'; útil como contraste crítico.",
+        "Google Books PDF Converter; verificar volumen/copia exacta (páginas iniciales con signatura de biblioteca B 765 T6 1902)."
+      ]
+    },
+    {
+      "source_id": "ROS",
+      "category": "edition",
+      "type": "printed_edition",
+      "priority": "P2",
+      "usage_status": "active",
+      "role": "historical_reference_edition",
+      "role_label": "Contraste histórico",
+      "title": "Thomae a Kempis, canonici regularis, ordinis S. Augustini, De imitatione Christi libri quatuor, recensiti ad fidem autographi anni MCCCCXLI, cum vita ejusdem Thomae per Heribertum Rosweydum",
+      "creator": "Thomas à Kempis",
+      "editor": "Heribertus Rosweydus / Ioannes Bollandus (según portada y prefacio; verificar)",
+      "edition_statement": null,
+      "imprint": {
+        "place": "Lugduni",
+        "publisher": "Ex Officina Elzeviriana",
+        "year": "1658"
+      },
+      "languages": [
+        "la"
+      ],
+      "pages": 275,
+      "bytes": 9393620,
+      "sha256": "10ae354b74e7200f3d189a185e57607a5f28ae3ddc0beac1ea19c47ec5a4c9a2",
+      "path": "corpus/editions/ROS/original/Rosweydum - Kempensis.pdf",
+      "intake_path": "PDFs/Rosweydum - Kempensis.pdf",
+      "bibliographic_status": "observed_on_title_page_pending_verification",
+      "rights": {
+        "local_storage": "allowed",
+        "local_processing": "allowed",
+        "external_api_processing": "allowed",
+        "public_metadata": "allowed",
+        "public_transcription": "allowed",
+        "public_facsimile": "allowed"
+      },
+      "rights_all_allowed": true,
+      "verified": true,
+      "repository_dir": "https://github.com/josuantonsanz/Kempis/tree/main/corpus/editions/ROS",
+      "notes": [
+        "Fuente EXTRA añadida por el responsable (no figura en la tabla de PROJECT_SPEC.md §3.2); confirmada como extra de contraste (2026-12-28, Q-04).",
+        "Pie de imprenta observado en el ejemplar: Lugduni, Ex Officina Elzeviriana, 1658. Verificar su relación con la edición Rosweydiana de 1617/1626 citada por Hirsche.",
+        "Google Books PDF Converter; capa de texto OCR con errores (s, f, ligaduras)."
+      ]
+    }
+  ],
+  "not_available": [
+    {
+      "source_id": "LUP",
+      "description": "Tiburzio Lupo, edición crítica",
+      "priority": "P1",
+      "reason": "Sin archivo en PDFs/ (2026-12-28)."
+    },
+    {
+      "source_id": "DEL",
+      "description": "Delaissé, edición diplomática",
+      "priority": "P1",
+      "reason": "Sin archivo en PDFs/ (2026-12-28)."
+    },
+    {
+      "source_id": "MSA",
+      "description": "Facsímil del Aronensis",
+      "priority": "P1",
+      "reason": "Sin archivo en PDFs/ (2026-12-28)."
+    },
+    {
+      "source_id": "MSV",
+      "description": "Facsímil del De Advocatis",
+      "priority": "P1",
+      "reason": "Sin archivo en PDFs/ (2026-12-28). Solo hay ediciones impresas del texto (ADG, ADP)."
+    },
+    {
+      "source_id": "ADV",
+      "description": "Edición del De Advocatis (identificador de PROJECT_SPEC.md)",
+      "priority": "P1",
+      "reason": "Identificador reservado y NO asignado: el responsable confirma que hay dos impresos del De Advocatis (ADG, 1833; ADP, 1851) y que por ahora se dejan sin usar (Q-01, 2026-12-28)."
+    }
+  ],
+  "manifests_generated_at": "2026-12-28T17:28:44+00:00",
+  "projects_note": "Cifras derivadas de config/, manifests/ y de los archivos reales en data/. Los datos bibliográficos están pendientes de verificación con catálogos."
+}

@@ -8,9 +8,10 @@ role: collation_apparatus
 related_witnesses: []
 bibliographic_status: observed_on_title_page_pending_verification
 original:
-  location: PDFs/Variantes_du_livre_De_imitatione_Christi.pdf
-  stored_in_repo: false
-  copied_into_corpus_dir: false   # ADR-007 (pendiente de ratificar, Q-20)
+  location: corpus/apparatus/PUV/original/Variantes_du_livre_De_imitatione_Christi.pdf
+  intake_path: PDFs/Variantes_du_livre_De_imitatione_Christi.pdf
+  stored_in_repo: true
+  copied_into_corpus_dir: true   # ADR-007 revisado (Q-20, 2026-12-28)
 derivatives: {}
 open_questions: [Q-14, Q-16, Q-19]
 notes:

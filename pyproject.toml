@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Plataforma de edición filológica digital, colación textual y publicación bilingüe de De Imitatione Christi"
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "Proprietary" }
+license = { text = "Content: CC BY 4.0; Code: MIT" }
 authors = [{ name = "Proyecto IMITATIO" }]
 dependencies = [
     "pydantic>=2.7",

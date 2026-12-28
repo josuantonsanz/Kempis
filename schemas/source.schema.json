@@ -35,7 +35,8 @@
       "additionalProperties": false,
       "properties": {
         "file_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}-F[0-9]{3}$"},
-        "path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+$"},
+        "path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.).+$", "description": "Ruta canónica verificada (copia en corpus/.../original/ si existe)."},
+        "intake_path": {"type": ["string", "null"], "pattern": "^(?!/)(?!.*\\.\\.).+$", "description": "Original recibido en PDFs/ (intake inmutable)."},
         "bytes": {"type": "integer", "minimum": 1},
         "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
         "page_count": {"type": ["integer", "null"], "minimum": 1}

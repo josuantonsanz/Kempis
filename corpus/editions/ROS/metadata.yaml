@@ -8,11 +8,12 @@ role: historical_reference_edition
 related_witnesses: []
 bibliographic_status: observed_on_title_page_pending_verification
 original:
-  location: PDFs/Rosweydum - Kempensis.pdf
-  stored_in_repo: false
-  copied_into_corpus_dir: false   # ADR-007 (pendiente de ratificar, Q-20)
+  location: corpus/editions/ROS/original/Rosweydum - Kempensis.pdf
+  intake_path: PDFs/Rosweydum - Kempensis.pdf
+  stored_in_repo: true
+  copied_into_corpus_dir: true   # ADR-007 revisado (Q-20, 2026-12-28)
 derivatives: {}
-open_questions: [Q-11]
+open_questions: [Q-11, Q-23]
 notes:
   - "Fuente EXTRA añadida por el responsable (no figura en la tabla de PROJECT_SPEC.md §3.2); confirmada como extra de contraste (2026-12-28, Q-04)."
   - "Rosweyde/Bollandus; pie de imprenta observado: Lugduni, Ex Officina Elzeviriana, 1658 (Q-11)."

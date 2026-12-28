@@ -1,7 +1,7 @@
 # AGENTS.md — Instrucciones operativas para agentes de IA
 
 > Documento de lectura obligatoria al inicio de cada sesión.
-> Complementa y resume `PROJECT_SPEC.md` (especificación maestra, v1.0.1).
+> Complementa y resume `PROJECT_SPEC.md` (especificación maestra, v1.0.2).
 > Si hubiera conflicto, prevalece `PROJECT_SPEC.md` y, por encima de todo,
 > la decisión expresa del responsable del proyecto.
 
@@ -38,7 +38,9 @@ Los agentes **NO DEBEN**:
 - Inventar lecturas latinas, completar silenciosamente fragmentos ilegibles ni
   corregir errores de los impresos.
 - Modernizar la ortografía original ni sustituir una lectura documental por una
-  lectura conocida de memoria.
+  lectura conocida de memoria. (La puntuación moderna de EDR-002 es una
+  lectura editorial derivada y etiquetada; la capa visible L3 no se altera y
+  nunca se añaden signos no visibles.)
 - Confundir decisiones editoriales con datos del manuscrito o del impreso.
 - Interpretar el silencio de un aparato como acuerdo; confundir ausencia de
   evidencia con evidencia de ausencia.
@@ -107,13 +109,25 @@ Los agentes **NO DEBEN**:
 
 - Los PDF recibidos están en `PDFs/` y **no se mueven, renombran ni modifican**.
   Se consideran el intake original inmutable.
+- Desde Q-20 (ADR-007 revisado) las fuentes en uso (HIR, PUA, PUV, MSK, POH,
+  ROS) tienen una **copia verificada versionada** en
+  `corpus/<categoría>/<ID>/original/`; `config/sources.yaml` distingue
+  `file.path` (copia canónica) de `file.intake_path` (intake). Las copias
+  tampoco se modifican.
 - `config/sources.yaml` es el registro canónico de fuentes; cada fuente tiene un
   `source_id` estable (p. ej. `HIR`, `PUA`, `PUV`, `MSK`, `ADG`, `ADP`, `POH`,
   `ROS`).
 - `imitatio source verify --all` comprueba SHA-256, tamaño y páginas.
 - Cualquier derivado (imágenes, OCR, transcripciones) va a `data/` y nunca
   sustituye al original.
-- Los facsímiles, escaneos y PDFs **no se versionan en Git** (ver `.gitignore`).
+- `PDFs/` está ignorado por Git; las copias verificadas en
+  `corpus/**/original/*.pdf` de las fuentes en uso **sí se versionan** (Q-20,
+  ADR-007 revisado). Imágenes derivadas y facsímiles fuera de esas copias no se
+  versionan (ver `.gitignore`).
+- El repositorio `josuantonsanz/Kempis` es **público** (Q-24): contenido y
+  documentación CC BY 4.0, código MIT. El sitio estático se sirve en
+  <https://kempis.glosasdeguardia.es> desde `publication/web/`; los archivos
+  de `publication/web/experimentos/` son del responsable y no deben borrarse.
 - Derechos (`rights`): el responsable autorizó el 2026-12-28 el uso de las 8
   fuentes registradas (llevan años publicadas): todos los usos constan como
   `allowed` (Q-05). Toda fuente nueva que se añada empieza en `pending` hasta
@@ -122,7 +136,14 @@ Los agentes **NO DEBEN**:
   1891 (editio altera, la buena; Q-21)**; PUA, PUV (completo), POH y ROS
   (extra) activos; **ADG y ADP (De Advocatis) registrados pero sin usar por
   ahora** (Q-01). **No se hace OCR del manuscrito** (MSK se usa como facsímil de
-  control visual; Q-22). El piloto OCR es el **Libro I, capítulos 1–3**.
+  control visual; Q-22) y **MSK no se toca ni se colaciona ahora**: lo
+  colacionará el responsable en la aplicación; el facsímil se publicará cuando
+  exista la interfaz de trabajo (Q-18). El piloto OCR es el **Libro I,
+  capítulos 1–3**.
+- Puntuación (EDR-002, Q-17): la capa visible L3 conserva los signos impresos;
+  la lectura editorial derivada usa puntuación moderna y etiqueta cada signo
+  como `orthographic`, `rhythm_pause` o `ambiguous`, sin añadir signos no
+  visibles.
 
 ## 6. Capas documentales (resumen de §7 de PROJECT_SPEC.md)
 
@@ -141,7 +162,9 @@ Los agentes **NO DEBEN**:
 | L10 | Publicación |
 
 Una capa posterior no sustituye a una anterior. La transcripción documental
-conserva grafías, puntuación, líneas físicas, abreviaturas, siglas y errores.
+conserva grafías, signos visibles, líneas físicas, abreviaturas, siglas y
+errores. La lectura con puntuación moderna es derivada, reversible y
+etiquetada (EDR-002).
 
 ## 7. Convenciones técnicas del repositorio
 
@@ -195,6 +218,7 @@ Plantilla de tarea: §42 de `PROJECT_SPEC.md`.
 | `GLOSSARY.md` | Terminología filológica y técnica |
 | `CONTRIBUTING.md` | Normas de desarrollo y revisión |
 | `CHANGELOG.md` | Historial de cambios del repositorio |
+| `docs/LLM_UI_SMELLS.md` | Guía de diseño de interfaces (reglas del sitio web) |
 | `config/` | Configuración del proyecto, fuentes, modelos, publicación |
 | `corpus/` | Fichas y estructura de fuentes, estudios y materiales |
 | `manifests/` | Inventarios generados (hashes, mapas de página, derechos) |

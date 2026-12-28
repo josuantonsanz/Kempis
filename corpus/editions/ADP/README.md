@@ -3,7 +3,7 @@
 - **Función:** texto impreso del De Advocatis (impresión de Pickering).
 - **Prioridad:** P1.
 - **Uso:** **sin usar por ahora** (decisión del responsable, 2026-12-28, Q-01).
-- **Original:** `PDFs/Pickering - De-Advocatis.pdf` (intake inmutable).
+- **Original:** `PDFs/Pickering - De-Advocatis.pdf` (intake inmutable). Sin copia en `corpus/` por ahora (fuente sin usar; ADR-007 revisado, Q-20).
 - **Testimonio relacionado:** `W-ADV`.
 - **Estado bibliográfico:** observado en portada, pendiente de verificación.
 

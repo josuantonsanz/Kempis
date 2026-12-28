@@ -1,0 +1,22 @@
+# Publicación web estática (ADR-009; decisión del responsable 2026-12-28).
+# La genera `imitatio web build` en publication/web/ y se sirve por GitHub
+# Pages en kempis.glosasdeguardia.es. Sin Node.js ni dependencias externas.
+
+id: web
+label: Sitio público de estado y edición
+base_text: HIR
+languages: [es, la]
+
+site:
+  output_dir: publication/web
+  base_url: "https://kempis.glosasdeguardia.es"
+  custom_domain: kempis.glosasdeguardia.es
+  repository_url: "https://github.com/josuantonsanz/Kempis"
+  repository_branch: main
+  experiments_dir: experimentos
+  edition_enabled: false          # no hay transcripciones L3/L4: estado vacío honesto
+  show_quota: false
+
+license:
+  content: CC-BY-4.0
+  code: MIT

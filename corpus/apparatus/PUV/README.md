@@ -2,7 +2,7 @@
 
 - **Función:** aparato de variantes de Puyol.
 - **Prioridad:** P0.
-- **Original:** `PDFs/Variantes_du_livre_De_imitatione_Christi.pdf` (intake inmutable).
+- **Original:** copia verificada en `corpus/apparatus/PUV/original/Variantes_du_livre_De_imitatione_Christi.pdf` (versionada en Git; Q-20). Intake inmutable: `PDFs/Variantes_du_livre_De_imitatione_Christi.pdf`.
 - **Estado bibliográfico:** observado en portada, pendiente de verificación.
 - **Uso:** activo.
 

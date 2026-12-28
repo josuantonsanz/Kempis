@@ -32,6 +32,7 @@ from imitatio.ingest.registry import (
     verify_source,
 )
 from imitatio.models.source import Source, SourcesRegistry
+from imitatio.publication.web import render_site
 
 app = typer.Typer(
     name="imitatio",
@@ -46,11 +47,13 @@ embedded_app = typer.Typer(
 )
 quota_app = typer.Typer(help="Control del cupo diario de API.", no_args_is_help=True)
 manifests_app = typer.Typer(help="Manifiestos inventariables (derivados).", no_args_is_help=True)
+web_app = typer.Typer(help="Sitio web estático de estado y edición.", no_args_is_help=True)
 app.add_typer(source_app, name="source")
 app.add_typer(images_app, name="images")
 app.add_typer(embedded_app, name="embedded-ocr")
 app.add_typer(quota_app, name="quota")
 app.add_typer(manifests_app, name="manifests")
+app.add_typer(web_app, name="web")
 
 
 def _version_callback(value: bool) -> None:
@@ -372,6 +375,33 @@ def cmd_manifests_build(ctx: typer.Context) -> None:
         )
         raise typer.Exit(code=1)
     typer.echo(f"Verificadas {len(inventory['sources'])} fuentes: todas OK.")
+
+
+# ---------------------------------------------------------------------------
+# web
+# ---------------------------------------------------------------------------
+@web_app.command("build")
+def cmd_web_build(
+    ctx: typer.Context,
+    output: Path | None = typer.Option(
+        None, "--output", help="Directorio de salida (por defecto: publication/web)."
+    ),
+) -> None:
+    """Genera el sitio estático (estado, fuentes y edición) sin tocar experimentos/."""
+    root = _root(ctx)
+    registry = _registry(root)
+    result = render_site(root, output_dir=output, registry=registry)
+    status = result["status"]
+    typer.echo(f"Sitio generado en {result['output_dir']}:")
+    for name in result["files"]:
+        typer.echo(f"  - {name}")
+    stats = status["stats"]
+    typer.echo(
+        f"Fuentes: {stats['sources_registered']} registradas, "
+        f"{stats['sources_verified']} verificadas; "
+        f"páginas transcritas: {stats['transcription_pages']}; "
+        f"edición disponible: {'sí' if status['edition']['available'] else 'no'}."
+    )
 
 
 def run() -> None:

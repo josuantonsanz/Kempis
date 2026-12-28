@@ -6,7 +6,7 @@ project:
   name: IMITATIO
   work: De Imitatione Christi
   version: 0.1.0
-  spec_version: 1.0.1
+  spec_version: 1.0.2
   status: foundation
   created: 2026-12-28
   working_language: es
@@ -25,6 +25,7 @@ paths:
   reports: reports
   logs: logs
   backups: backups
+  web_publication: publication/web
   database: data/database/imitatio.sqlite3
 
 policies:
@@ -37,6 +38,12 @@ policies:
   require_human_approval_for_publication: true
   default_review_status: unprocessed
   manuscript_ocr: false          # decisión del responsable 2026-12-28 (Q-22)
+  manuscript_collation_now: false   # el responsable colacionará MSK en la app (Q-18)
+  facsimile_publication: deferred_until_working_interface   # Q-18
+  repository_public: true        # Q-24 (2026-12-28)
+  license:
+    content: CC-BY-4.0
+    code: MIT
 
 stack:
   language: python
@@ -60,7 +67,11 @@ editorial:
     Confirmada por el responsable (2026-12-28, Q-21): es el ejemplar bueno.
   base_text_copy_year: 1891
   preserve_rhythmic_layout: true
-  preserve_base_orthography: pending_editorial_decision
+  preserve_base_orthography: true          # EDR-002: grafía de HIR sin modernizar
+  punctuation_policy: modern_values_with_function_label   # EDR-002 (Q-17)
+  punctuation_functions: [orthographic, rhythm_pause, ambiguous]
+  visible_layer_preserved: true            # L3 diplomática intacta
+  rhythm_policy: preserve_hirsche_and_tag_pauses   # EDR-003 (Q-18)
   apparatus_mode: negative_if_supported    # EDR-004 (condicional)
 
 # Piloto acordado (respuesta del responsable a Q-22, 2026-12-28).
@@ -75,5 +86,6 @@ pilot:
   manuscript_ocr: false
   notes:
     - "El responsable elige los tres primeros capítulos del Libro I como piloto."
-    - "No se hace OCR del manuscrito (MSK): queda como facsímil de control/consulta visual."
+    - "No se hace OCR del manuscrito (MSK) ni se colaciona ahora: lo colacionará el responsable en la aplicación; el facsímil espera a la interfaz de trabajo (Q-18, Q-22)."
+    - "EDR-002: OCR de GPT-5.6 Terra convierte cada signo visible a su valor moderno y lo etiqueta (orthographic / rhythm_pause / ambiguous); la capa visible L3 se conserva aparte."
     - "Toda llamada real a la API sigue requiriendo coordinación previa (Q-07) y estará limitada por el cupo duro."

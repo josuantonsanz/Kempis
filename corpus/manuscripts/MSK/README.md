@@ -2,7 +2,7 @@
 
 - **Función:** control manuscrito visual (paleografía y división rítmica; EDR-003).
 - **Prioridad:** P0.
-- **Original:** `PDFs/C. brusselensis.pdf` (intake inmutable).
+- **Original:** copia verificada en `corpus/manuscripts/MSK/original/C. brusselensis.pdf` (versionada en Git; Q-20). Intake inmutable: `PDFs/C. brusselensis.pdf`.
 - **Testimonio relacionado:** `W-KEMP`.
 - **Estado bibliográfico:** observado en portada, pendiente de verificación.
 - **Foliación:** sin levantar (`foliation.yaml` vacío) → Q-09.
@@ -30,7 +30,7 @@ LONDON ELLIOT STOCK, 62, PATERNOSTER ROW, E.C. 1885.»
 
 - Levantar mapa folios ↔ páginas PDF (Q-09, Q-14).
 - Localizar el inicio del facsímil y el Libro I, capítulo I.
-- Control visual de la división rítmica de Hirsche (EDR-003, Q-18).
+- El manuscrito **no se toca ni se colaciona ahora**: el responsable lo colacionará en la aplicación cuando exista la interfaz de trabajo; hasta entonces las divisiones rítmicas quedan `not_examined` (EDR-003, Q-18).
 
 ## Derechos
 

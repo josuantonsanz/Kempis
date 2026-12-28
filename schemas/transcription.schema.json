@@ -75,6 +75,34 @@
         }
       }
     },
+    "punctuation": {
+      "type": ["object", "null"],
+      "description": "Lectura editorial derivada con puntuación moderna (EDR-002, Q-17). El texto diplomático de `text` no se altera; cada signo visible se etiqueta para distinguir puntuación ortográfica de pausa rítmica. `policy` debe ser 'modern_values_with_function_label'.",
+      "required": ["policy", "text", "signs"],
+      "additionalProperties": false,
+      "properties": {
+        "policy": {"const": "modern_values_with_function_label"},
+        "text": {"type": "string", "description": "Texto derivado con los signos visibles sustituidos por su valor moderno; no se añaden signos no visibles ni se cambian grafías."},
+        "signs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["char_start", "char_end", "visible", "modern", "function"],
+            "additionalProperties": false,
+            "properties": {
+              "char_start": {"type": "integer", "minimum": 0, "description": "Intervalo del signo visible en `text` (base cero, fin exclusivo)."},
+              "char_end": {"type": "integer", "minimum": 0},
+              "visible": {"type": "string", "description": "Signo exactamente como aparece impreso."},
+              "modern": {"type": "string", "description": "Valor moderno asignado; si es ambiguo se conserva el visible."},
+              "function": {"enum": ["orthographic", "rhythm_pause", "ambiguous"]},
+              "confidence": {"enum": ["certain", "probable", "uncertain"]},
+              "review_required": {"type": "boolean", "default": false},
+              "note": {"type": ["string", "null"]}
+            }
+          }
+        }
+      }
+    },
     "review_status": {"enum": ["unprocessed", "machine_processed", "machine_checked", "needs_review", "human_reviewed", "human_verified", "approved", "superseded", "disputed"]},
     "review": {
       "type": ["object", "null"],

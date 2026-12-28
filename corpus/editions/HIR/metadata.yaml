@@ -8,11 +8,12 @@ role: base_text
 related_witnesses: [W-KEMP]
 bibliographic_status: observed_on_title_page_pending_verification
 original:
-  location: PDFs/Hirsche - Kempensis.pdf
-  stored_in_repo: false
-  copied_into_corpus_dir: false   # ADR-007 (pendiente de ratificar, Q-20)
+  location: corpus/editions/HIR/original/Hirsche - Kempensis.pdf
+  intake_path: PDFs/Hirsche - Kempensis.pdf
+  stored_in_repo: true
+  copied_into_corpus_dir: true   # ADR-007 revisado (Q-20, 2026-12-28)
 derivatives: {}
-open_questions: [Q-17, Q-18]
+open_questions: [Q-14, Q-23]
 notes:
   - "El registro canónico de hechos de archivo (sha256, bytes, páginas) y derechos es config/sources.yaml."
   - "TEXTO BASE confirmado (EDR-001, Q-21, 2026-12-28): ejemplar de la editio altera de 1891 (corregida), no la de 1874."

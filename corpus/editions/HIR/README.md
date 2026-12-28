@@ -2,7 +2,7 @@
 
 - **Función:** texto base de la edición (EDR-001).
 - **Prioridad:** P0.
-- **Original:** `PDFs/Hirsche - Kempensis.pdf` (intake inmutable; ver `config/sources.yaml`).
+- **Original:** copia verificada en `corpus/editions/HIR/original/Hirsche - Kempensis.pdf` (versionada en Git; Q-20). Intake inmutable: `PDFs/Hirsche - Kempensis.pdf`. Ver `config/sources.yaml`.
 - **Testimonio relacionado:** `W-KEMP`.
 - **Estado bibliográfico:** observado en portada, pendiente de verificación (Q-23).
 - **Uso:** activo (texto base).
@@ -32,7 +32,7 @@ son regenerables y están fuera de Git.
 - Mapa de páginas y localización del Libro I, cap. I (Q-14).
 - Verificar si el facsímil del autógrafo añadido debe tratarse como sección
   documental propia.
-- Política ortográfica (EDR-002, Q-17), división rítmica (EDR-003, Q-18).
+- Aplicar EDR-002 (puntuación moderna etiquetada; capa visible L3 intacta) y EDR-003 (ritmo; MSK sin colacionar ahora).
 
 ## Derechos
 

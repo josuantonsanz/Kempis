@@ -3,7 +3,7 @@
 - **Función:** texto impreso del De Advocatis (edición de De Gregory).
 - **Prioridad:** P1.
 - **Uso:** **sin usar por ahora** (decisión del responsable, 2026-12-28, Q-01).
-- **Original:** `PDFs/De Gregory - De Advocatis.pdf` (intake inmutable).
+- **Original:** `PDFs/De Gregory - De Advocatis.pdf` (intake inmutable). Sin copia en `corpus/` por ahora: fuente sin usar y 108,8 MB supera el límite de 100 MB por archivo de GitHub (ADR-007 revisado, Q-20).
 - **Testimonio relacionado:** `W-ADV`.
 - **Estado bibliográfico:** observado en portada, pendiente de verificación.
 

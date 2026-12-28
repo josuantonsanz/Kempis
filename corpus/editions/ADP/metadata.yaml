@@ -9,8 +9,9 @@ related_witnesses: [W-ADV]
 bibliographic_status: observed_on_title_page_pending_verification
 original:
   location: PDFs/Pickering - De-Advocatis.pdf
+  intake_path: PDFs/Pickering - De-Advocatis.pdf
   stored_in_repo: false
-  copied_into_corpus_dir: false   # ADR-007 (pendiente de ratificar, Q-20)
+  copied_into_corpus_dir: false   # ADR-007 revisado (Q-20): fuente sin usar por ahora
 derivatives: {}
 open_questions: [Q-10]
 notes:

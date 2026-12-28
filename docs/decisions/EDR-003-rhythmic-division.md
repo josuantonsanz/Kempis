@@ -1,9 +1,9 @@
 # EDR-003 — División rítmica: manuscrito, Hirsche y castellano
 
-- **Estado:** propuesta — pendiente de decisión editorial y de evidencia MSK
+- **Estado:** aceptada con puntos residuales (decisión del responsable, Q-18; 2026-12-28)
 - **Fecha:** 2026-12-28
 - **Responsable:** Responsable del proyecto
-- **Sustituye a:** —
+- **Sustituye a:** propuesta inicial de 2026-12-28
 
 ## Contexto
 La edición de Hirsche conserva una disposición rítmica basada en los signos del
@@ -19,9 +19,9 @@ interpretación editorial de Hirsche y la solución rítmica castellana?
 1. Identificar sin más las divisiones de Hirsche con las del manuscrito.
 2. Registrar por separado tres niveles y clasificar cada división rítmica.
 
-## Propuesta provisional (opción 2)
-Para cada división rítmica relevante registrar uno de los estados de
-`PROJECT_SPEC.md` §16.7:
+## Decisión (opción 2, 2026-12-28, Q-18)
+- Se mantienen los estados de `PROJECT_SPEC.md` §16.7 para cada división
+  rítmica relevante:
 
 ```text
 documented_in_manuscript
@@ -32,12 +32,31 @@ uncertain
 not_examined
 ```
 
-La línea de investigación prioritaria es separar el ritmo que Hirsche descubre
-en el manuscrito del que reconstruye editorialmente. No asumir que una línea
-física del manuscrito equivale a un miembro rítmico.
+- **MSK no se toca ni se colaciona ahora.** El responsable colacionará el
+  manuscrito en la aplicación cuando exista la interfaz de trabajo; hasta
+  entonces el estado por defecto es `not_examined` y no se asigna ningún
+  estado documental a las divisiones de Hirsche.
+- **El facsímil de MSK** se publicará como facsímil de control visual cuando
+  exista la interfaz de trabajo, no antes (Q-18/Q-22).
+- **Hirsche:** mientras tanto se conserva y etiqueta su división rítmica
+  (signos y pausas según EDR-002), sin presentarla como documentada en el
+  manuscrito. La línea de investigación futura sigue siendo separar el ritmo
+  que Hirsche descubre del que reconstruye editorialmente; no se asume que una
+  línea física del manuscrito equivalga a un miembro rítmico.
+- **Traducción castellana:** conservará su propia correspondencia rítmica sin
+  forzar el texto.
+
+## Puntos residuales
+- Si el control manuscrito/las divisiones rítmicas se harán sobre todo el
+  Libro I o sobre una muestra se decidirá en la aplicación, cuando el
+  responsable colacione MSK.
 
 ## Consecuencias
-- El esquema de datos de unidades/miembros rítmicos reservará ese campo y su
-  evidencia MSK.
-- La traducción castellana conservará su propia correspondencia rítmica sin
-  forzar el texto.
+- `config/project.yaml` registra `rhythm_policy:
+  preserve_hirsche_and_tag_pauses`, `manuscript_collation_now: false` y
+  `facsimile_publication: deferred_until_working_interface`.
+- `config/ocr.yaml` (`msk`) refleja las mismas reglas; el prompt de
+  paleografía manuscrita no se ejecuta.
+- El esquema de unidades/miembros rítmicos reservará el estado y la evidencia
+  MSK.
+- `PROJECT_SPEC.md` §16.7–§16.8 recogen la decisión.

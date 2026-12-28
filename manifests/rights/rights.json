@@ -1,7 +1,7 @@
 {
   "kind": "rights_matrix",
   "schema_version": 1,
-  "generated_at": "2026-12-28T17:28:44+00:00",
+  "generated_at": "2026-12-28T17:49:57+00:00",
   "registry": "config/sources.yaml",
   "note": "La posesión local no implica autorización de redistribución ni de envío a APIs externas (PROJECT_SPEC.md §38).",
   "dimensions": {

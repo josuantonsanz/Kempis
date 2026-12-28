@@ -53,17 +53,23 @@ class SourceFile(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     file_id: str = Field(pattern=r"^[A-Z][A-Z0-9]{1,7}-F\d{3}$")
+    # Ruta canónica verificada (copia en corpus/.../original/ si existe; si no,
+    # el original en PDFs/).
     path: str
+    # Original recibido en el intake inmutable PDFs/ (ADR-007 revisado, Q-20).
+    intake_path: str | None = None
     bytes: int = Field(gt=0)
     sha256: str = Field(pattern=SHA256_PATTERN)
     page_count: int | None = Field(default=None, gt=0)
 
-    @field_validator("path")
+    @field_validator("path", "intake_path")
     @classmethod
-    def _relative_posix_path(cls, value: str) -> str:
+    def _relative_posix_path(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
         pure = PurePosixPath(value.replace("\\", "/"))
         if pure.is_absolute() or ".." in pure.parts:
-            raise ValueError("file.path debe ser una ruta relativa al proyecto sin '..'")
+            raise ValueError("file.path/intake_path debe ser una ruta relativa al proyecto sin '..'")
         return pure.as_posix()
 
 

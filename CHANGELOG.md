@@ -4,6 +4,91 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] — 2026-12-28 — Puntuación moderna, copias verificadas, repositorio público y sitio estático
+
+### Añadido — Licencia, publicación y sitio web
+
+- `LICENSE` (CC BY 4.0, texto oficial) para contenido, edición, metadatos y
+  documentación; `LICENSE-MIT.txt` (MIT) para el código; `pyproject.toml`
+  actualizado (`Content: CC BY 4.0; Code: MIT`).
+- `docs/LLM_UI_SMELLS.md`: guía de diseño de interfaces incorporada al
+  repositorio (antes `LLM_UI_SMELLS.md` en la raíz).
+- `config/publication/web.yaml`: configuración del sitio (dominio
+  `kempis.glosasdeguardia.es`, repo, rama `main`, `experimentos/`, licencias).
+- `src/imitatio/publication/web.py` y `src/imitatio/publication/assets/styles.css`:
+  generador del sitio estático y hoja de estilos propia **neobrutalista
+  sobria** (cajas con borde grueso y sombra dura, planos de color tinta/papel/
+  rojo de rúbrica/ocre, sin recursos externos ni JavaScript en la portada).
+- CLI `imitatio web build` (opción `--output`): genera
+  `publication/web/{index.html,styles.css,data/status.json,CNAME,.nojekyll}`
+  a partir de `config/`, `manifests/` y datos reales de `data/`; no borra ni
+  sobrescribe `experimentos/`. Estado vacío honesto de la edición mientras no
+  haya transcripciones revisadas.
+- `publication/web/experimentos/`: página de prueba del etiquetado de
+  puntuación EDR-002 (frase sintética, conmutador de capas visible/moderna) y
+  espacio para nuevas pruebas HTML del responsable.
+- `tests/unit/test_web.py`, `tests/unit/test_license_and_copies.py`.
+
+### Añadido — Copias verificadas y decisiones editoriales
+
+- Copias byte a byte verificadas por SHA-256 en
+  `corpus/<categoría>/<ID>/original/` para HIR, PUA, PUV, MSK, POH y ROS
+  (Q-20, ADR-007 revisado). `PDFs/` sigue siendo el intake inmutable.
+  ADG/ADP permanecen solo en `PDFs/`.
+- `config/sources.yaml`: `file.path` apunta a la copia canónica e
+  `intake_path` al original en `PDFs/`. `SourceFile` y
+  `schemas/source.schema.json` admiten `intake_path`. `.gitignore` permite
+  versionar `corpus/**/original/*.pdf`.
+- Prompts v2 activos con objeto `punctuation`: `printed-diplomatic-v2.md`,
+  `printed-diplomatic-hirsche-v2.md`, `printed-diplomatic-puyol-v2.md`; los v1
+  quedan `deprecated`.
+- `schemas/transcription.schema.json`: campo `punctuation` (`policy:
+  modern_values_with_function_label`, `text` derivado y `signs` con
+  `orthographic` / `rhythm_pause` / `ambiguous`).
+- `config/ocr.yaml`: política de puntuación (capa visible L3 intacta, lectura
+  moderna etiquetada, sin signos inventados) y reglas de MSK (`ocr: false`,
+  `collation: deferred_to_owner_in_app`, `facsimile_publication:
+  deferred_until_working_interface`).
+- `config/project.yaml`: `pilot`, `punctuation_policy`, `rhythm_policy`,
+  `manuscript_collation_now: false`, `facsimile_publication`,
+  `repository_public: true`, licencias, `web_publication`.
+
+### Documentación y decisiones
+
+- `PROJECT_SPEC.md` **v1.0.2**: enmiendas Q-17/Q-18/Q-20/Q-24; §5.5 (copias
+  verificadas), §14.5 (puntuación moderna y etiquetado), §16.7–§16.8 (MSK sin
+  tocar ni colacionar ahora), §17 (prompts v2), §29.6 (sitio estático),
+  §36.7 (`imitatio web build`), §38.3 y §39.1.
+- `docs/decisions/ADR-007-originals-in-place-intake.md` revisado (aceptada).
+- `docs/decisions/ADR-009-public-repo-static-site.md` nueva (aceptada).
+- `docs/decisions/EDR-002-orthography.md` y `EDR-003-rhythmic-division.md`
+  aceptadas (Q-17/Q-18).
+- `OPEN_QUESTIONS.md`: Q-17, Q-18, Q-20 y Q-24 resueltas; Q-22/Q-18
+  actualizadas.
+- `DECISIONS.md`, `AGENTS.md`, `README.md`, `STATUS.md`, `ROADMAP.md`
+  actualizados (v1.0.2, licencia, sitio, 14 testimonios, no colación de MSK).
+
+### Verificado
+
+- `uv run pytest`: todas las pruebas en verde (sin API, sin red, sin coste).
+- `uv run imitatio source verify --all`: 8/8 fuentes OK (6 en copia de
+  `corpus/`, ADG y ADP en `PDFs/`).
+- `uv run imitatio manifests build`: 4 manifiestos regenerados; 8 fuentes OK.
+- `uv run imitatio web build`: sitio generado en `publication/web/`; edición no
+  disponible (0 páginas transcritas); `experimentos/` preservado.
+- Repositorio hecho público; GitHub Pages configurado desde `main` /
+  `publication/web` con dominio `kempis.glosasdeguardia.es` (verificación HTTP
+  en `STATUS.md`).
+
+### Pendiente / no incluido
+
+- Ninguna llamada real a API (por diseño).
+- Mapas de página (Q-14), adaptador de API (TASK-0005), gold standard
+  (TASK-0006) y piloto OCR (TASK-0007, requiere autorización expresa).
+- Publicación de la edición en el sitio (bloqueada por transcripciones
+  revisadas inexistentes).
+- Verificación bibliográfica con catálogos (Q-23).
+
 ## [0.1.0] — 2026-12-28 — Fundación, enmiendas del responsable y publicación en GitHub
 
 ### Añadido — Documentación
@@ -31,7 +116,7 @@ versiones publicadas.
 - `config/project.yaml` (stack Python+uv, perfil editorial, `pilot`: Libro I,
   capítulos 1–3; `manuscript_ocr: false`), `config/sources.yaml` (8 fuentes +
   `not_available`; derechos `allowed`; `usage_status`), `config/witnesses.yaml`
-  (13 testimonios `W-*` de §3.4), `config/models.yaml` (cupo duro de 10M
+  (14 testimonios `W-*` de §3.4), `config/models.yaml` (cupo duro de 10M
   tokens/día con `includes: [input, output]`, `timezone: Europe/Madrid`,
   `reset_local_time: "24:00"`; rol de transcripción manuscrita deshabilitado),
   `config/ocr.yaml`, `config/normalization.yaml`, `config/collation.yaml`,

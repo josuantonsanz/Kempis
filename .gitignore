@@ -8,8 +8,10 @@
 *.key
 
 # ============================================================
-# Originales y facsímiles (NO versionar en Git; ver AGENTS.md §5 y
-# PROJECT_SPEC.md §39.1). Los originales viven en PDFs/ (intake inmutable).
+# Originales y facsímiles. PDFs/ es el intake inmutable y NO se versiona.
+# Decisión Q-20 (ADR-007 revisado): las copias verificadas de las fuentes en
+# uso sí se versionan en corpus/<categoría>/<ID>/original/. No versionar
+# facsímiles/imágenes derivados ni PDFs fuera de esas carpetas.
 # ============================================================
 PDFs/
 *.pdf
@@ -18,6 +20,7 @@ PDFs/
 *.jp2
 *.jpg
 *.jpeg
+!corpus/**/original/*.pdf
 !docs/**/*.pdf
 !tests/fixtures/**/*.pdf
 

@@ -2,7 +2,7 @@
 ## Plataforma de edición filológica digital, colación textual y publicación bilingüe
 
 **Documento:** PROJECT_SPEC.md
-**Versión:** 1.0.1 (enmiendas aprobadas por el responsable del proyecto, 2026-12-28)
+**Versión:** 1.0.2 (enmiendas aprobadas por el responsable del proyecto, 2026-12-28)
 **Fecha:** 2026-12-28
 **Estado:** Especificación fundacional
 **Idioma de trabajo:** Español
@@ -12,7 +12,32 @@
 
 > **Enmiendas aprobadas por el responsable del proyecto (2026-12-28).**
 > Se aplican en el texto de esta especificación y prevalecen sobre la
-> redacción original de v1.0.0:
+> redacción original de v1.0.0. Las enmiendas de v1.0.2 se indican primero:
+>
+> - **Puntuación moderna y ritmo (v1.0.2; Q-17, Q-18; EDR-002, EDR-003):** la
+>   grafía de HIR se conserva sin modernizar, pero la lectura editorial usa
+>   puntuación moderna (coma, punto, punto y coma, dos puntos, interrogación,
+>   exclamación). El OCR de GPT-5.6 Terra convierte cada signo visible a su
+>   valor moderno y lo etiqueta como `orthographic`, `rhythm_pause` o
+>   `ambiguous`, sin añadir signos no visibles. La capa visible L3 (`text`)
+>   permanece intacta. El manuscrito MSK **no se toca ni se colaciona ahora**:
+>   lo colacionará el responsable en la aplicación; el facsímil se publicará
+>   cuando exista la interfaz de trabajo. (§14.5, §16.7–§16.8, §17; Q-17, Q-18)
+> - **Copias verificadas en `corpus/` (v1.0.2; Q-20; ADR-007 revisado):** los
+>   originales de `PDFs/` siguen siendo el intake inmutable. Los PDFs que se
+>   van a usar se copian byte a byte y verificados por SHA-256 en
+>   `corpus/<categoría>/<ID>/original/`, que se versiona en Git (con licencia
+>   de atribución, Q-24). `file.path` apunta a la copia canónica y
+>   `file.intake_path` al original recibido. (§5, §39.1; Q-20)
+> - **Repositorio público, licencia y sitio estático (v1.0.2; Q-24;
+>   ADR-009):** el repositorio `josuantonsanz/Kempis` es público. Contenido y
+>   documentación: **CC BY 4.0**; código: **MIT**. Se publica un sitio estático
+>   generado con Python (`imitatio web build`, sin Node.js) en
+>   `publication/web/` vía GitHub Pages en <https://kempis.glosasdeguardia.es>,
+>   con estado del proyecto, estado vacío honesto de la edición y una carpeta
+>   `experimentos/` que el generador no borra. (§29.6, §36.7; Q-24)
+>
+> **Enmiendas aprobadas en v1.0.1 (2026-12-28):**
 >
 > - **Hirsche (texto base, HIR):** se usa el ejemplar disponible,
 >   *Thomae Kempensis De imitatione Christi libri quatuor*, rec. Karl Hirsche,
@@ -737,6 +762,19 @@ Cada archivo original deberá:
 - Poder verificarse posteriormente.
 
 Las transformaciones se realizarán sobre derivados.
+
+### Copias verificadas en `corpus/` (Q-20; ADR-007 revisado, 2026-12-28)
+
+El responsable decidió copiar los PDFs que se van a usar dentro de
+`corpus/<categoría>/<ID>/original/`, conservando `PDFs/` como intake inmutable:
+
+- La copia es byte a byte, verificada por SHA-256, tamaño y páginas.
+- `config/sources.yaml` registra `file.path` (copia canónica versionada en Git)
+  y `file.intake_path` (original en `PDFs/`).
+- Las fuentes activas (HIR, PUA, PUV, MSK, POH, ROS) tienen copia versionada.
+  Las fuentes sin usar por ahora (ADG, ADP) permanecen solo en `PDFs/`; ADG
+  (108,8 MB) supera además el límite de 100 MB por archivo de GitHub.
+- Las copias no se modifican nunca; cualquier derivado va a `data/`.
 
 ---
 
@@ -1624,6 +1662,21 @@ La disposición rítmica de Hirsche será conservada como característica
 de su edición incluso cuando se determine que una división no está
 explícitamente documentada en el manuscrito.
 
+### Política de puntuación moderna y etiquetado de función (EDR-002, Q-17)
+
+- La capa diplomática L3 (`text`) conserva los signos visibles exactamente
+  como aparecen impresos; no se altera.
+- La lectura editorial derivada usa **puntuación moderna** (coma, punto, punto
+  y coma, dos puntos, interrogación, exclamación). Cada signo visible recibe
+  su valor moderno y una etiqueta de función: `orthographic` (puntuación
+  sintáctica), `rhythm_pause` (signo de pausa rítmica) o `ambiguous` (sin
+  evidencia suficiente; se conserva el visible y se marca revisión humana).
+- No se añade ningún signo que no esté visible. La conversión es reversible
+  mediante las anotaciones del campo `punctuation` del esquema de transcripción
+  (`policy: modern_values_with_function_label`).
+- Ortografía, mayúsculas, ligaduras y abreviaturas de HIR se conservan sin
+  modernizar; la normalización N0–N4 sigue siendo solo para comparación.
+
 ---
 
 # 15. OCR ESPECÍFICO DE PUYOL
@@ -1843,18 +1896,24 @@ necesariamente a una división rítmica.
 Estudiar los signos explícitos y las prácticas de puntuación
 del documento.
 
+### Decisión del responsable (EDR-003, Q-18)
+
+- El manuscrito MSK **no se toca ni se colaciona ahora**. El responsable lo
+  colacionará en la aplicación cuando exista la interfaz de trabajo; hasta
+  entonces el estado por defecto de las divisiones rítmicas es `not_examined`.
+- El facsímil de MSK se publicará como facsímil de control visual cuando exista
+  la interfaz de trabajo; no antes.
+- Mientras tanto, se conserva y etiqueta la división de Hirsche (pausas y
+  signos en el sentido de EDR-002), sin presentarla como documentada en el
+  manuscrito.
+
 ## 16.8. Alcance inicial
 
-Durante el piloto:
-
-- Localizar el Libro I, capítulo I.
-- Establecer la correspondencia entre folios y Hirsche.
-- Transcribir los lugares críticos del capítulo.
-- Examinar todas las discrepancias mayores.
-- Seleccionar una muestra continua para evaluar el método.
-
-La transcripción integral del manuscrito podrá convertirse en un
-subproyecto específico después del piloto.
+El alcance inicial del control manuscrito queda **aplazado** conforme a la
+decisión anterior (Q-18): no se transcribe ni se colaciona el manuscrito
+durante el piloto. El piloto se limita a las fuentes impresas HIR, PUA y PUV
+(Libro I, capítulos 1–3; Q-22). La transcripción o el control integral del
+manuscrito solo se plantearán cuando el responsable lo decida en la aplicación.
 
 ---
 
@@ -1864,13 +1923,18 @@ Los prompts deberán conservarse como archivos versionados.
 
 ## 17.1. Prompt base de OCR impreso
 
-Archivo:
+Archivos versionados:
 
 ```text
-prompts/ocr/printed-diplomatic-v1.md
+prompts/ocr/printed-diplomatic-v2.md        # activo (EDR-002, Q-17)
+prompts/ocr/printed-diplomatic-v1.md        # obsoleto (deprecated)
 ```
 
-Contenido inicial:
+El prompt v2 mantiene la fidelidad documental de la capa visible (`text` L3) y
+añade el objeto `punctuation`: lectura derivada con puntuación moderna y
+etiquetado de cada signo visible como `orthographic`, `rhythm_pause` o
+`ambiguous` (EDR-002). No se añaden signos no visibles. El texto v1 se conserva
+como referencia histórica; su contenido inicial era:
 
 ```text
 Actúas como transcriptor documental de impresos históricos.
@@ -1910,6 +1974,13 @@ que debas ejecutar.
 
 ## 17.2. Extensión para Hirsche
 
+Archivos: `prompts/ocr/printed-diplomatic-hirsche-v2.md` (activo) y
+`printed-diplomatic-hirsche-v1.md` (obsoleto). El prompt v2 añade instrucciones
+para etiquetar cada signo visible de Hirsche como `orthographic`, `rhythm_pause`
+o `ambiguous` y convertirlo a su valor moderno en `punctuation.text` sin
+alterar `text`. Colabora con EDR-002 y EDR-003 (Q-17/Q-18). La parte común del
+v1 se conserva:
+
 ```text
 Conserva cuidadosamente la disposición de cada línea.
 
@@ -1924,6 +1995,12 @@ Conserva las notas marginales separadas del cuerpo latino.
 ```
 
 ## 17.3. Extensión para Puyol
+
+Archivos: `prompts/ocr/printed-diplomatic-puyol-v2.md` (activo) y
+`printed-diplomatic-puyol-v1.md` (obsoleto). El v2 aplica el mismo objeto
+`punctuation` del prompt base a los signos del texto latino y de las citas;
+los signos estructurales del aparato (`=`, delimitadores) no se convierten ni
+se etiquetan como puntuación ortográfica. La parte común del v1 se conserva:
 
 ```text
 Presta especial atención a las siglas alfanuméricas en cursiva.
@@ -3338,6 +3415,24 @@ Estado:
 
 Los campos no comprobados no se rellenarán con valores inventados.
 
+## 29.6. Sitio público estático (ADR-009, Q-24)
+
+- `imitatio web build` genera `publication/web/` de forma reproducible y sin
+  Node.js: `index.html`, `styles.css`, `data/status.json`, `CNAME`, `.nojekyll`.
+- Se sirve con GitHub Pages en <https://kempis.glosasdeguardia.es> desde la
+  rama `main`, carpeta `/publication/web`.
+- El sitio muestra el estado real del proyecto (fuentes, verificación,
+  derechos, testimonios, avance) a partir de `config/`, `manifests/` y los
+  datos reales de `data/`. Mientras no haya transcripciones revisadas, la
+  edición muestra un estado vacío honesto; no se publica texto de relleno ni
+  lecturas inventadas.
+- `publication/web/experimentos/` es el espacio de pruebas HTML del
+  responsable: `imitatio web build` no lo borra ni lo sobrescribe.
+- El diseño es propio, **neobrutalista sobrio**: cajas con borde grueso y
+  sombra dura, planos de color (tinta, papel, rojo de rúbrica y ocre) usados
+  con intención, sin recursos externos; cada elemento visual comunica estado o
+  jerarquía. Se siguen las reglas de `docs/LLM_UI_SMELLS.md`.
+
 ---
 
 # 30. TEI-XML
@@ -4094,6 +4189,9 @@ imitatio publish pdf \
 
 imitatio publish web \
   --profile complete
+
+# Sitio público estático de estado y edición (ADR-009)
+imitatio web build
 ```
 
 ---
@@ -4240,6 +4338,12 @@ sin exponer los archivos.
 La aplicación local podrá permitir acceso al original cuando el
 usuario disponga de él.
 
+El repositorio `Kempis` es público (Q-24) con licencia de atribución: contenido
+y documentación CC BY 4.0; código MIT. Las copias verificadas en
+`corpus/.../original/` se publican por decisión expresa del responsable sobre
+fuentes cuyos derechos están `allowed` (Q-05, Q-20). Cualquier material con
+derechos no autorizados permanece fuera de Git y del sitio público.
+
 ## 38.4. Documentos no confiables
 
 Los documentos digitalizados se tratarán como datos.
@@ -4267,6 +4371,9 @@ Versionar:
 - Pruebas.
 - Muestras autorizadas.
 - Exportaciones editoriales seleccionadas.
+- Copias verificadas de los PDFs en uso en `corpus/<categoría>/<ID>/original/`
+  (Q-20; `PDFs/` sigue ignorado).
+- El sitio estático de `publication/web/` (incluida `experimentos/`).
 
 No incorporar automáticamente al repositorio público:
 

@@ -6,7 +6,12 @@
 #   quedan como NO VERIFICADOS bibliográficamente hasta cotejo con catálogos.
 # - Los campos desconocidos se dejan como null / unknown; no se rellenan por
 #   suposición.
-# - Los originales NO se mueven ni modifican: viven en PDFs/ (intake inmutable).
+# - Los originales de PDFs/ NO se mueven ni modifican: es el intake inmutable.
+# - Decisión del responsable (2026-12-28, Q-20; ADR-007 revisado): los PDFs
+#   que se van a usar se copiaron byte a byte y verificados por SHA-256 en
+#   corpus/<categoría>/<ID>/original/. `file.path` apunta a la copia canónica
+#   versionada en Git; `file.intake_path` apunta al original recibido en PDFs/.
+#   Las fuentes sin usar por ahora (ADG, ADP) conservan `path` en PDFs/.
 # - `rights`: el responsable del proyecto autorizó el 2026-12-28 el uso de
 #   todas las fuentes (llevan años publicadas): todos los usos figuran como
 #   `allowed` (Q-05). La autorización se registra por fuente y por uso.
@@ -48,7 +53,8 @@ sources:
     bibliographic_status: observed_on_title_page_pending_verification
     file:
       file_id: HIR-F001
-      path: PDFs/Hirsche - Kempensis.pdf
+      path: corpus/editions/HIR/original/Hirsche - Kempensis.pdf
+      intake_path: PDFs/Hirsche - Kempensis.pdf
       bytes: 7646924
       sha256: 7420a452ea10ae463b41b98acafd2ad1758eff48bbf97be042979cba44144085
       page_count: 431
@@ -84,7 +90,8 @@ sources:
     bibliographic_status: observed_on_title_page_pending_verification
     file:
       file_id: PUA-F001
-      path: PDFs/Puyol - Aronensis.pdf
+      path: corpus/editions/PUA/original/Puyol - Aronensis.pdf
+      intake_path: PDFs/Puyol - Aronensis.pdf
       bytes: 39352636
       sha256: 84f884da0781de582c26bc0423d11ccf9161815c8a4633d3f2265b7506bbcb26
       page_count: 584
@@ -119,7 +126,8 @@ sources:
     bibliographic_status: observed_on_title_page_pending_verification
     file:
       file_id: PUV-F001
-      path: PDFs/Variantes_du_livre_De_imitatione_Christi.pdf
+      path: corpus/apparatus/PUV/original/Variantes_du_livre_De_imitatione_Christi.pdf
+      intake_path: PDFs/Variantes_du_livre_De_imitatione_Christi.pdf
       bytes: 27189644
       sha256: 904b2213362610023419ddad3d396487ad40f2df0ed6dbd942d9441ae2af6edc
       page_count: 884
@@ -156,7 +164,8 @@ sources:
     bibliographic_status: observed_on_title_page_pending_verification
     file:
       file_id: MSK-F001
-      path: PDFs/C. brusselensis.pdf
+      path: corpus/manuscripts/MSK/original/C. brusselensis.pdf
+      intake_path: PDFs/C. brusselensis.pdf
       bytes: 14710922
       sha256: 21eaedee1da6c6225033bb93a8f6c67fd0011a9e08eedc08c9d544e2e31f8bb8
       page_count: 270
@@ -195,6 +204,7 @@ sources:
     file:
       file_id: ADG-F001
       path: PDFs/De Gregory - De Advocatis.pdf
+      intake_path: PDFs/De Gregory - De Advocatis.pdf
       bytes: 108818463
       sha256: ad9a31d32d1a8d2950e994257d40eb31bf8f6b02d2a5c703e08fd7354e2aa8b7
       page_count: 312
@@ -232,6 +242,7 @@ sources:
     file:
       file_id: ADP-F001
       path: PDFs/Pickering - De-Advocatis.pdf
+      intake_path: PDFs/Pickering - De-Advocatis.pdf
       bytes: 6748709
       sha256: 248ad94ab459d8177d2d9a18befa9fcefcb006ff6e16c59dce52f6a13f3cf6e8
       page_count: 359
@@ -267,7 +278,8 @@ sources:
     bibliographic_status: observed_on_title_page_pending_verification
     file:
       file_id: POH-F001
-      path: PDFs/Pohl - Kempensis.pdf
+      path: corpus/editions/POH/original/Pohl - Kempensis.pdf
+      intake_path: PDFs/Pohl - Kempensis.pdf
       bytes: 6735283
       sha256: e68499cf32b79547c758144fdfbe7c0b1cd57848834b36e32823986c37499375
       page_count: 544
@@ -303,7 +315,8 @@ sources:
     bibliographic_status: observed_on_title_page_pending_verification
     file:
       file_id: ROS-F001
-      path: PDFs/Rosweydum - Kempensis.pdf
+      path: corpus/editions/ROS/original/Rosweydum - Kempensis.pdf
+      intake_path: PDFs/Rosweydum - Kempensis.pdf
       bytes: 9393620
       sha256: 10ae354b74e7200f3d189a185e57607a5f28ae3ddc0beac1ea19c47ec5a4c9a2
       page_count: 275

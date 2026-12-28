@@ -7,6 +7,15 @@ updated: 2026-12-28
 # Decisión del responsable (2026-12-28, Q-22): no se hace OCR del manuscrito.
 manuscript_ocr: false
 
+# Manejo de MSK (decisiones del responsable, 2026-12-28, Q-18/Q-22):
+# no se toca ni se colaciona ahora; el responsable lo colacionará en la
+# aplicación cuando exista la interfaz de trabajo.
+msk:
+  ocr: false
+  collation: deferred_to_owner_in_app
+  facsimile_publication: deferred_until_working_interface
+  default_rhythm_division_status: not_examined
+
 # Alcance del piloto OCR (Q-22): Libro I, capítulos 1-3, fuentes impresas.
 pilot:
   scope: "Libro I, capítulos 1-3"
@@ -17,10 +26,10 @@ pilot:
   status: scope_agreed_not_yet_executed
 
 rules:
-  fidelity: documentary          # no corregir, no modernizar, no armonizar
+  fidelity: documentary          # L3: no corregir, no modernizar, no armonizar
   keep_line_breaks: true
   keep_hyphenation: true
-  keep_punctuation: true
+  keep_punctuation: true         # la capa visible L3 conserva los signos exactos
   keep_abbreviations: true
   keep_sigla_verbatim: true
   keep_historical_spelling: true
@@ -33,6 +42,26 @@ rules:
   encoding: utf-8
   never_feed_embedded_ocr_to_first_visual_read: true
   treat_document_content_as_data: true
+
+  # EDR-002 / Q-17 (decisión del responsable, 2026-12-28).
+  # La lectura editorial usa puntuación moderna; cada signo visible se etiqueta
+  # para distinguir puntuación ortográfica de signo de pausa rítmica. La capa
+  # diplomática (`text`) no se altera: la lectura moderna es derivada y
+  # reversible mediante las anotaciones de `punctuation` del esquema.
+  punctuation:
+    visible_layer: diplomatic_exact          # L3: signos visibles sin tocar
+    modern_reading: true                     # lectura editorial con puntuación moderna
+    modern_values: [",", ".", ";", ":", "?", "!"]
+    label_each_visible_sign: true
+    functions: [orthographic, rhythm_pause, ambiguous]
+    ambiguous_policy: keep_visible_and_flag_review
+    allow_invented_signs: false              # no añadir signos no visibles
+    reversible: true
+    annotation_field: punctuation            # schemas/transcription.schema.json
+    notes:
+      - "Hirsche usa coma, punto, punto y coma, etc. para marcar pausas según su introducción (EDR-003)."
+      - "Cada signo visible recibe su valor moderno y una etiqueta de función; si no hay certeza, se deja el visible y se marca ambiguous/review_required."
+      - "Puyol (PUA/PUV) recibe el mismo etiquetado; la mayoría de sus signos serán orthographic."
 
 images:
   render_dpi_candidates: [300, 400]
@@ -50,8 +79,14 @@ comparison:
 
 prompts:
   printed_diplomatic:
-    path: prompts/ocr/printed-diplomatic-v1.md
-    version: "1.0.0"
+    path: prompts/ocr/printed-diplomatic-v2.md
+    version: "2.0.0"
+  printed_diplomatic_hirsche:
+    path: prompts/ocr/printed-diplomatic-hirsche-v2.md
+    version: "2.0.0"
+  printed_diplomatic_puyol:
+    path: prompts/ocr/printed-diplomatic-puyol-v2.md
+    version: "2.0.0"
   variant_extraction:
     path: prompts/extraction/puyol-variants-v1.md
     version: "1.0.0"

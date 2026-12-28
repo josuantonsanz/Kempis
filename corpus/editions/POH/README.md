@@ -3,7 +3,7 @@
 - **Función:** edición crítica de referencia/contraste.
 - **Prioridad:** P2 (fuente extra confirmada, Q-04).
 - **Uso:** activo como contraste.
-- **Original:** `PDFs/Pohl - Kempensis.pdf` (intake inmutable).
+- **Original:** copia verificada en `corpus/editions/POH/original/Pohl - Kempensis.pdf` (versionada en Git; Q-20). Intake inmutable: `PDFs/Pohl - Kempensis.pdf`.
 - **Estado bibliográfico:** observado en portada, pendiente de verificación.
 
 ## Datos observados en portada

@@ -3,7 +3,7 @@
 - **Función:** texto continuo del Aronensis.
 - **Prioridad:** P0.
 - **Uso:** activo.
-- **Original:** `PDFs/Puyol - Aronensis.pdf` (intake inmutable).
+- **Original:** copia verificada en `corpus/editions/PUA/original/Puyol - Aronensis.pdf` (versionada en Git; Q-20). Intake inmutable: `PDFs/Puyol - Aronensis.pdf`.
 - **Testimonio relacionado:** `W-ARON`.
 - **Estado bibliográfico:** observado en portada, pendiente de verificación.
 
