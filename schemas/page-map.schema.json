@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/page-map.schema.json",
+  "title": "PageMap",
+  "description": "Mapa de correspondencia entre páginas PDF (1-based) y páginas impresas/etiquetas visibles de una fuente. Un mapa puede cubrir un alcance parcial (p. ej. el piloto) mientras complete=false. La revisión humana se registra de forma explícita; no se declara revisión no realizada.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "source_id",
+    "file_id",
+    "source_path",
+    "source_sha256",
+    "source_page_count",
+    "generated_at",
+    "generated_by",
+    "scope",
+    "identification",
+    "summary",
+    "pages"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {"const": "page_map"},
+    "schema_version": {"const": 1},
+    "source_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}$"},
+    "file_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}-F[0-9]{3}$"},
+    "source_path": {"type": "string"},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source_page_count": {"type": "integer", "minimum": 1},
+    "generated_at": {"type": "string"},
+    "generated_by": {"type": "string"},
+    "scope": {
+      "type": "object",
+      "required": ["label", "books", "chapters", "complete", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "label": {"type": "string"},
+        "books": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+        "chapters": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+        "complete": {"type": "boolean"},
+        "description": {"type": "string"}
+      }
+    },
+    "identification": {
+      "type": "object",
+      "required": ["status", "method", "human_reviewed", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": ["machine_prepared_pending_review", "human_reviewed", "human_verified"]
+        },
+        "method": {"type": "array", "items": {"type": "string"}},
+        "human_reviewed": {"type": "boolean"},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "pages_mapped",
+        "pilot_transcription_pages",
+        "pilot_transcription_pdf_pages",
+        "duplicate_scans"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pages_mapped": {"type": "integer", "minimum": 0},
+        "pilot_transcription_pages": {"type": "integer", "minimum": 0},
+        "pilot_transcription_pdf_pages": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1}
+        },
+        "duplicate_scans": {"type": "integer", "minimum": 0}
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "pdf_page",
+          "printed_page",
+          "page_type",
+          "role",
+          "in_pilot_scope",
+          "is_duplicate",
+          "primary_pdf_page"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "pdf_page": {"type": "integer", "minimum": 1},
+          "printed_page": {"type": ["string", "null"]},
+          "page_type": {
+            "enum": [
+              "title",
+              "frontmatter",
+              "introduction",
+              "text",
+              "apparatus",
+              "notes",
+              "index",
+              "blank",
+              "plate",
+              "facsimile",
+              "unknown"
+            ]
+          },
+          "role": {"type": "string", "minLength": 1},
+          "book": {"type": ["integer", "null"], "minimum": 1},
+          "chapters": {
+            "type": "array",
+            "items": {"type": "integer", "minimum": 1}
+          },
+          "in_pilot_scope": {"type": "boolean"},
+          "is_duplicate": {"type": "boolean"},
+          "primary_pdf_page": {"type": ["integer", "null"], "minimum": 1},
+          "notes": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

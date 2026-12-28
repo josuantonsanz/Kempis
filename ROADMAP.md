@@ -52,16 +52,17 @@
 - [x] Comando `imitatio embedded-ocr extract` (texto preexistente separado).
 - [ ] Extracción de imágenes incrustadas originales sin recompresión (si procede).
 - [ ] Miniaturas para interfaz.
-- [ ] Mapas de página de cada fuente (`manifests/page-maps/`), incluido PUV pp. impresas 1–5 y 68–72 y el inicio del facsímil en MSK (Q-09, Q-14).
+- [~] Mapas de página (`manifests/page-maps/`): HIR, PUA y PUV preparados mecánicamente (`config/page-maps.yaml` → `imitatio page-map build`; `machine_prepared_pending_review`, pendientes de revisión visual humana), con PUV pp. 1–5 y 68–89 y duplicados excluidos. Falta el inicio del facsímil en MSK (Q-09, Q-14).
 - [ ] Inventario completo de páginas y estados de tratamiento.
 - [ ] Detectores de duplicados entre fuentes.
 - [x] Derechos de las 8 fuentes registrados y autorizados (Q-05).
 
-### Fase 2 — OCR — **planificada**
-- [ ] Adaptador de API con cupo duro de 10M tokens/día (entrada + salida, Europe/Madrid, reinicio 24:00), caché, dry-run y registro.
+### Fase 2 — OCR — **iniciada (sin llamadas reales)**
+- [x] Adaptador de API con cupo duro de 10M tokens/día (entrada + salida, Europe/Madrid, reinicio 24:00), caché, dry-run, proveedor simulado y registro (TASK-0005, ADR-010). Llamada real sin validar por falta de autorización.
+- [x] Estimación técnica del piloto: 43 páginas renderizadas a 300 ppp; techo de 862 157 tokens (8,62 % del cupo diario); propuesta de muestra de 15 páginas (techo 308 181 tokens).
 - [ ] Comparación de OCR (preexistente vs. Terra).
 - [ ] Primer gold standard (TASK-0004, TASK-0006).
-- [ ] OCR piloto con autorización expresa (TASK-0007): Libro I, capítulos 1–3 (HIR, PUA, PUV); sin OCR del manuscrito.
+- [~] OCR piloto con autorización expresa (TASK-0007): Libro I, capítulos 1–3 (HIR, PUA, PUV); sin OCR del manuscrito. Preparado (mapas, imágenes, prompts v2, esquema de respuesta y estimación); no ejecutado: requiere autorización, `--max-tokens`/`--max-usd`, tarifas activas y coordinación de la clave común (Q-07).
 
 ### Fase 3 — Metodología de Puyol — **planificada**
 - [ ] Digitalizar introducción (prioridad apartados III, VII, IX).
@@ -101,12 +102,12 @@
 | Tarea | Descripción | Estado |
 |---|---|---|
 | TASK-0001 | Fundación del repositorio | **Completada** |
-| TASK-0002 | Registro de fuentes (Source, SourceFile, hash, verificación, mapa de páginas) | **Parcial**: modelos, registro, hash, verificación. Falta mapa de páginas y detección de duplicados |
+| TASK-0002 | Registro de fuentes (Source, SourceFile, hash, verificación, mapa de páginas) | **Parcial**: modelos, registro, hash, verificación; mapas de página HIR/PUA/PUV preparados mecánicamente (pendientes de revisión humana; MSK pendiente) y duplicados internos de PUV registrados. Falta detector de duplicados entre fuentes |
 | TASK-0003 | Extracción de imágenes (PDF→imágenes, OCR preexistente, manifiestos) | **Parcial**: renderizado + texto preexistente + manifiestos. Faltan miniaturas, imágenes incrustadas y informe de páginas |
-| TASK-0004 | Esquema de OCR | Pendiente (esquemas base creados) |
-| TASK-0005 | Adaptador GPT-5.6 Terra (interfaz, caché, costes, cupo) | Pendiente |
+| TASK-0004 | Esquema de OCR | **Parcial**: `transcription.schema.json` y `ocr-response.schema.json` (estricto para el modelo) listos; faltan modelos Pydantic y datos reales |
+| TASK-0005 | Adaptador GPT-5.6 Terra (interfaz, caché, costes, cupo) | **Implementado** (ADR-010): interfaz de proveedor, OpenAI Responses, simulado, dry-run, salida estructurada, presupuesto, cupo y caché. Sin llamadas reales (pendiente de autorización) |
 | TASK-0006 | Muestra de referencia (gold standard) | Pendiente |
-| TASK-0007 | OCR piloto (con autorización): Libro I, caps. 1–3; sin manuscrito | Pendiente |
+| TASK-0007 | OCR piloto (con autorización): Libro I, caps. 1–3; sin manuscrito | **Preparado, no ejecutado**: mapas, 43 imágenes a 300 ppp, prompts v2, estimación (862 157 tokens techo). Requiere autorización expresa |
 | TASK-0008 | Introducción de Puyol | Pendiente |
 | TASK-0009 | Extracción de variantes | Pendiente |
 | TASK-0010 | Texto continuo | Pendiente |

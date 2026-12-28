@@ -1,0 +1,254 @@
+{
+  "kind": "page_map",
+  "schema_version": 1,
+  "source_id": "HIR",
+  "file_id": "HIR-F001",
+  "source_path": "corpus/editions/HIR/original/Hirsche - Kempensis.pdf",
+  "source_sha256": "7420a452ea10ae463b41b98acafd2ad1758eff48bbf97be042979cba44144085",
+  "source_page_count": 431,
+  "generated_at": "2026-12-28T18:11:12+00:00",
+  "generated_by": "imitatio page-map build",
+  "scope": {
+    "label": "Piloto: Libro I, capítulos 1-3 (texto base HIR)",
+    "books": [
+      1
+    ],
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "complete": false,
+    "description": "Cubre las páginas del texto de los caps. 1-3 (pp. impresas 3-12) más la portadilla, la hoja en blanco previa y el inicio del cap. IV como lindero de comprobación. No cubre el resto del PDF."
+  },
+  "identification": {
+    "status": "machine_prepared_pending_review",
+    "method": [
+      "Capa de texto preexistente del PDF (encabezados «Lib. I. Cap. N.» y numeración).",
+      "Comprobación visual de miniaturas renderizadas a 90 ppp (hoja de contacto)."
+    ],
+    "human_reviewed": false,
+    "notes": [
+      "El índice impreso del ejemplar (PDF 50-55) asigna los caps. I, II y III a las pp. impresas 3, 6 y 9; coincide con lo observado.",
+      "El PDF 57 está en blanco y no muestra número impreso; se sitúa entre la portadilla (PDF 56) y el inicio del texto en la p. impresa 3 (PDF 58).",
+      "Las notas críticas de Hirsche al pie de página forman parte de la página y se transcriben con el resto del contenido visible."
+    ]
+  },
+  "summary": {
+    "pages_mapped": 13,
+    "pilot_transcription_pages": 10,
+    "pilot_transcription_pdf_pages": [
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67
+    ],
+    "duplicate_scans": 0
+  },
+  "pages": [
+    {
+      "pdf_page": 56,
+      "printed_page": null,
+      "page_type": "frontmatter",
+      "role": "section_title",
+      "book": 1,
+      "chapters": [],
+      "in_pilot_scope": false,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Portadilla de sección: «ADMONITIONES AD SPIRITUALEM VITAM UTILES. LIBER PRIMUS.» Sin número impreso visible."
+      ]
+    },
+    {
+      "pdf_page": 57,
+      "printed_page": null,
+      "page_type": "blank",
+      "role": "blank_leaf",
+      "book": 1,
+      "chapters": [],
+      "in_pilot_scope": false,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Hoja en blanco entre la portadilla y el inicio del texto; sin número impreso visible."
+      ]
+    },
+    {
+      "pdf_page": 58,
+      "printed_page": "3",
+      "page_type": "text",
+      "role": "chapter_opening",
+      "book": 1,
+      "chapters": [
+        1
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Inicio del cap. I: «De imitatione Christi et contemptu omnium vanitatum mundi. Cap. I.»"
+      ]
+    },
+    {
+      "pdf_page": 59,
+      "printed_page": "4",
+      "page_type": "text",
+      "role": "chapter_continuation",
+      "book": 1,
+      "chapters": [
+        1
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": []
+    },
+    {
+      "pdf_page": 60,
+      "printed_page": "5",
+      "page_type": "text",
+      "role": "chapter_end",
+      "book": 1,
+      "chapters": [
+        1
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Incluye notas críticas de Hirsche al pie («Confer ad v. ...»)."
+      ]
+    },
+    {
+      "pdf_page": 61,
+      "printed_page": "6",
+      "page_type": "text",
+      "role": "chapter_opening",
+      "book": 1,
+      "chapters": [
+        2
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Inicio del cap. II: «De humili sentire sui ipsius. Cap. II.»"
+      ]
+    },
+    {
+      "pdf_page": 62,
+      "printed_page": "7",
+      "page_type": "text",
+      "role": "chapter_continuation",
+      "book": 1,
+      "chapters": [
+        2
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Incluye notas críticas de Hirsche al pie."
+      ]
+    },
+    {
+      "pdf_page": 63,
+      "printed_page": "8",
+      "page_type": "text",
+      "role": "chapter_end",
+      "book": 1,
+      "chapters": [
+        2
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Incluye notas críticas de Hirsche al pie."
+      ]
+    },
+    {
+      "pdf_page": 64,
+      "printed_page": "9",
+      "page_type": "text",
+      "role": "chapter_opening",
+      "book": 1,
+      "chapters": [
+        3
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Inicio del cap. III: «De doctrina veritatis. Cap. III.»"
+      ]
+    },
+    {
+      "pdf_page": 65,
+      "printed_page": "10",
+      "page_type": "text",
+      "role": "chapter_continuation",
+      "book": 1,
+      "chapters": [
+        3
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": []
+    },
+    {
+      "pdf_page": 66,
+      "printed_page": "11",
+      "page_type": "text",
+      "role": "chapter_continuation",
+      "book": 1,
+      "chapters": [
+        3
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": []
+    },
+    {
+      "pdf_page": 67,
+      "printed_page": "12",
+      "page_type": "text",
+      "role": "chapter_end",
+      "book": 1,
+      "chapters": [
+        3
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Incluye notas críticas de Hirsche al pie."
+      ]
+    },
+    {
+      "pdf_page": 68,
+      "printed_page": "13",
+      "page_type": "text",
+      "role": "next_chapter_boundary",
+      "book": 1,
+      "chapters": [
+        4
+      ],
+      "in_pilot_scope": false,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Inicio del cap. IV, fuera del piloto; confirma el final del cap. III en la p. impresa 12 (PDF 67)."
+      ]
+    }
+  ]
+}

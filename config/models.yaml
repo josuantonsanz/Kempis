@@ -45,6 +45,18 @@ models:
     reasoning_effort: low
     input: images            # no enviar el OCR preexistente del PDF en la primera lectura
     experimental: false
+    # Control técnico de la petición por página (no es una autorización de gasto).
+    # Documentación oficial consultada el 2026-12-28:
+    # - detail=original preserva la resolución (recomendado para OCR por OpenAI).
+    # - Tokenización por parches de 32 px; multiplicador 1.2 para gpt-5.6-terra;
+    #   límite de 30 000 parches por imagen; dimensión máxima 65 535 px.
+    detail: original
+    max_output_tokens: 12000
+    vision_tokenization:
+      patch_px: 32
+      multiplier: 1.2
+      max_patches_per_image: 30000
+      max_dimension_px: 65535
 
   variant_extraction:
     provider: openai
@@ -86,15 +98,21 @@ execution_policy:
   require_explicit_real_run_flag: true
   require_budget_usd: true
   require_authorization: true
+  pricing_ref: config/pricing.yaml
   max_retries: 3
   retry_backoff: exponential
+  retry_backoff_base_seconds: 2.0
+  request_timeout_seconds: 300
+  api_base_url: https://api.openai.com/v1/responses
   cache:
     enabled: true
     key_fields:
       - image_sha256
       - requested_model
       - parameters
+      - prompt_id
       - prompt_version
+      - prompt_sha256
       - schema_sha256
       - processing_version
       - documentary_context

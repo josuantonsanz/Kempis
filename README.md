@@ -97,9 +97,30 @@ uv run imitatio source verify --all
 uv run imitatio quota status                 # cupo diario de API (límite duro 10M)
 uv run imitatio images extract HIR --pages 1-2 --dpi 300
 uv run imitatio embedded-ocr extract PUV --pages 1-10
+uv run imitatio page-map build               # manifiestos de página desde config/page-maps.yaml
+uv run imitatio page-map show PUV --json     # consultar un mapa de página
+uv run imitatio ocr estimate                 # estimación de tokens del piloto (sin API)
+uv run imitatio ocr run                      # plan dry-run del OCR (sin llamadas ni escritura)
+uv run imitatio ocr run --simulated          # pipeline completo con proveedor simulado (0 tokens)
 uv run imitatio manifests build              # inventario, derechos, testimonios, bibliografía
 uv run imitatio web build                    # sitio estático en publication/web/ (sin Node.js)
 ```
+
+`imitatio page-map build` valida `config/page-maps.yaml` y genera
+`manifests/page-maps/{HIR,PUA,PUV}.json` a partir de los PDFs verificados.
+Los mapas están preparados mecánicamente y marcados
+`machine_prepared_pending_review` (`human_reviewed: false`) hasta que el
+responsable los revise visualmente.
+
+`imitatio ocr run` es **dry-run por defecto**: muestra el plan de páginas,
+la caché y el techo estimado de tokens sin llamar a la API ni escribir
+archivos. `--simulated` recorre el pipeline con un proveedor simulado (0
+tokens, artefactos marcados como no procesados). `--real` exige a la vez
+`--authorized-by`, `--max-tokens`, `--max-usd`, tarifas activas en
+`config/pricing.yaml` y clave API; comprueba cupo y presupuesto antes de cada
+llamada, registra el consumo real en `logs/api_usage.jsonl`, usa caché en
+`data/ocr-cache/` y guarda peticiones, respuestas observables, transcripciones
+validadas y manifiesto del run en `data/ocr-runs/<run_id>/`. Ver ADR-010.
 
 `imitatio web build` genera `publication/web/{index.html,styles.css,data/status.json,CNAME,.nojekyll}`
 a partir de `config/`, `manifests/` y los datos reales de `data/`. No borra ni
@@ -130,9 +151,13 @@ una capa separada que **no** debe usarse como lectura visual independiente.
 > **Aviso API:** GPT-5.6 Terra tiene un cupo diario de **10M de tokens de
 > entrada + salida**, con día local **Europe/Madrid** (reinicio a las 24:00),
 > compartido por todo el proyecto y no se puede sobrepasar. La clave es común
-> con otros proyectos del responsable, que coordina su uso no simultáneo. No hay
-> llamadas a API implementadas ni realizadas en esta fase. Ver `COSTS.md`,
-> ADR-006 y `config/models.yaml`.
+> con otros proyectos del responsable, que coordina su uso no simultáneo. El
+> adaptador está implementado (ADR-010) con dry-run por defecto y proveedor
+> simulado, pero **no se ha realizado ninguna llamada real** y
+> `config/pricing.yaml` sigue en `pending_authorization`. Cualquier ejecución
+> real requiere autorización expresa, límites de tokens y USD, tarifas activas
+> y coordinación previa. Ver `COSTS.md`, ADR-006, ADR-010 y
+> `config/models.yaml`.
 
 ## Fuentes registradas (2026-12-28)
 
@@ -156,8 +181,12 @@ una capa separada que **no** debe usarse como lectura visual independiente.
   (Q-05, 2026-12-28); las fuentes nuevas empezarán en `pending`.
 - No están disponibles todavía: `LUP`, `DEL`, `MSA`, `MSV`. `ADV` queda
   reservado y sin asignar (Q-01, Q-03).
-- **Piloto acordado (aún no ejecutado):** Libro I, capítulos 1–3, sobre fuentes
-  impresas (HIR, PUA, PUV); sin OCR del manuscrito (Q-22).
+- **Piloto preparado (no ejecutado):** Libro I, capítulos 1–3, sobre fuentes
+  impresas (HIR, PUA, PUV); sin OCR del manuscrito (Q-22). Mapas de página en
+  `manifests/page-maps/` (pendientes de revisión humana), 43 páginas
+  renderizadas a 300 ppp y estimación técnica de 862 157 tokens techo (8,62 %
+  del cupo diario); muestra inicial propuesta de 15 páginas (308 181 tokens
+  techo). **0 llamadas reales.**
 - **Criterios editoriales (2026-12-28):** grafía de HIR sin modernizar;
   puntuación moderna en la lectura editorial con cada signo visible etiquetado
   (`orthographic` / `rhythm_pause` / `ambiguous`; EDR-002, Q-17); capa

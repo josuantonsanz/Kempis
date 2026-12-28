@@ -4,7 +4,74 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
-## [Sin versión de paquete] — 2026-12-28 — Puntuación moderna, copias verificadas, repositorio público y sitio estático
+## [Sin versión de paquete] - 2026-12-28 - Preparación del piloto OCR y adaptador de API (TASK-0005)
+
+### Añadido — Mapas de página y estimación (Q-14)
+- `config/page-maps.yaml`: mapas curados página impresa ↔ página PDF para HIR
+  (PDF 58–67; pp. 3–12), PUA (PDF 73–83; pp. 1–11) y PUV (aparato: PDF
+  primarios 156–171 + 192–197, pp. 68–89, 22 páginas; 30 escaneos duplicados
+  excluidos; introducción pp. 1–5 en PDF 29–33).
+- `schemas/page-map.schema.json`, `src/imitatio/ingest/page_maps.py`,
+  `manifests/page-maps/{HIR,PUA,PUV}.json` (generados; estado
+  `machine_prepared_pending_review`, `human_reviewed: false`) y CLI
+  `imitatio page-map build|show`.
+- `src/imitatio/ocr/prompting.py` (prompt base + extensión por fuente,
+  carga de esquemas y hash), `src/imitatio/ocr/estimate.py` y CLI
+  `imitatio ocr estimate`: estimación conservadora por parches de 32 px
+  (`detail: original`), texto y techo `max_output_tokens`, sin llamadas a la
+  API. Total del piloto: 43 páginas, 862 157 tokens techo (346 157 entrada +
+  516 000 salida techo; 8,62 % del cupo diario).
+- `config/models.yaml`: `printed_ocr` con `detail: original`,
+  `max_output_tokens: 12000` y `vision_tokenization`; `execution_policy` con
+  `pricing_ref`, reintentos, timeout, `api_base_url` y campos de caché.
+- `schemas/ocr-response.schema.json`: subconjunto estricto de
+  `transcription.schema.json` para Structured Outputs (todos los campos en
+  `required`, opcionales anulables, `additionalProperties: false`).
+- `config/ocr.yaml`: `processing_version` y `response_schema`.
+
+### Añadido — Adaptador de API gobernado (ADR-010)
+- `src/imitatio/core/pricing.py` y `config/pricing.yaml` (tarifas por millón;
+  `pending_authorization` y valores `null` hasta autorización expresa).
+- `src/imitatio/api/{base,openai_responses,simulated}.py`: interfaz
+  `VisionProvider`, proveedor OpenAI Responses con `urllib` (imagen
+  `input_image` data URL con `detail: original`, JSON Schema estricto,
+  `reasoning.effort`, reintentos acotados, `usage` con tokens cacheados,
+  respuestas `incomplete`/`refusal` registradas; descarta razonamiento
+  privado; clave solo de entorno/`.env`) y proveedor simulado.
+- `src/imitatio/ocr/runner.py` y CLI `imitatio ocr run`: dry-run por defecto
+  (sin escritura ni llamadas), `--simulated` (0 tokens, sin caché real),
+  `--real` con `--authorized-by`, `--max-tokens`, `--max-usd`, tarifas
+  activas y clave; comprobación de cupo y presupuesto antes de cada llamada;
+  registro en `logs/api_usage.jsonl`; manifiesto, peticiones sin imagen,
+  respuestas observables y transcripciones validadas en `data/ocr-runs/`;
+  caché por hash de imagen + modelo + parámetros + prompt + esquema +
+  versión de procesamiento + contexto documental en `data/ocr-cache/`.
+- Dependencia `jsonschema>=4.22` en `pyproject.toml`/`uv.lock`.
+- Pruebas nuevas: `tests/unit/test_page_maps.py`,
+  `tests/unit/test_ocr_estimate.py`, `tests/unit/test_ocr_runner.py`,
+  `tests/unit/test_openai_provider.py` y comprobaciones en
+  `tests/unit/test_prompts_schemas.py`.
+- CLI: `run()` sale con `sys.exit(2)` en errores de configuración (antes
+  imprimía traza de `typer.Exit`).
+
+### Documentación
+- `docs/decisions/ADR-010-ocr-api-adapter.md` y `DECISIONS.md`.
+- `COSTS.md`: estimación del piloto, propuesta de muestra de 15 páginas
+  (308 181 tokens techo; 3,08 % del cupo), consulta informativa de tarifas
+  (no activas) y registro de 0 llamadas.
+- `OPEN_QUESTIONS.md`: Q-14 parcial (mapas HIR/PUA/PUV preparados, pendientes
+  de revisión humana; MSK pendiente) y estado de ejecución de Q-22.
+- `STATUS.md`, `ROADMAP.md`, `README.md` actualizados (Fase 2 iniciada sin
+  llamadas reales; TASK-0005 implementado).
+
+### Verificado
+- `uv run pytest -o addopts="" -q`: **127 passed** (sin API, sin red, sin
+  coste).
+- `uv run imitatio ocr run` (dry-run): 43 páginas, 0 llamadas; `--simulated`
+  ejecutado en prueba y artefactos temporales eliminados; **0 tokens
+  consumidos**.
+
+## [Sin versión de paquete] - 2026-12-28 - Puntuación moderna, copias verificadas, repositorio público y sitio estático
 
 ### Añadido — Licencia, publicación y sitio web
 

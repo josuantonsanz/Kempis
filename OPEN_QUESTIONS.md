@@ -29,7 +29,7 @@
 | Q-11 | Datos de impresión de ROS (1658, Lugduni, Elzeviriana) | bibliográfica | baja | abierta |
 | Q-12 | Ejemplar concreto de POH (vol. II, 1904) | bibliográfica | baja | abierta |
 | Q-13 | PUA: edición completa y relación con PUV | bibliográfica | media | abierta |
-| Q-14 | Correspondencia página impresa ↔ página PDF | técnica | alta | abierta |
+| Q-14 | Correspondencia página impresa ↔ página PDF | técnica | alta | parcial: mapas HIR/PUA/PUV preparados (pendientes de revisión humana); falta MSK |
 | Q-15 | Catálogo de identificadores internos de testimonios (W-*) | técnica | media | abierta |
 | Q-16 | Tabla de correspondencia de sistemas de siglas | filológica | alta | abierta |
 | Q-17 | Política ortográfica y de puntuación de la edición (EDR-002) | filológica | alta | **resuelta 2026-12-28** |
@@ -124,9 +124,14 @@
 - **Respuesta:** El piloto se hará sobre el **Libro I, capítulos 1–3**, con
   fuentes impresas (HIR, PUA, PUV). **No se hará OCR del manuscrito** (MSK).
 - **Estado de ejecución:** el alcance está acordado; aún no se ha ejecutado
-  ninguna llamada. Antes hay que levantar el mapa de páginas (Q-14) e
-  implementar el adaptador de API con `dry-run` y control de cupo (TASK-0005).
-  Cada ejecución real se coordinará conforme a Q-07.
+  ninguna llamada real (0 tokens). 2026-12-28: mapas de página HIR/PUA/PUV
+  preparados (pendientes de revisión humana; Q-14), 43 páginas renderizadas a
+  300 ppp, estimación técnica de 862 157 tokens techo (8.62 % del cupo diario)
+  y adaptador implementado (`dry-run` por defecto, simulado, caché, cupo y
+  presupuesto; ADR-010). Queda pendiente la autorización expresa, activar
+  `config/pricing.yaml`, fijar `--max-tokens`/`--max-usd` y coordinar la clave
+  común conforme a Q-07. Se propone empezar por una muestra de 15 páginas
+  (5 HIR + 5 PUA + 5 PUV; techo 308 181 tokens).
 - **Aplicado en:** `config/project.yaml` (`pilot`, `manuscript_ocr: false`),
   `config/ocr.yaml`, `config/models.yaml` (`manuscript_transcription.enabled:
   false`), `PROJECT_SPEC.md` (enmienda), `ROADMAP.md`.
@@ -254,7 +259,29 @@
   1–5 y 68–72? Para MSK, ¿en qué página PDF empieza el facsímil? Para las
   demás fuentes, ¿dónde empieza el Libro I, cap. I? Se obtendrá un mapa en
   `manifests/page-maps/` con revisión visual.
-- **Estado.** Abierta (prioridad alta; bloquea el piloto).
+- **Preparación 2026-12-28 (mapas mecánicos, pendientes de revisión visual
+  humana):** definidos en `config/page-maps.yaml` y generados en
+  `manifests/page-maps/` (`imitatio page-map build|show`);
+  `identification.status: machine_prepared_pending_review`,
+  `human_reviewed: false`.
+  - **HIR:** Libro I, caps. 1–3 en PDF 58–67 (pp. impresas 3–12): cap. I
+    PDF 58–60 (pp. 3–5), cap. II PDF 61–63 (pp. 6–8), cap. III PDF 64–67
+    (pp. 9–12). Portadilla PDF 56 y hoja en blanco PDF 57 fuera del piloto;
+    PDF 68 abre el cap. IV.
+  - **PUA:** Libro I, caps. 1–3 en PDF 73–83 (pp. impresas 1–11): cap. I
+    PDF 73–76 (pp. 1–4), cap. II PDF 76–78 (pp. 4–6), cap. III PDF 79–83
+    (pp. 7–11). PDF 84 abre el cap. IV.
+  - **PUV:** aparato del Libro I, caps. 1–3 en PDF primarios 156–171 +
+    192–197 (pp. impresas 68–89; 22 páginas; la p. 89 / PDF 197 cierra el
+    cap. III y abre el cap. IV). PDF 172–191 son 20 escaneos duplicados de
+    las pp. 72–83, excluidos. Introducción pp. 1–5: primarias PDF 29–33;
+    duplicados PDF 47–51 y 59–63; queda fuera del piloto de caps. 1–3 (la
+    p. 85 / PDF 193 no muestra número en la capa de texto y se asigna por
+    continuidad).
+  - **MSK:** offset del facsímil aún sin determinar; no se toca (Q-09/Q-18).
+- **Estado.** Parcial (prioridad alta): HIR/PUA/PUV mapeados mecánicamente y
+  listos para el piloto; falta la revisión visual humana de los mapas y el
+  offset de MSK (Q-09).
 
 ### Q-15 — Catálogo de identificadores internos de testimonios (W-*)
 
@@ -338,3 +365,8 @@
   (puntuación moderna etiquetada, MSK sin colacionar ahora, copias verificadas
   en `corpus/`, repositorio público CC BY 4.0 + MIT con sitio estático);
   `PROJECT_SPEC.md` v1.0.2, ADR-007 revisado, ADR-009, EDR-002/003 aceptadas.
+- **2026-12-28** — Preparación del piloto: mapas de página HIR/PUA/PUV
+  (Q-14 parcial, máquina, pendientes de revisión humana), 43 imágenes a
+  300 ppp, estimación de 862 157 tokens techo y adaptador de API implementado
+  (ADR-010). Sin llamadas reales; Q-22 sigue a la espera de autorización
+  expresa y coordinación de la clave común (Q-07).

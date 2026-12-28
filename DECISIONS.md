@@ -19,6 +19,7 @@ No se borran las decisiones obsoletas: se marcan como superadas.
 | [ADR-007](docs/decisions/ADR-007-originals-in-place-intake.md) | Intake inmutable en `PDFs/` y copias verificadas en `corpus/.../original/` | Aceptada (revisada, Q-20) | 2026-12-28 |
 | [ADR-008](docs/decisions/ADR-008-python-uv-stack.md) | Python + uv como único stack de desarrollo | Aceptada (instrucción del responsable) | 2026-12-28 |
 | [ADR-009](docs/decisions/ADR-009-public-repo-static-site.md) | Repositorio público con licencia de atribución y sitio estático en GitHub Pages | Aceptada (Q-24) | 2026-12-28 |
+| [ADR-010](docs/decisions/ADR-010-ocr-api-adapter.md) | Adaptador de OCR visual desacoplado, con salida estricta y ejecución gobernada | Aceptada (TASK-0005; sin llamadas reales) | 2026-12-28 |
 
 ## Edición
 
@@ -84,9 +85,24 @@ No se borran las decisiones obsoletas: se marcan como superadas.
   <https://kempis.glosasdeguardia.es>, con `experimentos/` propio del
   responsable que el generador no borra. `estilo-neobrutalista.md` se conserva
   como referencia histórica de una propuesta anterior no aplicada.
-- **2026-12-28** — `docs/LLM_UI_SMELLS.md` se incorpora al repositorio como
+- **2026-12-28** - `docs/LLM_UI_SMELLS.md` se incorpora al repositorio como
   guía de diseño de interfaces (texto de dominio público); el sitio web sigue
   sus reglas.
+- **2026-12-28** - **Mapas de página (Q-14, preparación del piloto):** se
+  definen en `config/page-maps.yaml` y se generan en `manifests/page-maps/`.
+  Son mapas preparados mecánicamente (`machine_prepared_pending_review`,
+  `human_reviewed: false`): HIR PDF 58–67 (pp. 3–12), PUA PDF 73–83
+  (pp. 1–11) y PUV PDF 156–171 + 192–197 (pp. 68–89, 22 páginas primarias,
+  con 30 escaneos duplicados excluidos); para PUV se mapean además las
+  pp. 1–5 de introducción (primarias PDF 29–33) y sus copias. El offset del
+  facsímil de MSK sigue pendiente y MSK no se toca (Q-09/Q-18).
+- **2026-12-28** - **Preparación técnica del piloto OCR:** se renderizan 43
+  páginas a 300 ppp en `data/images/` (HIR 10, PUA 11, PUV 22) y se genera
+  una estimación técnica local de cupo (techo de 862 157 tokens = 8.62 % del
+  cupo diario; sin llamadas). Se implementa TASK-0005 según ADR-010
+  (`dry-run` por defecto, proveedor simulado, `--real` con autorización,
+  presupuesto, cupo, caché y registro, tarifas en `config/pricing.yaml`).
+  Ninguna llamada real está autorizada todavía.
 
 ## Plantilla para nuevas decisiones
 

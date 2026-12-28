@@ -22,7 +22,9 @@ PROMPT_FILES = [
 SCHEMA_FILES = [
     "source.schema.json",
     "page.schema.json",
+    "page-map.schema.json",
     "transcription.schema.json",
+    "ocr-response.schema.json",
     "passage.schema.json",
     "variant.schema.json",
     "attestation.schema.json",
@@ -174,6 +176,53 @@ def test_schema_is_valid_json_object_with_metadata(name):
     for key in data["required"]:
         assert key in data["properties"], f"{name}: required '{key}' sin propiedad"
     assert data.get("additionalProperties") is False
+
+
+def test_ocr_response_schema_is_strict_and_subset_of_transcription_schema():
+    transcription = json.loads(
+        (SCHEMAS_DIR / "transcription.schema.json").read_text(encoding="utf-8")
+    )
+    response = json.loads(
+        (SCHEMAS_DIR / "ocr-response.schema.json").read_text(encoding="utf-8")
+    )
+    assert set(response["properties"]) <= set(transcription["properties"])
+    assert "engine" not in response["properties"]
+    assert "transcription_id" not in response["properties"]
+
+    def assert_strict(node):
+        if isinstance(node, dict):
+            if node.get("type") == "object" and "properties" in node:
+                assert node.get("additionalProperties") is False
+                assert set(node["required"]) == set(node["properties"])
+            for value in node.values():
+                assert_strict(value)
+        elif isinstance(node, list):
+            for value in node:
+                assert_strict(value)
+
+    assert_strict(response)
+
+
+def test_api_response_schema_strips_document_metadata_only():
+    from imitatio.ocr.prompting import api_response_schema
+
+    schema = json.loads(
+        (SCHEMAS_DIR / "ocr-response.schema.json").read_text(encoding="utf-8")
+    )
+    api_schema = api_response_schema(schema)
+    assert "$schema" not in api_schema
+    assert "$id" not in api_schema
+    assert "title" not in api_schema
+    assert api_schema["properties"] == schema["properties"]
+    assert api_schema["required"] == schema["required"]
+    assert api_schema["additionalProperties"] is False
+
+
+def test_ocr_config_declares_response_schema_and_processing_version():
+    ocr = yaml.safe_load((CONFIG_DIR / "ocr.yaml").read_text(encoding="utf-8"))
+    root = Path(__file__).resolve().parents[2]
+    assert (root / ocr["response_schema"]["path"]).is_file()
+    assert ocr["processing_version"]
 
 
 def test_required_schemas_define_key_fidelity_fields():

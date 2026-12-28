@@ -1,0 +1,1004 @@
+"""Ejecución del OCR visual por página: plan, caché, cupo, presupuesto y artefactos.
+
+Modos:
+- `dry_run` (por defecto): no escribe nada ni llama a la API; muestra el plan.
+- `simulated`: usa `SimulatedProvider` (0 tokens, 0 coste) y escribe artefactos
+  marcados como simulados en `data/ocr-runs/<run_id>/`.
+- `real`: exige `--real`, autorización explícita, límites de tokens y USD,
+  tarifas activas y clave API; comprueba cupo antes de cada llamada, registra
+  consumo real en `logs/api_usage.jsonl` y guarda respuesta observable,
+  transcripción validada y caché.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import re
+import secrets
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from jsonschema import Draft202012Validator
+
+from imitatio.api.base import ProviderError, VisionProvider, VisionRequest
+from imitatio.api.openai_responses import (
+    DEFAULT_BASE_URL,
+    OpenAIResponsesProvider,
+    resolve_api_key,
+)
+from imitatio.api.simulated import SimulatedProvider
+from imitatio.core.config import ConfigError, load_models_config
+from imitatio.core.hashing import sha256_file, sha256_text
+from imitatio.core.pricing import ModelPricing, PricingError, get_model_pricing
+from imitatio.core.quota import check_quota, quota_status, record_usage
+from imitatio.ingest.page_maps import load_page_map
+from imitatio.ocr.estimate import estimate_pilot
+from imitatio.ocr.prompting import (
+    USER_INSTRUCTION,
+    PromptBundle,
+    canonical_json,
+    load_ocr_config,
+    load_prompt_bundle,
+)
+
+RUN_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,63}$")
+CACHE_SCHEMA_VERSION = 1
+
+
+class OcrRunError(ConfigError):
+    """Error de planificación, autorización o ejecución del OCR."""
+
+
+def _utc_now() -> datetime:
+    return datetime.now(timezone.utc).replace(microsecond=0)
+
+
+def _iso(instant: datetime) -> str:
+    if instant.tzinfo is None:
+        instant = instant.replace(tzinfo=timezone.utc)
+    return instant.astimezone(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def _atomic_write_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    tmp.replace(path)
+
+
+def _normalize_sources(ocr_config: dict[str, Any], sources: list[str] | None) -> list[str]:
+    pilot_sources = list((ocr_config.get("pilot") or {}).get("sources") or [])
+    if not pilot_sources:
+        raise OcrRunError("config/ocr.yaml: pilot.sources está vacío")
+    if not sources:
+        return pilot_sources
+    cleaned: list[str] = []
+    for item in sources:
+        sid = str(item).strip().upper()
+        if sid and sid not in cleaned:
+            cleaned.append(sid)
+    invalid = [sid for sid in cleaned if sid not in pilot_sources]
+    if invalid:
+        raise OcrRunError(
+            f"Fuentes fuera del piloto configurado: {', '.join(invalid)}. "
+            f"Permitidas: {', '.join(pilot_sources)}"
+        )
+    if not cleaned:
+        raise OcrRunError("No se indicó ninguna fuente válida")
+    return cleaned
+
+
+def _model_role(root: Path, role_name: str = "printed_ocr") -> dict[str, Any]:
+    models = load_models_config(root)
+    try:
+        role = models["models"][role_name]
+    except KeyError as exc:
+        raise OcrRunError(f"Rol de modelo no configurado: {role_name}") from exc
+    if role.get("enabled") is False:
+        raise OcrRunError(f"El rol de modelo {role_name} está deshabilitado")
+    return role
+
+
+def _cache_key_payload(
+    page: dict[str, Any],
+    *,
+    model: str,
+    role: dict[str, Any],
+    bundle: PromptBundle,
+    processing_version: str,
+) -> dict[str, Any]:
+    parameters = {
+        "reasoning_effort": role.get("reasoning_effort"),
+        "detail": role.get("detail", "original"),
+        "max_output_tokens": int(role["max_output_tokens"]),
+        "store": False,
+    }
+    context = {
+        "source_id": page["source_id"],
+        "pdf_page": page["pdf_page"],
+        "printed_page": page["printed_page"],
+        "chapters": page.get("chapters", []),
+    }
+    return {
+        "image_sha256": page["image_sha256"],
+        "requested_model": model,
+        "parameters": parameters,
+        "prompt_id": bundle.prompt_id,
+        "prompt_version": bundle.prompt_version,
+        "prompt_sha256": bundle.prompt_sha256,
+        "schema_sha256": bundle.response_schema_sha256,
+        "processing_version": processing_version,
+        "documentary_context": context,
+    }
+
+
+def _cache_path(root: Path, cache_key: str) -> Path:
+    return Path(root) / "data" / "ocr-cache" / f"{cache_key}.json"
+
+
+def _read_cache(root: Path, cache_key: str) -> dict[str, Any] | None:
+    path = _cache_path(root, cache_key)
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(data, dict) or data.get("cache_key") != cache_key:
+        return None
+    if not isinstance(data.get("model_output"), dict):
+        return None
+    return data
+
+
+def _write_cache(
+    root: Path,
+    *,
+    cache_key: str,
+    key_payload: dict[str, Any],
+    model_output: dict[str, Any],
+    response_model: str | None,
+    response_id: str | None,
+    usage: dict[str, int],
+    run_id: str,
+    created_at: str,
+) -> None:
+    entry = {
+        "kind": "ocr_cache_entry",
+        "schema_version": CACHE_SCHEMA_VERSION,
+        "cache_key": cache_key,
+        "created_at": created_at,
+        "requested_model": key_payload["requested_model"],
+        "response_model": response_model,
+        "response_id": response_id,
+        "usage": usage,
+        "key": key_payload,
+        "model_output": model_output,
+        "provenance": {"run_id": run_id, "first_run_id": run_id},
+    }
+    _atomic_write_json(_cache_path(root, cache_key), entry)
+
+
+def build_plan(
+    root: Path,
+    *,
+    dpi: int = 300,
+    sources: list[str] | None = None,
+    sample_per_source: int | None = None,
+    role_name: str = "printed_ocr",
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Construye el plan de ejecución sin llamar a la API ni escribir archivos."""
+    root = Path(root)
+    if sample_per_source is not None and sample_per_source < 1:
+        raise OcrRunError("--sample debe ser un entero positivo")
+    ocr_config = load_ocr_config(root)
+    selected_sources = _normalize_sources(ocr_config, sources)
+    role = _model_role(root, role_name)
+    model_name = str(role["model"])
+    estimate = estimate_pilot(root, dpi=dpi, now=now and _iso(now))
+    pages_estimate = {s["source_id"]: s for s in estimate["sources"]}
+    processing_version = str(ocr_config.get("processing_version") or "printed-diplomatic-v2")
+
+    pricing: ModelPricing | None = None
+    pricing_state: dict[str, Any] = {
+        "status": "pending_authorization",
+        "worst_case_cost_usd": None,
+    }
+    try:
+        pricing = get_model_pricing(root, str(role["provider"]), model_name)
+        pricing_state = {
+            "status": pricing.status,
+            "currency": pricing.currency,
+            "effective_date": pricing.effective_date,
+            "source_url": pricing.source_url,
+        }
+    except PricingError as exc:
+        pricing_state["detail"] = str(exc)
+
+    bundles: dict[str, PromptBundle] = {}
+    pages_out: list[dict[str, Any]] = []
+    for source_id in selected_sources:
+        source_est = pages_estimate.get(source_id)
+        if source_est is None:
+            raise OcrRunError(f"No hay estimación para la fuente {source_id}")
+        page_map = load_page_map(root, source_id)
+        by_pdf = {p["pdf_page"]: p for p in page_map["pages"]}
+        bundle = load_prompt_bundle(root, ocr_config, source_id)
+        bundles[source_id] = bundle
+        candidates = list(source_est["pages"])
+        if sample_per_source is not None:
+            candidates = candidates[:sample_per_source]
+        for page in candidates:
+            mapped = by_pdf[page["pdf_page"]]
+            page_entry = {
+                "source_id": source_id,
+                "file_id": page_map.get("file_id") or mapped.get("file_id"),
+                "pdf_page": page["pdf_page"],
+                "printed_page": mapped.get("printed_page"),
+                "chapters": mapped.get("chapters", []),
+                "image": page["image"],
+                "image_sha256": page["image_sha256"],
+                "width_px": page["width_px"],
+                "height_px": page["height_px"],
+                "patches": page["patches"],
+                "image_tokens": page["image_tokens"],
+                "text_tokens_estimate": page["text_tokens_estimate"],
+                "input_tokens": page["input_tokens"],
+                "output_token_cap": page["output_token_cap"],
+                "total_token_cap": page["total_token_cap"],
+            }
+            key_payload = _cache_key_payload(
+                page_entry,
+                model=model_name,
+                role=role,
+                bundle=bundle,
+                processing_version=processing_version,
+            )
+            cache_key = sha256_text(canonical_json(key_payload))
+            cached = _read_cache(root, cache_key)
+            page_entry["cache_key"] = cache_key
+            page_entry["cache_hit"] = cached is not None
+            page_entry["status"] = "cached" if cached is not None else "planned"
+            if pricing is not None:
+                page_entry["estimated_worst_case_cost_usd"] = round(
+                    pricing.estimate_cost(
+                        input_tokens=page_entry["input_tokens"],
+                        output_tokens=page_entry["output_token_cap"],
+                    ),
+                    6,
+                )
+            else:
+                page_entry["estimated_worst_case_cost_usd"] = None
+            pages_out.append(page_entry)
+
+    pending = [p for p in pages_out if not p["cache_hit"]]
+    cached_pages = [p for p in pages_out if p["cache_hit"]]
+    totals = {
+        "pages": len(pages_out),
+        "cache_hits": len(cached_pages),
+        "pending_calls": len(pending),
+        "image_tokens": sum(p["image_tokens"] for p in pages_out),
+        "text_tokens": sum(p["text_tokens_estimate"] for p in pages_out),
+        "input_tokens": sum(p["input_tokens"] for p in pages_out),
+        "output_token_cap": sum(p["output_token_cap"] for p in pages_out),
+        "total_token_cap": sum(p["total_token_cap"] for p in pages_out),
+        "pending_input_tokens": sum(p["input_tokens"] for p in pending),
+        "pending_output_token_cap": sum(p["output_token_cap"] for p in pending),
+        "pending_total_token_cap": sum(p["total_token_cap"] for p in pending),
+    }
+    if pricing is not None:
+        totals["worst_case_cost_usd"] = round(
+            sum(p["estimated_worst_case_cost_usd"] for p in pages_out), 6
+        )
+        totals["pending_worst_case_cost_usd"] = round(
+            sum(p["estimated_worst_case_cost_usd"] for p in pending), 6
+        )
+    else:
+        totals["worst_case_cost_usd"] = None
+        totals["pending_worst_case_cost_usd"] = None
+
+    quota = quota_status(root, str(role["provider"]))
+    return {
+        "kind": "ocr_run_plan",
+        "schema_version": 1,
+        "generated_at": _iso(now or _utc_now()),
+        "generated_by": "imitatio ocr run",
+        "api_calls_made": 0,
+        "pilot": estimate["pilot"],
+        "model": {
+            "provider": role["provider"],
+            "model": model_name,
+            "reasoning_effort": role.get("reasoning_effort"),
+            "detail": role.get("detail", "original"),
+            "max_output_tokens": int(role["max_output_tokens"]),
+        },
+        "selection": {
+            "sources": selected_sources,
+            "sample_per_source": sample_per_source,
+            "dpi": dpi,
+        },
+        "pricing": pricing_state,
+        "pages": pages_out,
+        "totals": totals,
+        "quota": quota.as_dict(),
+        "_ocr_config": ocr_config,
+        "_bundles": bundles,
+        "_role": role,
+        "_pricing": pricing,
+        "_processing_version": processing_version,
+    }
+
+
+def _public_plan(plan: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in plan.items() if not k.startswith("_")}
+
+
+def _schema_errors(instance: Any, schema: dict[str, Any], label: str) -> list[str]:
+    validator = Draft202012Validator(schema)
+    errors = sorted(
+        validator.iter_errors(instance),
+        key=lambda e: [str(part) for part in e.absolute_path],
+    )
+    out: list[str] = []
+    for error in errors:
+        path = "/".join(str(p) for p in error.absolute_path) or "<root>"
+        out.append(f"{label}: {path}: {error.message}")
+    return out
+
+
+def _prune_optional_nulls(model_output: dict[str, Any]) -> dict[str, Any]:
+    output = copy.deepcopy(model_output)
+    for line in output.get("lines") or []:
+        if isinstance(line, dict) and line.get("bbox") is None:
+            line.pop("bbox", None)
+    for item in output.get("illegible") or []:
+        if isinstance(item, dict) and item.get("reason") is None:
+            item.pop("reason", None)
+    return output
+
+
+def _semantic_warnings(transcription: dict[str, Any]) -> list[str]:
+    warnings: list[str] = []
+    text = transcription.get("text")
+    if not isinstance(text, str):
+        return ["text no es una cadena"]
+    length = len(text)
+
+    def _check_range(where: str, start: Any, end: Any) -> bool:
+        if not isinstance(start, int) or not isinstance(end, int):
+            warnings.append(f"{where}: intervalos no enteros")
+            return False
+        if start < 0 or end < start or end > length:
+            warnings.append(
+                f"{where}: intervalo {start}..{end} fuera de text (longitud {length})"
+            )
+            return False
+        return True
+
+    for index, line in enumerate(transcription.get("lines") or []):
+        where = f"lines[{index}]"
+        if _check_range(where, line.get("char_start"), line.get("char_end")):
+            fragment = text[line["char_start"] : line["char_end"]]
+            if fragment != line.get("text"):
+                warnings.append(f"{where}: text no coincide con text[char_start:char_end]")
+    for index, item in enumerate(transcription.get("illegible") or []):
+        _check_range(f"illegible[{index}]", item.get("char_start"), item.get("char_end"))
+    for index, item in enumerate(transcription.get("abbreviations") or []):
+        if _check_range(
+            f"abbreviations[{index}]", item.get("char_start"), item.get("char_end")
+        ):
+            if text[item["char_start"] : item["char_end"]] != item.get("visible"):
+                warnings.append(
+                    f"abbreviations[{index}]: visible no coincide con el texto en el intervalo"
+                )
+    punctuation = transcription.get("punctuation")
+    if isinstance(punctuation, dict):
+        for index, sign in enumerate(punctuation.get("signs") or []):
+            where = f"punctuation.signs[{index}]"
+            if _check_range(where, sign.get("char_start"), sign.get("char_end")):
+                if text[sign["char_start"] : sign["char_end"]] != sign.get("visible"):
+                    warnings.append(
+                        f"{where}: visible no coincide con text[char_start:char_end]"
+                    )
+    return warnings
+
+
+def _build_transcription(
+    *,
+    page: dict[str, Any],
+    model_output: dict[str, Any],
+    bundle: PromptBundle,
+    run_id: str,
+    run_mode: str,
+    response_model: str | None,
+    requested_model: str,
+    created_at: str,
+    warnings: list[str],
+) -> dict[str, Any]:
+    body = _prune_optional_nulls(model_output)
+    notes = list(body.get("notes") or [])
+    review_status = "machine_processed"
+    if run_mode == "simulated":
+        review_status = "unprocessed"
+        if not any("simulado" in n.lower() for n in notes):
+            notes.append("Proveedor simulado: sin transcripción real.")
+    if warnings:
+        review_status = "needs_review" if run_mode != "simulated" else "unprocessed"
+        for warning in warnings:
+            notes.append(f"Aviso de validación automática: {warning}")
+    body["notes"] = notes
+    transcription: dict[str, Any] = {
+        "transcription_id": f"TR-{page['source_id']}-P{page['pdf_page']:04d}-v1-{run_id}",
+        "source_id": page["source_id"],
+        "file_id": page["file_id"],
+        "pdf_page": page["pdf_page"],
+        "page_label": page.get("printed_page"),
+        "version": 1,
+        "type": "diplomatic",
+        "engine": {
+            "kind": "visual_model",
+            "model": response_model or requested_model,
+            "prompt_id": bundle.prompt_id,
+            "prompt_version": bundle.prompt_version,
+            "image_sha256": page["image_sha256"],
+            "run_id": run_id,
+        },
+        "text": body.get("text", ""),
+        "lines": body.get("lines", []),
+        "illegible": body.get("illegible", []),
+        "abbreviations": body.get("abbreviations", []),
+        "punctuation": body.get("punctuation"),
+        "notes": notes,
+        "review_status": review_status,
+        "created_at": created_at,
+    }
+    return transcription
+
+
+def _default_run_id(now: datetime) -> str:
+    stamp = now.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ").lower()
+    return f"{stamp}-{secrets.token_hex(3)}"
+
+
+def _validate_run_id(run_id: str) -> str:
+    if not RUN_ID_RE.fullmatch(run_id):
+        raise OcrRunError(
+            "run_id inválido: usar minúsculas, dígitos y guiones (3-64 caracteres), "
+            f"p. ej. 20261228t181500z-a1b2c3 (recibido: {run_id!r})"
+        )
+    return run_id
+
+
+def _build_provider(root: Path) -> OpenAIResponsesProvider:
+    models = load_models_config(root)
+    try:
+        provider_cfg = models["providers"]["openai"]
+        policy = models.get("execution_policy") or {}
+    except KeyError as exc:
+        raise OcrRunError("Falta providers.openai en config/models.yaml") from exc
+    env_var = str(provider_cfg.get("api_key_env") or "OPENAI_API_KEY")
+    api_key = resolve_api_key(root, env_var)
+    if not api_key:
+        raise OcrRunError(
+            f"Falta la clave API ({env_var}) en el entorno o en .env; "
+            "no se puede ejecutar el modo --real."
+        )
+    return OpenAIResponsesProvider(
+        api_key,
+        base_url=str(policy.get("api_base_url") or DEFAULT_BASE_URL),
+        max_retries=int(policy.get("max_retries", 3)),
+        backoff_base=float(policy.get("retry_backoff_base_seconds", 2.0)),
+        timeout=float(policy.get("request_timeout_seconds", 300)),
+    )
+
+
+def execute_plan(
+    root: Path,
+    plan: dict[str, Any],
+    *,
+    mode: str,
+    provider: VisionProvider | None = None,
+    run_id: str | None = None,
+    authorized_by: str | None = None,
+    max_tokens: int | None = None,
+    max_usd: float | None = None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Ejecuta (o simula) un plan ya construido y devuelve el manifiesto del run."""
+    root = Path(root)
+    if mode not in {"real", "simulated"}:
+        raise OcrRunError(f"Modo de ejecución inválido: {mode}")
+    instant = now or _utc_now()
+    created_at = _iso(instant)
+    run_id = _validate_run_id(run_id or _default_run_id(instant))
+    run_dir = root / "data" / "ocr-runs" / run_id
+    if run_dir.exists():
+        raise OcrRunError(
+            f"Ya existe el run {run_id} en {run_dir.relative_to(root).as_posix()}. "
+            "No se sobrescriben resultados: usa otro run_id (la caché evita repetir llamadas)."
+        )
+
+    role = plan["_role"]
+    pricing: ModelPricing | None = plan.get("_pricing")
+    ocr_config = plan["_ocr_config"]
+    bundles: dict[str, PromptBundle] = plan["_bundles"]
+    processing_version = plan["_processing_version"]
+    provider_name = str(role["provider"])
+    requested_model = str(role["model"])
+    pending = [p for p in plan["pages"] if not p["cache_hit"]]
+
+    if mode == "real":
+        if not authorized_by or not str(authorized_by).strip():
+            raise OcrRunError("El modo --real exige --authorized-by con la autorización expresa")
+        if not max_tokens or max_tokens <= 0:
+            raise OcrRunError("El modo --real exige --max-tokens positivo")
+        if max_usd is None or max_usd <= 0:
+            raise OcrRunError("El modo --real exige --max-usd positivo")
+        if pricing is None:
+            pricing = get_model_pricing(root, provider_name, requested_model)
+        pending_tokens = sum(p["total_token_cap"] for p in pending)
+        pending_cost = pricing.estimate_cost(
+            input_tokens=sum(p["input_tokens"] for p in pending),
+            output_tokens=sum(p["output_token_cap"] for p in pending),
+        )
+        if pending_tokens > max_tokens:
+            raise OcrRunError(
+                f"El presupuesto autorizado ({max_tokens:,} tokens) no cubre el techo "
+                f"estimado de las páginas pendientes ({pending_tokens:,} tokens)."
+            )
+        if pending_cost > max_usd + 1e-9:
+            raise OcrRunError(
+                f"El presupuesto autorizado (${max_usd:.4f}) no cubre el techo estimado "
+                f"de las páginas pendientes (${pending_cost:.4f})."
+            )
+        check_quota(root, pending_tokens, provider=provider_name, now=now)
+        if provider is None:
+            provider = _build_provider(root)
+    else:
+        if provider is None:
+            provider = SimulatedProvider()
+        authorized_by = None
+
+    run_dir.mkdir(parents=True, exist_ok=False)
+    manifest: dict[str, Any] = {
+        "kind": "ocr_run",
+        "schema_version": 1,
+        "run_id": run_id,
+        "mode": mode,
+        "status": "running",
+        "created_at": created_at,
+        "finished_at": None,
+        "authorized_by": authorized_by,
+        "limits": {
+            "max_tokens": max_tokens if mode == "real" else None,
+            "max_usd": max_usd if mode == "real" else None,
+        },
+        "model": plan["model"],
+        "pilot": plan["pilot"],
+        "selection": plan["selection"],
+        "pricing": plan["pricing"],
+        "plan_totals": plan["totals"],
+        "cache_key_fields": [
+            "image_sha256",
+            "requested_model",
+            "parameters",
+            "prompt_id",
+            "prompt_version",
+            "prompt_sha256",
+            "schema_sha256",
+            "processing_version",
+            "documentary_context",
+        ],
+        "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cached_tokens": 0,
+            "total_tokens": 0,
+            "cost_usd": 0.0 if mode == "real" else None,
+        },
+        "summary": {
+            "planned": len(plan["pages"]),
+            "completed": 0,
+            "cached": 0,
+            "needs_review": 0,
+            "failed": 0,
+            "not_processed": len(plan["pages"]),
+        },
+        "pages": [],
+        "errors": [],
+    }
+    _atomic_write_json(run_dir / "run.json", manifest)
+
+    spent_tokens = 0
+    spent_cost = 0.0
+    stopped = False
+
+    def _update_manifest() -> None:
+        _atomic_write_json(run_dir / "run.json", manifest)
+
+    for page in plan["pages"]:
+        stem = f"{page['source_id']}-P{page['pdf_page']:04d}"
+        if stopped:
+            manifest["pages"].append(
+                {
+                    "source_id": page["source_id"],
+                    "pdf_page": page["pdf_page"],
+                    "printed_page": page.get("printed_page"),
+                    "status": "not_processed",
+                    "cache_hit": False,
+                }
+            )
+            continue
+        bundle = bundles[page["source_id"]]
+        # En modo simulado no se reutiliza la caché: la simulación debe ser
+        # autocontenida y no mezclar transcripciones reales con artefactos
+        # simulados. la caché real se reutiliza en modo --real.
+        cache_hit = bool(page["cache_hit"]) and mode == "real"
+        page_record: dict[str, Any] = {
+            "source_id": page["source_id"],
+            "pdf_page": page["pdf_page"],
+            "printed_page": page.get("printed_page"),
+            "cache_hit": cache_hit,
+            "cache_key": page["cache_key"],
+            "status": "unknown",
+            "response_id": None,
+            "provider": None,
+            "response_model": None,
+            "usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "cached_tokens": 0,
+                "total_tokens": 0,
+            },
+            "cost_usd": 0.0 if mode == "real" else None,
+            "artifact": None,
+            "warnings": [],
+            "error": None,
+        }
+
+        cached_entry: dict[str, Any] | None = None
+        if cache_hit:
+            cached_entry = _read_cache(root, page["cache_key"])
+            if cached_entry is None:
+                cache_hit = False
+                page_record["cache_hit"] = False
+
+        if cached_entry is not None:
+            model_output = cached_entry["model_output"]
+            response_model = cached_entry.get("response_model")
+            response_id = cached_entry.get("response_id")
+        else:
+            image_path = root / page["image"]
+            try:
+                image_bytes = image_path.read_bytes()
+            except OSError as exc:
+                raise OcrRunError(f"No se puede leer la imagen {image_path}: {exc}") from exc
+            actual_sha = sha256_file(image_path)
+            if actual_sha != page["image_sha256"]:
+                raise OcrRunError(
+                    f"La imagen {page['image']} no coincide con el hash verificado del plan"
+                )
+            mime = "image/png" if image_path.suffix.lower() == ".png" else "image/tiff"
+            request = VisionRequest(
+                model=requested_model,
+                system_prompt=bundle.system_prompt,
+                user_text=USER_INSTRUCTION,
+                image_bytes=image_bytes,
+                image_mime_type=mime,
+                image_sha256=page["image_sha256"],
+                response_schema=bundle.response_schema_api,
+                schema_name="ocr_transcription",
+                detail=str(role.get("detail", "original")),
+                max_output_tokens=int(role["max_output_tokens"]),
+                reasoning_effort=role.get("reasoning_effort"),
+                store=False,
+            )
+            request_meta = {
+                "run_id": run_id,
+                "source_id": page["source_id"],
+                "pdf_page": page["pdf_page"],
+                "printed_page": page.get("printed_page"),
+                "model": requested_model,
+                "reasoning_effort": role.get("reasoning_effort"),
+                "detail": role.get("detail", "original"),
+                "max_output_tokens": int(role["max_output_tokens"]),
+                "prompt_id": bundle.prompt_id,
+                "prompt_version": bundle.prompt_version,
+                "prompt_sha256": bundle.prompt_sha256,
+                "schema_sha256": bundle.response_schema_sha256,
+                "image": page["image"],
+                "image_sha256": page["image_sha256"],
+                "image_size_bytes": len(image_bytes),
+                "cache_key": page["cache_key"],
+            }
+            _atomic_write_json(run_dir / "requests" / f"{stem}.json", request_meta)
+
+            if mode == "real" and pricing is not None:
+                worst_input = page["input_tokens"]
+                worst_output = page["output_token_cap"]
+                worst_cost = pricing.estimate_cost(
+                    input_tokens=worst_input, output_tokens=worst_output
+                )
+                if spent_tokens + page["total_token_cap"] > (max_tokens or 0) + 1e-9:
+                    stopped = True
+                    page_record["status"] = "budget_exhausted"
+                    page_record["error"] = "Límite de tokens del run alcanzado"
+                    manifest["summary"]["failed"] += 1
+                    manifest["errors"].append(
+                        {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": page_record["error"]}
+                    )
+                    manifest["pages"].append(page_record)
+                    _update_manifest()
+                    continue
+                if spent_cost + worst_cost > (max_usd or 0.0) + 1e-9:
+                    stopped = True
+                    page_record["status"] = "budget_exhausted"
+                    page_record["error"] = "Límite de USD del run alcanzado"
+                    manifest["summary"]["failed"] += 1
+                    manifest["errors"].append(
+                        {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": page_record["error"]}
+                    )
+                    manifest["pages"].append(page_record)
+                    _update_manifest()
+                    continue
+                check_quota(
+                    root, page["total_token_cap"], provider=provider_name, now=now
+                )
+
+            try:
+                result = provider.transcribe_vision(request)  # type: ignore[union-attr]
+            except ProviderError as exc:
+                page_record["status"] = "provider_error"
+                page_record["error"] = str(exc)
+                page_record["attempts"] = exc.attempts
+                manifest["summary"]["failed"] += 1
+                manifest["errors"].append(
+                    {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": str(exc)}
+                )
+                _atomic_write_json(
+                    run_dir / "errors" / f"{stem}.json",
+                    {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": str(exc)},
+                )
+                manifest["pages"].append(page_record)
+                stopped = True
+                _update_manifest()
+                continue
+
+            response_model = result.response_model
+            response_id = result.response_id
+            page_record["provider"] = result.provider
+            page_record["response_model"] = response_model
+            page_record["response_id"] = response_id
+            page_record["usage"] = {
+                "input_tokens": result.input_tokens,
+                "output_tokens": result.output_tokens,
+                "cached_tokens": result.cached_tokens,
+                "total_tokens": result.total_tokens,
+            }
+            page_record["attempts"] = result.attempts
+            page_record["elapsed_ms"] = result.elapsed_ms
+
+            response_payload = {
+                "run_id": run_id,
+                "source_id": page["source_id"],
+                "pdf_page": page["pdf_page"],
+                "provider": result.provider,
+                "requested_model": result.requested_model,
+                "response_model": result.response_model,
+                "response_id": result.response_id,
+                "status": result.status,
+                "error": result.error,
+                "attempts": result.attempts,
+                "elapsed_ms": result.elapsed_ms,
+                "usage": result.raw.get("usage") if isinstance(result.raw, dict) else None,
+                "raw": result.raw,
+            }
+            _atomic_write_json(run_dir / "responses" / f"{stem}.json", response_payload)
+
+            if mode == "real":
+                if result.total_tokens > 0:
+                    record_usage(
+                        root,
+                        model=requested_model,
+                        input_tokens=result.input_tokens,
+                        output_tokens=result.output_tokens,
+                        run_id=run_id,
+                        provider=provider_name,
+                        now=now,
+                        extra={
+                            "response_model": response_model,
+                            "source_id": page["source_id"],
+                            "pdf_page": page["pdf_page"],
+                            "cached_tokens": result.cached_tokens,
+                            "authorized_by": authorized_by,
+                        },
+                    )
+                cost = pricing.estimate_cost(
+                    input_tokens=result.input_tokens,
+                    output_tokens=result.output_tokens,
+                    cached_input_tokens=result.cached_tokens,
+                )
+                page_record["cost_usd"] = round(cost, 6)
+                spent_cost += cost
+                spent_tokens += result.total_tokens
+                manifest["usage"]["input_tokens"] += result.input_tokens
+                manifest["usage"]["output_tokens"] += result.output_tokens
+                manifest["usage"]["cached_tokens"] += result.cached_tokens
+                manifest["usage"]["total_tokens"] += result.total_tokens
+                manifest["usage"]["cost_usd"] = round(spent_cost, 6)
+
+            if result.status != "completed" or not result.output_text:
+                page_record["status"] = result.status if result.status != "completed" else "empty_response"
+                page_record["error"] = result.error or "Respuesta sin texto de salida"
+                manifest["summary"]["failed"] += 1
+                manifest["errors"].append(
+                    {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": page_record["error"]}
+                )
+                _atomic_write_json(
+                    run_dir / "errors" / f"{stem}.json",
+                    {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": page_record["error"]},
+                )
+                manifest["pages"].append(page_record)
+                stopped = True
+                _update_manifest()
+                continue
+            try:
+                model_output = json.loads(result.output_text)
+            except json.JSONDecodeError as exc:
+                page_record["status"] = "invalid_json"
+                page_record["error"] = f"Salida no JSON: {exc}"
+                manifest["summary"]["failed"] += 1
+                manifest["errors"].append(
+                    {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": page_record["error"]}
+                )
+                manifest["pages"].append(page_record)
+                stopped = True
+                _update_manifest()
+                continue
+
+            errors = _schema_errors(model_output, bundle.response_schema, "respuesta")
+            if not isinstance(model_output, dict) or errors:
+                page_record["status"] = "response_schema_failed"
+                page_record["error"] = "; ".join(errors) or "la respuesta no es un objeto"
+                manifest["summary"]["failed"] += 1
+                manifest["errors"].append(
+                    {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": page_record["error"]}
+                )
+                _atomic_write_json(
+                    run_dir / "errors" / f"{stem}.json",
+                    {
+                        "source_id": page["source_id"],
+                        "pdf_page": page["pdf_page"],
+                        "error": page_record["error"],
+                        "model_output": model_output,
+                    },
+                )
+                manifest["pages"].append(page_record)
+                stopped = True
+                _update_manifest()
+                continue
+
+        warnings = _semantic_warnings(model_output) if isinstance(model_output, dict) else []
+        transcription = _build_transcription(
+            page=page,
+            model_output=model_output,
+            bundle=bundle,
+            run_id=run_id,
+            run_mode=mode,
+            response_model=response_model,
+            requested_model=requested_model,
+            created_at=created_at,
+            warnings=warnings,
+        )
+        internal_errors = _schema_errors(
+            transcription, bundle.internal_schema, "transcripción"
+        )
+        if internal_errors:
+            page_record["status"] = "transcription_schema_failed"
+            page_record["error"] = "; ".join(internal_errors)
+            manifest["summary"]["failed"] += 1
+            manifest["errors"].append(
+                {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": page_record["error"]}
+            )
+            manifest["pages"].append(page_record)
+            stopped = True
+            _update_manifest()
+            continue
+
+        artifact_rel = (
+            Path("data") / "ocr-runs" / run_id / "pages" / f"{stem}.json"
+        ).as_posix()
+        _atomic_write_json(run_dir / "pages" / f"{stem}.json", transcription)
+        page_record["artifact"] = artifact_rel
+        page_record["warnings"] = warnings
+        if cache_hit:
+            page_record["status"] = "cached"
+            manifest["summary"]["cached"] += 1
+            reused_usage = cached_entry.get("usage") if cached_entry else None
+            page_record["reused_usage"] = reused_usage
+        else:
+            page_record["status"] = "needs_review" if warnings else "completed"
+            if warnings:
+                manifest["summary"]["needs_review"] += 1
+            else:
+                manifest["summary"]["completed"] += 1
+            if mode == "real":
+                key_payload = _cache_key_payload(
+                    page,
+                    model=requested_model,
+                    role=role,
+                    bundle=bundle,
+                    processing_version=processing_version,
+                )
+                _write_cache(
+                    root,
+                    cache_key=page["cache_key"],
+                    key_payload=key_payload,
+                    model_output=model_output,
+                    response_model=response_model,
+                    response_id=response_id,
+                    usage=page_record["usage"],
+                    run_id=run_id,
+                    created_at=created_at,
+                )
+        manifest["pages"].append(page_record)
+        _update_manifest()
+
+    manifest["summary"]["not_processed"] = sum(
+        1 for p in manifest["pages"] if p.get("status") == "not_processed"
+    )
+    manifest["status"] = "stopped_on_error" if stopped else "completed"
+    manifest["finished_at"] = _iso(now or _utc_now())
+    manifest["pages"].sort(key=lambda p: (p["source_id"], p["pdf_page"]))
+    _update_manifest()
+    return manifest
+
+
+def run_ocr(
+    root: Path,
+    *,
+    dpi: int = 300,
+    sources: list[str] | None = None,
+    sample_per_source: int | None = None,
+    real: bool = False,
+    simulated: bool = False,
+    provider: VisionProvider | None = None,
+    run_id: str | None = None,
+    authorized_by: str | None = None,
+    max_tokens: int | None = None,
+    max_usd: float | None = None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Orquesta dry-run (por defecto), simulado o real."""
+    if real and simulated:
+        raise OcrRunError("No se puede combinar --real con --simulated")
+    plan = build_plan(
+        root,
+        dpi=dpi,
+        sources=sources,
+        sample_per_source=sample_per_source,
+        now=now,
+    )
+    if not real and not simulated:
+        public = _public_plan(plan)
+        public["mode"] = "dry_run"
+        public["write_side_effects"] = False
+        return public
+    mode = "real" if real else "simulated"
+    manifest = execute_plan(
+        root,
+        plan,
+        mode=mode,
+        provider=provider,
+        run_id=run_id,
+        authorized_by=authorized_by,
+        max_tokens=max_tokens,
+        max_usd=max_usd,
+        now=now,
+    )
+    return manifest

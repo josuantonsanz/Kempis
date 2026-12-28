@@ -3,6 +3,8 @@
 
 version: 1
 updated: 2026-12-28
+# Versión lógica del procesamiento (entra en la clave de caché; §37.4).
+processing_version: printed-diplomatic-v2
 
 # Decisión del responsable (2026-12-28, Q-22): no se hace OCR del manuscrito.
 manuscript_ocr: false
@@ -76,6 +78,12 @@ comparison:
   compare_embeddable_ocr: true   # comparación posterior a la lectura visual independiente
   engines_expected: [embedded_pdf_text, visual_model]
   metrics: [CER, WER, sigla_accuracy, variant_recall, variant_precision]
+
+# Esquema estricto de respuesta que se envía al modelo visual (subconjunto de
+# schemas/transcription.schema.json; ver schemas/ocr-response.schema.json).
+response_schema:
+  path: schemas/ocr-response.schema.json
+  version: "1.0.0"
 
 prompts:
   printed_diplomatic:

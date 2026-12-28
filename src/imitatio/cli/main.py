@@ -7,6 +7,7 @@ de pago se realiza desde aquí en la Fase 0.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -25,13 +26,21 @@ from imitatio.images.pdf import (
     render_pages,
 )
 from imitatio.ingest.manifests import build_manifests
+from imitatio.ingest.page_maps import (
+    PageMapError,
+    build_page_maps,
+    load_page_map,
+)
 from imitatio.ingest.registry import (
     RegistryError,
     get_source,
     load_registry,
     verify_source,
 )
+from imitatio.api.base import ProviderError
 from imitatio.models.source import Source, SourcesRegistry
+from imitatio.ocr.estimate import EstimationError, estimate_pilot
+from imitatio.ocr.runner import OcrRunError, run_ocr
 from imitatio.publication.web import render_site
 
 app = typer.Typer(
@@ -47,12 +56,18 @@ embedded_app = typer.Typer(
 )
 quota_app = typer.Typer(help="Control del cupo diario de API.", no_args_is_help=True)
 manifests_app = typer.Typer(help="Manifiestos inventariables (derivados).", no_args_is_help=True)
+page_map_app = typer.Typer(
+    help="Mapas de página PDF ↔ página impresa (derivados).", no_args_is_help=True
+)
+ocr_app = typer.Typer(help="Preparación y ejecución controlada del OCR.", no_args_is_help=True)
 web_app = typer.Typer(help="Sitio web estático de estado y edición.", no_args_is_help=True)
 app.add_typer(source_app, name="source")
 app.add_typer(images_app, name="images")
 app.add_typer(embedded_app, name="embedded-ocr")
 app.add_typer(quota_app, name="quota")
 app.add_typer(manifests_app, name="manifests")
+app.add_typer(page_map_app, name="page-map")
+app.add_typer(ocr_app, name="ocr")
 app.add_typer(web_app, name="web")
 
 
@@ -378,6 +393,244 @@ def cmd_manifests_build(ctx: typer.Context) -> None:
 
 
 # ---------------------------------------------------------------------------
+# page-map
+# ---------------------------------------------------------------------------
+@page_map_app.command("build")
+def cmd_page_map_build(
+    ctx: typer.Context,
+    source_id: str | None = typer.Argument(
+        None, help="Fuente concreta (p. ej. HIR); si se omite, todas las configuradas."
+    ),
+) -> None:
+    """Expande config/page-maps.yaml a manifests/page-maps/<ID>.json."""
+    root = _root(ctx)
+    registry = _registry(root)
+    written = build_page_maps(root, registry, source_id=source_id)
+    typer.echo("Mapas de página generados:")
+    for sid, path in written.items():
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        summary = payload["summary"]
+        typer.echo(
+            f"  - {sid}: {path.relative_to(root).as_posix()} "
+            f"({summary['pages_mapped']} páginas asignadas, "
+            f"{summary['pilot_transcription_pages']} en el piloto, "
+            f"{summary['duplicate_scans']} duplicados; "
+            f"revisión humana: {'sí' if payload['identification']['human_reviewed'] else 'pendiente'})"
+        )
+
+
+@page_map_app.command("show")
+def cmd_page_map_show(
+    ctx: typer.Context,
+    source_id: str = typer.Argument(..., help="Identificador de fuente."),
+    as_json: bool = typer.Option(False, "--json", help="Salida en JSON."),
+) -> None:
+    """Muestra el mapa de página generado de una fuente."""
+    root = _root(ctx)
+    payload = load_page_map(root, source_id)
+    if as_json:
+        typer.echo(_pretty(payload))
+        return
+    summary = payload["summary"]
+    ident = payload["identification"]
+    typer.echo(
+        f"[{payload['source_id']}] {payload['scope']['label']} "
+        f"({payload['source_path']}, {payload['source_page_count']} páginas en el PDF)"
+    )
+    typer.echo(
+        f"  Estado de identificación: {ident['status']} "
+        f"(revisión humana: {'sí' if ident['human_reviewed'] else 'pendiente'})"
+    )
+    typer.echo(
+        f"  Páginas asignadas: {summary['pages_mapped']} | "
+        f"piloto: {summary['pilot_transcription_pages']} | "
+        f"duplicados: {summary['duplicate_scans']}"
+    )
+    typer.echo(f"  Páginas PDF del piloto: {summary['pilot_transcription_pdf_pages']}")
+    typer.echo("")
+    typer.echo(f"{'PDF':>5} {'Impr.':>6} {'Tipo':<12} {'Rol':<26} {'Piloto':<6} {'Dupl.':<5} Caps.")
+    for page in payload["pages"]:
+        printed = page["printed_page"] if page["printed_page"] is not None else "—"
+        chapters = ",".join(str(c) for c in page["chapters"]) or "—"
+        typer.echo(
+            f"{page['pdf_page']:>5} {printed:>6} {page['page_type']:<12} "
+            f"{page['role']:<26} {'sí' if page['in_pilot_scope'] else 'no':<6} "
+            f"{'sí' if page['is_duplicate'] else 'no':<5} {chapters}"
+        )
+
+
+# ---------------------------------------------------------------------------
+# ocr
+# ---------------------------------------------------------------------------
+@ocr_app.command("estimate")
+def cmd_ocr_estimate(
+    ctx: typer.Context,
+    dpi: int = typer.Option(300, "--dpi", min=72, max=1200, help="Resolución de las imágenes renderizadas."),
+    as_json: bool = typer.Option(False, "--json", help="Salida en JSON."),
+    output: Path | None = typer.Option(None, "--output", help="Guardar la estimación JSON en esta ruta."),
+) -> None:
+    """Estima tokens del piloto OCR sin realizar ninguna llamada a la API."""
+    root = _root(ctx)
+    estimate = estimate_pilot(root, dpi=dpi)
+    if output is not None:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(
+            json.dumps(estimate, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+    if as_json:
+        typer.echo(_pretty(estimate))
+        return
+    model = estimate["model"]
+    totals = estimate["totals"]
+    quota = estimate["quota"]
+    typer.echo(
+        f"Estimación OCR del piloto ({estimate['pilot']['scope']}) — "
+        f"{model['provider']}/{model['model']} — sin llamadas reales."
+    )
+    typer.echo(f"  Imágenes: {dpi} ppp, detail={model['detail']}")
+    typer.echo(
+        f"  {'Fuente':<7} {'Págs':>5} {'Imagen':>12} {'Texto':>10} {'Entrada':>12} "
+        f"{'Salida (techo)':>15} {'Total (techo)':>14}"
+    )
+    for src in estimate["sources"]:
+        s = src["summary"]
+        typer.echo(
+            f"  {src['source_id']:<7} {s['pages']:>5} {s['image_tokens']:>12,} "
+            f"{s['text_tokens']:>10,} {s['input_tokens']:>12,} "
+            f"{s['output_token_cap']:>15,} {s['total_token_cap']:>14,}"
+        )
+    typer.echo(
+        f"  {'TOTAL':<7} {totals['pages']:>5} {totals['image_tokens']:>12,} "
+        f"{totals['text_tokens']:>10,} {totals['input_tokens']:>12,} "
+        f"{totals['output_token_cap']:>15,} {totals['total_token_cap']:>14,}"
+    )
+    typer.echo(
+        f"  Cupo diario: {quota['limit']:,} tokens; techo estimado = "
+        f"{quota['percent_of_daily_limit']} % del cupo."
+    )
+    typer.echo(
+        "  Nota: estimación conservadora de cupo; no incluye USD ni autoriza "
+        "llamadas reales. Ver COSTS.md."
+    )
+    if output is not None:
+        typer.echo(f"  Guardado en: {output}")
+
+
+@ocr_app.command("run")
+def cmd_ocr_run(
+    ctx: typer.Context,
+    sources: str | None = typer.Option(
+        None, "--sources", help="Fuentes separadas por comas (por defecto: las del piloto)."
+    ),
+    sample: int | None = typer.Option(
+        None,
+        "--sample",
+        min=1,
+        help="N primeras páginas del piloto por fuente (p. ej. 5 para la muestra de coste).",
+    ),
+    dpi: int = typer.Option(300, "--dpi", min=72, max=1200, help="Resolución de las imágenes."),
+    real: bool = typer.Option(
+        False,
+        "--real",
+        help="Ejecuta llamadas reales (exige autorización, máx. tokens, máx. USD y tarifas activas).",
+    ),
+    authorized_by: str | None = typer.Option(
+        None, "--authorized-by", help="Quién autoriza expresamente la ejecución real."
+    ),
+    max_tokens: int | None = typer.Option(
+        None, "--max-tokens", help="Límite duro de tokens (entrada + salida) para este run."
+    ),
+    max_usd: float | None = typer.Option(
+        None, "--max-usd", help="Límite duro de gasto en USD para este run."
+    ),
+    simulated: bool = typer.Option(
+        False, "--simulated", help="Ejecuta el pipeline con proveedor simulado (0 tokens, 0 coste)."
+    ),
+    run_id: str | None = typer.Option(None, "--run-id", help="Identificador del run (minúsculas y guiones)."),
+    as_json: bool = typer.Option(False, "--json", help="Salida en JSON."),
+) -> None:
+    """Planifica (dry-run por defecto), simula o ejecuta el OCR visual del piloto."""
+    root = _root(ctx)
+    source_list = (
+        [s.strip() for s in sources.split(",") if s.strip()] if sources else None
+    )
+    result = run_ocr(
+        root,
+        dpi=dpi,
+        sources=source_list,
+        sample_per_source=sample,
+        real=real,
+        simulated=simulated,
+        run_id=run_id,
+        authorized_by=authorized_by,
+        max_tokens=max_tokens,
+        max_usd=max_usd,
+    )
+    if as_json:
+        typer.echo(_pretty(result))
+        return
+    if result.get("mode") == "dry_run":
+        totals = result["totals"]
+        model = result["model"]
+        typer.echo(
+            f"Plan OCR (dry-run, sin llamadas ni escritura) — {model['provider']}/{model['model']} "
+            f"— {dpi} ppp, detail={model['detail']}"
+        )
+        typer.echo(
+            f"  Páginas seleccionadas: {totals['pages']} "
+            f"(caché: {totals['cache_hits']}, pendientes: {totals['pending_calls']})"
+        )
+        typer.echo(
+            f"  Techo estimado de todas: {totals['total_token_cap']:,} tokens "
+            f"(entrada {totals['input_tokens']:,} + salida techo {totals['output_token_cap']:,})"
+        )
+        typer.echo(
+            f"  Techo estimado pendiente: {totals['pending_total_token_cap']:,} tokens"
+        )
+        if totals.get("pending_worst_case_usd") is not None:
+            typer.echo(
+                f"  Coste techo pendiente: ${totals['pending_worst_case_usd']:.4f} USD"
+            )
+        else:
+            typer.echo(
+                "  Coste USD: no disponible (tarifas pendientes de autorización en config/pricing.yaml)"
+            )
+        for page in result["pages"]:
+            typer.echo(
+                f"    {page['source_id']} PDF {page['pdf_page']:>3} (impr. {page['printed_page'] or '—'}): "
+                f"{page['total_token_cap']:,} tokens techo"
+                f"{' [caché]' if page['cache_hit'] else ''}"
+            )
+        typer.echo(
+            "  No se ha llamado a la API. Para simular: --simulated. "
+            "Para ejecutar de verdad: --real --authorized-by ... --max-tokens ... --max-usd ..."
+        )
+        return
+    summary = result["summary"]
+    typer.echo(
+        f"Run {result['run_id']} ({result['mode']}) — estado: {result['status']} — "
+        f"directorio: data/ocr-runs/{result['run_id']}"
+    )
+    typer.echo(
+        f"  Páginas: completadas {summary['completed']}, caché {summary['cached']}, "
+        f"revisión {summary['needs_review']}, fallidas {summary['failed']}, "
+        f"no procesadas {summary['not_processed']}"
+    )
+    usage = result["usage"]
+    typer.echo(
+        f"  Tokens: entrada {usage['input_tokens']:,}, salida {usage['output_tokens']:,}, "
+        f"caché {usage['cached_tokens']:,}, total {usage['total_tokens']:,}"
+    )
+    if usage.get("cost_usd") is not None:
+        typer.echo(f"  Coste estimado: ${usage['cost_usd']:.4f} USD")
+    if result["errors"]:
+        for error in result["errors"]:
+            typer.echo(
+                f"  ERROR {error['source_id']} PDF {error['pdf_page']}: {error['error']}"
+            )
+
+
+# ---------------------------------------------------------------------------
 # web
 # ---------------------------------------------------------------------------
 @web_app.command("build")
@@ -408,9 +661,18 @@ def run() -> None:
     """Punto de entrada con manejo limpio de errores de configuración."""
     try:
         app()
-    except (ConfigError, RegistryError, QuotaExceeded, PageRangeError) as exc:
+    except (
+        ConfigError,
+        RegistryError,
+        QuotaExceeded,
+        PageRangeError,
+        PageMapError,
+        EstimationError,
+        OcrRunError,
+        ProviderError,
+    ) as exc:
         typer.secho(f"Error: {exc}", fg=typer.colors.RED, err=True)
-        raise typer.Exit(code=2) from exc
+        sys.exit(2)
 
 
 if __name__ == "__main__":

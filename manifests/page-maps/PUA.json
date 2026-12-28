@@ -1,0 +1,262 @@
+{
+  "kind": "page_map",
+  "schema_version": 1,
+  "source_id": "PUA",
+  "file_id": "PUA-F001",
+  "source_path": "corpus/editions/PUA/original/Puyol - Aronensis.pdf",
+  "source_sha256": "84f884da0781de582c26bc0423d11ccf9161815c8a4633d3f2265b7506bbcb26",
+  "source_page_count": 584,
+  "generated_at": "2026-12-28T18:11:12+00:00",
+  "generated_by": "imitatio page-map build",
+  "scope": {
+    "label": "Piloto: Libro I, capítulos 1-3 (texto continuo PUA)",
+    "books": [
+      1
+    ],
+    "chapters": [
+      1,
+      2,
+      3
+    ],
+    "complete": false,
+    "description": "Cubre las páginas del texto de los caps. 1-3 (pp. impresas 1-11) más la portadilla, la hoja en blanco previa y el inicio del cap. IV como lindero de comprobación. No cubre el resto del PDF."
+  },
+  "identification": {
+    "status": "machine_prepared_pending_review",
+    "method": [
+      "Capa de texto preexistente del PDF (encabezados «Caput N.», numeración y firmas).",
+      "Comprobación visual de miniaturas renderizadas a 90 ppp (hoja de contacto)."
+    ],
+    "human_reviewed": false,
+    "notes": [
+      "La p. impresa 4 (PDF 76) contiene el final del cap. I y el inicio del cap. II; se marca como chapter_boundary.",
+      "La p. impresa 1 (PDF 73) abre a la vez el Libro I y el cap. I.",
+      "Los encabezados de la capa de texto tienen ruido OCR; la numeración se comprobó visualmente."
+    ]
+  },
+  "summary": {
+    "pages_mapped": 14,
+    "pilot_transcription_pages": 11,
+    "pilot_transcription_pdf_pages": [
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83
+    ],
+    "duplicate_scans": 0
+  },
+  "pages": [
+    {
+      "pdf_page": 71,
+      "printed_page": null,
+      "page_type": "frontmatter",
+      "role": "half_title",
+      "book": null,
+      "chapters": [],
+      "in_pilot_scope": false,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Portadilla general: «DE IMITATIONE CHRISTI LIBRI QUATUOR». Sin número impreso visible."
+      ]
+    },
+    {
+      "pdf_page": 72,
+      "printed_page": null,
+      "page_type": "blank",
+      "role": "blank_leaf",
+      "book": null,
+      "chapters": [],
+      "in_pilot_scope": false,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Página en blanco."
+      ]
+    },
+    {
+      "pdf_page": 73,
+      "printed_page": "1",
+      "page_type": "text",
+      "role": "chapter_opening",
+      "book": 1,
+      "chapters": [
+        1
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Inicio del Libro I y del cap. I: «DE IMITATIONE CHRISTI LIBER PRIMUS CAPUT I.»"
+      ]
+    },
+    {
+      "pdf_page": 74,
+      "printed_page": "2",
+      "page_type": "text",
+      "role": "chapter_continuation",
+      "book": 1,
+      "chapters": [
+        1
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": []
+    },
+    {
+      "pdf_page": 75,
+      "printed_page": "3",
+      "page_type": "text",
+      "role": "chapter_continuation",
+      "book": 1,
+      "chapters": [
+        1
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": []
+    },
+    {
+      "pdf_page": 76,
+      "printed_page": "4",
+      "page_type": "text",
+      "role": "chapter_boundary",
+      "book": 1,
+      "chapters": [
+        1,
+        2
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Termina el cap. I y comienza el cap. II: «CAPUT II. DE HUMILI SENTIRE SUI IPSIUS.»"
+      ]
+    },
+    {
+      "pdf_page": 77,
+      "printed_page": "5",
+      "page_type": "text",
+      "role": "chapter_continuation",
+      "book": 1,
+      "chapters": [
+        2
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": []
+    },
+    {
+      "pdf_page": 78,
+      "printed_page": "6",
+      "page_type": "text",
+      "role": "chapter_end",
+      "book": 1,
+      "chapters": [
+        2
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": []
+    },
+    {
+      "pdf_page": 79,
+      "printed_page": "7",
+      "page_type": "text",
+      "role": "chapter_opening",
+      "book": 1,
+      "chapters": [
+        3
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Inicio del cap. III: «CAPUT III. DE DOCTRINA VERITATIS.»"
+      ]
+    },
+    {
+      "pdf_page": 80,
+      "printed_page": "8",
+      "page_type": "text",
+      "role": "chapter_continuation",
+      "book": 1,
+      "chapters": [
+        3
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": []
+    },
+    {
+      "pdf_page": 81,
+      "printed_page": "9",
+      "page_type": "text",
+      "role": "chapter_continuation",
+      "book": 1,
+      "chapters": [
+        3
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": []
+    },
+    {
+      "pdf_page": 82,
+      "printed_page": "10",
+      "page_type": "text",
+      "role": "chapter_continuation",
+      "book": 1,
+      "chapters": [
+        3
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": []
+    },
+    {
+      "pdf_page": 83,
+      "printed_page": "11",
+      "page_type": "text",
+      "role": "chapter_end",
+      "book": 1,
+      "chapters": [
+        3
+      ],
+      "in_pilot_scope": true,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": []
+    },
+    {
+      "pdf_page": 84,
+      "printed_page": "12",
+      "page_type": "text",
+      "role": "next_chapter_boundary",
+      "book": 1,
+      "chapters": [
+        4
+      ],
+      "in_pilot_scope": false,
+      "is_duplicate": false,
+      "primary_pdf_page": null,
+      "notes": [
+        "Inicio del cap. IV, fuera del piloto; confirma el final del cap. III en la p. impresa 11 (PDF 83)."
+      ]
+    }
+  ]
+}

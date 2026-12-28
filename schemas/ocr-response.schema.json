@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/ocr-response.schema.json",
+  "title": "OcrResponse",
+  "description": "Subconjunto estricto del esquema de transcripción que se envía al modelo visual como salida estructurada. Todos los campos son obligatorios (los opcionales usan null o lista vacía) para cumplir el modo strict de Structured Outputs. El sistema añade después los metadatos editoriales (transcription_id, source_id, file_id, pdf_page, engine, review_status) y valida el resultado contra schemas/transcription.schema.json.",
+  "type": "object",
+  "required": ["text", "lines", "illegible", "abbreviations", "punctuation", "notes"],
+  "additionalProperties": false,
+  "properties": {
+    "text": {
+      "type": "string",
+      "description": "Texto diplomático visible, con saltos de línea \\n. No se moderniza ni se corrige."
+    },
+    "lines": {
+      "type": "array",
+      "description": "Una entrada por línea física visible, en orden de lectura, con su intervalo exacto en `text`.",
+      "items": {
+        "type": "object",
+        "required": ["line_id", "line_role", "text", "char_start", "char_end", "bbox", "uncertain"],
+        "additionalProperties": false,
+        "properties": {
+          "line_id": {"type": "string"},
+          "line_role": {
+            "enum": ["body", "heading", "rubric", "apparatus", "note", "margin", "numbering", "catchword", "signature", "other"]
+          },
+          "text": {"type": "string"},
+          "char_start": {"type": "integer", "description": "Índice base cero en `text`."},
+          "char_end": {"type": "integer", "description": "Índice final exclusivo en `text`."},
+          "bbox": {
+            "type": ["array", "null"],
+            "items": {"type": "number"}
+          },
+          "uncertain": {"type": "boolean"}
+        }
+      }
+    },
+    "illegible": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["char_start", "char_end", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "char_start": {"type": "integer", "description": "Índice base cero en `text`."},
+          "char_end": {"type": "integer", "description": "Índice final exclusivo en `text`."},
+          "reason": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "abbreviations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["char_start", "char_end", "visible", "proposed_expansion"],
+        "additionalProperties": false,
+        "properties": {
+          "char_start": {"type": "integer", "description": "Índice base cero en `text`."},
+          "char_end": {"type": "integer", "description": "Índice final exclusivo en `text`."},
+          "visible": {"type": "string"},
+          "proposed_expansion": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "punctuation": {
+      "type": "object",
+      "required": ["policy", "text", "signs"],
+      "additionalProperties": false,
+      "properties": {
+        "policy": {"type": "string", "enum": ["modern_values_with_function_label"]},
+        "text": {"type": "string"},
+        "signs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["char_start", "char_end", "visible", "modern", "function", "confidence", "review_required", "note"],
+            "additionalProperties": false,
+            "properties": {
+              "char_start": {"type": "integer", "description": "Índice base cero del signo en `text`."},
+              "char_end": {"type": "integer", "description": "Índice final exclusivo del signo en `text`."},
+              "visible": {"type": "string"},
+              "modern": {"type": "string"},
+              "function": {"enum": ["orthographic", "rhythm_pause", "ambiguous"]},
+              "confidence": {"enum": ["certain", "probable", "uncertain"]},
+              "review_required": {"type": "boolean"},
+              "note": {"type": ["string", "null"]}
+            }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  }
+}
