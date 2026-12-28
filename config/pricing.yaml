@@ -2,20 +2,23 @@
 # PROJECT_SPEC.md §37.1: no codificar precios de forma permanente en el código;
 # mantener una tabla de tarifas fechada y verificable.
 #
-# Estado `pending_authorization`: aún no se han autorizado llamadas reales ni
-# fijado la tabla oficial en COSTS.md. Mientras status no sea `active` y las
-# tarifas sean numéricas, el adaptador rechaza cualquier ejecución real.
-# Al autorizarse, anotar fecha de consulta, URL oficial y tarifas por millón
-# de tokens, y cambiar status a `active`.
+# Estado `active` (2026-12-28): el responsable autorizó la ejecución de la
+# muestra inicial de 15 páginas del piloto. Tarifa oficial de OpenAI consultada
+# el 2026-12-28 en https://platform.openai.com/docs/pricing, sección Standard,
+# contexto corto (hasta 272 000 tokens de entrada por petición): los importes
+# figuran también en COSTS.md §2. El contexto largo (>272 000 tokens de
+# entrada en una petición) tiene tarifas superiores ($4 / $0.40 / $18 por 1M)
+# y no aplica a las peticiones de una página de este piloto; este calculador
+# solo modela la tarifa estándar de contexto corto.
 
 version: 1
 updated: 2026-12-28
-status: pending_authorization
+status: active
 note: >-
-  Tabla pendiente de registrar en COSTS.md cuando el responsable autorice
-  llamadas reales. Consulta previa informativa: documentación oficial de
-  OpenAI (2026-12-28) para gpt-5.6-terra: entrada $2 / 1M, entrada cacheada
-  $0.2 / 1M, salida $12 / 1M. No usar como autorización de gasto.
+  Tarifa estándar de contexto corto para gpt-5.6-terra (consulta oficial
+  2026-12-28, registrada en COSTS.md): entrada $2 / 1M, entrada cacheada
+  $0.20 / 1M, salida $12 / 1M. La autorización de gasto es específica del run
+  autorizado con --max-tokens y --max-usd; no es una autorización general.
 
 providers:
   openai:
@@ -23,8 +26,9 @@ providers:
     unit_tokens: 1000000
     models:
       gpt-5.6-terra:
-        effective_date: null
-        source_url: null
-        input_per_million: null
-        cached_input_per_million: null
-        output_per_million: null
+        effective_date: 2026-12-28
+        source_url: https://platform.openai.com/docs/pricing
+        tier: standard_short_context
+        input_per_million: 2.0
+        cached_input_per_million: 0.2
+        output_per_million: 12.0

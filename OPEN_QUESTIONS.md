@@ -29,7 +29,7 @@
 | Q-11 | Datos de impresión de ROS (1658, Lugduni, Elzeviriana) | bibliográfica | baja | abierta |
 | Q-12 | Ejemplar concreto de POH (vol. II, 1904) | bibliográfica | baja | abierta |
 | Q-13 | PUA: edición completa y relación con PUV | bibliográfica | media | abierta |
-| Q-14 | Correspondencia página impresa ↔ página PDF | técnica | alta | parcial: mapas HIR/PUA/PUV preparados (pendientes de revisión humana); falta MSK |
+| Q-14 | Correspondencia página impresa ↔ página PDF | técnica | alta | parcial: mapas HIR/PUA/PUV preparados y usados en la muestra (pendientes de revisión humana); falta MSK |
 | Q-15 | Catálogo de identificadores internos de testimonios (W-*) | técnica | media | abierta |
 | Q-16 | Tabla de correspondencia de sistemas de siglas | filológica | alta | abierta |
 | Q-17 | Política ortográfica y de puntuación de la edición (EDR-002) | filológica | alta | **resuelta 2026-12-28** |
@@ -123,15 +123,25 @@
 
 - **Respuesta:** El piloto se hará sobre el **Libro I, capítulos 1–3**, con
   fuentes impresas (HIR, PUA, PUV). **No se hará OCR del manuscrito** (MSK).
-- **Estado de ejecución:** el alcance está acordado; aún no se ha ejecutado
-  ninguna llamada real (0 tokens). 2026-12-28: mapas de página HIR/PUA/PUV
-  preparados (pendientes de revisión humana; Q-14), 43 páginas renderizadas a
-  300 ppp, estimación técnica de 862 157 tokens techo (8.62 % del cupo diario)
-  y adaptador implementado (`dry-run` por defecto, simulado, caché, cupo y
-  presupuesto; ADR-010). Queda pendiente la autorización expresa, activar
-  `config/pricing.yaml`, fijar `--max-tokens`/`--max-usd` y coordinar la clave
-  común conforme a Q-07. Se propone empezar por una muestra de 15 páginas
-  (5 HIR + 5 PUA + 5 PUV; techo 308 181 tokens).
+- **Estado de ejecución:** 2026-12-28: mapas de página HIR/PUA/PUV preparados
+  (pendientes de revisión humana; Q-14), 43 páginas renderizadas a 300 ppp,
+  estimación técnica de 862 157 tokens techo (8.62 % del cupo diario) y
+  adaptador implementado (`dry-run` por defecto, simulado, caché, cupo y
+  presupuesto; ADR-010). Tarifas oficiales verificadas y activadas
+  (`config/pricing.yaml`). Con autorización expresa del responsable se ejecutó
+  la **muestra inicial de 15 páginas** (HIR PDF 58–62, PUA PDF 73–77, PUV PDF
+  156–160) en el run `20261228-pilot-sample15-01` con `--max-tokens 320000
+  --max-usd 3.00`: 15/15 procesadas secuencialmente, 0 fallidas, **167 268
+  tokens** (entrada 117 027 + salida 50 241; 20 221 cacheados) y **$0.800548
+  USD**; consumo = 1.673 % del cupo diario, restante 9 832 732. En el
+  manifiesto 8 páginas quedaron `completed` y 7 `needs_review`; una
+  comprobación posterior detectó `lines` vacío en 8 páginas con texto y
+  `punctuation.signs` vacío en 14 de 15 con signos de puntuación, por lo que
+  **las 15 páginas requieren revisión humana** y no se publican (se añadieron
+  avisos automáticos para futuras ejecuciones). Las **28 páginas restantes**
+  (HIR PDF 63–67, PUA PDF 78–83, PUV PDF 161–171 + 192–197; techo 553 976
+  tokens) **requieren nueva autorización expresa** y coordinación de la clave
+  común (Q-07).
 - **Aplicado en:** `config/project.yaml` (`pilot`, `manuscript_ocr: false`),
   `config/ocr.yaml`, `config/models.yaml` (`manuscript_transcription.enabled:
   false`), `PROJECT_SPEC.md` (enmienda), `ROADMAP.md`.
@@ -280,8 +290,10 @@
     continuidad).
   - **MSK:** offset del facsímil aún sin determinar; no se toca (Q-09/Q-18).
 - **Estado.** Parcial (prioridad alta): HIR/PUA/PUV mapeados mecánicamente y
-  listos para el piloto; falta la revisión visual humana de los mapas y el
-  offset de MSK (Q-09).
+  usados en la muestra inicial del piloto (15 páginas ejecutadas); falta la
+  revisión visual humana de los mapas y el offset de MSK (Q-09). Las páginas
+  concretas usadas en la muestra se verificaron en el manifiesto del run, pero
+  no se ha declarado `human_reviewed` para el mapa.
 
 ### Q-15 — Catálogo de identificadores internos de testimonios (W-*)
 
@@ -368,5 +380,9 @@
 - **2026-12-28** — Preparación del piloto: mapas de página HIR/PUA/PUV
   (Q-14 parcial, máquina, pendientes de revisión humana), 43 imágenes a
   300 ppp, estimación de 862 157 tokens techo y adaptador de API implementado
-  (ADR-010). Sin llamadas reales; Q-22 sigue a la espera de autorización
-  expresa y coordinación de la clave común (Q-07).
+  (ADR-010). Sin llamadas reales en ese momento; Q-22 a la espera de
+  autorización expresa y coordinación de la clave común (Q-07).
+- **2026-12-28** — Tarifas activadas y muestra inicial del piloto OCR
+  ejecutada (15 páginas; run `20261228-pilot-sample15-01`; 167 268 tokens,
+  $0.800548 USD). Artefactos mecánicos pendientes de revisión humana; las 28
+  páginas restantes requieren nueva autorización expresa.

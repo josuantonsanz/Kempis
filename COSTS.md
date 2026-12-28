@@ -1,10 +1,12 @@
 # COSTS.md — Cupo de API, tarifas y control de consumo
 
 > Última actualización: 2026-12-28
-> Estado: sin llamadas a API realizadas. Consumo acumulado: **0 tokens**.
-> Preparación del piloto (2026-12-28): mapas de página, 43 imágenes a 300 ppp
-> y estimación técnica de cupo; el adaptador está implementado pero **ninguna
-> llamada real está autorizada**.
+> Estado: muestra inicial del piloto ejecutada (15 páginas, run
+> `20261228-pilot-sample15-01`); 28 páginas restantes pendientes de nueva
+> autorización.
+> Consumo acumulado: **167 268 tokens** (entrada 117 027 + salida 50 241;
+> 20 221 de entrada cacheados) y **$0.800548 USD** estimados con `usage` real.
+> Cupo restante: **9 832 732 de 10 000 000 tokens**.
 
 ## 1. Límite duro conocido
 
@@ -32,23 +34,27 @@
 
 ## 2. Tarifas
 
-No se codifican precios de forma permanente en el código. Cuando se autoricen
-llamadas reales, se anotará aquí la tabla de tarifas fechada y verificable
-(fuente: documentación oficial del proveedor).
+No se codifican precios de forma permanente en el código. La tabla activa en
+`config/pricing.yaml` es la siguiente, fechada y verificable:
 
 | Fecha de consulta | Modelo | Entrada (no cacheada) | Entrada cacheada | Salida | Fuente |
 |---|---|---|---|---|---|
-| pendiente | gpt-5.6-terra | pendiente | pendiente | pendiente | pendiente |
+| 2026-12-28 | gpt-5.6-terra | $2.00 / 1M | $0.20 / 1M | $12.00 / 1M | <https://platform.openai.com/docs/pricing> (sección Standard, contexto corto) |
 
-- **Consulta informativa (2026-12-28, no activa):** la documentación oficial de
-  OpenAI consultada durante la preparación del piloto indicaba para
-  `gpt-5.6-terra`: entrada **$2 / 1M**, entrada cacheada **$0.2 / 1M**, salida
-  **$12 / 1M** (y tarifas superiores si la entrada supera 272 000 tokens).
-  Son cifras solo para planificación: **no** se han activado en
-  `config/pricing.yaml` (`status: pending_authorization`, tarifas `null`) ni
-  constituyen autorización de gasto. Al autorizarse una ejecución real se
-  verificará la tarifa vigente, se anotará aquí con fecha y URL, y se activará
-  `config/pricing.yaml`; hasta entonces el modo `--real` se rechaza.
+- **Activación (2026-12-28):** el responsable autorizó la ejecución de la
+  muestra inicial de 15 páginas del piloto. Se verificó la tarifa oficial
+  vigente para `gpt-5.6-terra` (Standard, contexto corto, peticiones de hasta
+  272 000 tokens de entrada), se registró aquí y se activó
+  `config/pricing.yaml` (`status: active`). La cifra coincide con la consulta
+  informativa previa: entrada **$2 / 1M**, entrada cacheada **$0.20 / 1M**,
+  salida **$12 / 1M**.
+- **Contexto largo:** por encima de 272 000 tokens de entrada en una petición
+  aplican tarifas superiores ($4 / $0.40 / $18 por 1M). No afecta a ninguna
+  petición del piloto (una página a 300 ppp ≈ 2 000–12 000 tokens de imagen
+  más prompt); el calculador de costes solo modela la tarifa estándar de
+  contexto corto.
+- La autorización de gasto es **específica del run** con `--max-tokens` y
+  `--max-usd`; no es una autorización general para futuros runs.
 
 ## 3. Reglas de ejecución de pago (resumen de §37 de PROJECT_SPEC.md)
 
@@ -78,7 +84,9 @@ coste =
 
 **Alcance acordado (Q-22, 2026-12-28):** Libro I, **capítulos 1–3**, sobre
 fuentes impresas (HIR, PUA, PUV). **Sin OCR del manuscrito** (MSK excluido).
-Preparado y estimado; **no ejecutado**.
+**Muestra inicial de 15 páginas ejecutada** el 2026-12-28 con autorización
+expresa del responsable (ver §4.2 y §5); **28 páginas restantes pendientes de
+nueva autorización**.
 
 ### 4.1 Páginas preparadas (43) y estimación técnica de cupo
 
@@ -114,26 +122,54 @@ ignorado):
   real suele ser menor que el techo; el consumo real se registrará con el
   `usage` de la API. **Esto no es una autorización de gasto.**
 
-### 4.2 Propuesta de muestra inicial (15 páginas)
+### 4.2 Muestra inicial ejecutada (15 páginas)
 
-Antes de procesar las 43 páginas se propone medir con una muestra
-representativa de 5 páginas por fuente (primeras del piloto):
+El responsable autorizó una muestra representativa de 5 páginas por fuente
+(primeras del piloto):
 
 - HIR PDF 58–62 (pp. impresas 3–7; cap. I y comienzo del II).
 - PUA PDF 73–77 (pp. impresas 1–5; cap. I y comienzo del II).
 - PUV PDF 156–160 (pp. impresas 68–72; apertura del aparato, cap. I).
 
 Techo de la muestra: **308 181 tokens** (entrada 128 181 + salida techo
-180 000) = **3.08 % del cupo diario**; ≈ **$2.42** a tarifas informativas sin
-caché. Las 28 páginas restantes (HIR PDF 63–67, PUA PDF 78–83, PUV PDF
-161–171 + 192–197) tienen un techo de 553 976 tokens.
+180 000) = **3.08 % del cupo diario**; ≈ **$2.42** a tarifas del §2 sin caché
+(techo exacto **$2.416362**). Límites autorizados del run:
+`--max-tokens 320000 --max-usd 3.00`.
 
-**Condiciones para ejecutar:** autorización expresa del responsable, límite
-`--max-tokens` y `--max-usd`, tarifas activas registradas aquí y en
-`config/pricing.yaml`, clave API disponible y coordinación de la clave común
-(Q-07). Después se prevé una extracción estructurada de variantes y una
-revisión de discrepancias (roles `variant_extraction` y `discrepancy_review`),
-aún no estimadas.
+**Resultado del run `20261228-pilot-sample15-01` (2026-12-28, `completed`):**
+15 páginas procesadas secuencialmente, 15 llamadas reales, 0 fallidas,
+0 cacheadas; artefactos en `data/ocr-runs/20261228-pilot-sample15-01/`
+(ignorado por Git) y 15 entradas en `logs/api_usage.jsonl`.
+
+| Fuente | Páginas | Entrada | Salida | Caché | Total tokens | Coste (USD) |
+|---|---:|---:|---:|---:|---:|---:|
+| HIR | 5 | 24 679 | 19 640 | 6 316 | 44 319 | 0.273669 |
+| PUA | 5 | 64 475 | 16 741 | 6 180 | 81 216 | 0.318718 |
+| PUV | 5 | 27 873 | 13 860 | 7 725 | 41 733 | 0.208161 |
+| **Total** | **15** | **117 027** | **50 241** | **20 221** | **167 268** | **0.800548** |
+
+- Consumo real: **167 268 tokens = 1.673 % del cupo diario** y **54.28 %** del
+  techo de tokens autorizado/estimado (308 181). Coste real estimado:
+  **$0.800548 USD**, frente al techo de $2.416362; la salida real (50 241) fue
+  muy inferior al techo (180 000).
+- Estado mecánico en el manifiesto del run: 8 páginas `completed` y 7
+  `needs_review` (avisos de validación semántica por intervalos de línea que
+  no coinciden con `text`). **Ninguna página está revisada por humanos ni es
+  texto aprobado.**
+- **Observación posterior al run:** 8 páginas marcadas `completed` traen
+  `lines: []` pese a contener texto visible, y 14 de 15 traen
+  `punctuation.signs: []` pese a contener signos de puntuación en `text` (solo
+  HIR PDF 58 trae signos, 23). Se añadieron avisos automáticos para ambos
+  casos (`needs_review` en futuras ejecuciones); no se alteraron los artefactos
+  del run. En consecuencia, **las 15 páginas de la muestra requieren revisión
+  humana**.
+- Las 28 páginas restantes (HIR PDF 63–67, PUA PDF 78–83, PUV PDF
+  161–171 + 192–197) tienen un techo de 553 976 tokens (5.54 % del cupo) y
+  **requieren nueva autorización expresa**; no se ejecutaron.
+
+Después se prevé una extracción estructurada de variantes y una revisión de
+discrepancias (roles `variant_extraction` y `discrepancy_review`), aún no
+estimadas.
 
 (Muestra manuscrita: **no incluida**; sin OCR del manuscrito.)
 
@@ -144,14 +180,19 @@ hipotéticas como autorización de gasto.**
 
 | Fecha | Run ID | Tarea | Modelo | Páginas | Tokens entrada | Tokens salida | Tokens caché | Coste (USD) | Autorización |
 |---|---|---|---|---|---|---|---:|---|---|---:|---|
-| — | — | — | — | — | 0 | 0 | 0 | 0 | — |
+| 2026-12-28 | `20261228-pilot-sample15-01` | Muestra inicial piloto OCR (5 HIR + 5 PUA + 5 PUV) | gpt-5.6-terra | 15 | 117 027 | 50 241 | 20 221 | 0.800548 | Responsable del proyecto, expresa y específica del run (`--max-tokens 320000`, `--max-usd 3.00`) |
+
+Total local de IMITATIO: **167 268 tokens** de entrada + salida (entrada
+117 027, salida 50 241) y **$0.800548 USD** estimados. El libro local no
+contabiliza el uso de otros proyectos que comparten la clave (Q-07).
 
 ## 6. Registro de decisiones
 
 - **2026-12-28** — El responsable del proyecto informa del cupo diario de 10M
   para la API de GPT-5.6 Terra. Se registra como límite duro en
-  `config/models.yaml`, `AGENTS.md` y este documento. No se ha realizado
-  ninguna llamada a la API.
+  `config/models.yaml`, `AGENTS.md` y este documento. En ese momento no se
+  había realizado ninguna llamada a la API (muestra ejecutada después, ver
+  entrada final).
 - **2026-12-28** — Aclaraciones del responsable (Q-06, Q-07): el cupo cuenta
   tokens de entrada + salida; zona horaria Europe/Madrid con reinicio a las
   24:00; clave común con otros proyectos, coordinada por el responsable. Se
@@ -163,6 +204,18 @@ hipotéticas como autorización de gasto.**
   300 ppp y estimación técnica de 862 157 tokens techo (8.62 % del cupo
   diario). Adaptador de API implementado con `dry-run` por defecto, proveedor
   simulado, caché, cupo y presupuesto; `config/pricing.yaml` sigue
-  `pending_authorization`. **0 llamadas reales, 0 tokens consumidos.** La
-  propuesta de muestra inicial (15 páginas, techo 308 181 tokens) queda a la
-  espera de autorización expresa (ADR-010).
+  `pending_authorization`. **En ese momento: 0 llamadas reales, 0 tokens
+  consumidos.** La propuesta de muestra inicial (15 páginas, techo 308 181
+  tokens) quedó a la espera de autorización expresa (ADR-010).
+- **2026-12-28** — **Activación de tarifas y muestra inicial ejecutada:**
+  verificado el precio oficial vigente de `gpt-5.6-terra` (Standard, contexto
+  corto) y activado `config/pricing.yaml`; autorización expresa del responsable
+  para la muestra de 15 páginas con `--max-tokens 320000 --max-usd 3.00`.
+  Run `20261228-pilot-sample15-01` completado: 15/15 páginas, 0 fallos,
+  167 268 tokens (117 027 entrada, 50 241 salida, 20 221 cacheados) y
+  $0.800548 USD; cupo restante 9 832 732 tokens. 8 páginas `completed` y 7
+  `needs_review` en el manifiesto; una comprobación posterior detectó `lines`
+  o `punctuation.signs` vacíos en parte de los artefactos, por lo que **las 15
+  páginas quedan pendientes de revisión humana** y no se publican. Las 28
+  páginas restantes requieren nueva autorización. La autorización no es
+  general para futuros runs.

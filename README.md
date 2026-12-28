@@ -153,11 +153,13 @@ una capa separada que **no** debe usarse como lectura visual independiente.
 > compartido por todo el proyecto y no se puede sobrepasar. La clave es común
 > con otros proyectos del responsable, que coordina su uso no simultáneo. El
 > adaptador está implementado (ADR-010) con dry-run por defecto y proveedor
-> simulado, pero **no se ha realizado ninguna llamada real** y
-> `config/pricing.yaml` sigue en `pending_authorization`. Cualquier ejecución
-> real requiere autorización expresa, límites de tokens y USD, tarifas activas
-> y coordinación previa. Ver `COSTS.md`, ADR-006, ADR-010 y
-> `config/models.yaml`.
+> simulado; `config/pricing.yaml` está **activo** con tarifa oficial verificada
+> el 2026-12-28. Se ejecutó la **muestra inicial de 15 páginas** (run
+> `20261228-pilot-sample15-01`: 167 268 tokens, $0.800548 USD; artefactos
+> mecánicos pendientes de revisión humana). Cualquier ejecución real (incluidas
+> las 28 páginas restantes) requiere autorización expresa, límites de tokens y
+> USD, tarifas activas y coordinación previa de la clave común. Ver
+> `COSTS.md`, ADR-006, ADR-010 y `config/models.yaml`.
 
 ## Fuentes registradas (2026-12-28)
 
@@ -181,12 +183,16 @@ una capa separada que **no** debe usarse como lectura visual independiente.
   (Q-05, 2026-12-28); las fuentes nuevas empezarán en `pending`.
 - No están disponibles todavía: `LUP`, `DEL`, `MSA`, `MSV`. `ADV` queda
   reservado y sin asignar (Q-01, Q-03).
-- **Piloto preparado (no ejecutado):** Libro I, capítulos 1–3, sobre fuentes
-  impresas (HIR, PUA, PUV); sin OCR del manuscrito (Q-22). Mapas de página en
-  `manifests/page-maps/` (pendientes de revisión humana), 43 páginas
+- **Piloto OCR (muestra inicial ejecutada):** Libro I, capítulos 1–3, sobre
+  fuentes impresas (HIR, PUA, PUV); sin OCR del manuscrito (Q-22). Mapas de
+  página en `manifests/page-maps/` (pendientes de revisión humana), 43 páginas
   renderizadas a 300 ppp y estimación técnica de 862 157 tokens techo (8,62 %
-  del cupo diario); muestra inicial propuesta de 15 páginas (308 181 tokens
-  techo). **0 llamadas reales.**
+  del cupo diario). La **muestra inicial de 15 páginas** (5 HIR + 5 PUA + 5 PUV)
+  se ejecutó el 2026-12-28 con autorización expresa: 167 268 tokens (1,673 %
+  del cupo diario) y $0.800548 USD, 0 fallos; artefactos mecánicos en
+  `data/ocr-runs/20261228-pilot-sample15-01/` (no versionados), 8 páginas
+  `completed` y 7 `needs_review`, **pendientes de revisión humana**. Las 28
+  páginas restantes requieren nueva autorización expresa.
 - **Criterios editoriales (2026-12-28):** grafía de HIR sin modernizar;
   puntuación moderna en la lectura editorial con cada signo visible etiquetado
   (`orthographic` / `rhythm_pause` / `ambiguous`; EDR-002, Q-17); capa

@@ -202,8 +202,10 @@ Plantilla de tarea: §42 de `PROJECT_SPEC.md`.
 - **Fase 1 — Ingesta:** iniciada (registro de fuentes y comprobación de
   integridad); extracción de imágenes y OCR preexistente en curso; faltan
   mapas de página.
-- **Piloto acordado (aún no ejecutado, Q-22):** Libro I, capítulos 1–3, fuentes
-  impresas HIR/PUA/PUV; sin OCR del manuscrito.
+- **Piloto OCR (Q-22):** Libro I, capítulos 1–3, fuentes impresas HIR/PUA/PUV;
+  sin OCR del manuscrito. Muestra inicial de 15 páginas ejecutada el
+  2026-12-28 (artefactos mecánicos pendientes de revisión humana); las 28
+  páginas restantes requieren nueva autorización expresa.
 - **Fases 2–10:** planificadas, no iniciadas.
 
 ## 10. Mapa rápido de documentos

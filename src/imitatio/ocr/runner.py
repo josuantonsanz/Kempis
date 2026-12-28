@@ -368,6 +368,10 @@ def _semantic_warnings(transcription: dict[str, Any]) -> list[str]:
     if not isinstance(text, str):
         return ["text no es una cadena"]
     length = len(text)
+    if text.strip() and not (transcription.get("lines") or []):
+        # El esquema permite listas vacías; una página con texto visible debe
+        # traer sus líneas físicas. Es un aviso para revisión, no se corrige.
+        warnings.append("lines vacío aunque text contiene texto visible")
 
     def _check_range(where: str, start: Any, end: Any) -> bool:
         if not isinstance(start, int) or not isinstance(end, int):
@@ -398,7 +402,14 @@ def _semantic_warnings(transcription: dict[str, Any]) -> list[str]:
                 )
     punctuation = transcription.get("punctuation")
     if isinstance(punctuation, dict):
-        for index, sign in enumerate(punctuation.get("signs") or []):
+        signs = punctuation.get("signs") or []
+        if text.strip() and not signs and any(ch in ".,;:!?" for ch in text):
+            # El esquema admite signs vacío; si hay signos de puntuación
+            # visibles en text, su ausencia es un aviso para revisión.
+            warnings.append(
+                "punctuation.signs vacío aunque text contiene signos de puntuación"
+            )
+        for index, sign in enumerate(signs):
             where = f"punctuation.signs[{index}]"
             if _check_range(where, sign.get("char_start"), sign.get("char_end")):
                 if text[sign["char_start"] : sign["char_end"]] != sign.get("visible"):

@@ -8,6 +8,7 @@ y las tarifas sean numéricas, cualquier ejecución real debe rechazarse.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -106,6 +107,15 @@ def get_model_pricing(root: Path, provider: str, model: str) -> ModelPricing:
             raise PricingError(
                 f"Tarifa {label} inválida para {provider}/{model}: {value!r}"
             )
+    raw_effective_date = model_cfg.get("effective_date")
+    if isinstance(raw_effective_date, (date, datetime)):
+        # YAML interpreta las fechas ISO como date; se normalizan a texto ISO
+        # para que el plan y los manifiestos sean JSON serializables.
+        effective_date = raw_effective_date.isoformat()
+    elif raw_effective_date is None:
+        effective_date = None
+    else:
+        effective_date = str(raw_effective_date)
     return ModelPricing(
         provider=provider,
         model=model,
@@ -114,7 +124,7 @@ def get_model_pricing(root: Path, provider: str, model: str) -> ModelPricing:
         input_per_million=float(input_rate),
         cached_input_per_million=float(cached_rate),
         output_per_million=float(output_rate),
-        effective_date=model_cfg.get("effective_date"),
+        effective_date=effective_date,
         source_url=model_cfg.get("source_url"),
         status=str(data.get("status")),
     )

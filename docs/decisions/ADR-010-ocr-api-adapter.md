@@ -91,14 +91,25 @@ y hace reproducible y reanudable una ejecución pagada. No guardar el
 razonamiento privado mantiene los artefactos publicables y auditables.
 
 ## Consecuencias
-- **No se ha hecho ninguna llamada real a la API.** El adaptador OpenAI está
-  cubierto con transporte inyectado en pruebas, pero su comportamiento contra
-  el servicio real no se ha validado todavía; la primera ejecución real será
-  una muestra pequeña autorizada y supervisada.
-- Para ejecutar de verdad hace falta: (1) autorización expresa del responsable,
-  (2) presupuesto en tokens y USD, (3) activar `config/pricing.yaml` con la
-  tabla oficial fechada y registrarla en `COSTS.md`, (4) confirmar que la clave
-  compartida no está en uso por otro proyecto (Q-07).
+- **Primera ejecución real supervisada (2026-12-28):** con autorización expresa
+  del responsable y `config/pricing.yaml` activo (tarifa oficial verificada,
+  Standard contexto corto), se ejecutó la muestra inicial de 15 páginas (5 HIR,
+  5 PUA, 5 PUV) en el run `20261228-pilot-sample15-01` con `--max-tokens
+  320000 --max-usd 3.00`: 15/15 páginas procesadas secuencialmente, 0 fallos,
+  **167 268 tokens** (entrada 117 027 + salida 50 241; 20 221 cacheados) y
+  **$0.800548 USD**; el adaptador OpenAI quedó validado contra el servicio real.
+  El consumo quedó en 1.673 % del cupo diario (restante 9 832 732 tokens).
+- **Calidad y revisión:** en el manifiesto 8 páginas quedaron `completed` y 7
+  `needs_review`. Una comprobación posterior detectó `lines: []` en 8 páginas
+  con texto visible y `punctuation.signs: []` en 14 de 15 pese a haber signos
+  de puntuación en `text`; se añadieron avisos automáticos para futuros runs,
+  sin modificar los artefactos del run. **Las 15 páginas requieren revisión
+  humana** y no se publican como texto aprobado.
+- Para ejecutar de nuevo hace falta: (1) autorización expresa del responsable
+  para el nuevo run, (2) presupuesto en tokens y USD, (3) tarifas activas
+  vigentes registradas en `COSTS.md`, (4) confirmar que la clave compartida no
+  está en uso por otro proyecto (Q-07). Las 28 páginas restantes del piloto
+  requieren nueva autorización.
 - El techo de tokens usa una estimación conservadora de texto (1 token por
   cada 3 caracteres) y `max_output_tokens` por página como techo de salida;
   los importes reales se registrarán con el `usage` devuelto por la API.

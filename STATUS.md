@@ -1,11 +1,11 @@
 # STATUS.md — Estado actual del proyecto
 
 > Última actualización: 2026-12-28
-> Fase actual: **Fase 0 — Fundación (completada en lo esencial)** · **Fase 1 — Ingesta (iniciada)** · **Fase 2 — OCR (preparada, sin llamadas reales)**
-> Próximo hito: revisión visual humana de los mapas de página y, tras la
-> autorización expresa del responsable, ejecutar la muestra inicial de 15
-> páginas del piloto OCR (5 HIR + 5 PUA + 5 PUV) y después las 28 restantes
-> (Libro I, caps. 1–3; sin MSK).
+> Fase actual: **Fase 0 — Fundación (completada en lo esencial)** · **Fase 1 — Ingesta (iniciada)** · **Fase 2 — OCR (muestra inicial ejecutada; 28 páginas pendientes de autorización)**
+> Próximo hito: revisión visual humana de los mapas de página y de los
+> artefactos mecánicos de la muestra inicial de 15 páginas (5 HIR + 5 PUA +
+> 5 PUV), y nueva autorización expresa para las 28 páginas restantes del
+> piloto (Libro I, caps. 1–3; sin MSK).
 
 ## 1. Resumen ejecutivo
 
@@ -30,7 +30,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 127 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 130 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -39,10 +39,18 @@
   de PUV excluidos). Estimación técnica local: techo de **862 157 tokens**
   (346 157 entrada + 516 000 salida techo) = **8,62 % del cupo diario**;
   propuesta de muestra inicial de 15 páginas (5 HIR + 5 PUA + 5 PUV): techo
-  de 308 181 tokens (3,08 %). **Sin llamadas reales.** Adaptador de API
-  implementado (TASK-0005, ADR-010): `dry-run` por defecto, proveedor
-  simulado, `--real` con autorización expresa, presupuesto, cupo, caché y
-  registro; tarifas en `config/pricing.yaml` en `pending_authorization`.
+  de 308 181 tokens (3,08 %). **Muestra inicial ejecutada el 2026-12-28**
+  (run `20261228-pilot-sample15-01`, autorización expresa del responsable):
+  15/15 páginas procesadas, 0 fallidas, **167 268 tokens** (entrada 117 027 +
+  salida 50 241; 20 221 cacheados) y **$0.800548 USD** estimados; 8 páginas
+  `completed` y 7 `needs_review` en el manifiesto. Una comprobación posterior
+  detectó `lines: []` en 8 páginas y `punctuation.signs: []` en 14, por lo que
+  **las 15 páginas requieren revisión humana**; se añadieron avisos automáticos
+  para futuras ejecuciones. Las 28 páginas restantes requieren nueva
+  autorización. Adaptador de API implementado y validado con la muestra real
+  (TASK-0005, ADR-010): `dry-run` por defecto, proveedor simulado, `--real` con
+  autorización expresa, presupuesto, cupo, caché y registro; tarifas en
+  `config/pricing.yaml` **activas** (fechadas, tarifa oficial 2026-12-28).
 - **Originales:** 8 PDFs en `PDFs/` (intake inmutable) y copias verificadas
   byte a byte de las 6 fuentes en uso (HIR, PUA, PUV, MSK, POH, ROS) en
   `corpus/<categoría>/<ID>/original/`, versionadas en Git (Q-20, ADR-007
@@ -50,8 +58,9 @@
 - **Cupo de API:** límite duro diario de **10 000 000 de tokens de entrada +
   salida**; día local **Europe/Madrid** con reinicio a las **24:00**; clave
   común con proyectos hermanos coordinada por el responsable (Q-06, Q-07).
-  `imitatio quota status`: límite 10 000 000 / consumido 0 / restante
-  10 000 000. **Llamadas reales a la API: 0**.
+  `imitatio quota status`: límite 10 000 000 / consumido **167 268** /
+  restante **9 832 732** (1.673 % del cupo diario). **Llamadas reales a la
+  API: 15** (una por página de la muestra, 2026-12-28).
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con
@@ -119,9 +128,9 @@
 | `ingest/manifests.py` | Inventario, matriz de derechos, catálogo de testigos, bibliografía observada | Hecho |
 | `ingest/page_maps.py` | Mapas de página curados (`config/page-maps.yaml` → `manifests/page-maps/<ID>.json`) con validación, duplicados y estado de revisión | Hecho |
 | `images/pdf.py` | Inspección PDF, rangos de páginas, render PNG/TIFF con manifiesto, extracción de texto preexistente | Hecho |
-| `api/base.py`, `api/openai_responses.py`, `api/simulated.py` | Interfaz de proveedor de visión; OpenAI Responses (salida estructurada estricta, imagen `detail: original`, reintentos acotados, sin razonamiento privado) y proveedor simulado | Hecho (OpenAI real sin probar contra el servicio) |
+| `api/base.py`, `api/openai_responses.py`, `api/simulated.py` | Interfaz de proveedor de visión; OpenAI Responses (salida estructurada estricta, imagen `detail: original`, reintentos acotados, sin razonamiento privado) y proveedor simulado | Hecho y validado contra el servicio real en la muestra de 15 páginas |
 | `ocr/prompting.py`, `ocr/estimate.py` | Carga de prompt base + extensión y esquemas; estimación de tokens por parches (sin API) | Hecho |
-| `ocr/runner.py` | Plan, `dry-run` por defecto, simulado, real con autorización/presupuesto/cupo, caché, artefactos y manifiesto de run | Hecho |
+| `ocr/runner.py` | Plan, `dry-run` por defecto, simulado, real con autorización/presupuesto/cupo, caché, artefactos y manifiesto de run; avisos semánticos que marcan `needs_review` (incluidos `lines` o `punctuation.signs` vacíos con texto/signos visibles) | Hecho |
 | `publication/web.py` + `publication/assets/{styles.css,site.js}` | Generador del sitio estático (estado, fuentes, edición, `data/status.json`, `CNAME`, `.nojekyll`), hoja de estilos de aire Bootstrap 2010 y mejora progresiva (menú móvil, filtro de fuentes, sección actual) | Hecho |
 | `cli/main.py` | Typer: `init`, `status`, `source …`, `images extract`, `embedded-ocr extract`, `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`, `manifests build`, `web build` | Hecho |
 | Resto de módulos (`extraction`, `normalization`, `alignment`, `collation`, `validation`, `review`, `bibliography`, `translation`, `database`) | Paquetes placeholder con docstring | Pendiente por fase |
@@ -135,11 +144,18 @@
 - `data/embedded-ocr/PUV/page-0001..0010.txt` + `manifest.json` (5 de 10 con texto).
 - `data/embedded-ocr/HIR/page-0001..0002.txt` + `manifest.json`.
 - `reports/costs/pilot-estimate-2026-12-28.json` (estimación local, ignorada).
+- `data/ocr-runs/20261228-pilot-sample15-01/` — artefactos reales de la muestra
+  (manifiesto `run.json`, peticiones sin imagen, respuestas observables y 15
+  transcripciones mecánicas validadas contra el esquema; ignorados por Git).
+  Estado mecánico: 8 `completed`, 7 `needs_review`; **ninguna revisada por
+  humanos ni publicada**.
+- `data/ocr-cache/` — caché real de la muestra (15 entradas por hash; ignorada
+  por Git). `logs/api_usage.jsonl` — libro local de consumo (15 entradas;
+  ignorado por Git).
 
-No hay transcripciones reales ni caché real: `data/ocr-runs/` y
-`data/ocr-cache/` no contienen resultados de API (las pruebas simuladas se
-ejecutaron en directorios temporales). Los manifiestos registran SHA-256 del
-original y de cada derivado.
+No hay transcripciones revisadas en `data/transcriptions/` ni texto editorial
+publicado; los artefactos del run son derivados mecánicos. Los manifiestos
+registran SHA-256 del original y de cada derivado.
 
 ## 4. Configuración, prompts y esquemas
 
@@ -159,9 +175,10 @@ original y de cada derivado.
   deshabilitado; `printed_ocr` con `detail: original`, `max_output_tokens:
   12000` y `vision_tokenization`; `execution_policy` con `pricing_ref`,
   reintentos, timeout, `api_base_url`, caché y registro).
-- `config/pricing.yaml` (tarifas por millón; `status:
-  pending_authorization` y tarifas `null` hasta autorización expresa; el modo
-  real se rechaza mientras tanto).
+- `config/pricing.yaml` (**activo**, tarifas oficiales verificadas el
+  2026-12-28: `gpt-5.6-terra`, Standard contexto corto, $2.00 entrada / $0.20
+  entrada cacheada / $12.00 salida por 1M; la autorización de gasto es
+  específica del run con `--max-tokens` y `--max-usd`, no general).
 - `config/page-maps.yaml` (mapas curados página impresa ↔ PDF para HIR, PUA y
   PUV, con duplicados marcados; fuente de `manifests/page-maps/`).
 - `config/ocr.yaml` (versión de procesamiento, `manuscript_ocr: false`,
@@ -219,7 +236,7 @@ original y de cada derivado.
 | ADR-007 | Intake inmutable en `PDFs/` + copias verificadas versionadas en `corpus/.../original/` | Aceptada (revisada, Q-20) |
 | ADR-008 | Python + uv como único stack | Aceptada (responsable) |
 | ADR-009 | Repositorio público (CC BY 4.0 + MIT) y sitio estático en GitHub Pages | Aceptada (Q-24) |
-| ADR-010 | Adaptador de OCR visual desacoplado, salida estricta y ejecución gobernada (dry-run, simulado, presupuesto, cupo, caché) | Aceptada (TASK-0005; sin llamadas reales) |
+| ADR-010 | Adaptador de OCR visual desacoplado, salida estricta y ejecución gobernada (dry-run, simulado, presupuesto, cupo, caché) | Aceptada (TASK-0005; primera ejecución real supervisada: muestra de 15 páginas) |
 | EDR-001 | Hirsche texto base; ejemplar de 1891 (editio altera) | Aceptada (Q-21 resuelta) |
 | EDR-002 | Grafía fiel de HIR; lectura editorial con puntuación moderna etiquetada (`orthographic`/`rhythm_pause`/`ambiguous`); capa L3 intacta | Aceptada (Q-17) |
 | EDR-003 | División rítmica; MSK sin tocar ni colacionar ahora; facsímil diferido a la interfaz | Aceptada con puntos residuales (Q-18) |
@@ -243,12 +260,17 @@ original y de cada derivado.
 - **TASK-0005 — Adaptador GPT-5.6 Terra:** implementado según ADR-010
   (interfaz de proveedor, OpenAI Responses, salida estructurada, registro de
   costes, presupuesto, cupo, caché, `dry-run` por defecto y proveedor
-  simulado). **Ninguna llamada real realizada ni autorizada.**
+  simulado). **Validado contra la API real** en la muestra autorizada de 15
+  páginas (2026-12-28; 167 268 tokens, $0.800548 USD); el resto de runs exige
+  autorización expresa nueva.
 - **TASK-0006 — Gold standard:** pendiente.
-- **TASK-0007 — OCR piloto:** preparado (mapas, 43 imágenes a 300 ppp, prompts
-  v2, esquema y estimación de 862 157 tokens techo); **no ejecutado**; requiere
-  autorización expresa, presupuesto, tarifas activas y coordinación de la clave
-  común.
+- **TASK-0007 — OCR piloto:** **muestra inicial de 15 páginas ejecutada**
+  (HIR PDF 58–62, PUA PDF 73–77, PUV PDF 156–160; run
+  `20261228-pilot-sample15-01`; 167 268 tokens, 1.673 % del cupo diario;
+  $0.800548 USD; artefactos mecánicos, 15 páginas pendientes de revisión
+  humana). Las **28 páginas restantes** (HIR PDF 63–67, PUA PDF 78–83, PUV PDF
+  161–171 + 192–197; techo 553 976 tokens) **requieren nueva autorización
+  expresa**. Mapas e imágenes ya preparados (43 páginas a 300 ppp).
 
 ## 7. Errores corregidos durante la fundación
 
@@ -284,7 +306,9 @@ original y de cada derivado.
 - **Q-20:** copias verificadas de los PDFs en uso dentro de `corpus/` (ADR-007
   revisado).
 - **Q-21:** Hirsche 1891 es la edición buena y texto base.
-- **Q-22:** piloto = Libro I, caps. 1–3; **sin OCR del manuscrito**.
+- **Q-22:** piloto = Libro I, caps. 1–3; **sin OCR del manuscrito**. Muestra
+  inicial de 15 páginas ejecutada el 2026-12-28; 28 restantes pendientes de
+  autorización.
 - **Q-24:** repositorio público CC BY 4.0 + MIT; sitio estático en
   `kempis.glosasdeguardia.es` (ADR-009).
 
@@ -292,7 +316,8 @@ original y de cada derivado.
 
 1. **Q-14** — Correspondencia página impresa ↔ página PDF: mapas HIR/PUA/PUV
    preparados mecánicamente (pendientes de revisión visual humana); falta el
-   offset de MSK. **Q-22** sigue a la espera de autorización de ejecución.
+   offset de MSK. **Q-22** tiene la muestra inicial de 15 páginas ejecutada;
+   las 28 restantes esperan nueva autorización expresa.
 2. **Q-19** — Criterio para aparato negativo (EDR-004).
 3. **Q-16** — Tabla de correspondencia de siglas entre editores.
 4. **Q-03 / Q-09 / Q-13 / Q-23** — Fuentes ausentes, offset de MSK, alcance de
@@ -305,12 +330,13 @@ original y de cada derivado.
 1. Revisión visual humana de los mapas HIR/PUA/PUV (marcar
    `human_reviewed`/`human_verified` en `config/page-maps.yaml` y regenerar);
    offset del facsímil MSK si se retoma (Q-09), sin tocar MSK ahora.
-2. **Piloto OCR (TASK-0007), tras autorización expresa:** verificar tarifa
-   oficial vigente, anotarla en `COSTS.md` y activar `config/pricing.yaml`;
-   coordinar la clave común (Q-07); ejecutar primero la muestra de 15 páginas
-   (`imitatio ocr run --sample 5 --real --authorized-by ... --max-tokens ...
-   --max-usd ...`), revisar consumo/calidad y luego las 28 restantes. Después,
-   extracción estructurada de variantes y revisión de discrepancias.
+2. **Piloto OCR (TASK-0007):** revisar humanamente los artefactos mecánicos de
+   la muestra de 15 páginas (en especial `lines` y `punctuation.signs` vacíos y
+   los 7 `needs_review`); tras nueva autorización expresa, coordinar la clave
+   común (Q-07) y ejecutar las 28 páginas restantes (HIR PDF 63–67, PUA PDF
+   78–83, PUV PDF 161–171 + 192–197; techo 553 976 tokens) con
+   `imitatio ocr run --real --authorized-by ... --max-tokens ... --max-usd ...`.
+   Después, extracción estructurada de variantes y revisión de discrepancias.
 3. Completar TASK-0004/0006: modelos Pydantic, validación con datos reales y
    gold standard del piloto (Libro I, caps. 1–3).
 4. Completar TASK-0003 (miniaturas, imágenes incrustadas, informe de páginas).
@@ -327,14 +353,21 @@ original y de cada derivado.
   esquemas JSON, pero aún no como modelos Pydantic ni con datos reales.
 - El sitio público muestra todavía el estado vacío de la edición: no hay
   transcripciones revisadas ni texto editorial que publicar.
-- El adaptador de OpenAI está probado con transporte inyectado, pero **no se ha
-  validado contra la API real** (0 llamadas por diseño). La estimación de texto
-  usa 3 caracteres/token y `max_output_tokens` como techo de salida; el consumo
-  real solo se conocerá con el campo `usage` de la API.
+- El adaptador de OpenAI está probado con transporte inyectado y se validó
+  contra la API real en la muestra de 15 páginas (2026-12-28); el consumo real
+  se obtuvo del campo `usage` de la API (167 268 tokens; la salida real, 50 241,
+  fue muy inferior al techo de 180 000). La estimación de texto usa 3
+  caracteres/token y `max_output_tokens` como techo de salida.
+- Los artefactos de la muestra son mecánicos (8 `completed`, 7 `needs_review`);
+  una revisión posterior detectó `lines: []` en 8 páginas con texto visible y
+  `punctuation.signs: []` en 14 de 15 pese a contener signos de puntuación; se
+  añadieron avisos automáticos (`needs_review`) para futuros runs, sin alterar
+  los artefactos ya generados. Ninguna página es texto revisado o aprobado.
 - Los mapas de página no han tenido revisión visual humana
   (`human_reviewed: false`).
 - La introducción de PUV (pp. 1–5) está mapeada pero no renderizada ni
   estimada (queda fuera del piloto de caps. 1–3).
-- La clave de API no se ha probado (por diseño: ninguna llamada de pago).
+- La clave de API se probó con la muestra autorizada de 15 páginas; no se ha
+  lanzado ningún otro run real.
 - En Windows, la consola puede mostrar mal algún carácter UTF-8 de salida de la
   CLI (p. ej. «—», tildes); los archivos se escriben siempre en UTF-8.

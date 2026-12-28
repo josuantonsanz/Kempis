@@ -97,6 +97,35 @@ def write_active_pricing(root: Path) -> None:
     )
 
 
+def write_pending_pricing(root: Path) -> None:
+    (root / "config" / "pricing.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "version": 1,
+                "updated": "2026-12-28",
+                "status": "pending_authorization",
+                "providers": {
+                    "openai": {
+                        "currency": "USD",
+                        "unit_tokens": 1000000,
+                        "models": {
+                            "gpt-5.6-terra": {
+                                "effective_date": None,
+                                "source_url": None,
+                                "input_per_million": None,
+                                "cached_input_per_million": None,
+                                "output_per_million": None,
+                            }
+                        },
+                    }
+                },
+            },
+            allow_unicode=True,
+        ),
+        encoding="utf-8",
+    )
+
+
 def make_project(tmp_path: Path, *, active_pricing: bool = True) -> Path:
     (tmp_path / "config").mkdir(parents=True)
     shutil.copy(ROOT / "config" / "models.yaml", tmp_path / "config" / "models.yaml")
@@ -108,9 +137,7 @@ def make_project(tmp_path: Path, *, active_pricing: bool = True) -> Path:
     if active_pricing:
         write_active_pricing(tmp_path)
     else:
-        shutil.copy(
-            ROOT / "config" / "pricing.yaml", tmp_path / "config" / "pricing.yaml"
-        )
+        write_pending_pricing(tmp_path)
     shutil.copytree(ROOT / "prompts", tmp_path / "prompts")
     shutil.copytree(ROOT / "schemas", tmp_path / "schemas")
 
@@ -443,6 +470,76 @@ def test_incomplete_response_records_usage_and_stops(tmp_path):
     assert manifest["pages"][0]["status"] == "incomplete"
     assert manifest["usage"]["total_tokens"] == 1200
     assert manifest["usage"]["cost_usd"] == pytest.approx(0.0044)
+
+
+def test_cli_ocr_run_dry_run_json_has_serializable_pricing(tmp_path):
+    from typer.testing import CliRunner
+
+    from imitatio.cli.main import app
+
+    root = make_project(tmp_path)
+    result = CliRunner().invoke(
+        app, ["--root", str(root), "ocr", "run", "--sample", "1", "--json"]
+    )
+    assert result.exit_code == 0, result.output
+    data = json.loads(result.stdout)
+    assert data["mode"] == "dry_run"
+    assert data["pricing"]["status"] == "active"
+    assert data["pricing"]["effective_date"] == "2026-12-28"
+    assert data["totals"]["pending_worst_case_cost_usd"] is not None
+    assert data["api_calls_made"] == 0
+    assert not (root / "data" / "ocr-runs").exists()
+
+
+def test_text_without_lines_is_flagged_for_review(tmp_path):
+    root = make_project(tmp_path)
+    output = sample_model_output()
+    output["lines"] = []
+    provider = FakeVisionProvider(output=output)
+    manifest = run_ocr(
+        root,
+        real=True,
+        provider=provider,
+        run_id="real-no-lines-001",
+        authorized_by="responsable de prueba",
+        max_tokens=20000,
+        max_usd=0.5,
+        now=NOW,
+    )
+    assert manifest["status"] == "completed"
+    assert manifest["summary"]["needs_review"] == 1
+    assert manifest["summary"]["completed"] == 0
+    page = manifest["pages"][0]
+    assert page["status"] == "needs_review"
+    assert any("lines vacío" in warning for warning in page["warnings"])
+    artifact = json.loads(
+        (root / "data" / "ocr-runs" / "real-no-lines-001" / "pages" / "PUA-P0073.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert artifact["review_status"] == "needs_review"
+    assert artifact["text"] == "Oportet, a1 = Opta."
+
+
+def test_text_with_punctuation_and_no_signs_is_flagged_for_review(tmp_path):
+    root = make_project(tmp_path)
+    output = sample_model_output()
+    output["punctuation"]["signs"] = []
+    provider = FakeVisionProvider(output=output)
+    manifest = run_ocr(
+        root,
+        real=True,
+        provider=provider,
+        run_id="real-no-signs-001",
+        authorized_by="responsable de prueba",
+        max_tokens=20000,
+        max_usd=0.5,
+        now=NOW,
+    )
+    assert manifest["summary"]["needs_review"] == 1
+    page = manifest["pages"][0]
+    assert page["status"] == "needs_review"
+    assert any("punctuation.signs vacío" in warning for warning in page["warnings"])
 
 
 def test_pricing_formula_handles_cached_tokens(tmp_path):

@@ -250,7 +250,8 @@ def collect_status(root: Path, registry: SourcesRegistry | None = None) -> dict[
                 None
                 if edition_available
                 else "Todavía no hay transcripciones revisadas. El piloto "
-                "(Libro I, capítulos 1–3: HIR, PUA, PUV) está acordado y aún no se ha ejecutado."
+                "(Libro I, capítulos 1–3: HIR, PUA, PUV) tiene una muestra inicial "
+                "de 15 páginas procesada mecánicamente, pendiente de revisión humana."
             ),
             "modes_planned": [
                 "Texto latino de HIR con división rítmica conservada",
@@ -355,9 +356,11 @@ def _render_edition(status: dict[str, Any], web_cfg: dict[str, Any]) -> str:
     return f"""
 <p class="lede">Todavía no hay texto transcrito.</p>
 <p>El piloto cubre el <strong>{_e(pilot.get('scope'))}</strong> sobre las fuentes
-impresas {pilot_sources}. El alcance está acordado y aún no se ha ejecutado:
-faltan el mapa de páginas y el adaptador de OCR, y toda llamada a la API requiere
-autorización expresa. No se muestra texto de relleno ni lecturas inventadas.</p>
+impresas {pilot_sources}. Se ha procesado una muestra inicial de 15 páginas
+(5 por fuente) con el adaptador de OCR; los artefactos son mecánicos y están
+pendientes de revisión humana, por lo que todavía no se publica texto. Las 28
+páginas restantes requieren nueva autorización expresa. No se muestra texto de
+relleno ni lecturas inventadas.</p>
 <ul class="edition-plan">
 {planned}
 </ul>
@@ -465,7 +468,7 @@ def render_index_html(status: dict[str, Any], web_cfg: dict[str, Any]) -> str:
       </div>
       <div class="stat stat--zero">
         <dt>Páginas transcritas</dt>
-        <dd><span class="stat-num">{_fmt_int(stats['transcription_pages'])}</span><span class="stat-note">El piloto OCR aún no se ha ejecutado. {pilot_note}</span></dd>
+        <dd><span class="stat-num">{_fmt_int(stats['transcription_pages'])}</span><span class="stat-note">Muestra inicial del piloto procesada mecánicamente; texto pendiente de revisión humana. {pilot_note}</span></dd>
       </div>
       <div class="stat stat--zero">
         <dt>Pasajes estructurados</dt>

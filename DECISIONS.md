@@ -19,7 +19,7 @@ No se borran las decisiones obsoletas: se marcan como superadas.
 | [ADR-007](docs/decisions/ADR-007-originals-in-place-intake.md) | Intake inmutable en `PDFs/` y copias verificadas en `corpus/.../original/` | Aceptada (revisada, Q-20) | 2026-12-28 |
 | [ADR-008](docs/decisions/ADR-008-python-uv-stack.md) | Python + uv como único stack de desarrollo | Aceptada (instrucción del responsable) | 2026-12-28 |
 | [ADR-009](docs/decisions/ADR-009-public-repo-static-site.md) | Repositorio público con licencia de atribución y sitio estático en GitHub Pages | Aceptada (Q-24) | 2026-12-28 |
-| [ADR-010](docs/decisions/ADR-010-ocr-api-adapter.md) | Adaptador de OCR visual desacoplado, con salida estricta y ejecución gobernada | Aceptada (TASK-0005; sin llamadas reales) | 2026-12-28 |
+| [ADR-010](docs/decisions/ADR-010-ocr-api-adapter.md) | Adaptador de OCR visual desacoplado, con salida estricta y ejecución gobernada | Aceptada (TASK-0005; primera ejecución real supervisada: muestra de 15 páginas) | 2026-12-28 |
 
 ## Edición
 
@@ -55,7 +55,8 @@ No se borran las decisiones obsoletas: se marcan como superadas.
   proyectos del responsable, que coordina su uso no simultáneo. Ver ADR-006.
 - **2026-12-28** — **Piloto OCR (Q-22):** Libro I, capítulos 1–3, fuentes
   impresas (HIR, PUA, PUV); **sin OCR del manuscrito** (MSK queda como
-  facsímil de control/consulta visual). Acordado el alcance; aún no ejecutado.
+  facsímil de control/consulta visual). Acordado el alcance; muestra inicial de
+  15 páginas ejecutada el 2026-12-28 (28 restantes pendientes de autorización).
 - **2026-12-28** — **PUV completo (Q-02)** y **HIR 1891 como texto base
   (Q-21)**, con `PROJECT_SPEC.md` actualizado a v1.0.1.
 - **2026-12-28** — **Repositorio GitHub `Kempis`**: repositorio remoto bajo
@@ -102,7 +103,18 @@ No se borran las decisiones obsoletas: se marcan como superadas.
   cupo diario; sin llamadas). Se implementa TASK-0005 según ADR-010
   (`dry-run` por defecto, proveedor simulado, `--real` con autorización,
   presupuesto, cupo, caché y registro, tarifas en `config/pricing.yaml`).
-  Ninguna llamada real está autorizada todavía.
+  En ese momento ninguna llamada real estaba autorizada.
+- **2026-12-28** — **Tarifas activas y muestra inicial del piloto OCR:**
+  verificada la tarifa oficial vigente de `gpt-5.6-terra` (Standard, contexto
+  corto: $2 / $0.20 / $12 por 1M) y activado `config/pricing.yaml` con
+  autorización expresa y específica del responsable para la muestra de 15
+  páginas (HIR PDF 58–62, PUA PDF 73–77, PUV PDF 156–160) con
+  `--max-tokens 320000 --max-usd 3.00`. Run `20261228-pilot-sample15-01`
+  completado: 15/15 páginas, 0 fallos, 167 268 tokens (1.673 % del cupo diario),
+  $0.800548 USD; 8 `completed`/7 `needs_review`. Comprobación posterior:
+  `lines` vacío en 8 páginas y `punctuation.signs` vacío en 14 de 15, por lo
+  que las 15 páginas requieren revisión humana; se añadieron avisos automáticos
+  para futuros runs. Las 28 páginas restantes requieren nueva autorización.
 
 ## Plantilla para nuevas decisiones
 

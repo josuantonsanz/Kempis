@@ -73,6 +73,8 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
     assert 'lang="es"' in html
     assert "IMITATIO" in html
     assert "Todavía no hay texto transcrito" in html
+    assert "muestra inicial de 15 páginas" in html
+    assert "pendiente de revisión humana" in html
     for source_id in ("HIR", "PUA", "PUV", "MSK", "ADG", "ADP", "POH", "ROS"):
         assert source_id in html
     assert 'href="experimentos/"' in html
@@ -118,7 +120,7 @@ def _synthetic_project(tmp_path: Path) -> Path:
                     "scope": "Libro I, capítulos 1-3",
                     "sources": ["HIR"],
                     "manuscript_ocr": False,
-                    "status": "scope_agreed_not_yet_executed",
+                    "status": "sample_executed_remaining_pending_authorization",
                 },
             },
             allow_unicode=True,

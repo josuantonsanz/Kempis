@@ -587,9 +587,9 @@ def cmd_ocr_run(
         typer.echo(
             f"  Techo estimado pendiente: {totals['pending_total_token_cap']:,} tokens"
         )
-        if totals.get("pending_worst_case_usd") is not None:
+        if totals.get("pending_worst_case_cost_usd") is not None:
             typer.echo(
-                f"  Coste techo pendiente: ${totals['pending_worst_case_usd']:.4f} USD"
+                f"  Coste techo pendiente: ${totals['pending_worst_case_cost_usd']:.4f} USD"
             )
         else:
             typer.echo(

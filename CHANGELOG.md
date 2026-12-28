@@ -4,6 +4,50 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-28 - Muestra inicial del piloto OCR ejecutada (15 páginas)
+
+### Ejecución real autorizada
+- Tarifa oficial de `gpt-5.6-terra` verificada el 2026-12-28 (Standard,
+  contexto corto: $2.00 entrada / $0.20 entrada cacheada / $12.00 salida por
+  1M) y `config/pricing.yaml` activado (`status: active`), con autorización
+  específica del run (`--max-tokens 320000 --max-usd 3.00`).
+- Run `20261228-pilot-sample15-01` completado: 15 páginas (HIR PDF 58–62, PUA
+  PDF 73–77, PUV PDF 156–160), 15 llamadas reales secuenciales, 0 fallidas,
+  **167 268 tokens** (entrada 117 027 + salida 50 241; 20 221 cacheados) y
+  **$0.800548 USD** estimados con `usage`; 1.673 % del cupo diario (restante
+  9 832 732). Artefactos en `data/ocr-runs/20261228-pilot-sample15-01/`,
+  caché en `data/ocr-cache/` y 15 entradas en `logs/api_usage.jsonl` (todo
+  ignorado por Git).
+- Manifiesto del run: 8 páginas `completed`, 7 `needs_review`; ninguna
+  revisada por humanos. Comprobación posterior: `lines: []` en 8 páginas con
+  texto visible y `punctuation.signs: []` en 14 de 15 con signos de puntuación
+  en `text`; las 15 páginas quedan pendientes de revisión humana. Las 28
+  páginas restantes requieren nueva autorización expresa.
+
+### Correcciones y avisos
+- `core/pricing.py`: `effective_date` se normaliza a cadena ISO para que
+  planes/manifiestos sean serializables en JSON.
+- CLI `ocr run`: corregida la clave `pending_worst_case_cost_usd` en la
+  comprobación de coste del dry-run.
+- `ocr/runner.py`: avisos semánticos nuevos que marcan `needs_review` si hay
+  texto visible con `lines` vacío o signos de puntuación con
+  `punctuation.signs` vacío (no altera el texto del modelo).
+- `.gitignore`: `data/ocr-cache/**` ignorado explícitamente.
+- `config/project.yaml` y `config/ocr.yaml`: estado del piloto actualizado a
+  `sample_executed_remaining_pending_authorization`.
+
+### Documentación
+- `COSTS.md`: tarifa activa, resultados reales de la muestra (§4.2), libro de
+  consumo (§5) y registro de decisiones (§6).
+- `STATUS.md`, `ROADMAP.md`, `OPEN_QUESTIONS.md` (Q-22 y Q-14), `DECISIONS.md`,
+  `ADR-010`, `README.md`, `AGENTS.md` y el sitio web (`imitatio web build`):
+  estado real tras la muestra, sin presentar artefactos como texto revisado.
+
+### Verificado
+- `uv run pytest -o addopts="" -q`: **130 passed** (sin API, sin red, sin
+  coste).
+- `imitatio quota status`: consumido 167 268 / restante 9 832 732.
+
 ## [Sin versión de paquete] - 2026-12-28 - Preparación del piloto OCR y adaptador de API (TASK-0005)
 
 ### Añadido — Mapas de página y estimación (Q-14)

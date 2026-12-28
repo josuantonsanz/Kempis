@@ -173,6 +173,12 @@ def test_resolve_api_key_reads_env_file_without_overriding_environment(tmp_path,
     assert resolve_api_key(tmp_path) == "sk-from-env"
 
 
-def test_real_pricing_config_is_pending_until_authorized():
-    with pytest.raises(PricingError, match="no están autorizadas"):
-        get_model_pricing(ROOT, "openai", "gpt-5.6-terra")
+def test_real_pricing_config_is_active_with_registered_short_context_rates():
+    pricing = get_model_pricing(ROOT, "openai", "gpt-5.6-terra")
+    assert pricing.status == "active"
+    assert pricing.currency == "USD"
+    assert pricing.input_per_million == 2.0
+    assert pricing.cached_input_per_million == 0.2
+    assert pricing.output_per_million == 12.0
+    assert pricing.effective_date == "2026-12-28"
+    assert pricing.source_url == "https://platform.openai.com/docs/pricing"
