@@ -4,6 +4,26 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-28 - Segunda pasada EDR-005 integrada en el runner (sin ejecutar el piloto)
+
+### Integración de la segunda pasada
+- `ocr/runner.py`: `build_plan`/`run_ocr` aceptan `previous_run`; cargan la
+  transcripción previa de `data/ocr-runs/<run>/pages/<ID>-P####.json`, envían
+  su texto como apoyo en el mensaje de usuario (la imagen sigue siendo la
+  autoridad), suman sus tokens al techo presupuestario y añaden
+  `user_text_sha256` a la clave de caché. El manifiesto registra
+  `previous_run`, `selection.pass: correction` y el artefacto previo por página.
+- `cli/main.py`: nueva opción `imitatio ocr run --previous-run <run>` y aviso en
+  el dry-run. `config/models.yaml`: `user_text_sha256` entre los campos de
+  caché. `config/ocr.yaml`: integración marcada como
+  `implemented_via_previous_run`.
+- Pruebas nuevas en `tests/unit/test_ocr_runner.py` (contexto previo, clave de
+  caché distinta, artefactos previos ausentes).
+- Dry-run del reprocesado de las 43 páginas sobre
+  `20261228-pilot-rest28-01`: techo **945 162 tokens** (entrada 429 162 +
+  salida techo 516 000) y **$7.050324**. **No ejecutado**; requiere autorización
+  expresa. `uv run pytest`: **136 passed**.
+
 ## [Sin versión de paquete] - 2026-12-28 - Convenciones EDR-005, prompts v3 y prueba A/B Q-29
 
 ### Convenciones y prompts

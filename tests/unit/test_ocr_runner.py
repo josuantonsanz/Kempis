@@ -572,6 +572,77 @@ def test_long_s_in_text_is_flagged_for_review(tmp_path):
     assert any("s larga sin normalizar en text" in warning for warning in page["warnings"])
 
 
+def test_previous_run_sends_context_and_uses_distinct_cache_key(tmp_path):
+    root = make_project(tmp_path)
+    first_provider = FakeVisionProvider()
+    first = run_ocr(
+        root,
+        real=True,
+        provider=first_provider,
+        run_id="first-pass-001",
+        authorized_by="responsable de prueba",
+        max_tokens=20000,
+        max_usd=0.5,
+        now=NOW,
+    )
+    assert first["status"] == "completed"
+    first_key = first["pages"][0]["cache_key"]
+
+    second_provider = FakeVisionProvider()
+    second = run_ocr(
+        root,
+        real=True,
+        provider=second_provider,
+        run_id="second-pass-001",
+        previous_run="first-pass-001",
+        authorized_by="responsable de prueba",
+        max_tokens=20000,
+        max_usd=0.5,
+        now=NOW,
+    )
+    assert second["status"] == "completed"
+    assert second["previous_run"] == "first-pass-001"
+    assert second["selection"]["pass"] == "correction"
+    assert second["summary"]["cached"] == 0
+    assert second_provider.calls == 1
+    request = second_provider.requests[0]
+    assert "Transcripción previa de esta misma página" in request.user_text
+    assert "Oportet, a1 = Opta." in request.user_text
+    first_page = first["pages"][0]
+    second_page = second["pages"][0]
+    assert second_page["previous_run"] == "first-pass-001"
+    assert second_page["previous_artifact"].endswith("PUA-P0073.json")
+    assert second_page["cache_key"] != first_key
+    run_meta = json.loads(
+        (root / "data" / "ocr-runs" / "second-pass-001" / "requests" / "PUA-P0073.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert run_meta["previous_run"] == "first-pass-001"
+    assert run_meta["previous_artifact"].endswith("PUA-P0073.json")
+
+
+def test_previous_run_requires_existing_artifacts(tmp_path):
+    root = make_project(tmp_path)
+    with pytest.raises(OcrRunError, match="No existe el run anterior"):
+        run_ocr(root, previous_run="missing-run-001", now=NOW)
+    first = run_ocr(
+        root,
+        real=True,
+        provider=FakeVisionProvider(),
+        run_id="first-pass-002",
+        authorized_by="responsable de prueba",
+        max_tokens=20000,
+        max_usd=0.5,
+        now=NOW,
+    )
+    assert first["status"] == "completed"
+    artifact = root / "data" / "ocr-runs" / "first-pass-002" / "pages" / "PUA-P0073.json"
+    artifact.unlink()
+    with pytest.raises(OcrRunError, match="Falta la transcripción previa"):
+        run_ocr(root, previous_run="first-pass-002", now=NOW)
+
+
 def test_pricing_formula_handles_cached_tokens(tmp_path):
     root = make_project(tmp_path)
     pricing = get_model_pricing(root, "openai", "gpt-5.6-terra")

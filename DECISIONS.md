@@ -139,8 +139,9 @@ No se borran las decisiones obsoletas: se marcan como superadas.
   `q29-ab-guiones-20261228` (6 llamadas, 84 276 tokens, $0.453399; 0 errores de
   esquema) muestra que la segunda pasada conserva mejor acentos, ligaduras `æ`,
   número de página y líneas físicas. Se adopta la segunda pasada; su
-  integración en el runner y el reprocesado de las 43 páginas requieren nueva
-  autorización y estimación.
+  integración en el runner (`--previous-run`, integrada) y el reprocesado de
+  las 43 páginas (techo 945 162 tokens / $7.050324) requieren nueva
+  autorización expresa antes de ejecutar.
 
 ## Plantilla para nuevas decisiones
 

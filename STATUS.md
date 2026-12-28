@@ -30,7 +30,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 134 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 136 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -57,7 +57,11 @@
   A/B `q29-ab-guiones-20261228` (3 páginas × 2 variantes, 6 llamadas, 84 276
   tokens, $0.453399, 0 errores de esquema): la **segunda pasada** conserva
   mejor acentos, ligaduras `æ`, número de página y líneas físicas; estrategia
-  adoptada pendiente de integrar en el runner. Adaptador de API implementado y
+  adoptada e **integrada en el runner** (`imitatio ocr run --previous-run
+  <run>`: añade la transcripción previa como apoyo, la incluye en la clave de
+  caché y presupuesta sus tokens). Estimación de reprocesar las 43 páginas con
+  segunda pasada: techo **945 162 tokens / $7.050324**, pendiente de
+  autorización expresa (no ejecutado). Adaptador de API implementado y
   validado con datos reales (TASK-0005, ADR-010): `dry-run` por defecto,
   proveedor simulado, `--real` con autorización expresa, presupuesto, cupo,
   caché y registro; tarifas en `config/pricing.yaml` **activas** (fechadas,
@@ -362,12 +366,13 @@ registran SHA-256 del original y de cada derivado.
 1. Revisión visual humana de los mapas HIR/PUA/PUV (marcar
    `human_reviewed`/`human_verified` en `config/page-maps.yaml` y regenerar);
    offset del facsímil MSK si se retoma (Q-09), sin tocar MSK ahora.
-2. **Integrar la segunda pasada EDR-005 en el runner y reprocesar el piloto:**
-   estimar el coste de aplicar v3 con segunda pasada a las 43 páginas (o a una
-   muestra mayor), pedir autorización expresa y comparar con los artefactos v2.
-   Después, revisión humana de los artefactos y promoción a L3; extracción
-   estructurada de variantes y revisión de discrepancias (requiere presupuesto
-   y autorización expresa nuevos).
+2. **Reprocesar el piloto con la segunda pasada EDR-005:** ya está integrada en
+   el runner (`--previous-run`); el dry-run con el run anterior
+   `20261228-pilot-rest28-01` estima 43 páginas, 945 162 tokens techo y
+   $7.050324. **Requiere autorización expresa antes de ejecutar**; después,
+   revisión humana de los artefactos y promoción a L3; extracción estructurada
+   de variantes y revisión de discrepancias (requiere presupuesto y
+   autorización expresa nuevos).
 3. Completar TASK-0004/0006: modelos Pydantic, validación con datos reales y
    gold standard del piloto (Libro I, caps. 1–3).
 4. Completar TASK-0003 (miniaturas, imágenes incrustadas, informe de páginas).

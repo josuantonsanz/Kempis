@@ -44,7 +44,7 @@ rules:
   footnotes_field: footnotes      # notas a pie separadas del cuerpo
   reading_text_field: reading_text  # palabras partidas reunidas; no sustituye a text
   hyphenation_strategy: second_pass  # EDR-005: preferida en la prueba A/B
-  hyphenation_integration_status: pending_runner_integration
+  hyphenation_integration_status: implemented_via_previous_run
   mark_illegible: true
   store_uncertainty_as_attributes: true
   character_intervals:

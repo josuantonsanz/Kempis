@@ -241,6 +241,20 @@ Resultado del experimento `q29-ab-guiones-20261228` (`completed`, 6 llamadas):
 - Artefactos locales del experimento en
   `data/ocr-experiments/q29-ab-guiones-20261228/` (ignorados por Git).
 
+### 4.5 Estimación del reprocesado de 43 páginas con segunda pasada (no ejecutado)
+
+La segunda pasada EDR-005 ya está integrada en el runner
+(`imitatio ocr run --previous-run <run>`). El dry-run sobre el run
+`20261228-pilot-rest28-01` estima, para las 43 páginas:
+
+- **Techo: 945 162 tokens** (entrada 429 162 + salida techo 516 000) =
+  **9.452 % del cupo diario**, y **$7.050324 USD** a las tarifas activas.
+- Consumo actual acumulado: 531 662 tokens; cabría en el cupo restante
+  (9 468 338), pero **no está ejecutado ni autorizado**. Requiere autorización
+  expresa del responsable con `--max-tokens` y `--max-usd`; el consumo real
+  previsible será inferior al techo (en la prueba A/B fue 84 276 de 120 112
+  tokens y $0.453 de $0.840 de techo).
+
 Después se prevé una revisión humana de los artefactos (incluidos los criterios
 de Q-29 sobre marcas de Hirsche, acentos y s alta), una extracción estructurada
 de variantes y una revisión de discrepancias (roles `variant_extraction` y

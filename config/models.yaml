@@ -116,6 +116,7 @@ execution_policy:
       - schema_sha256
       - processing_version
       - documentary_context
+      - user_text_sha256
   logging:
     runs_dir: data/ocr-runs
     usage_ledger: logs/api_usage.jsonl

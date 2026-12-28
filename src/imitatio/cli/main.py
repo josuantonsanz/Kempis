@@ -528,6 +528,11 @@ def cmd_ocr_run(
         min=1,
         help="N primeras páginas del piloto por fuente (p. ej. 5 para la muestra de coste).",
     ),
+    previous_run: str | None = typer.Option(
+        None,
+        "--previous-run",
+        help="Run anterior cuyas transcripciones se envían como apoyo en una segunda pasada correctora.",
+    ),
     dpi: int = typer.Option(300, "--dpi", min=72, max=1200, help="Resolución de las imágenes."),
     real: bool = typer.Option(
         False,
@@ -559,6 +564,7 @@ def cmd_ocr_run(
         dpi=dpi,
         sources=source_list,
         sample_per_source=sample,
+        previous_run=previous_run,
         real=real,
         simulated=simulated,
         run_id=run_id,
@@ -576,6 +582,11 @@ def cmd_ocr_run(
             f"Plan OCR (dry-run, sin llamadas ni escritura) — {model['provider']}/{model['model']} "
             f"— {dpi} ppp, detail={model['detail']}"
         )
+        selection = result.get("selection") or {}
+        if selection.get("previous_run"):
+            typer.echo(
+                f"  Segunda pasada correctora sobre el run anterior: {selection['previous_run']}"
+            )
         typer.echo(
             f"  Páginas seleccionadas: {totals['pages']} "
             f"(caché: {totals['cache_hits']}, pendientes: {totals['pending_calls']})"

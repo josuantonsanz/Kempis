@@ -102,6 +102,7 @@ uv run imitatio page-map show PUV --json     # consultar un mapa de página
 uv run imitatio ocr estimate                 # estimación de tokens del piloto (sin API)
 uv run imitatio ocr run                      # plan dry-run del OCR (sin llamadas ni escritura)
 uv run imitatio ocr run --simulated          # pipeline completo con proveedor simulado (0 tokens)
+uv run imitatio ocr run --previous-run <run> # dry-run de segunda pasada correctora (EDR-005)
 uv run imitatio manifests build              # inventario, derechos, testimonios, bibliografía
 uv run imitatio web build                    # sitio estático en publication/web/ (sin Node.js)
 ```
@@ -114,8 +115,10 @@ responsable los revise visualmente.
 
 `imitatio ocr run` es **dry-run por defecto**: muestra el plan de páginas,
 la caché y el techo estimado de tokens sin llamar a la API ni escribir
-archivos. `--simulated` recorre el pipeline con un proveedor simulado (0
-tokens, artefactos marcados como no procesados). `--real` exige a la vez
+archivos. `--previous-run <run>` prepara una segunda pasada correctora EDR-005:
+añade la transcripción previa como apoyo, incluye su hash en la clave de caché
+y suma sus tokens al techo. `--simulated` recorre el pipeline con un proveedor
+simulado (0 tokens, artefactos marcados como no procesados). `--real` exige a la vez
 `--authorized-by`, `--max-tokens`, `--max-usd`, tarifas activas en
 `config/pricing.yaml` y clave API; comprueba cupo y presupuesto antes de cada
 llamada, registra el consumo real en `logs/api_usage.jsonl`, usa caché en

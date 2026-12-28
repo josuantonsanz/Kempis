@@ -43,8 +43,10 @@ correctora.
   resolvieron los guiones y separaron las notas de Puyol, pero B conservó mejor
   los acentos y ligaduras (`æ`), el número de página y las líneas físicas de
   PUV (A devolvió `lines: []`). **Estrategia adoptada: segunda pasada
-  correctora**; su integración en el runner y el reprocesado de las 43 páginas
-  del piloto requieren nueva autorización y estimación.
+  correctora**; ya está integrada en el runner mediante
+  `imitatio ocr run --previous-run <run>`. El reprocesado de las 43 páginas del
+  piloto tiene un techo estimado de 945 162 tokens y $7.050324, y requiere
+  nueva autorización expresa (no se ha ejecutado).
 - **Resto de la fidelidad documental:** siguen vigentes las reglas de EDR-002 y
   `PROJECT_SPEC.md` §17: no corregir errores, no armonizar, no desarrollar
   abreviaturas, no inventar signos y conservar la puntuación visible y su

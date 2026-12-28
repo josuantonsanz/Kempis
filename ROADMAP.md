@@ -66,7 +66,8 @@
 - [~] OCR piloto (TASK-0007): Libro I, capítulos 1–3 (HIR, PUA, PUV); sin OCR del manuscrito. **43 páginas procesadas mecánicamente en dos runs v2** (`20261228-pilot-sample15-01` y `20261228-pilot-rest28-01`; 43 llamadas, 0 fallos; 447 386 tokens, $2.115552 USD), todas `needs_review` y pendientes de revisión humana.
 - [x] Convenciones EDR-005 (Q-29): s alta→`s`, acentos conservados, marcas de Hirsche como `⟨marca⟩`, notas de Puyol en `marginalia`/`footnotes`, `reading_text`; prompts v3 y esquema 2.0.0 activos.
 - [x] Prueba A/B Q-29 (`q29-ab-guiones-20261228`): 3 páginas × 2 variantes, 6 llamadas, 84 276 tokens, $0.453399; la segunda pasada conserva mejor acentos, ligaduras, líneas y número de página. Estrategia adoptada: segunda pasada.
-- [ ] Integrar la segunda pasada EDR-005 en el runner, estimar y, con nueva autorización, reprocesar las 43 páginas del piloto; después revisión humana y extracción de variantes.
+- [x] Integrar la segunda pasada EDR-005 en el runner: `imitatio ocr run --previous-run <run>` añade la transcripción previa como apoyo, incluye su hash en la clave de caché y presupuesta los tokens extra.
+- [ ] Reproducir/reprocesar las 43 páginas del piloto con la segunda pasada: techo estimado 945 162 tokens / $7.050324; **pendiente de autorización expresa** (no ejecutado). Después, revisión humana y extracción de variantes.
 
 ### Fase 3 — Metodología de Puyol — **planificada**
 - [ ] Digitalizar introducción (prioridad apartados III, VII, IX).

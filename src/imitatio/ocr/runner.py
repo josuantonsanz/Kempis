@@ -92,6 +92,54 @@ def _normalize_sources(ocr_config: dict[str, Any], sources: list[str] | None) ->
     return cleaned
 
 
+def _user_text_for(
+    previous_text: str | None,
+    *,
+    source_id: str | None = None,
+    pdf_page: int | None = None,
+) -> str:
+    """Texto de usuario: instrucción normal o con transcripción previa de apoyo."""
+    if previous_text is None:
+        return USER_INSTRUCTION
+    previous_payload = {
+        "source_id": source_id,
+        "pdf_page": pdf_page,
+        "text": previous_text,
+    }
+    return (
+        USER_INSTRUCTION
+        + "\n\nTranscripción previa de esta misma página (solo como apoyo; la "
+        "imagen es la autoridad):\n"
+        + json.dumps(previous_payload, ensure_ascii=False)
+    )
+
+
+def _load_previous_text(
+    root: Path, previous_run: str, source_id: str, pdf_page: int
+) -> tuple[str, str]:
+    """Devuelve (ruta relativa, texto) de la transcripción previa de una página."""
+    rel = (
+        Path("data")
+        / "ocr-runs"
+        / previous_run
+        / "pages"
+        / f"{source_id}-P{pdf_page:04d}.json"
+    )
+    path = root / rel
+    if not path.is_file():
+        raise OcrRunError(
+            f"Falta la transcripción previa de {source_id} PDF {pdf_page}: "
+            f"{rel.as_posix()}"
+        )
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise OcrRunError(f"No se puede leer la transcripción previa {rel}: {exc}") from exc
+    if not isinstance(data, dict) or not isinstance(data.get("text"), str):
+        raise OcrRunError(f"Transcripción previa inválida en {rel}")
+    return rel.as_posix(), data["text"]
+
+
 def _model_role(root: Path, role_name: str = "printed_ocr") -> dict[str, Any]:
     models = load_models_config(root)
     try:
@@ -110,6 +158,7 @@ def _cache_key_payload(
     role: dict[str, Any],
     bundle: PromptBundle,
     processing_version: str,
+    user_text_sha256: str | None = None,
 ) -> dict[str, Any]:
     parameters = {
         "reasoning_effort": role.get("reasoning_effort"),
@@ -133,6 +182,7 @@ def _cache_key_payload(
         "schema_sha256": bundle.response_schema_sha256,
         "processing_version": processing_version,
         "documentary_context": context,
+        "user_text_sha256": user_text_sha256,
     }
 
 
@@ -189,6 +239,7 @@ def build_plan(
     dpi: int = 300,
     sources: list[str] | None = None,
     sample_per_source: int | None = None,
+    previous_run: str | None = None,
     role_name: str = "printed_ocr",
     now: datetime | None = None,
 ) -> dict[str, Any]:
@@ -196,6 +247,13 @@ def build_plan(
     root = Path(root)
     if sample_per_source is not None and sample_per_source < 1:
         raise OcrRunError("--sample debe ser un entero positivo")
+    if previous_run is not None:
+        if not RUN_ID_RE.fullmatch(str(previous_run)):
+            raise OcrRunError(f"run anterior inválido: {previous_run!r}")
+        if not (root / "data" / "ocr-runs" / previous_run / "run.json").is_file():
+            raise OcrRunError(
+                f"No existe el run anterior {previous_run!r} en data/ocr-runs/"
+            )
     ocr_config = load_ocr_config(root)
     selected_sources = _normalize_sources(ocr_config, sources)
     role = _model_role(root, role_name)
@@ -222,6 +280,7 @@ def build_plan(
 
     bundles: dict[str, PromptBundle] = {}
     pages_out: list[dict[str, Any]] = []
+    previous_texts: dict[str, str] = {}
     for source_id in selected_sources:
         source_est = pages_estimate.get(source_id)
         if source_est is None:
@@ -252,12 +311,46 @@ def build_plan(
                 "output_token_cap": page["output_token_cap"],
                 "total_token_cap": page["total_token_cap"],
             }
+            stem = f"{source_id}-P{page['pdf_page']:04d}"
+            previous_text: str | None = None
+            if previous_run is not None:
+                previous_rel, previous_text = _load_previous_text(
+                    root, previous_run, source_id, page["pdf_page"]
+                )
+                previous_texts[stem] = previous_text
+                full_user_text = _user_text_for(
+                    previous_text,
+                    source_id=source_id,
+                    pdf_page=page["pdf_page"],
+                )
+                context_tokens = (
+                    -(-len(full_user_text[len(USER_INSTRUCTION) :]) // 3) + 16
+                )
+                page_entry.update(
+                    {
+                        "previous_run": previous_run,
+                        "previous_artifact": previous_rel,
+                        "previous_text_sha256": sha256_text(previous_text),
+                        "extra_input_tokens": context_tokens,
+                        "input_tokens": page["input_tokens"] + context_tokens,
+                        "total_token_cap": page["input_tokens"]
+                        + context_tokens
+                        + page["output_token_cap"],
+                    }
+                )
+            user_text = _user_text_for(
+                previous_text,
+                source_id=source_id,
+                pdf_page=page["pdf_page"],
+            )
+            page_entry["user_text_sha256"] = sha256_text(user_text)
             key_payload = _cache_key_payload(
                 page_entry,
                 model=model_name,
                 role=role,
                 bundle=bundle,
                 processing_version=processing_version,
+                user_text_sha256=page_entry["user_text_sha256"],
             )
             cache_key = sha256_text(canonical_json(key_payload))
             cached = _read_cache(root, cache_key)
@@ -320,6 +413,8 @@ def build_plan(
         "selection": {
             "sources": selected_sources,
             "sample_per_source": sample_per_source,
+            "previous_run": previous_run,
+            "pass": "correction" if previous_run else "transcription",
             "dpi": dpi,
         },
         "pricing": pricing_state,
@@ -331,6 +426,8 @@ def build_plan(
         "_role": role,
         "_pricing": pricing,
         "_processing_version": processing_version,
+        "_previous_run": previous_run,
+        "_previous_texts": previous_texts,
     }
 
 
@@ -547,6 +644,8 @@ def execute_plan(
     ocr_config = plan["_ocr_config"]
     bundles: dict[str, PromptBundle] = plan["_bundles"]
     processing_version = plan["_processing_version"]
+    previous_texts: dict[str, str] = plan.get("_previous_texts") or {}
+    previous_run = plan.get("_previous_run")
     provider_name = str(role["provider"])
     requested_model = str(role["model"])
     pending = [p for p in plan["pages"] if not p["cache_hit"]]
@@ -600,6 +699,7 @@ def execute_plan(
         "model": plan["model"],
         "pilot": plan["pilot"],
         "selection": plan["selection"],
+        "previous_run": plan.get("_previous_run"),
         "pricing": plan["pricing"],
         "plan_totals": plan["totals"],
         "cache_key_fields": [
@@ -612,6 +712,7 @@ def execute_plan(
             "schema_sha256",
             "processing_version",
             "documentary_context",
+            "user_text_sha256",
         ],
         "usage": {
             "input_tokens": 0,
@@ -679,6 +780,9 @@ def execute_plan(
             "warnings": [],
             "error": None,
         }
+        if page.get("previous_run"):
+            page_record["previous_run"] = page["previous_run"]
+            page_record["previous_artifact"] = page.get("previous_artifact")
 
         cached_entry: dict[str, Any] | None = None
         if cache_hit:
@@ -703,10 +807,16 @@ def execute_plan(
                     f"La imagen {page['image']} no coincide con el hash verificado del plan"
                 )
             mime = "image/png" if image_path.suffix.lower() == ".png" else "image/tiff"
+            previous_text = previous_texts.get(stem)
+            user_text = _user_text_for(
+                previous_text,
+                source_id=page["source_id"],
+                pdf_page=page["pdf_page"],
+            )
             request = VisionRequest(
                 model=requested_model,
                 system_prompt=bundle.system_prompt,
-                user_text=USER_INSTRUCTION,
+                user_text=user_text,
                 image_bytes=image_bytes,
                 image_mime_type=mime,
                 image_sha256=page["image_sha256"],
@@ -734,6 +844,9 @@ def execute_plan(
                 "image_sha256": page["image_sha256"],
                 "image_size_bytes": len(image_bytes),
                 "cache_key": page["cache_key"],
+                "user_text_sha256": sha256_text(user_text),
+                "previous_run": previous_run,
+                "previous_artifact": page.get("previous_artifact"),
             }
             _atomic_write_json(run_dir / "requests" / f"{stem}.json", request_meta)
 
@@ -953,6 +1066,7 @@ def execute_plan(
                     role=role,
                     bundle=bundle,
                     processing_version=processing_version,
+                    user_text_sha256=page.get("user_text_sha256"),
                 )
                 _write_cache(
                     root,
@@ -984,6 +1098,7 @@ def run_ocr(
     dpi: int = 300,
     sources: list[str] | None = None,
     sample_per_source: int | None = None,
+    previous_run: str | None = None,
     real: bool = False,
     simulated: bool = False,
     provider: VisionProvider | None = None,
@@ -1001,6 +1116,7 @@ def run_ocr(
         dpi=dpi,
         sources=sources,
         sample_per_source=sample_per_source,
+        previous_run=previous_run,
         now=now,
     )
     if not real and not simulated:
