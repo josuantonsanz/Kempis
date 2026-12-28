@@ -1,6 +1,6 @@
 ---
 prompt_id: ocr.printed_diplomatic.hirsche
-version: "3.0.0"
+version: "3.1.0"
 date: 2026-12-28
 status: active
 model_role: printed_ocr
@@ -39,6 +39,28 @@ Marca tipográfica de Hirsche (EDR-005, Q-29):
   regístralo en `notes`.
 - Recuerda la convención general: toda s alta o larga se escribe como `s`
   minúscula; los acentos y diacríticos se conservan tal como aparecen.
+
+Continuaciones entre corchetes en HIR (EDR-005, Q-29):
+
+- En HIR es frecuente que la continuación de una palabra o frase que no cabe al
+  final de una línea se imprima entre corchetes `[` en el margen derecho de la
+  línea siguiente (sola o después del texto principal de esa línea). No es una
+  nota marginal: no la pongas en `marginalia` ni la omitas.
+- En `text` y `lines`, conserva el fragmento entre corchetes en su posición
+  física, en la línea donde está impreso y con su corchete `[`, sin moverlo ni
+  borrarlo.
+- En `reading_text`, coloca ese fragmento inmediatamente después de la línea
+  anterior y antes del texto principal de la línea en que aparece. Si la línea
+  anterior termina con guion de partición, une el fragmento sin guion y sin
+  espacio; si no termina con guion, sepáralo con un espacio. Conserva el resto
+  del orden y no pierdas texto.
+- Ejemplo: si en `text` aparecen las líneas
+  `... exquisitione esse ni-` y
+  `Quis te magis impedit et molestat⟨marca⟩ [titur.`,
+  en `reading_text` debe leerse `... exquisitione esse nititur.` y después
+  `Quis te magis impedit et molestat⟨marca⟩`. Otro ejemplo:
+  `... creaturae in` seguido de `tu mihi loquere solus. [conspectu tuo:`
+  produce `... creaturae in conspectu tuo:` y después `tu mihi loquere solus.`.
 
 Puntuación y ritmo (Hirsche; EDR-002/EDR-003, Q-17/Q-18):
 

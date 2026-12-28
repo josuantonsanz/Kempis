@@ -101,7 +101,7 @@ prompts:
     version: "3.0.0"
   printed_diplomatic_hirsche:
     path: prompts/ocr/printed-diplomatic-hirsche-v3.md
-    version: "3.0.0"
+    version: "3.1.0"
   printed_diplomatic_puyol:
     path: prompts/ocr/printed-diplomatic-puyol-v3.md
     version: "3.0.0"

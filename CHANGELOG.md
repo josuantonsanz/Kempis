@@ -4,6 +4,27 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-28 - Continuaciones entre corchetes de Hirsche (Q-29)
+
+### Corregido
+- Observado por el responsable en HIR 65: en Hirsche las continuaciones de
+  línea pueden imprimirse entre corchetes `[` en el margen derecho de la línea
+  siguiente (p. ej. `esse ni-` / `Quis ... [titur.`); no son notas marginales.
+  El modelo las omitía o las unía mal en `reading_text`.
+- `prompts/ocr/printed-diplomatic-hirsche-v3.md` pasa a versión **3.1.0** con
+  reglas explícitas: conservar el fragmento entre corchetes en `text`/`lines`
+  en su posición física y reordenarlo en `reading_text` tras la línea anterior,
+  antes del texto principal de su línea (uniendo sin guion ni espacio si la
+  línea anterior termina en guion).
+- `config/ocr.yaml`: versión del prompt de Hirsche 3.1.0.
+- `ocr/runner.py`: aviso semántico si en HIR queda un corchete sin reordenar en
+  `reading_text` (`needs_review`).
+- `docs/decisions/EDR-005-ocr-conventions.md` y `OPEN_QUESTIONS.md` (Q-29)
+  actualizados.
+- **Pendiente:** reprocesar las 10 páginas HIR con el prompt 3.1.0 (estimación
+  y autorización expresa); los artefactos v3 existentes no se han modificado.
+- `uv run pytest -o addopts="" -q`: **139 passed**.
+
 ## [Sin versión de paquete] - 2026-12-28 - Concurrencia modesta en el runner OCR
 
 ### Añadido

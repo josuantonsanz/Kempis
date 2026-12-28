@@ -97,7 +97,7 @@ def test_printed_v3_prompts_define_modern_punctuation_and_edr005_conventions():
         "ocr/printed-diplomatic-puyol-v3.md",
     ):
         meta, body = _split_frontmatter((PROMPTS_DIR / rel).read_text(encoding="utf-8"))
-        assert meta["version"] == "3.0.0"
+        assert meta["version"] in {"3.0.0", "3.1.0"}
         assert meta["status"] == "active"
         assert "punctuation" in body
         assert "orthographic" in body and "rhythm_pause" in body and "ambiguous" in body
@@ -116,6 +116,8 @@ def test_printed_v3_prompts_define_modern_punctuation_and_edr005_conventions():
         )
     )
     assert "⟨marca⟩" in hirsche
+    assert "corchetes" in hirsche
+    assert "reading_text" in hirsche
     _, puyol = _split_frontmatter(
         (PROMPTS_DIR / "ocr" / "printed-diplomatic-puyol-v3.md").read_text(
             encoding="utf-8"

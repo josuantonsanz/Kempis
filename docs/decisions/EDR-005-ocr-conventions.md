@@ -35,6 +35,15 @@ correctora.
   notas marginales se guardan en `marginalia` (con `side`, `text` y `anchor`
   cuando sea claro) y las notas a pie en `footnotes` (con `label` y `text`), sin
   mezclarlas con el cuerpo latino.
+- **Continuaciones entre corchetes en HIR:** en Hirsche, la continuación de una
+  palabra o frase que no cabe al final de línea puede imprimirse entre corchetes
+  `[` en el margen derecho de la línea siguiente (sola o tras el texto
+  principal). No es una nota marginal: en `text`/`lines` se conserva con su
+  corchete en su posición física, y en `reading_text` se coloca inmediatamente
+  después de la línea anterior, antes del texto principal de la línea donde
+  aparece (uniendo sin guion ni espacio si la línea anterior termina en guion de
+  partición, o con espacio si no). Añadido al prompt de Hirsche (3.1.0) tras
+  observar el caso `esse ni-` / `Quis ... [titur.` en HIR 65.
 - **Palabras partidas con guion:** se conservan con su guion en `text` (capa
   física) y se reúnen en `reading_text`, campo derivado que no sustituye a
   `text`. La prueba A/B del 2026-12-28 (`q29-ab-guiones-20261228`) comparó

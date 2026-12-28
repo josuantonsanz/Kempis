@@ -215,7 +215,9 @@ registran SHA-256 del original y de cada derivado.
   EDR-005 (`long_s: normalize_to_s`, acentos `preserve_as_printed`, marcas de
   Hirsche `⟨marca⟩`, campos `marginalia`, `footnotes`, `reading_text`);
   `hyphenation_strategy: second_pass` integrada vía `previous_run`; prompts
-  activos v3 (los v2 quedan `deprecated`); `response_schema` 2.0.0.
+  activos v3 (los v2 quedan `deprecated`); prompt de Hirsche **3.1.0** con
+  reglas para continuaciones entre corchetes (no son notas marginales: se
+  conservan en `text` y se reordenan en `reading_text`); `response_schema` 2.0.0.
 - `config/page-maps.yaml` (mapas curados página impresa ↔ PDF para HIR, PUA y
   PUV, con duplicados marcados; fuente de `manifests/page-maps/`).
 - `config/ocr.yaml` (`processing_version: printed-diplomatic-v3`,

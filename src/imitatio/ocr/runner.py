@@ -475,6 +475,14 @@ def _semantic_warnings(transcription: dict[str, Any]) -> list[str]:
     reading_text = transcription.get("reading_text")
     if isinstance(reading_text, str) and "\u017f" in reading_text:
         warnings.append("s larga sin normalizar en reading_text (EDR-005)")
+    if (
+        transcription.get("source_id") == "HIR"
+        and isinstance(reading_text, str)
+        and "[" in reading_text
+    ):
+        warnings.append(
+            "corchete de continuación sin reordenar en reading_text (EDR-005)"
+        )
 
     def _check_range(where: str, start: Any, end: Any) -> bool:
         if not isinstance(start, int) or not isinstance(end, int):
