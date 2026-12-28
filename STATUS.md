@@ -1,10 +1,9 @@
 # STATUS.md — Estado actual del proyecto
 
-> Última actualización: 2026-12-28
-> Fase actual: **Fase 0 — Fundación (completada en lo esencial)** · **Fase 1 — Ingesta (iniciada)** · **Fase 2 — OCR (piloto de 43 páginas reprocesado con v3 y segunda pasada EDR-005; pendiente revisión humana)**
-> Próximo hito: revisión visual humana de mapas y artefactos v3, decidir la
-> promoción a L3 y, si se quiere, añadir concurrencia modesta al runner para
-> futuras vueltas (Libro I, caps. 1–3; sin MSK).
+> Última actualización: 2026-12-29
+> Fase actual: **Fase 0 — Fundación (completada en lo esencial)** · **Fase 1 — Ingesta (iniciada)** · **Fase 2 — OCR (piloto de 43 páginas y Libro I completo HIR/PUA/PUV procesados mecánicamente con v3/v3.1; pendiente revisión humana)**
+> Próximo hito: revisión visual humana de mapas y artefactos v3, promoción a L3
+> y segmentación en párrafos/fragmentos (sin MSK).
 
 ## 1. Resumen ejecutivo
 
@@ -74,10 +73,22 @@
 - **Cupo de API:** límite duro diario de **10 000 000 de tokens de entrada +
   salida**; día local **Europe/Madrid** con reinicio a las **24:00**; clave
   común con proyectos hermanos coordinada por el responsable (Q-06, Q-07).
-  `imitatio quota status`: límite 10 000 000 / consumido **1 264 092** /
-  restante **8 735 908** (12.641 % del cupo diario). **Llamadas reales a la
-  API: 111** (43 v2 + 6 A/B + 43 v3 + 10 HIR v3.1 + 9 PUV intro, 2026-12-28;
-  1 fallo de serialización corregido, 0 fallos de contenido).
+  El 2026-12-28 se consumieron **5 157 052 tokens** (51,571 % del cupo diario;
+  389 registros en `logs/api_usage.jsonl`; $27,338878 USD acumulados). El cupo
+  se reinició a 0 a las 24:00 Europe/Madrid del 2026-12-28, de modo que el
+  2026-12-29 empieza con 10 000 000 disponibles.
+- **OCR del Libro I completo (2026-12-28/29):** run
+  `20261228-book1-ocr-v1-01` con `--scope book1 --concurrency 6`
+  (`--max-tokens 6100000 --max-usd 46.00`): 278 páginas (HIR 79, PUA 89,
+  PUV 110), 0 fallos, 0 sin procesar; **3 892 960 tokens** (entrada 2 456 429,
+  salida 1 436 531, cacheados 723 717) y **$20,848539 USD** (techo 6 084 553 /
+  $45,529106); 0 errores de esquema; 275 páginas `needs_review` (3
+  `completed`), todas pendientes de revisión humana. Limitación mecánica: 75
+  páginas sin `lines` (HIR 5, PUA 1, PUV 69) y 141 sin
+  `punctuation.signs` (HIR 24, PUA 8, PUV 109); el texto de lectura sí está
+  presente en las 278 páginas. Exportado TEI por fuente y capítulo
+  (`exports/book-01/tei/`, ignorado por Git; HIR/PUA/PUV 25 capítulos cada
+  uno, 0 errores del subconjunto).
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con
@@ -152,6 +163,8 @@
 | `api/base.py`, `api/openai_responses.py`, `api/simulated.py` | Interfaz de proveedor de visión; OpenAI Responses (salida estructurada estricta, imagen `detail: original`, reintentos acotados, sin razonamiento privado) y proveedor simulado | Hecho y validado contra el servicio real en el piloto de 43 páginas |
 | `ocr/prompting.py`, `ocr/estimate.py` | Carga de prompt base + extensión y esquemas; estimación de tokens por parches (sin API) | Hecho |
 | `ocr/runner.py` | Plan, `dry-run` por defecto, simulado, real con autorización/presupuesto/cupo, `--previous-run`, `--text-only`, `--concurrency` 1–8 con reserva de cupo/presupuesto por llamada en vuelo, caché, artefactos y manifiesto de run; avisos semánticos que marcan `needs_review` | Hecho |
+| `publication/tei.py` | Subconjunto TEI mínimo (ADR-013): validador estructural sin dependencias externas y constructor de capítulos con cabecera, `<lb/>`, `<pb facs>`, notas y tipos de párrafo | Hecho |
+| `scripts/export_book1_tei.py` | Exportación derivada del run OCR del Libro I a `exports/book-01/tei/<fuente>/chapter-NNN.xml` (por capítulo, con validación) | Hecho |
 | `publication/web.py` + `publication/assets/{styles.css,site.js}` | Generador del sitio estático (estado, fuentes, edición, `data/status.json`, `CNAME`, `.nojekyll`), hoja de estilos de aire Bootstrap 2010 y mejora progresiva (menú móvil, filtro de fuentes, sección actual) | Hecho |
 | `review/library.py`, `review/server.py` + `review/assets/{index.html,app.css,app.js}` | Interfaz local de revisión (prototipo de escritorio, `imitatio review serve`): imagen del PDF original + fragmentos provisionales/lectura/notas, zoom, texto diplomático y detalles plegables, panel reservado para MSK; solo lectura, sin API | Prototipo inicial |
 | `cli/main.py` | Typer: `init`, `status`, `source …`, `images extract`, `embedded-ocr extract`, `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`, `manifests build`, `web build` | Hecho |
@@ -160,9 +173,12 @@
 
 ### Datos derivados generados en `data/` (ignorados por Git)
 
-- `data/images/HIR/300dpi/` — 10 páginas del piloto (PDF 58–67) + `manifest.json`.
-- `data/images/PUA/300dpi/` — 11 páginas del piloto (PDF 73–83) + `manifest.json`.
-- `data/images/PUV/300dpi/` — 22 páginas del piloto (PDF 156–171 y 192–197) +
+- `data/images/HIR/300dpi/` — 82 páginas del Libro I (PDF 56–137; incluye las
+  10 del piloto) + `manifest.json`.
+- `data/images/PUA/300dpi/` — 92 páginas del Libro I (PDF 71–162; incluye las
+  11 del piloto) + `manifest.json`.
+- `data/images/PUV/300dpi/` — 119 páginas registradas (110 primarias del Libro I
+  PDF 156–358, 15 de introducción y las 22 del piloto ya incluidas) +
   `manifest.json`; `data/images/PUV/150dpi/` conserva la prueba inicial de 2 páginas.
 - `data/embedded-ocr/PUV/page-0001..0010.txt` + `manifest.json` (5 de 10 con texto).
 - `data/embedded-ocr/HIR/page-0001..0002.txt` + `manifest.json`.
@@ -188,8 +204,12 @@
 - `data/ocr-experiments/q29-ab-guiones-20261228/` — artefactos locales de la
   prueba A/B (manifiesto, peticiones, respuestas y salidas de las 6 llamadas;
   ignorados por Git).
-- `data/ocr-cache/` — caché real (96 entradas por hash; ignorada por Git).
-  `logs/api_usage.jsonl` — libro local de consumo (102 entradas; ignorado por
+- `data/ocr-runs/20261228-book1-ocr-v1-01/` — artefactos del OCR mecánico del
+  Libro I (278 páginas; manifiesto, peticiones, respuestas y transcripciones
+  validadas contra esquema; ignorados por Git). 275 `needs_review`, 3
+  `completed`, 0 fallos; ninguna página revisada por humanos.
+- `data/ocr-cache/` — caché real por hash; ignorada por Git.
+  `logs/api_usage.jsonl` — libro local de consumo (389 entradas; ignorado por
   Git).
 
 No hay transcripciones revisadas en `data/transcriptions/` ni texto editorial
@@ -266,7 +286,11 @@ registran SHA-256 del original y de cada derivado.
   escaneos duplicados + 15 de introducción (Libro I: PDF primarios 156–358,
   110 páginas primarias; falta la p. impresa 131 en el ejemplar). Todos con
   `machine_prepared_pending_review` y `human_reviewed: false`. Generado con
-  `scripts/build_book1_page_maps.py`; capítulos PUV nuevos preliminares.
+  `scripts/build_book1_page_maps.py`; asignación de capítulos mecánica (HIR/PUA
+  por aperturas; PUV por encabezados `CAP.` del OCR) y pendiente de revisión
+  humana. Corregido un fallo de asignación en PUA (capítulos 152/153) y en PUV
+  (VIS faltantes por falta de `import json`) el 2026-12-29: los tres mapas
+  cubren los capítulos 1–25.
 - **Imágenes del Libro I a 300 ppp:** HIR 82, PUA 92, PUV 110 páginas
   registradas en `data/images/{HIR,PUA,PUV}/300dpi/` (ignoradas por Git).
 - **TEI mínimo (ADR-013):** `schemas/tei-imitatio.rng`,

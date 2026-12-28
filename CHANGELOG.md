@@ -4,6 +4,23 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-29 - OCR del Libro I completado y TEI exportado
+
+- Run `20261228-book1-ocr-v1-01` completado: 278 páginas (HIR 79, PUA 89,
+  PUV 110), 0 fallos, 3 892 960 tokens y $20,848539 USD; 275 `needs_review`
+  y 3 `completed` (todas pendientes de revisión humana). Registrado en
+  `COSTS.md`.
+- Corregidos los mapas de página: PUA asignaba capítulos 152/153 por un
+  intercambio de variables en `_pua_pages`; PUV no detectaba los encabezados
+  `CAP.` por falta de `import json` (el `except` silencioso caía al texto del
+  PDF). Ambos mapas cubren ahora los capítulos 1–25 (HIR 79, PUA 89, PUV 110
+  páginas de texto/aparato).
+- `scripts/export_book1_tei.py`: añade el aparato del título del libro
+  (PUV PDF 156–157) al inicio del capítulo 1 como `p type="book_title_apparatus"`.
+  Exportación del run: HIR 25 capítulos / 79 páginas, PUA 25 / 100 partes de
+  página, PUV 25 / 132 partes de página; 0 errores de validación.
+- `uv run pytest`: **148 passed**.
+
 ## [Sin versión de paquete] - 2026-12-28 - Libro I: mapas, render, TEI mínimo y ámbito OCR
 
 - `scripts/build_book1_page_maps.py` amplía `config/page-maps.yaml` y

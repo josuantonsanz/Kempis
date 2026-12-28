@@ -1,6 +1,6 @@
 # ADR-013 — Subconjunto TEI mínimo para las transcripciones del Libro I
 
-- **Estado:** aceptada (diseño del subconjunto; exportador en construcción)
+- **Estado:** aceptada (diseño, esquema, validador y exportador iniciales implementados)
 - **Fecha:** 2026-12-28
 - **Responsable:** desarrollo asistido; criterios editoriales del responsable
 

@@ -6,7 +6,7 @@
   "source_path": "corpus/editions/PUA/original/Puyol - Aronensis.pdf",
   "source_sha256": "84f884da0781de582c26bc0423d11ccf9161815c8a4633d3f2265b7506bbcb26",
   "source_page_count": 584,
-  "generated_at": "2026-12-28T22:06:22+00:00",
+  "generated_at": "2026-12-28T23:10:02+00:00",
   "generated_by": "imitatio page-map build",
   "scope": {
     "label": "Libro I completo (PUA) + piloto caps. 1-3",
@@ -288,8 +288,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        4,
+        5
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -303,7 +303,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        5
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -317,8 +317,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        5,
+        6
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -332,8 +332,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        6,
+        7
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -347,7 +347,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        7
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -361,7 +361,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        7
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -375,7 +375,7 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        153
+        8
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -389,8 +389,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        8,
+        9
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -404,7 +404,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        9
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -418,8 +418,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        9,
+        10
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -433,7 +433,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        10
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -447,8 +447,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        10,
+        11
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -462,7 +462,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        11
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -476,7 +476,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        11
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -490,7 +490,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        11
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -504,8 +504,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        11,
+        12
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -519,7 +519,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        12
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -533,8 +533,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        12,
+        13
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -548,7 +548,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        13
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -562,7 +562,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        13
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -576,7 +576,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        13
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -590,7 +590,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        13
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -604,8 +604,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        13,
+        14
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -619,7 +619,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        14
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -633,8 +633,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        14,
+        15
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -648,7 +648,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        15
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -662,8 +662,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        15,
+        16
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -677,7 +677,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        16
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -691,7 +691,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        16
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -705,8 +705,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        16,
+        17
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -720,7 +720,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        17
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -734,8 +734,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        17,
+        18
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -749,7 +749,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        18
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -763,7 +763,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        18
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -777,7 +777,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        18
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -791,7 +791,7 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        153
+        19
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -805,7 +805,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        19
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -819,7 +819,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        19
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -833,7 +833,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        19
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -847,7 +847,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        19
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -861,8 +861,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        19,
+        20
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -876,7 +876,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        20
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -890,7 +890,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        20
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -904,7 +904,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        20
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -918,7 +918,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        20
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -932,7 +932,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        20
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -946,8 +946,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        20,
+        21
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -961,7 +961,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        21
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -975,7 +975,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        21
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -989,7 +989,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        21
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1003,8 +1003,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        21,
+        22
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1018,7 +1018,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        22
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1032,7 +1032,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        22
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1046,7 +1046,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        22
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1060,7 +1060,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        22
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1074,7 +1074,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        22
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1088,7 +1088,7 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        153
+        23
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1102,7 +1102,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        23
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1116,7 +1116,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        23
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1130,7 +1130,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        23
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1144,7 +1144,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        23
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1158,7 +1158,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        23
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1172,8 +1172,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        23,
+        24
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1187,7 +1187,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        24
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1201,7 +1201,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        24
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1215,7 +1215,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        24
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1229,7 +1229,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        24
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1243,7 +1243,7 @@
       "role": "chapter_end",
       "book": 1,
       "chapters": [
-        153
+        24
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1257,8 +1257,8 @@
       "role": "chapter_opening",
       "book": 1,
       "chapters": [
-        152,
-        153
+        24,
+        25
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1272,7 +1272,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        25
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1286,7 +1286,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        25
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1300,7 +1300,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        25
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1314,7 +1314,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        25
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1328,7 +1328,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        25
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1342,7 +1342,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        25
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1356,7 +1356,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        25
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,
@@ -1370,7 +1370,7 @@
       "role": "chapter_continuation",
       "book": 1,
       "chapters": [
-        153
+        25
       ],
       "in_pilot_scope": false,
       "is_duplicate": false,

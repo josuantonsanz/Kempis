@@ -227,7 +227,10 @@ def build_chapter_document(
 
     for page in pages:
         text_value = str(page.get("text") or "")
-        p_el = _sub(chapter_div, "p", None)
+        p_attrs: dict[str, str] = {}
+        if page.get("type"):
+            p_attrs["type"] = str(page["type"])
+        p_el = _sub(chapter_div, "p", None, **p_attrs)
         pb_attrs: dict[str, str] = {}
         if page.get("printed_page") is not None:
             pb_attrs["n"] = str(page["printed_page"])

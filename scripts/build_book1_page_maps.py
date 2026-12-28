@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from difflib import SequenceMatcher
+import json
 from pathlib import Path
 import re
 from typing import Any
@@ -127,7 +128,7 @@ def _pua_pages(existing: dict[int, dict]) -> list[dict]:
     }
     entries = []
     for p in range(73, 162):
-        current = max(ch for ch, opening in openings.items() if opening <= p)
+        current = max(ch for opening, ch in openings.items() if opening <= p)
         if p in openings:
             if p == 73:
                 chapters = [1]
@@ -213,6 +214,20 @@ def _puv_primary_pages() -> tuple[list[int], dict[int, int]]:
 def _puv_pages(existing: dict[int, dict]) -> list[dict]:
     primaries, _dups = _puv_primary_pages()
     doc = pymupdf.open(_source_path("PUV"))
+    ocr_dir = ROOT / "data" / "ocr-runs" / "20261228-book1-ocr-v1-01" / "pages"
+
+    def _puv_text(pdf_page: int) -> str:
+        artifact = ocr_dir / f"PUV-P{pdf_page:04d}.json"
+        if artifact.is_file():
+            try:
+                data = json.loads(artifact.read_text(encoding="utf-8"))
+                text = data.get("reading_text") or data.get("text") or ""
+                if text.strip():
+                    return text
+            except Exception:
+                pass
+        return doc[pdf_page - 1].get_text("text") or ""
+
     # Capítulo inicial en 198: el piloto mapa 197 como [3,4]; seguimos con 4.
     current = 4
     entries: list[dict] = []
@@ -220,13 +235,29 @@ def _puv_pages(existing: dict[int, dict]) -> list[dict]:
         if p in existing:
             entries.append(existing[p])
             continue
-        txt = doc[p - 1].get_text("text") or ""
-        comp = re.sub(r"\s+", " ", txt)
-        m = re.search(r"CAP(?:UT)?\.?\s*([IVXLC]{1,5})\b", comp)
-        if m and m.group(1).upper() in ROMAN:
-            current = ROMAN[m.group(1).upper()]
-        # Número impreso: primera cifra de la página, con correcciones conocidas
-        printed_m = re.match(r"[-–—]*\s*(\d{1,3})\b", comp.strip())
+        txt = _puv_text(p)
+        headings: list[tuple[int, int]] = []
+        for m in re.finditer(r"\b(?:CAPUT|Caput|CAP\.?|Cap\.?)\s*([IVXLC]{1,5})\b", txt):
+            token = m.group(1).upper()
+            if token in ROMAN:
+                ch = ROMAN[token]
+                if 1 <= ch <= 25:
+                    headings.append((m.start(), ch))
+        if headings:
+            pos, new_ch = headings[0]
+            if new_ch > current:
+                chapters = [current, new_ch] if pos > 80 else [new_ch]
+                current = new_ch
+            elif new_ch < current:
+                # Referencia a un capítulo anterior en el comentario; no cambia.
+                chapters = [current]
+            else:
+                chapters = [current]
+        else:
+            chapters = [current]
+        # Número impreso: primera cifra de la capa de texto, con correcciones conocidas
+        raw_page = re.sub(r"\s+", " ", doc[p - 1].get_text("text") or "").strip()
+        printed_m = re.match(r"[-–—]*\s*(\d{1,3})\b", raw_page)
         printed = printed_m.group(1) if printed_m else None
         if p in {193, 294, 357}:
             printed = {193: "85", 294: "146", 357: "177"}[p]
@@ -241,9 +272,9 @@ def _puv_pages(existing: dict[int, dict]) -> list[dict]:
                 p,
                 printed,
                 "apparatus",
-                "chapter_continuation",
+                "chapter_opening" if len(chapters) == 1 and chapters[0] == current and headings else "chapter_continuation",
                 1,
-                [current],
+                chapters,
                 notes=notes,
             )
         )
@@ -257,6 +288,9 @@ def main() -> None:
         cfg = data["maps"][sid]
         existing = {p["pdf_page"]: p for p in cfg["pages"]}
         if sid == "HIR":
+            # Conservar solo las entradas curadas del piloto (56-68); las
+            # páginas 69-137 se regeneran mecanicamente.
+            existing = {p: e for p, e in existing.items() if p <= 68}
             merged = _hir_pages(existing)
             cfg["scope"].update(
                 {
@@ -273,6 +307,9 @@ def main() -> None:
                 }
             )
         elif sid == "PUA":
+            # Conservar solo las entradas curadas del piloto (71-84); las
+            # páginas 85-162 se regeneran mecanicamente.
+            existing = {p: e for p, e in existing.items() if p <= 84}
             merged = _pua_pages(existing)
             cfg["scope"].update(
                 {

@@ -46,14 +46,19 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
    (`docs/decisions/ADR-013-tei-subset.md`, `schemas/tei-imitatio.rng`,
    `publication/tei.py` con validador y constructor); cubre título, subtítulo,
    argumento, marcas rítmicas múltiples, saltos de línea y página, capítulos,
-   notas, abreviaturas, incertidumbre y aparato. **[ ] exportar por capítulo y
-   fuente** a partir del OCR del Libro I.
+   notas, abreviaturas, incertidumbre y aparato. **[x] exportar por capítulo y
+   fuente** (`scripts/export_book1_tei.py`, exportación derivada en
+   `exports/book-01/tei/`; HIR/PUA/PUV 25 capítulos, 0 errores de validación).
 4. **OCR del Libro I de HIR y PUA** por capítulos con prompts v3/v3.1 y segunda
    pasada text-only; usar `--concurrency 6` cuando el presupuesto lo permita;
-   guardar artefactos y TEI por capítulo.
+   guardar artefactos y TEI por capítulo. **[x] primera pasada completa** del
+   Libro I (HIR/PUA/PUV, 278 páginas, run `20261228-book1-ocr-v1-01`,
+   3 892 960 tokens / $20,848539; 275 `needs_review`); **[ ] segunda pasada
+   text-only / revisión humana** para páginas con avisos (`lines` o
+   `punctuation.signs` vacíos).
 5. **Limpieza, párrafos y fragmentos**: detectar párrafos/unidades, asignar
    fragmentos numerados estables y concordarlos HIR↔PUA (con revisión humana y
-   sin inventar contenido).
+   sin inventar contenido). **[ ] en curso**.
 6. **Variantes de PUV del Libro I**: extracción estructurada con prompt que
    explicite la estructura esperada y el catálogo completo de siglas; una o
    varias pasadas con validación; codificación en variantes, atestaciones y

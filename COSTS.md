@@ -393,3 +393,16 @@ proyectos que comparten la clave (Q-07).
   recuperados en HIR 62/64/66), la segunda pasada sin imagen y la concurrencia.
   Acumulado: 1 207 666 tokens (12.077 % del cupo; restante 8 792 334) y
   $6.240667. HIR 64 conserva algunas ligaduras `æ` como `ae` (revisión humana).
+- **2026-12-28** — **OCR del Libro I completo (HIR/PUA/PUV):** run
+  `20261228-book1-ocr-v1-01` con autorización marco del responsable
+  (`--scope book1 --concurrency 6 --max-tokens 6100000 --max-usd 46.00`);
+  278 páginas (HIR 79, PUA 89, PUV 110), 0 fallos, 0 sin procesar. Consumo:
+  2 456 429 tokens de entrada, 1 436 531 de salida, 723 717 cacheados;
+  **3 892 960 tokens** y **$20,848539 USD**. Acumulado del día 2026-12-28:
+  5 157 052 tokens (51,571 % del cupo) y $27,338878 USD; 389 registros en
+  `logs/api_usage.jsonl`. El cupo se reinició a 0 a las 24:00 Europe/Madrid;
+  2026-12-29 comienza con 10 000 000 disponibles. 275 páginas `needs_review`
+  y 3 `completed`; todas pendientes de revisión humana. Avisos mecánicos:
+  75 páginas sin `lines` (HIR 5, PUA 1, PUV 69) y 141 sin
+  `punctuation.signs` (HIR 24, PUA 8, PUV 109); 0 errores de esquema. No se
+  publica como texto editorial.

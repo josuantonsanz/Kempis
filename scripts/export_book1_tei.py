@@ -119,9 +119,26 @@ def export(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str,
             if not mapped:
                 continue
             chs = [int(c) for c in mapped.get("chapters", []) if 1 <= int(c) <= 25]
-            if not chs:
-                continue
             text = page["text"]
+            if not chs:
+                # Aparato del título del libro (p. ej. PUV 156-157, pp. 68-69):
+                # se conserva al inicio del capítulo 1, marcado como preliminar.
+                if (
+                    mapped.get("book") == 1
+                    and mapped.get("page_type") in {"text", "apparatus"}
+                    and not mapped.get("is_duplicate")
+                    and text.strip()
+                ):
+                    chapters[1].append(
+                        {
+                            "pdf_page": page["pdf_page"],
+                            "printed_page": page["printed_page"],
+                            "facs": _facs(source_id, page["pdf_page"]),
+                            "text": text,
+                            "type": "book_title_apparatus",
+                        }
+                    )
+                continue
             parts: list[tuple[int, str]] = []
             if len(chs) == 1:
                 parts = [(chs[0], text)]
@@ -144,6 +161,7 @@ def export(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str,
                         "printed_page": page["printed_page"],
                         "facs": _facs(source_id, page["pdf_page"]),
                         "text": part,
+                        "type": "chapter_text",
                     }
                 )
             artifact = page["artifact"]
