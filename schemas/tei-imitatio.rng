@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Subconjunto TEI mínimo de IMITATIO (ADR-013).
+     Se usa como referencia del exportador y de las pruebas del proyecto. -->
+<grammar xmlns="http://relaxng.org/ns/structure/1.0"
+         datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <start>
+    <ref name="tei"/>
+  </start>
+
+  <define name="tei">
+    <element name="TEI">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <attribute name="xml:lang"><text/></attribute>
+      <ref name="teiHeader"/>
+      <ref name="text"/>
+    </element>
+  </define>
+
+  <define name="teiHeader">
+    <element name="teiHeader">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <ref name="fileDesc"/>
+      <optional><ref name="encodingDesc"/></optional>
+      <optional><ref name="profileDesc"/></optional>
+      <optional><ref name="revisionDesc"/></optional>
+    </element>
+  </define>
+
+  <define name="fileDesc">
+    <element name="fileDesc">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <element name="titleStmt">
+        <nsName ns="http://www.tei-c.org/ns/1.0"/>
+        <element name="title"><nsName ns="http://www.tei-c.org/ns/1.0"/><text/></element>
+        <optional><element name="editor"><nsName ns="http://www.tei-c.org/ns/1.0"/><text/></element></optional>
+      </element>
+      <element name="publicationStmt">
+        <nsName ns="http://www.tei-c.org/ns/1.0"/>
+        <ref name="p"/>
+      </element>
+      <element name="sourceDesc">
+        <nsName ns="http://www.tei-c.org/ns/1.0"/>
+        <element name="bibl">
+          <nsName ns="http://www.tei-c.org/ns/1.0"/>
+          <element name="idno">
+            <nsName ns="http://www.tei-c.org/ns/1.0"/>
+            <attribute name="type"><value>source_id</value></attribute>
+            <text/>
+          </element>
+          <optional><element name="title"><nsName ns="http://www.tei-c.org/ns/1.0"/><text/></element></optional>
+          <optional><element name="idno"><nsName ns="http://www.tei-c.org/ns/1.0"/><attribute name="type"><text/></attribute><text/></element></optional>
+          <text/>
+        </element>
+      </element>
+    </element>
+  </define>
+
+  <define name="encodingDesc">
+    <element name="encodingDesc">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <element name="projectDesc"><nsName ns="http://www.tei-c.org/ns/1.0"/><ref name="p"/></element>
+    </element>
+  </define>
+
+  <define name="profileDesc">
+    <element name="profileDesc">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <element name="langUsage">
+        <nsName ns="http://www.tei-c.org/ns/1.0"/>
+        <element name="language">
+          <nsName ns="http://www.tei-c.org/ns/1.0"/>
+          <attribute name="ident"><text/></attribute>
+          <text/>
+        </element>
+      </element>
+    </element>
+  </define>
+
+  <define name="revisionDesc">
+    <element name="revisionDesc">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <optional><element name="change"><nsName ns="http://www.tei-c.org/ns/1.0"/><optional><attribute name="when"><text/></attribute></optional><text/></element></optional>
+    </element>
+  </define>
+
+  <define name="text">
+    <element name="text">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <element name="body"><nsName ns="http://www.tei-c.org/ns/1.0"/><ref name="div"/></element>
+    </element>
+  </define>
+
+  <define name="div">
+    <element name="div">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <optional><attribute name="type"><choice><value>book</value><value>chapter</value></choice></attribute></optional>
+      <optional><attribute name="n"><text/></attribute></optional>
+      <optional><attribute name="xml:id"><text/></attribute></optional>
+      <optional><attribute name="xml:lang"><text/></attribute></optional>
+      <zeroOrMore><choice>
+        <ref name="head"/>
+        <ref name="p"/>
+        <ref name="div"/>
+        <ref name="note"/>
+      </choice></zeroOrMore>
+    </element>
+  </define>
+
+  <define name="head">
+    <element name="head">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <optional><attribute name="type"><text/></attribute></optional>
+      <optional><attribute name="xml:id"><text/></attribute></optional>
+      <text/>
+    </element>
+  </define>
+
+  <define name="p">
+    <element name="p">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <optional><attribute name="n"><text/></attribute></optional>
+      <optional><attribute name="type"><text/></attribute></optional>
+      <optional><attribute name="xml:id"><text/></attribute></optional>
+      <optional><attribute name="xml:lang"><text/></attribute></optional>
+      <zeroOrMore><ref name="inline"/></zeroOrMore>
+    </element>
+  </define>
+
+  <define name="inline">
+    <choice>
+      <text/>
+      <ref name="lb"/>
+      <ref name="pb"/>
+      <ref name="seg"/>
+      <ref name="note"/>
+      <ref name="choice"/>
+      <ref name="abbr"/>
+      <ref name="unclear"/>
+      <ref name="gap"/>
+      <ref name="add"/>
+      <ref name="del"/>
+      <ref name="supplied"/>
+      <ref name="handShift"/>
+      <ref name="app"/>
+    </choice>
+  </define>
+
+  <define name="lb">
+    <element name="lb"><nsName ns="http://www.tei-c.org/ns/1.0"/><empty/></element>
+  </define>
+
+  <define name="pb">
+    <element name="pb">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <optional><attribute name="n"><text/></attribute></optional>
+      <optional><attribute name="facs"><text/></attribute></optional>
+      <empty/>
+    </element>
+  </define>
+
+  <define name="seg">
+    <element name="seg">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <optional><attribute name="type"><text/></attribute></optional>
+      <optional><attribute name="subtype"><text/></attribute></optional>
+      <optional><attribute name="n"><text/></attribute></optional>
+      <optional><attribute name="xml:id"><text/></attribute></optional>
+      <optional><attribute name="confidence"><choice><value>certain</value><value>probable</value><value>uncertain</value></choice></attribute></optional>
+      <text/>
+    </element>
+  </define>
+
+  <define name="note">
+    <element name="note">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <optional><attribute name="type"><text/></attribute></optional>
+      <optional><attribute name="place"><text/></attribute></optional>
+      <optional><attribute name="n"><text/></attribute></optional>
+      <optional><attribute name="xml:id"><text/></attribute></optional>
+      <zeroOrMore><choice><text/><ref name="lb"/><ref name="pb"/></choice></zeroOrMore>
+    </element>
+  </define>
+
+  <define name="choice">
+    <element name="choice">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <element name="abbr"><nsName ns="http://www.tei-c.org/ns/1.0"/><text/></element>
+      <element name="expan"><nsName ns="http://www.tei-c.org/ns/1.0"/><text/></element>
+    </element>
+  </define>
+
+  <define name="abbr">
+    <element name="abbr"><nsName ns="http://www.tei-c.org/ns/1.0"/><text/></element>
+  </define>
+
+  <define name="unclear">
+    <element name="unclear">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <optional><attribute name="reason"><text/></attribute></optional>
+      <text/>
+    </element>
+  </define>
+
+  <define name="gap">
+    <element name="gap">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <optional><attribute name="reason"><text/></attribute></optional>
+      <optional><attribute name="extent"><text/></attribute></optional>
+      <empty/>
+    </element>
+  </define>
+
+  <define name="add">
+    <element name="add"><nsName ns="http://www.tei-c.org/ns/1.0"/><text/></element>
+  </define>
+
+  <define name="del">
+    <element name="del"><nsName ns="http://www.tei-c.org/ns/1.0"/><text/></element>
+  </define>
+
+  <define name="supplied">
+    <element name="supplied">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <optional><attribute name="source"><text/></attribute></optional>
+      <optional><attribute name="cert"><text/></attribute></optional>
+      <text/>
+    </element>
+  </define>
+
+  <define name="handShift">
+    <element name="handShift"><nsName ns="http://www.tei-c.org/ns/1.0"/><empty/></element>
+  </define>
+
+  <define name="app">
+    <element name="app">
+      <nsName ns="http://www.tei-c.org/ns/1.0"/>
+      <optional><element name="lem"><nsName ns="http://www.tei-c.org/ns/1.0"/><optional><attribute name="wit"><text/></attribute></optional><text/></element></optional>
+      <zeroOrMore><element name="rdg"><nsName ns="http://www.tei-c.org/ns/1.0"/><optional><attribute name="wit"><text/></attribute></optional><text/></element></zeroOrMore>
+    </element>
+  </define>
+</grammar>

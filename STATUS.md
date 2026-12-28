@@ -29,7 +29,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 145 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 148 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -260,10 +260,21 @@ registran SHA-256 del original y de cada derivado.
   `footnotes` desde la versión 2.0.0), `passage`, `variant`, `attestation`,
   `commentary`, `decision`, `translation`.
 - **Mapas de página generados** en `manifests/page-maps/{HIR,PUA,PUV}.json`
-  (`imitatio page-map build`): HIR 13 páginas mapeadas / 10 del piloto; PUA
-  14 / 11; PUV 57 / 22 del piloto + 30 escaneos duplicados + 5 de introducción
-  (pp. 1–5, fuera del piloto). Todos con `machine_prepared_pending_review` y
-  `human_reviewed: false`.
+  (`imitatio page-map build`): HIR 82 páginas mapeadas / 10 del piloto
+  (Libro I: PDF 56–137; texto 58–136; 137 en blanco); PUA 92 / 11 (Libro I:
+  PDF 71–162; texto 73–161; 162 en blanco); PUV 145 / 22 del piloto + 30
+  escaneos duplicados + 15 de introducción (Libro I: PDF primarios 156–358,
+  110 páginas primarias; falta la p. impresa 131 en el ejemplar). Todos con
+  `machine_prepared_pending_review` y `human_reviewed: false`. Generado con
+  `scripts/build_book1_page_maps.py`; capítulos PUV nuevos preliminares.
+- **Imágenes del Libro I a 300 ppp:** HIR 82, PUA 92, PUV 110 páginas
+  registradas en `data/images/{HIR,PUA,PUV}/300dpi/` (ignoradas por Git).
+- **TEI mínimo (ADR-013):** `schemas/tei-imitatio.rng`,
+  `publication/tei.py` (validador/constructor) y `tests/unit/test_tei_subset.py`;
+  exportador por capítulo pendiente de los resultados OCR.
+- **Ámbito OCR `book1`:** `build_plan`/`estimate_pilot` aceptan
+  `scope="book1"` (278 páginas, techo 6 084 553 tokens / $45.529106); el run
+  `20261228-book1-ocr-v1-01` está en marcha con `--concurrency 6`.
 - **Fichas de fuentes** en `corpus/`: 8 disponibles (`metadata.yaml` +
   `README.md`) y 4 provisionales `not_available` (`LUP`, `DEL`, `MSA`, `MSV`);
   copias verificadas en `corpus/**/original/` (HIR, PUA, PUV, MSK, POH, ROS);

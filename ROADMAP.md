@@ -34,15 +34,20 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
    esquemas `variant`/`attestation`/`commentary` (atestaciones explícitas,
    expresiones colectivas sin expandir, excepciones, omisiones, presencia
    desconocida).
-2. **Mapa de página y renderizado del Libro I completo**: HIR PDF 58–137
-   (~80 pp), PUA PDF 73–162 (~90 pp), PUV primarios PDF 156–358 (~111 pp;
-   excluir duplicados). Asignar capítulos 1–25 y marcar
-   `machine_prepared_pending_review`; renderizar a 300 ppp.
-3. **Subconjunto TEI mínimo** que cubra lo ya hablado y el spec: título,
-   subtítulo, argumento, marcas rítmicas (varias si las hay), saltos de línea y
-   de página, capítulos, encabezados, notas marginales/a pie, abreviaturas y
-   marcas de incertidumbre; exportar una transcripción medio limpia por
-   capítulo y fuente, con procedencia y validación contra esquema.
+2. **Mapa de página y renderizado del Libro I completo**: HIR PDF 56–137
+   (texto 58–136; 137 en blanco), PUA PDF 71–162 (texto 73–161; 162 en blanco),
+   PUV primarios PDF 156–358 (110 páginas primarias; duplicados excluidos;
+   falta la p. impresa 131 en el ejemplar). **[x] Mapa generado y validado
+   (pendiente de revisión humana); [x] imágenes renderizadas a 300 ppp**
+   (HIR 82, PUA 92, PUV 110 páginas registradas; incluye portadillas/blancos
+   del mapa). Ámbito OCR `book1` añadido al runner/estimate: 278 páginas
+   (HIR 79, PUA 89, PUV 110), techo 6 084 553 tokens / $45.529106.
+3. **Subconjunto TEI mínimo**: **[x] diseño y esquema**
+   (`docs/decisions/ADR-013-tei-subset.md`, `schemas/tei-imitatio.rng`,
+   `publication/tei.py` con validador y constructor); cubre título, subtítulo,
+   argumento, marcas rítmicas múltiples, saltos de línea y página, capítulos,
+   notas, abreviaturas, incertidumbre y aparato. **[ ] exportar por capítulo y
+   fuente** a partir del OCR del Libro I.
 4. **OCR del Libro I de HIR y PUA** por capítulos con prompts v3/v3.1 y segunda
    pasada text-only; usar `--concurrency 6` cuando el presupuesto lo permita;
    guardar artefactos y TEI por capítulo.

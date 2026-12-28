@@ -243,11 +243,14 @@ def build_plan(
     sample_per_source: int | None = None,
     previous_run: str | None = None,
     text_only: bool = False,
+    scope: str = "pilot",
     role_name: str = "printed_ocr",
     now: datetime | None = None,
 ) -> dict[str, Any]:
     """Construye el plan de ejecución sin llamar a la API ni escribir archivos."""
     root = Path(root)
+    if scope not in {"pilot", "book1"}:
+        raise OcrRunError(f"Ámbito OCR desconocido: {scope!r}")
     if sample_per_source is not None and sample_per_source < 1:
         raise OcrRunError("--sample debe ser un entero positivo")
     if text_only and previous_run is None:
@@ -263,7 +266,7 @@ def build_plan(
     selected_sources = _normalize_sources(ocr_config, sources)
     role = _model_role(root, role_name)
     model_name = str(role["model"])
-    estimate = estimate_pilot(root, dpi=dpi, now=now and _iso(now))
+    estimate = estimate_pilot(root, dpi=dpi, now=now and _iso(now), scope=scope)
     pages_estimate = {s["source_id"]: s for s in estimate["sources"]}
     processing_version = str(ocr_config.get("processing_version") or "printed-diplomatic-v2")
 
@@ -424,6 +427,7 @@ def build_plan(
         },
         "selection": {
             "sources": selected_sources,
+            "scope": scope,
             "sample_per_source": sample_per_source,
             "previous_run": previous_run,
             "pass": "correction" if previous_run else "transcription",
@@ -1213,6 +1217,7 @@ def run_ocr(
     sample_per_source: int | None = None,
     previous_run: str | None = None,
     text_only: bool = False,
+    scope: str = "pilot",
     concurrency: int = 1,
     real: bool = False,
     simulated: bool = False,
@@ -1233,6 +1238,7 @@ def run_ocr(
         sample_per_source=sample_per_source,
         previous_run=previous_run,
         text_only=text_only,
+        scope=scope,
         now=now,
     )
     if not real and not simulated:

@@ -537,6 +537,11 @@ def cmd_ocr_run(
         "--previous-run",
         help="Run anterior cuyas transcripciones se envían como apoyo en una segunda pasada correctora.",
     ),
+    scope: str = typer.Option(
+        "pilot",
+        "--scope",
+        help="Ámbito de páginas: pilot (43 páginas del piloto) o book1 (Libro I completo).",
+    ),
     text_only: bool = typer.Option(
         False,
         "--text-only",
@@ -582,6 +587,7 @@ def cmd_ocr_run(
         sample_per_source=sample,
         previous_run=previous_run,
         text_only=text_only,
+        scope=scope,
         concurrency=concurrency,
         real=real,
         simulated=simulated,
@@ -601,6 +607,7 @@ def cmd_ocr_run(
             f"— {dpi} ppp, detail={model['detail']}, concurrencia={concurrency}"
         )
         selection = result.get("selection") or {}
+        typer.echo(f"  Ámbito: {selection.get('scope', 'pilot')}")
         if selection.get("previous_run"):
             mode_label = "sin imagen (solo texto)" if selection.get("text_only") else "con imagen"
             typer.echo(

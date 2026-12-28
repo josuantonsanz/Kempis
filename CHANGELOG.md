@@ -4,6 +4,28 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-28 - Libro I: mapas, render, TEI mínimo y ámbito OCR
+
+- `scripts/build_book1_page_maps.py` amplía `config/page-maps.yaml` y
+  `manifests/page-maps/`: HIR 82 pp. mapeadas (Libro I PDF 56–137, texto
+  58–136), PUA 92 (PDF 71–162, texto 73–161), PUV 145 (Libro I: 110 primarios
+  PDF 156–358; duplicados excluidos; falta p. impresa 131 en el ejemplar).
+  Capítulos PUA/HIR asignados; PUV nuevos preliminares; todo
+  `machine_prepared_pending_review`.
+- Renderizadas a 300 ppp las páginas del Libro I: HIR 56–137, PUA 71–162 y los
+  110 primarios PUV (más introducción ya existente).
+- `ocr/estimate.py`, `ocr/runner.py`, `cli/main.py`: ámbito `--scope pilot|book1`
+  (por defecto pilot). Estimación book1: 278 páginas, techo 6 084 553 tokens /
+  $45.529106.
+- TEI mínimo: `docs/decisions/ADR-013-tei-subset.md`,
+  `schemas/tei-imitatio.rng`, `publication/tei.py` (validador estructural +
+  constructor por capítulo) y `tests/unit/test_tei_subset.py`; cubre título,
+  subtítulo, argumento, marcas rítmicas múltiples, `<lb/>`, `<pb/>`, capítulos,
+  notas, abreviaturas, incertidumbre y aparato.
+- Lanzado en segundo plano el OCR del Libro I `20261228-book1-ocr-v1-01`
+  (`--scope book1 --concurrency 6 --max-tokens 6100000 --max-usd 46.00`).
+- `uv run pytest`: **148 passed**.
+
 ## [Sin versión de paquete] - 2026-12-28 - Siglas de PUV: OCR de introducción y catálogo de testigos
 
 - Rendercidas a 300 ppp las páginas introductorias de PUV PDF 43–45, 66–69 y

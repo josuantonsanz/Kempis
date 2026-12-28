@@ -110,8 +110,16 @@ def estimate_pilot(
     *,
     dpi: int = 300,
     now: str | None = None,
+    scope: str = "pilot",
 ) -> dict[str, Any]:
-    """Estima tokens del piloto OCR a partir de mapas e imágenes reales."""
+    """Estima tokens del OCR a partir de mapas e imágenes reales.
+
+    `scope="pilot"` usa las páginas marcadas `in_pilot_scope` en el resumen;
+    `scope="book1"` usa las páginas del Libro I (book=1, tipo text/apparatus,
+    sin duplicados) del mapa de página.
+    """
+    if scope not in {"pilot", "book1"}:
+        raise EstimationError(f"Ámbito OCR desconocido: {scope!r}")
     root = Path(root)
     ocr_config = load_ocr_config(root)
     models_config = load_models_config(root)
@@ -160,7 +168,17 @@ def estimate_pilot(
             "output_token_cap": 0,
             "total_token_cap": 0,
         }
-        for pdf_page in page_map["summary"]["pilot_transcription_pdf_pages"]:
+        if scope == "pilot":
+            selected_pages = list(page_map["summary"]["pilot_transcription_pdf_pages"])
+        else:
+            selected_pages = [
+                p["pdf_page"]
+                for p in page_map["pages"]
+                if p.get("book") == 1
+                and p.get("page_type") in {"text", "apparatus"}
+                and not p.get("is_duplicate")
+            ]
+        for pdf_page in selected_pages:
             entry = manifest.get("pages", {}).get(str(pdf_page))
             if not isinstance(entry, dict):
                 raise EstimationError(
@@ -235,9 +253,10 @@ def estimate_pilot(
             "las tarifas oficiales vigentes."
         ),
         "pilot": {
-            "scope": pilot.get("scope"),
+            "scope": pilot.get("scope") if scope == "pilot" else "Libro I completo",
+            "scope_key": scope,
             "books": pilot.get("books"),
-            "chapters": pilot.get("chapters"),
+            "chapters": pilot.get("chapters") if scope == "pilot" else list(range(1, 26)),
             "sources": pilot_sources,
         },
         "model": {
