@@ -29,7 +29,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 143 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 145 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -74,10 +74,10 @@
 - **Cupo de API:** límite duro diario de **10 000 000 de tokens de entrada +
   salida**; día local **Europe/Madrid** con reinicio a las **24:00**; clave
   común con proyectos hermanos coordinada por el responsable (Q-06, Q-07).
-  `imitatio quota status`: límite 10 000 000 / consumido **1 207 666** /
-  restante **8 792 334** (12.077 % del cupo diario). **Llamadas reales a la
-  API: 102** (43 v2 + 6 prueba A/B + 43 v3 + 10 HIR v3.1 text-only, 2026-12-28;
-  0 fallidas).
+  `imitatio quota status`: límite 10 000 000 / consumido **1 264 092** /
+  restante **8 735 908** (12.641 % del cupo diario). **Llamadas reales a la
+  API: 111** (43 v2 + 6 A/B + 43 v3 + 10 HIR v3.1 + 9 PUV intro, 2026-12-28;
+  1 fallo de serialización corregido, 0 fallos de contenido).
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con
@@ -206,9 +206,12 @@ registran SHA-256 del original y de cada derivado.
   `pilot`: Libro I caps. 1–3, `policies.manuscript_ocr: false`).
 - `config/sources.yaml` (8 fuentes + `not_available`; única fuente de verdad de
   hashes, derechos, `usage_status`, `file.path` e `file.intake_path`).
-- `config/witnesses.yaml` (catálogo inicial de **14** testimonios `W-*` de
-  `PROJECT_SPEC.md` §3.4 con sigla de Puyol y sigla propuesta; todos
-  `pending_verification`).
+- `config/witnesses.yaml` (**67 testigos / 68 siglas** de Puyol, extraídos del
+  OCR de las páginas introductorias de PUV —PDF 44–45, 66–69, 103–104— con
+  `scripts/build_puv_witness_catalog.py`): todos `pending_verification`;
+  alias `p1`/`u1` → `W-AVEN2`, discrepancias tipográficas anotadas, libros
+  presentes en orden impreso; ADR-012. Los 14 testimonios previos conservan
+  sus identificadores y fuentes relacionadas.
 - `config/models.yaml` (roles, `gpt-5.6-terra`, **cupo duro 10M/día** con
   `includes`, `timezone`, `reset_local_time`; rol `manuscript_transcription`
   deshabilitado; `printed_ocr` con `detail: original`, `max_output_tokens:

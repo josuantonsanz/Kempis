@@ -27,8 +27,8 @@
     "pages_registered": 3659,
     "pages_active": 2988,
     "rights_all_allowed": true,
-    "witnesses_total": 14,
-    "witnesses_pending_verification": 14,
+    "witnesses_total": 67,
+    "witnesses_pending_verification": 67,
     "transcription_pages": 0,
     "edition_passages": 0
   },
@@ -460,6 +460,6 @@
       "reason": "Identificador reservado y NO asignado: el responsable confirma que hay dos impresos del De Advocatis (ADG, 1833; ADP, 1851) y que por ahora se dejan sin usar (Q-01, 2026-12-28)."
     }
   ],
-  "manifests_generated_at": "2026-12-28T17:49:57+00:00",
+  "manifests_generated_at": "2026-12-28T21:57:59+00:00",
   "projects_note": "Cifras derivadas de config/, manifests/ y de los archivos reales en data/. Los datos bibliográficos están pendientes de verificación con catálogos."
 }

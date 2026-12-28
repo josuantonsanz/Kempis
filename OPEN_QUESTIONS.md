@@ -30,8 +30,8 @@
 | Q-12 | Ejemplar concreto de POH (vol. II, 1904) | bibliográfica | baja | abierta |
 | Q-13 | PUA: edición completa y relación con PUV | bibliográfica | media | abierta |
 | Q-14 | Correspondencia página impresa ↔ página PDF | técnica | alta | parcial: mapas HIR/PUA/PUV preparados y usados en el piloto (pendientes de revisión humana); falta MSK |
-| Q-15 | Catálogo de identificadores internos de testimonios (W-*) | técnica | media | abierta |
-| Q-16 | Tabla de correspondencia de sistemas de siglas | filológica | alta | abierta |
+| Q-15 | Catálogo de identificadores internos de testimonios (W-*) | técnica | media | parcial: 67 testigos PUV con W-*; pendiente verificación humana |
+| Q-16 | Tabla de correspondencia de sistemas de siglas | filológica | alta | parcial: siglas PUV catalogadas (ADR-012); faltan HIR/otros editores |
 | Q-17 | Política ortográfica y de puntuación de la edición (EDR-002) | filológica | alta | **resuelta 2026-12-28** |
 | Q-18 | División rítmica y control MSK (EDR-003) | filológica | alta | **resuelta 2026-12-28** (puntos residuales) |
 | Q-19 | Criterio para aparato negativo (EDR-004) | filológica | media | abierta |
@@ -455,6 +455,12 @@
   prompts v3 y esquema de respuesta 2.0.0. La prueba A/B
   `q29-ab-guiones-20261228` (84 276 tokens, $0.453399) favorece la segunda
   pasada.
+- **2026-12-28** — **Siglas PUV (Q-15/Q-16, ADR-012):** OCR de las páginas
+  introductorias de PUV PDF 44–45, 66–69 y 103–104 (run
+  `puv-intro-sigles-20261228-02`, 51 348 tokens, $0.237686). Catálogo
+  `config/witnesses.yaml` ampliado a 67 testigos / 68 siglas de Puyol, todos
+  `pending_verification`; alias `p1`/`u1`, discrepancias tipográficas y libros
+  presentes anotados; codificación de variantes en ADR-012.
 - **2026-12-28** — **Reprocesado v3 del piloto (segunda pasada EDR-005):**
   integrada la opción `--previous-run` en el runner; run
   `20261228-pilot-v3-pass2-01` autorizado y completado (43/43 páginas, 0

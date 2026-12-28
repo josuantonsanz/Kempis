@@ -4,6 +4,28 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-28 - Siglas de PUV: OCR de introducción y catálogo de testigos
+
+- Rendercidas a 300 ppp las páginas introductorias de PUV PDF 43–45, 66–69 y
+  103–104; OCR con prompt/schema `puv-intro-sigles-v1` (run
+  `puv-intro-sigles-20261228-02`): 8 páginas, 51 348 tokens, $0.237686, 0
+  errores de esquema (más 5 078 tokens del intento fallido por serialización
+  de fecha, corregido).
+- `scripts/build_puv_witness_catalog.py` genera `config/witnesses.yaml` con
+  **67 testigos y 68 siglas** de Puyol (antes 14): `puyol_siglum`/`puyol_sigla`,
+  nombres, bibliotecas, signaturas, secuencia de libros, `contains_book_i`,
+  `witness_kind`, alias `p1`/`u1` → `W-AVEN2`, discrepancias `Flor. c2`/`e2`,
+  `Pari. 1 q1`/`q2 Paris. 1`, `Bellovac. g3`; todo `pending_verification`.
+- `docs/decisions/ADR-012-puyol-witness-encoding.md`: codificación de testigos
+  y variantes (atestación explícita/colectiva/excepción, siglum literal,
+  `siglum_system: puyol_1898`, presencia, no expandir `ceteri`, no confundir
+  silencio con acuerdo). `manifests/witnesses/witnesses.json` regenerado.
+- Pruebas nuevas `tests/unit/test_puv_witnesses.py`; `test_web` actualizado a
+  67 testigos; `uv run pytest`: **145 passed**. `imitatio web build` y sitio
+  actualizados.
+- Acumulado local: 1 264 092 tokens (12,641 % del cupo; restante 8 735 908) y
+  $6.490339 USD.
+
 ## [Sin versión de paquete] - 2026-12-28 - Prototipo de interfaz local de revisión (escritorio)
 
 - `src/imitatio/review/library.py`: carga local de la composición HIR v3.1 +

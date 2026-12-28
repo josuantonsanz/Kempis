@@ -36,7 +36,7 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
     assert stats["sources_not_used_for_now"] == 2
     assert stats["pages_registered"] == 3659
     assert stats["rights_all_allowed"] is True
-    assert stats["witnesses_total"] == 14
+    assert stats["witnesses_total"] == 67
     # No hay transcripciones L3/L4 todavía: la edición debe permanecer vacía.
     assert stats["transcription_pages"] == 0
     assert status["edition"]["available"] is False

@@ -7,9 +7,9 @@
 > (`20261228-pilot-v3-pass2-01`) y **prueba HIR v3.1 text-only con
 > concurrencia** (`20261228-hir-v31-textonly-01`); todas las transcripciones
 > siguen pendientes de revisión humana.
-> Consumo acumulado: **1 207 666 tokens** (entrada 789 122 + salida 418 544;
-> 200 058 de entrada cacheados) y **$6.240667 USD** estimados con `usage` real.
-> Cupo restante: **8 792 334 de 10 000 000 tokens** (12.077 % consumido).
+> Consumo acumulado: **1 264 092 tokens** (entrada 831 866 + salida 432 226;
+> 200 058 de entrada cacheados) y **$6.490339 USD** estimados con `usage` real.
+> Cupo restante: **8 735 908 de 10 000 000 tokens** (12.641 % consumido).
 
 ## 1. Límite duro conocido
 
@@ -296,6 +296,15 @@ segunda pasada sin imagen (`--text-only`), `--previous-run
 - Residual observado en HIR 64: algunas ligaduras `æ` se escriben como `ae`
   (`saepe`, `curae`, `aeternum`), aunque HIR 65 sí conserva `æ`; queda para
   revisión humana/posible ajuste de prompt.
+
+### 4.8 OCR de páginas introductorias de PUV (siglas, documentos, tableau)
+
+Run `puv-intro-sigles-20261228-02` (8 páginas: PDF 44–45, 66–69, 103–104) con
+prompt/schema `puv-intro-sigles-v1`: **51 348 tokens** (entrada 37 849 + salida
+13 499) y **$0.237686 USD**, 8/8 `completed`, 0 errores de esquema. La primera
+llamada del intento anterior (PDF 43, fallo de serialización corregido) consumió
+5 078 tokens y **$0.011986**. Acumulado: 1 264 092 tokens (12.641 % del cupo;
+restante 8 735 908) y $6.490339; 111 entradas en el libro local.
 
 Después se prevé una revisión humana de los artefactos (incluidos los criterios
 de Q-29 sobre marcas de Hirsche, acentos y s alta), una extracción estructurada

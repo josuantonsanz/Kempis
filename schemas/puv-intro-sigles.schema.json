@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/puv-intro-sigles.schema.json",
+  "title": "PuvIntroSigles",
+  "description": "Salida estructurada para las páginas introductorias de PUV (siglas, documentos collationnés, tableau des mss).",
+  "type": "object",
+  "required": ["text", "rows", "notes"],
+  "additionalProperties": false,
+  "properties": {
+    "text": {
+      "type": "string",
+      "description": "Transcripción diplomática de la página con saltos de línea. No moderniza ni corrige."
+    },
+    "rows": {
+      "type": "array",
+      "description": "Filas o entradas estructuradas de la página (puede ser vacío en páginas de prosa).",
+      "items": {
+        "type": "object",
+        "required": ["left", "right", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "left": {"type": "string"},
+          "right": {"type": "string"},
+          "note": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Observaciones sobre dudas de lectura, columnas o disposición."
+    }
+  }
+}

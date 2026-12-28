@@ -1,7 +1,7 @@
 {
   "kind": "source_inventory",
   "schema_version": 1,
-  "generated_at": "2026-12-28T17:49:57+00:00",
+  "generated_at": "2026-12-28T21:57:59+00:00",
   "intake_root": "PDFs",
   "registry": "config/sources.yaml",
   "note": "Instantánea generada por `imitatio manifests build`. Los hechos de archivo se verificaron en el momento de la generación.",

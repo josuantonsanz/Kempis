@@ -21,6 +21,7 @@ No se borran las decisiones obsoletas: se marcan como superadas.
 | [ADR-009](docs/decisions/ADR-009-public-repo-static-site.md) | Repositorio público con licencia de atribución y sitio estático en GitHub Pages | Aceptada (Q-24) | 2026-12-28 |
 | [ADR-010](docs/decisions/ADR-010-ocr-api-adapter.md) | Adaptador de OCR visual desacoplado, con salida estricta y ejecución gobernada | Aceptada (TASK-0005; ejecución real supervisada del piloto completo de 43 páginas) | 2026-12-28 |
 | [ADR-011](docs/decisions/ADR-011-local-review-ui.md) | Interfaz local de revisión en Python (servidor estándar + navegador), solo lectura, con panel reservado para MSK | Aceptada (prototipo inicial) | 2026-12-28 |
+| [ADR-012](docs/decisions/ADR-012-puyol-witness-encoding.md) | Codificación de los 67 testigos / 68 siglas de Puyol y de sus variantes | Aceptada como propuesta; catálogo pendiente de verificación humana | 2026-12-28 |
 
 ## Edición
 

@@ -1,57 +1,137 @@
 {
   "kind": "witness_catalogue",
   "schema_version": 1,
-  "generated_at": "2026-12-28T17:49:57+00:00",
+  "generated_at": "2026-12-28T21:57:59+00:00",
   "registry": "config/witnesses.yaml",
   "status": "pending_verification",
   "witnesses": [
     {
       "witness_id": "W-ARON",
       "puyol_siglum": "a1",
+      "puyol_sigla": [
+        "a1"
+      ],
+      "abbreviated_name": "Aron.",
       "editorial_name": "Aronensis",
+      "library": "Bibl. Roy. de Turin",
+      "shelfmark": null,
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
       "proposed_sigla": "A",
       "status": "pending_verification",
       "related_sources": [
         "PUA"
       ],
       "notes": [
-        "Testimonio editado por Puyol en PUA y colacionado en PUV; falta el facsímil (MSA)."
+        "Testimonio editado por Puyol en PUA y colacionado en PUV; falta el facsímil (MSA).",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
       ]
     },
     {
       "witness_id": "W-RAVEN",
       "puyol_siglum": "a2",
-      "editorial_name": "Ravennas",
+      "puyol_sigla": [
+        "a2"
+      ],
+      "abbreviated_name": "Raven.",
+      "editorial_name": "Ravennatensis",
+      "library": "Bibl. Communale de Ravenne",
+      "shelfmark": null,
+      "books_sequence": [
+        1,
+        2,
+        4,
+        3
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
       "proposed_sigla": "R",
       "status": "pending_verification",
       "related_sources": [],
       "notes": [
-        "Mencionado en los perfiles de publicación y en §3.4; sin fuente registrada en el intake."
+        "Mencionado en los perfiles de publicación y en §3.4; sin fuente registrada en el intake.",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
       ]
     },
     {
       "witness_id": "W-ANGEL",
       "puyol_siglum": "b1",
-      "editorial_name": null,
+      "puyol_sigla": [
+        "b1"
+      ],
+      "abbreviated_name": "Angel.",
+      "editorial_name": "Angelicanus",
+      "library": "Bibl. Angel. de Rome",
+      "shelfmark": null,
+      "books_sequence": [
+        1,
+        2,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
       "proposed_sigla": "An",
       "status": "pending_verification",
-      "related_sources": []
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
     },
     {
       "witness_id": "W-CAV",
       "puyol_siglum": "b2",
+      "puyol_sigla": [
+        "b2"
+      ],
+      "abbreviated_name": "Cav.",
       "editorial_name": "Cavensis",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 13,599",
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
       "proposed_sigla": "C",
       "status": "pending_verification",
       "related_sources": [],
       "notes": [
-        "Mencionado en los perfiles de publicación y en §3.4; sin fuente registrada en el intake."
+        "Mencionado en los perfiles de publicación y en §3.4; sin fuente registrada en el intake.",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
       ]
     },
     {
       "witness_id": "W-ADV",
       "puyol_siglum": "c1",
-      "editorial_name": "De Advocatis",
+      "puyol_sigla": [
+        "c1"
+      ],
+      "abbreviated_name": "Adv.",
+      "editorial_name": "Advocatis",
+      "library": "Bibl. du Chapitre de Verceil",
+      "shelfmark": null,
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
       "proposed_sigla": "V",
       "status": "pending_verification",
       "related_sources": [
@@ -59,61 +139,1170 @@
         "ADP"
       ],
       "notes": [
-        "Solo hay ediciones impresas del texto (ADG, ADP), por ahora sin usar; falta el facsímil (MSV)."
+        "Solo hay ediciones impresas del texto (ADG, ADP), por ahora sin usar; falta el facsímil (MSV).",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
       ]
     },
     {
       "witness_id": "W-EST",
       "puyol_siglum": "c2",
-      "editorial_name": null,
+      "puyol_sigla": [
+        "c2"
+      ],
+      "abbreviated_name": "Est.",
+      "editorial_name": "Estensis",
+      "library": "Bibl. de Modène",
+      "shelfmark": null,
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
       "proposed_sigla": "E",
       "status": "pending_verification",
-      "related_sources": []
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
     },
     {
       "witness_id": "W-GEORG",
       "puyol_siglum": "c3",
-      "editorial_name": null,
+      "puyol_sigla": [
+        "c3"
+      ],
+      "abbreviated_name": "Georg.",
+      "editorial_name": "Georgianus",
+      "library": "Bibl. de l'Univ. de Padoue",
+      "shelfmark": "950",
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
       "proposed_sigla": "G",
       "status": "pending_verification",
-      "related_sources": []
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
     },
     {
       "witness_id": "W-BOB",
       "puyol_siglum": "d1",
-      "editorial_name": null,
+      "puyol_sigla": [
+        "d1"
+      ],
+      "abbreviated_name": "Bob.",
+      "editorial_name": "Bobbiensis",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 13,598",
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
       "proposed_sigla": "B",
       "status": "pending_verification",
-      "related_sources": []
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
     },
     {
       "witness_id": "W-PANOR",
       "puyol_siglum": "d2",
-      "editorial_name": null,
+      "puyol_sigla": [
+        "d2"
+      ],
+      "abbreviated_name": "Panor.",
+      "editorial_name": "Panormitanus",
+      "library": "Bibl. Nat. de Palerme",
+      "shelfmark": null,
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
       "proposed_sigla": "P",
       "status": "pending_verification",
-      "related_sources": []
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
     },
     {
       "witness_id": "W-VATIC",
       "puyol_siglum": "d3",
-      "editorial_name": null,
+      "puyol_sigla": [
+        "d3"
+      ],
+      "abbreviated_name": "Vat.",
+      "editorial_name": "Vaticanus",
+      "library": "Bibl. Vaticane",
+      "shelfmark": "mss. 9230",
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
       "proposed_sigla": "Vat",
       "status": "pending_verification",
-      "related_sources": []
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-CHIG",
+      "puyol_siglum": "e1",
+      "puyol_sigla": [
+        "e1"
+      ],
+      "abbreviated_name": "Chig.",
+      "editorial_name": "Chigianus",
+      "library": "Bibl. Chigiana, Rome",
+      "shelfmark": null,
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-FLOR",
+      "puyol_siglum": "e2",
+      "puyol_sigla": [
+        "e2"
+      ],
+      "abbreviated_name": "Flor.",
+      "editorial_name": "Florentinus",
+      "library": "Bibl. de Florence",
+      "shelfmark": "mss. 2733. B 3",
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "La tabla de p. VI (PDF 44) imprime «Flor. c2.» (repetido con Est. c2.); la de p. VII (PDF 45) da e2 Flor. Se adopta e2 y se conserva la discrepancia.",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-PAP",
+      "puyol_siglum": "e3",
+      "puyol_sigla": [
+        "e3"
+      ],
+      "abbreviated_name": "Pap.",
+      "editorial_name": "Papiensis",
+      "library": "Bibl. de Brera, Milan",
+      "shelfmark": null,
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-VENET",
+      "puyol_siglum": "e4",
+      "puyol_sigla": [
+        "e4"
+      ],
+      "abbreviated_name": "Venet.",
+      "editorial_name": null,
+      "library": null,
+      "shelfmark": null,
+      "books_sequence": null,
+      "books_note": "No consta en Documents collationnés (pp. 8-10); Puyol cita la edición «Le Venetus de 1483» entre las Éditions Princeps (p. 10).",
+      "contains_book_i": null,
+      "witness_kind": "printed_edition",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Identificación como edición impresa pendiente de verificar; se conserva el siglum literal e4.",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-MANT",
+      "puyol_siglum": "f1",
+      "puyol_sigla": [
+        "f1"
+      ],
+      "abbreviated_name": "Mant.",
+      "editorial_name": "Mantuanus",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 13,603",
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-PARM",
+      "puyol_siglum": "f2",
+      "puyol_sigla": [
+        "f2"
+      ],
+      "abbreviated_name": "Parm.",
+      "editorial_name": "Parmensis",
+      "library": "Bibl. Imp. de Saint-Pétersbourg",
+      "shelfmark": null,
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-JUSTIN",
+      "puyol_siglum": "g1",
+      "puyol_sigla": [
+        "g1"
+      ],
+      "abbreviated_name": "Justin.",
+      "editorial_name": "Justinianus",
+      "library": "Bibl. Ambroisienne de Milan",
+      "shelfmark": "ms. 36",
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-SANGER",
+      "puyol_siglum": "g2",
+      "puyol_sigla": [
+        "g2"
+      ],
+      "abbreviated_name": "Sanger.",
+      "editorial_name": "Sangermanensis",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 13,601",
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-BELLOVAC",
+      "puyol_siglum": "g3",
+      "puyol_sigla": [
+        "g3"
+      ],
+      "abbreviated_name": "Bellovac.",
+      "editorial_name": "Bellovacensis",
+      "library": "Beauvais",
+      "shelfmark": null,
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Presente en la tabla de p. VI (PDF 44: «Bellovac. g3.») y en Documents collationnés, pero omitido en la lista de p. VII (PDF 45).",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-CAPP",
+      "puyol_siglum": "h1",
+      "puyol_sigla": [
+        "h1"
+      ],
+      "abbreviated_name": "Capp.",
+      "editorial_name": "Capponianus",
+      "library": "Bibl. Vatic.",
+      "shelfmark": "Capp. 116",
+      "books_sequence": [
+        1,
+        2
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-MARC",
+      "puyol_siglum": "h2",
+      "puyol_sigla": [
+        "h2"
+      ],
+      "abbreviated_name": "Marc.",
+      "editorial_name": "Marcianus",
+      "library": "Bibl. de S. Marc, Venise",
+      "shelfmark": "mss. lat. 111.109",
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-UNIV",
+      "puyol_siglum": "i1",
+      "puyol_sigla": [
+        "i1"
+      ],
+      "abbreviated_name": "Univ.",
+      "editorial_name": "Universitatis",
+      "library": "Bibl. de l'Univ. de Padoue",
+      "shelfmark": "mss. 743",
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-VERON",
+      "puyol_siglum": "i2",
+      "puyol_sigla": [
+        "i2"
+      ],
+      "abbreviated_name": "Veron.",
+      "editorial_name": "Veronensis",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 18,089",
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-BLES",
+      "puyol_siglum": "l1",
+      "puyol_sigla": [
+        "l1"
+      ],
+      "abbreviated_name": "Bles.",
+      "editorial_name": "Blesensis",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 2922",
+      "books_sequence": [
+        1,
+        2
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-PARC2",
+      "puyol_siglum": "l2",
+      "puyol_sigla": [
+        "l2"
+      ],
+      "abbreviated_name": "Parc. 2",
+      "editorial_name": null,
+      "library": null,
+      "shelfmark": null,
+      "books_sequence": null,
+      "books_note": "No localizado en Documents collationnés (pp. 8-10); sigla en p. VII.",
+      "contains_book_i": null,
+      "witness_kind": "unknown",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Posible Parcensis 2; expansión no verificada en esta página.",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-SLUS",
+      "puyol_siglum": "l3",
+      "puyol_sigla": [
+        "l3"
+      ],
+      "abbreviated_name": "Slus.",
+      "editorial_name": "Slusianus",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 13,601",
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-ALLAT",
+      "puyol_siglum": "m1",
+      "puyol_sigla": [
+        "m1"
+      ],
+      "abbreviated_name": "Allat.",
+      "editorial_name": "Allatianus",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 13,605",
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-INDESD3",
+      "puyol_siglum": "m2",
+      "puyol_sigla": [
+        "m2"
+      ],
+      "abbreviated_name": "Indesd. 3",
+      "editorial_name": "Indesdorfensis III",
+      "library": "Bibl. Roy. de Munich",
+      "shelfmark": "mss. lat. 7521",
+      "books_sequence": [
+        1
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-MELL2",
+      "puyol_siglum": "m3",
+      "puyol_sigla": [
+        "m3"
+      ],
+      "abbreviated_name": "Mell. 2",
+      "editorial_name": null,
+      "library": null,
+      "shelfmark": null,
+      "books_sequence": null,
+      "books_note": "No localizado en Documents collationnés (pp. 8-10); sigla en p. VII.",
+      "contains_book_i": null,
+      "witness_kind": "unknown",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Posible Mellicensis 2; expansión no verificada en esta página.",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-MELL1",
+      "puyol_siglum": "m4",
+      "puyol_sigla": [
+        "m4"
+      ],
+      "abbreviated_name": "Mell. 1",
+      "editorial_name": null,
+      "library": null,
+      "shelfmark": null,
+      "books_sequence": null,
+      "books_note": "No localizado en Documents collationnés (pp. 8-10); sigla en p. VII.",
+      "contains_book_i": null,
+      "witness_kind": "unknown",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Posible Mellicensis 1; expansión no verificada en esta página.",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-PALAT2",
+      "puyol_siglum": "m5",
+      "puyol_sigla": [
+        "m5"
+      ],
+      "abbreviated_name": "Palat. 2",
+      "editorial_name": "Palatinus II",
+      "library": "Bibl. Vatic.",
+      "shelfmark": "mss. Pal. lat. 415",
+      "books_sequence": [
+        1,
+        2,
+        3
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-SALSB",
+      "puyol_siglum": "m6",
+      "puyol_sigla": [
+        "m6"
+      ],
+      "abbreviated_name": "Salsb.",
+      "editorial_name": null,
+      "library": null,
+      "shelfmark": null,
+      "books_sequence": null,
+      "books_note": "No localizado en Documents collationnés (pp. 8-10); sigla en p. VII.",
+      "contains_book_i": null,
+      "witness_kind": "unknown",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Posible Salisburgensis; expansión no verificada en esta página.",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-BURAN",
+      "puyol_siglum": "m7",
+      "puyol_sigla": [
+        "m7"
+      ],
+      "abbreviated_name": "Bur.",
+      "editorial_name": "Buranus, ou Benedictoburanus",
+      "library": "Bibl. Roy. de Munich",
+      "shelfmark": "mss. lat. 4619",
+      "books_sequence": [
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": false,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-AVEN3",
+      "puyol_siglum": "m8",
+      "puyol_sigla": [
+        "m8"
+      ],
+      "abbreviated_name": "Aven. 3",
+      "editorial_name": null,
+      "library": null,
+      "shelfmark": null,
+      "books_sequence": null,
+      "books_note": "No localizado en Documents collationnés (pp. 8-10); sigla en p. VII.",
+      "contains_book_i": null,
+      "witness_kind": "unknown",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Posible Avenionensis III; expansión no verificada en esta página.",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-INDESD1",
+      "puyol_siglum": "n1",
+      "puyol_sigla": [
+        "n1"
+      ],
+      "abbreviated_name": "Indesd. 1",
+      "editorial_name": "Indesdorfensis I",
+      "library": "Bibl. Roy. de Munich",
+      "shelfmark": "mss. lat. 7830",
+      "books_sequence": [
+        1,
+        2,
+        3
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-WEIH",
+      "puyol_siglum": "n2",
+      "puyol_sigla": [
+        "n2"
+      ],
+      "abbreviated_name": "Weih.",
+      "editorial_name": "Weihenstephanensis",
+      "library": "Bibl. Roy. de Munich",
+      "shelfmark": "mss. lat. 21,701",
+      "books_sequence": [
+        1,
+        2,
+        3
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-WEING",
+      "puyol_siglum": "n3",
+      "puyol_sigla": [
+        "n3"
+      ],
+      "abbreviated_name": "Weing.",
+      "editorial_name": null,
+      "library": null,
+      "shelfmark": null,
+      "books_sequence": null,
+      "books_note": "No localizado en Documents collationnés (pp. 8-10); sigla en p. VII.",
+      "contains_book_i": null,
+      "witness_kind": "unknown",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Posible Weingartensis; expansión no verificada en esta página.",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-ZAINER",
+      "puyol_siglum": "n4",
+      "puyol_sigla": [
+        "n4"
+      ],
+      "abbreviated_name": "Zainer",
+      "editorial_name": null,
+      "library": null,
+      "shelfmark": null,
+      "books_sequence": null,
+      "books_note": "No consta en Documents collationnés (pp. 8-10); Puyol cita «L'incunable de Gunther Zainer» entre las Éditions Princeps (p. 10).",
+      "contains_book_i": null,
+      "witness_kind": "printed_edition",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Identificación como edición impresa pendiente de verificar; se conserva el siglum literal n4.",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-MAZAR",
+      "puyol_siglum": "o1",
+      "puyol_sigla": [
+        "o1"
+      ],
+      "abbreviated_name": "Mazar.",
+      "editorial_name": "Mazarinaeus",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 3592",
+      "books_sequence": [
+        1
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-PALAT1",
+      "puyol_siglum": "o2",
+      "puyol_sigla": [
+        "o2"
+      ],
+      "abbreviated_name": "Palat. 1",
+      "editorial_name": "Palatinus I",
+      "library": "Bibl. Vatic.",
+      "shelfmark": "mss. Pal. lat. 719",
+      "books_sequence": [
+        1
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-AVEN2",
+      "puyol_siglum": "p1",
+      "puyol_sigla": [
+        "p1",
+        "u1"
+      ],
+      "abbreviated_name": "Aven. 2",
+      "editorial_name": "Avenionensis II",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 13,604",
+      "books_sequence": [
+        1,
+        2,
+        3
+      ],
+      "books_note": "fragments de IV",
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Puyol da dos siglas para el mismo testimonio: «Aven. 2 p1, u1» (p. VI); en p. VII: «p1 Aven. 2 (u1)» y «u1 Aven. 2 (p1)». Se codifica un solo witness_id con alias p1/u1.",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-PALAT3",
+      "puyol_siglum": "p2",
+      "puyol_sigla": [
+        "p2"
+      ],
+      "abbreviated_name": "Palat. 3",
+      "editorial_name": "Palatinus III",
+      "library": "Bibl. Vatic.",
+      "shelfmark": "mss. Pal. lat. 419",
+      "books_sequence": [
+        3,
+        2
+      ],
+      "books_note": null,
+      "contains_book_i": false,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-BAMB",
+      "puyol_siglum": "p3",
+      "puyol_sigla": [
+        "p3"
+      ],
+      "abbreviated_name": "Bamb.",
+      "editorial_name": "Bambergensis",
+      "library": "Bibl. Casan. de Rome",
+      "shelfmark": null,
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-PAD",
+      "puyol_siglum": "p5",
+      "puyol_sigla": [
+        "p5"
+      ],
+      "abbreviated_name": "Pad.",
+      "editorial_name": "Paduanus",
+      "library": "Bibl. de l'Univ. de Padoue",
+      "shelfmark": "513",
+      "books_sequence": [
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": false,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-REBD",
+      "puyol_siglum": "q1",
+      "puyol_sigla": [
+        "q1"
+      ],
+      "abbreviated_name": "Rebd.",
+      "editorial_name": "Rebdorfensis",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 10,706",
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-PARIS1",
+      "puyol_siglum": "q2",
+      "puyol_sigla": [
+        "q2"
+      ],
+      "abbreviated_name": "Paris. 1",
+      "editorial_name": "Parisiensis I",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 10,714",
+      "books_sequence": [
+        1
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "La tabla de p. VI (PDF 44) imprime «Pari. 1 q1.» (repetido q1 con Rebd.); la de p. VII (PDF 45) da q2 Paris. 1. Se adopta q2 y se conserva la discrepancia.",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-AVEN1",
+      "puyol_siglum": "r1",
+      "puyol_sigla": [
+        "r1"
+      ],
+      "abbreviated_name": "Aven. 1",
+      "editorial_name": "Avenionensis I",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 13,600",
+      "books_sequence": [
+        1,
+        2,
+        3
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-CELEST",
+      "puyol_siglum": "r2",
+      "puyol_sigla": [
+        "r2"
+      ],
+      "abbreviated_name": "Celest.",
+      "editorial_name": "Celestinorum",
+      "library": "Bibl. Roy. de Turin",
+      "shelfmark": null,
+      "books_sequence": [
+        1,
+        2,
+        3
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-LEB",
+      "puyol_siglum": "r3",
+      "puyol_sigla": [
+        "r3"
+      ],
+      "abbreviated_name": "Leb.",
+      "editorial_name": "Lebeuf",
+      "library": "Bibl. de l'Arsenal, Paris",
+      "shelfmark": "no 950",
+      "books_sequence": [
+        1,
+        2,
+        3
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-PREP",
+      "puyol_siglum": "r4",
+      "puyol_sigla": [
+        "r4"
+      ],
+      "abbreviated_name": "Prep.",
+      "editorial_name": "Prepensis",
+      "library": "Bibl. Nat. de Palerme",
+      "shelfmark": null,
+      "books_sequence": [
+        1,
+        2,
+        3
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
     },
     {
       "witness_id": "W-GAESD",
       "puyol_siglum": "s1",
-      "editorial_name": null,
+      "puyol_sigla": [
+        "s1"
+      ],
+      "abbreviated_name": "Gaesd.",
+      "editorial_name": "Gaësdonckensis",
+      "library": "Bibl. du collège de Gaësdonck",
+      "shelfmark": null,
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
       "proposed_sigla": "Ga",
       "status": "pending_verification",
-      "related_sources": []
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
     },
     {
       "witness_id": "W-KEMP",
       "puyol_siglum": "s2",
-      "editorial_name": "Kempensis / Bruxellensis (autógrafo)",
+      "puyol_sigla": [
+        "s2"
+      ],
+      "abbreviated_name": "Kemp.",
+      "editorial_name": "Kempisianus",
+      "library": "Bibl. Roy. de Bruxelles",
+      "shelfmark": "5855-5861",
+      "books_sequence": [
+        1,
+        2,
+        4,
+        3
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
       "proposed_sigla": "K",
       "status": "pending_verification",
       "related_sources": [
@@ -124,24 +1313,359 @@
       "notes": [
         "Según la portada de MSK, autógrafo conservado en la Royal Library de Bruselas; signatura actual por verificar (Q-09).",
         "Hirsche (HIR) y Pohl (POH) editan el texto a partir de este testimonio; confirmar en las introducciones.",
-        "El facsímil del PDF empieza unas páginas más adelante del inicio del archivo (Q-09)."
+        "El facsímil del PDF empieza unas páginas más adelante del inicio del archivo (Q-09).",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
       ]
     },
     {
       "witness_id": "W-GRAM",
       "puyol_siglum": "s3",
-      "editorial_name": null,
+      "puyol_sigla": [
+        "s3"
+      ],
+      "abbreviated_name": "Gram.",
+      "editorial_name": "Grammontensis, ou Gerardimontensis",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 13,596",
+      "books_sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
       "proposed_sigla": "Gr",
       "status": "pending_verification",
-      "related_sources": []
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
     },
     {
       "witness_id": "W-THEVEN",
       "puyol_siglum": "s4",
-      "editorial_name": null,
+      "puyol_sigla": [
+        "s4"
+      ],
+      "abbreviated_name": "Theven.",
+      "editorial_name": "Thevenotianus",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 3591",
+      "books_sequence": [
+        1
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
       "proposed_sigla": "Th",
       "status": "pending_verification",
-      "related_sources": []
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-AFFLIGH",
+      "puyol_siglum": "s5",
+      "puyol_sigla": [
+        "s5"
+      ],
+      "abbreviated_name": "Affligh.",
+      "editorial_name": "Afflighemensis",
+      "library": "Bibl. Maz. de Paris",
+      "shelfmark": null,
+      "books_sequence": [
+        3
+      ],
+      "books_note": null,
+      "contains_book_i": false,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-PARIS2",
+      "puyol_siglum": "u2",
+      "puyol_sigla": [
+        "u2"
+      ],
+      "abbreviated_name": "Paris. 2",
+      "editorial_name": "Parisiensis II",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 10,715",
+      "books_sequence": [
+        2,
+        1,
+        3,
+        4
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-PARIS3",
+      "puyol_siglum": "u3",
+      "puyol_sigla": [
+        "u3"
+      ],
+      "abbreviated_name": "Paris. 3",
+      "editorial_name": "Parisiensis III",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 13,602",
+      "books_sequence": null,
+      "books_note": "La línea de Documents collationnés no enumera los libros; el Tableau (p. 35) lo incluye en «Livre I (10 mss)».",
+      "contains_book_i": null,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-NICOL",
+      "puyol_siglum": "v1",
+      "puyol_sigla": [
+        "v1"
+      ],
+      "abbreviated_name": "Nicol.",
+      "editorial_name": "Nicolaitanus Passaviensis",
+      "library": "Bibl. Roy. de Munich",
+      "shelfmark": "mss. lat. 16,232",
+      "books_sequence": [
+        1
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-OCHSENH",
+      "puyol_siglum": "v2",
+      "puyol_sigla": [
+        "v2"
+      ],
+      "abbreviated_name": "Ochsenh.",
+      "editorial_name": "Ochsenhausen",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "Nouv. acq. Lat. 226",
+      "books_sequence": [
+        1
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-METENS1",
+      "puyol_siglum": "x1",
+      "puyol_sigla": [
+        "x1"
+      ],
+      "abbreviated_name": "Metens. 1",
+      "editorial_name": "Metensis",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 2980",
+      "books_sequence": [
+        1
+      ],
+      "books_note": "Le chapitre xxiv du L. I.",
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "La tabla de siglas distingue Metens. 1 (x1) y Metens. 2 (x2); Documents collationnés solo ofrece un «Metensis». Se asigna x1 al Metensis descrito (cap. xxiv del L. I) y x2 queda sin descripción localizada.",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-METENS2",
+      "puyol_siglum": "x2",
+      "puyol_sigla": [
+        "x2"
+      ],
+      "abbreviated_name": "Metens. 2",
+      "editorial_name": null,
+      "library": null,
+      "shelfmark": null,
+      "books_sequence": null,
+      "books_note": "No localizado en Documents collationnés (pp. 8-10); sigla en p. VII.",
+      "contains_book_i": null,
+      "witness_kind": "unknown",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-PARC1",
+      "puyol_siglum": "x3",
+      "puyol_sigla": [
+        "x3"
+      ],
+      "abbreviated_name": "Parc. 1",
+      "editorial_name": null,
+      "library": null,
+      "shelfmark": null,
+      "books_sequence": null,
+      "books_note": "No localizado en Documents collationnés (pp. 8-10); sigla en p. VII.",
+      "contains_book_i": null,
+      "witness_kind": "unknown",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-PARC3",
+      "puyol_siglum": "x4",
+      "puyol_sigla": [
+        "x4"
+      ],
+      "abbreviated_name": "Parc. 3",
+      "editorial_name": null,
+      "library": null,
+      "shelfmark": null,
+      "books_sequence": null,
+      "books_note": "No localizado en Documents collationnés (pp. 8-10); sigla en p. VII.",
+      "contains_book_i": null,
+      "witness_kind": "unknown",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-STAMP",
+      "puyol_siglum": "x5",
+      "puyol_sigla": [
+        "x5"
+      ],
+      "abbreviated_name": "Stamp.",
+      "editorial_name": "Stamparum",
+      "library": "Bibl. Nat. de Paris, Cabinet des Estampes",
+      "shelfmark": "E a 2",
+      "books_sequence": [
+        1
+      ],
+      "books_note": "fragments de III",
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-ABBATISV",
+      "puyol_siglum": "y1",
+      "puyol_sigla": [
+        "y1"
+      ],
+      "abbreviated_name": "Abbatisv.",
+      "editorial_name": "Abbatisvillæus",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 13,758",
+      "books_sequence": [
+        1,
+        2
+      ],
+      "books_note": "Les 8 derniers chapitres du L. I et le L. II.",
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "La lectura del nombre completo en la imagen es dudosa (OCR: «Abbatisvillerus»); el siglum y1 y la abreviatura Abbatisv. son claros.",
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-ALTEMP",
+      "puyol_siglum": "y2",
+      "puyol_sigla": [
+        "y2"
+      ],
+      "abbreviated_name": "Alt.",
+      "editorial_name": "Altempsianus",
+      "library": "Bibl. Casan. de Rome",
+      "shelfmark": "mss. lat. A. V. 40",
+      "books_sequence": [
+        2,
+        3,
+        1
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
+    },
+    {
+      "witness_id": "W-DELAM",
+      "puyol_siglum": "y3",
+      "puyol_sigla": [
+        "y3"
+      ],
+      "abbreviated_name": "Delam.",
+      "editorial_name": "Delamare",
+      "library": "Bibl. Nat. de Paris",
+      "shelfmark": "mss. lat. 3629",
+      "books_sequence": [
+        2,
+        3,
+        1
+      ],
+      "books_note": null,
+      "contains_book_i": true,
+      "witness_kind": "manuscript",
+      "proposed_sigla": null,
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Extraído de PUV, páginas introductorias: tablas de siglas PDF 44-45 (pp. VI-VII), Documents collationnés PDF 66-69 (pp. 8-11) y Tableau des mss PDF 103-104 (pp. 35-36); run OCR puv-intro-sigles-20261228-02. Pendiente de verificación humana."
+      ]
     }
   ]
 }
