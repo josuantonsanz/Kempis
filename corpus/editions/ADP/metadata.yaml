@@ -1,0 +1,17 @@
+source_id: ADP
+kind: edition
+canonical_registry: config/sources.yaml
+file_id: ADP-F001
+priority: P1
+role: printed_text_of_De_Advocatis
+related_witnesses: [W-ADV]
+bibliographic_status: observed_on_title_page_pending_verification
+original:
+  location: PDFs/Pickering - De-Advocatis.pdf
+  stored_in_repo: false
+  copied_into_corpus_dir: false
+derivatives: {}
+open_questions: [Q-01, Q-10]
+notes:
+  - "Identificador provisional (no figura en PROJECT_SPEC.md); relación con ADV pendiente (Q-01)."
+  - "Impreso en Londres por Guil. Pickering (1851); la portada no nombra editor (Q-10)."

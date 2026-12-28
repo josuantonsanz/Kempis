@@ -1,0 +1,53 @@
+# Perfiles de normalización reversible (PROJECT_SPEC.md §19).
+# La normalización se usa solo para búsqueda, comparación, alineación y estadística.
+# Nunca sustituye a la transcripción documental. Cada transformación conserva
+# original, normalizado, regla y token de origen.
+
+version: 1
+updated: 2026-12-28
+
+profiles:
+  N0:
+    label: documental
+    description: Sin normalizaciones textuales.
+  N1:
+    label: tipográfico
+    operations:
+      - collapse_comparison_whitespace
+      - controlled_dehyphenation
+      - line_break_treatment
+      - ligature_comparison_representation
+  N2:
+    label: ortográfico
+    rules: []        # se poblarán con reglas explícitas, versionadas y reversibles
+    examples:
+      - { from: "æ", to: "ae" }
+      - { from: "œ", to: "oe" }
+      - { from: "ſ", to: "s" }
+      - { from: "ejus", to: "eius" }
+  N3:
+    label: léxico
+    operations:
+      - case_folding_for_comparison
+      - punctuation_ignoring_for_specific_comparison
+      - tokenization
+      - approved_orthographic_equivalences
+  N4:
+    label: prospectivo
+    description: >-
+      Normalizaciones adicionales para localizar posibles correspondencias.
+      Uso nunca automático para publicar lecturas ni descartar variantes.
+
+opt_in_equivalences:
+  u_v: false
+  i_j: false
+
+punctuation:
+  compare_independently: true
+  discard_irreversibly: false
+
+transformation_map_required_fields:
+  - original
+  - normalized
+  - rule
+  - source_token_id

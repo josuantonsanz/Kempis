@@ -1,0 +1,13 @@
+# Mapa foliación ↔ página PDF del facsímil MSK.
+# Estado: NO LEVANTADO. Todos los campos son desconocidos (null) hasta revisión
+# visual. No rellenar por suposición.
+#
+# Esquema de cada entrada (cuando exista):
+#   folio: "1r"
+#   pdf_page: 1          # 1-based, índice del PDF
+#   side: recto|verso
+#   notes: ...
+source_id: MSK
+status: not_collected
+folios: []
+open_questions: [Q-09]

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/passage.schema.json",
+  "title": "Passage",
+  "description": "Unidad textual localizable (L4). Ejemplo de passage_id: IC-B01-C001-U009-R001 (Obra → Libro → Capítulo → Unidad → Miembro rítmico).",
+  "type": "object",
+  "required": ["passage_id", "work", "book", "chapter", "unit", "language"],
+  "additionalProperties": false,
+  "properties": {
+    "passage_id": {"type": "string", "pattern": "^IC-B[0-9]{2}-C[0-9]{3}-U[0-9]{3}(-R[0-9]{3})?$"},
+    "work": {"const": "IC"},
+    "book": {"type": "integer", "minimum": 1, "maximum": 4},
+    "chapter": {"type": "integer", "minimum": 1},
+    "unit": {"type": "integer", "minimum": 1},
+    "rhythm_member": {"type": ["integer", "null"], "minimum": 1},
+    "language": {"type": "string", "pattern": "^[a-z]{2,3}$"},
+    "base_text": {"type": ["string", "null"], "description": "Texto del pasaje en la edición base (HIR)."},
+    "rhythm_division_status": {
+      "enum": ["documented_in_manuscript", "compatible_with_manuscript", "editorial_interpretation", "contradicted_by_manuscript", "uncertain", "not_examined"],
+      "description": "Estado de la división rítmica respecto al manuscrito (EDR-003)."
+    },
+    "source_ref": {"$ref": "#/$defs/source_ref"},
+    "parent_id": {"type": ["string", "null"]},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "source_ref": {
+      "type": "object",
+      "required": ["source_id", "file_id", "pdf_page"],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}$"},
+        "file_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}-F[0-9]{3}$"},
+        "pdf_page": {"type": "integer", "minimum": 1},
+        "transcription_id": {"type": ["string", "null"]},
+        "char_start": {"type": ["integer", "null"], "minimum": 0},
+        "char_end": {"type": ["integer", "null"], "minimum": 0},
+        "line_id": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

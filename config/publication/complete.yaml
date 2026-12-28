@@ -1,0 +1,15 @@
+id: complete
+label: Edición completa (investigación)
+base_text: HIR
+languages: [la, es]
+witnesses: all_documented
+apparatus:
+  enabled: true
+  mode: positive
+  include_all_categories: true
+  include_uncertainties: true
+  distinguish_evidence_types: true   # comprobado / atribución indirecta / reconstrucción
+biblical_references: true
+commentaries: true
+translation_notes: true
+uncertainties: explicit

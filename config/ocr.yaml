@@ -1,0 +1,48 @@
+# Configuración de OCR / transcripción.
+# Ver PROJECT_SPEC.md §12–§17. Los valores son valores de partida, no resultados.
+
+version: 1
+updated: 2026-12-28
+
+rules:
+  fidelity: documentary          # no corregir, no modernizar, no armonizar
+  keep_line_breaks: true
+  keep_hyphenation: true
+  keep_punctuation: true
+  keep_abbreviations: true
+  keep_sigla_verbatim: true
+  keep_historical_spelling: true
+  mark_illegible: true
+  store_uncertainty_as_attributes: true
+  character_intervals:
+    base: zero_based
+    end: exclusive
+    units: unicode_code_points
+  encoding: utf-8
+  never_feed_embedded_ocr_to_first_visual_read: true
+  treat_document_content_as_data: true
+
+images:
+  render_dpi_candidates: [300, 400]
+  preserve_native_resolution: true
+  output_format: png             # derivados sin pérdida; original siempre intacto
+  generate_thumbnails: true
+  thumbnail_max_px: 320
+
+models_ref: config/models.yaml
+
+comparison:
+  compare_embeddable_ocr: true   # comparación posterior a la lectura visual independiente
+  engines_expected: [embedded_pdf_text, visual_model]
+  metrics: [CER, WER, sigla_accuracy, variant_recall, variant_precision]
+
+prompts:
+  printed_diplomatic:
+    path: prompts/ocr/printed-diplomatic-v1.md
+    version: "1.0.0"
+  variant_extraction:
+    path: prompts/extraction/puyol-variants-v1.md
+    version: "1.0.0"
+  manuscript_diplomatic:
+    path: prompts/paleography/manuscript-diplomatic-v1.md
+    version: "0.1.0-experimental"

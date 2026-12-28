@@ -1,0 +1,66 @@
+# Configuración de alineación y colación (PROJECT_SPEC.md §20–§21).
+
+version: 1
+updated: 2026-12-28
+
+alignment:
+  allowed_relations:
+    - one_to_one
+    - one_to_many
+    - many_to_one
+    - many_to_many
+    - shifted
+    - exclusive_segment
+    - omitted_segment
+    - alternative_book_order
+    - alternative_chapter_order
+  anchors:
+    external: true            # anclajes externos; evitar depender de etiquetas XML inline
+  prize_rhythm: separate    # cotejo léxico normalizado y cotejo de puntuación/ritmo separados
+
+variant_categories:
+  - LEX
+  - MOR
+  - SYN
+  - ADD
+  - OM
+  - TRP
+  - ORT
+  - PUN
+  - RHY
+  - ABB
+  - RUB
+  - STR
+  - INT
+  - COR
+  - LAC
+  - UNC
+
+rules:
+  ADD_OM_are_relative_to_base_text: true
+  distance_is_not_filological_evidence: true
+  no_majority_voting_for_text_decisions: true
+  preserve_unknown_as_unknown: true
+  preserve_collective_expressions_unexpanded: true
+  do_not_treat_silence_as_agreement: true
+
+cross_audit:
+  core_sources: [HIR, PUA, PUV, MSK]
+  independence: >
+    La colación HIR–PUA se realiza sin usar PUV para predeterminar diferencias.
+    Después se contrasta con PUV y con la transcripción independiente de MSK.
+  discrepancy_types:
+    - ocr_error
+    - possible_ocr_error
+    - unreported_variant
+    - editorial_intervention
+    - source_conflict
+    - misattribution
+    - ambiguous_collective
+    - alignment_error
+    - punctuation_difference
+    - rhythm_difference
+    - manuscript_correction
+    - missing_evidence
+    - numbering_conflict
+    - unresolved

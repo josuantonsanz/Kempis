@@ -1,0 +1,13 @@
+source_id: MSV
+kind: manuscript_facsimile
+status: not_available
+priority: P1
+description: "Facsímil del De Advocatis"
+canonical_registry: config/sources.yaml   # sección not_available
+file: null
+related_witnesses: [W-ADV]
+bibliographic_status: pending_verification
+open_questions: [Q-03, Q-01]
+notes:
+  - "Sin archivo en PDFs/ (2026-12-28). Solo hay ediciones impresas del texto: ADG y ADP."
+  - "No constan datos bibliográficos verificados; no inventarlos."

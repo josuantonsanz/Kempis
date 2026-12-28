@@ -1,0 +1,87 @@
+# ============================================================
+# Secretos y configuración local
+# ============================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ============================================================
+# Originales y facsímiles (NO versionar en Git; ver AGENTS.md §5 y
+# PROJECT_SPEC.md §39.1). Los originales viven en PDFs/ (intake inmutable).
+# ============================================================
+PDFs/
+*.pdf
+*.tif
+*.tiff
+*.jp2
+*.jpg
+*.jpeg
+!docs/**/*.pdf
+!tests/fixtures/**/*.pdf
+
+# ============================================================
+# Derivados de procesamiento (regenerables / posible material restringido).
+# Se ignoran los contenidos, pero las carpetas estructurales se conservan
+# con .gitkeep (patrón dir/** + excepción; no usar 'dir/' porque impide
+# volver a incluir archivos dentro).
+# ============================================================
+data/images/**
+data/crops/**
+data/embedded-ocr/**
+data/ocr-runs/**
+data/normalized/**
+data/structured/**
+data/alignments/**
+data/variants/**
+data/attestations/**
+data/commentaries/**
+data/reviews/**
+data/editorial/**
+data/translations/glossary/**
+data/indexes/**
+data/database/**
+data/transcriptions/**
+exports/**
+logs/**
+backups/**
+reports/ocr/**
+reports/validation/**
+reports/collation/**
+reports/costs/**
+reports/editorial/**
+
+!data/**/.gitkeep
+!exports/**/.gitkeep
+!logs/**/.gitkeep
+!backups/**/.gitkeep
+!reports/**/.gitkeep
+
+# ============================================================
+# Python / uv / herramientas
+# ============================================================
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.uv/
+
+# ============================================================
+# Editores / sistema
+# ============================================================
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db

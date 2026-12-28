@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/variant.schema.json",
+  "title": "Variant",
+  "description": "Variante en posición externa (stand-off) respecto al texto base. ADD/OM son relativas al texto base. Las atestaciones se referencian por attestation_id y conservan su propio detalle.",
+  "type": "object",
+  "required": ["variant_id", "passage_id", "base_reading", "categories", "readings", "review_status"],
+  "additionalProperties": false,
+  "properties": {
+    "variant_id": {"type": "string", "pattern": "^VAR-[A-Za-z0-9_-]+$"},
+    "passage_id": {"type": "string", "pattern": "^IC-B[0-9]{2}-C[0-9]{3}-U[0-9]{3}(-R[0-9]{3})?$"},
+    "source_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}$"},
+    "apparatus_locator": {
+      "type": ["object", "null"],
+      "description": "Localizador de la entrada en el aparato impreso (p. ej. PUV).",
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {"type": "string"},
+        "pdf_page": {"type": ["integer", "null"], "minimum": 1},
+        "printed_page": {"type": ["string", "null"]},
+        "entry_number": {"type": ["string", "null"]},
+        "transcription_id": {"type": ["string", "null"]},
+        "char_start": {"type": ["integer", "null"], "minimum": 0},
+        "char_end": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "base_reading": {
+      "type": "object",
+      "required": ["text", "edition"],
+      "additionalProperties": false,
+      "properties": {
+        "text": {"type": "string"},
+        "edition": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}$"},
+        "char_start": {"type": ["integer", "null"], "minimum": 0},
+        "char_end": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "categories": {"type": "array", "minItems": 1, "items": {"enum": ["LEX", "MOR", "SYN", "ADD", "OM", "TRP", "ORT", "PUN", "RHY", "ABB", "RUB", "STR", "INT", "COR", "LAC", "UNC"]}},
+    "readings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["reading_id", "text", "attestation_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "reading_id": {"type": "string", "pattern": "^RD-[A-Za-z0-9_-]+$"},
+          "text": {"type": ["string", "null"], "description": "null solo si la lectura es ilegible o no está reconstruida; nunca '' para omisión."},
+          "is_base_reading": {"type": "boolean", "default": false},
+          "attestation_ids": {"type": "array", "items": {"type": "string"}},
+          "witness_ids_explicit": {"type": "array", "items": {"type": "string"}},
+          "collective_expressions": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "commentary_ids": {"type": "array", "items": {"type": "string"}},
+    "cross_references": {"type": "array", "items": {"type": "string"}},
+    "discrepancy_ids": {"type": "array", "items": {"type": "string"}},
+    "review_status": {"enum": ["unprocessed", "machine_processed", "machine_checked", "needs_review", "human_reviewed", "human_verified", "approved", "superseded", "disputed"]},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}

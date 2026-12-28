@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/page.schema.json",
+  "title": "Page",
+  "description": "Página de una fuente (nivel L1/L2) con localizador estable. pdf_page es 1-based; page_label es el número impreso/folio visible o null si no se conoce.",
+  "type": "object",
+  "required": ["page_id", "source_id", "file_id", "pdf_page", "processing_status"],
+  "additionalProperties": false,
+  "properties": {
+    "page_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}-P[0-9]{4}$"},
+    "source_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}$"},
+    "file_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}-F[0-9]{3}$"},
+    "pdf_page": {"type": "integer", "minimum": 1},
+    "page_label": {"type": ["string", "null"]},
+    "page_type": {"enum": ["title", "frontmatter", "introduction", "text", "apparatus", "notes", "index", "blank", "plate", "facsimile", "unknown"]},
+    "width_pt": {"type": ["number", "null"]},
+    "height_pt": {"type": ["number", "null"]},
+    "image": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "dpi": {"type": "integer", "minimum": 1},
+        "format": {"enum": ["png", "tif", "tiff"]}
+      }
+    },
+    "embedded_text": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"type": "string"},
+        "has_text": {"type": "boolean"},
+        "char_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["region_id", "kind", "bbox"],
+        "additionalProperties": false,
+        "properties": {
+          "region_id": {"type": "string"},
+          "kind": {"enum": ["body", "heading", "rubric", "note", "margin", "apparatus", "numbering", "other"]},
+          "bbox": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+          "reading_order": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "processing_status": {"enum": ["unprocessed", "machine_processed", "machine_checked", "needs_review", "human_reviewed", "human_verified", "approved", "superseded", "excluded"]},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}

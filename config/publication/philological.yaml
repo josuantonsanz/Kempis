@@ -1,0 +1,22 @@
+id: philological
+label: Edición filológica
+base_text: HIR
+languages: [la]
+witness_ids:
+  - W-KEMP
+  - W-ARON
+  - W-ADV
+  - W-RAVEN
+  - W-CAV
+# Nombres editoriales (Kempensis, Aronensis, De Advocatis, Ravennas, Cavensis)
+# pendientes de verificación bibliográfica en el catálogo de testimonios.
+apparatus:
+  enabled: true
+  mode: positive
+  include_all_categories: true
+  include_punctuation_and_rhythm: when_relevant
+biblical_references: true
+translation_notes: false
+layout:
+  facing_pages: false
+  preserve_rhythm: true

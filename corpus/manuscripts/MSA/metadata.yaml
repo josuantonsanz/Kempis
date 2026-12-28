@@ -1,0 +1,13 @@
+source_id: MSA
+kind: manuscript_facsimile
+status: not_available
+priority: P1
+description: "Facsímil del Aronensis"
+canonical_registry: config/sources.yaml   # sección not_available
+file: null
+related_witnesses: [W-ARON]
+bibliographic_status: pending_verification
+open_questions: [Q-03]
+notes:
+  - "Mencionado en PROJECT_SPEC.md; sin archivo en PDFs/ (2026-12-28)."
+  - "No constan datos bibliográficos verificados; no inventarlos."

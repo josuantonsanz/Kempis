@@ -1,0 +1,64 @@
+{
+  "kind": "witness_catalogue",
+  "schema_version": 1,
+  "generated_at": "2026-12-28T17:18:06+00:00",
+  "registry": "config/witnesses.yaml",
+  "status": "pending_verification",
+  "witnesses": [
+    {
+      "witness_id": "W-KEMP",
+      "editorial_name": "Kempensis / Bruxellensis (autógrafo)",
+      "status": "pending_verification",
+      "related_sources": [
+        "HIR",
+        "MSK",
+        "POH"
+      ],
+      "notes": [
+        "Según la portada de MSK, autógrafo conservado en la Royal Library de Bruselas; signatura actual por verificar (Q-09).",
+        "Hirsche (HIR) y Pohl (POH) editan el texto a partir de este testimonio; confirmar en las introducciones."
+      ]
+    },
+    {
+      "witness_id": "W-ARON",
+      "editorial_name": "Aronensis",
+      "status": "pending_verification",
+      "related_sources": [
+        "PUA"
+      ],
+      "notes": [
+        "Testimonio editado por Puyol en PUA y colacionado en PUV; falta el facsímil (MSA)."
+      ]
+    },
+    {
+      "witness_id": "W-ADV",
+      "editorial_name": "De Advocatis",
+      "status": "pending_verification",
+      "related_sources": [
+        "ADG",
+        "ADP"
+      ],
+      "notes": [
+        "Solo hay ediciones impresas del texto (ADG, ADP); falta el facsímil (MSV)."
+      ]
+    },
+    {
+      "witness_id": "W-RAVEN",
+      "editorial_name": "Ravennas",
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Mencionado en los perfiles de publicación de PROJECT_SPEC.md; sin fuente registrada en el intake."
+      ]
+    },
+    {
+      "witness_id": "W-CAV",
+      "editorial_name": "Cavensis",
+      "status": "pending_verification",
+      "related_sources": [],
+      "notes": [
+        "Mencionado en los perfiles de publicación de PROJECT_SPEC.md; sin fuente registrada en el intake."
+      ]
+    }
+  ]
+}

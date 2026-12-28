@@ -1,0 +1,17 @@
+source_id: ADG
+kind: edition
+canonical_registry: config/sources.yaml
+file_id: ADG-F001
+priority: P1
+role: printed_text_of_De_Advocatis
+related_witnesses: [W-ADV]
+bibliographic_status: observed_on_title_page_pending_verification
+original:
+  location: PDFs/De Gregory - De Advocatis.pdf
+  stored_in_repo: false
+  copied_into_corpus_dir: false
+derivatives: {}
+open_questions: [Q-01, Q-10]
+notes:
+  - "Identificador provisional (no figura en PROJECT_SPEC.md); relación con ADV pendiente (Q-01)."
+  - "Editio secunda a cargo de G. De Gregory (París, Firmin Didot, 1833). No es facsímil del manuscrito."

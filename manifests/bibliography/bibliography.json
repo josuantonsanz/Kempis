@@ -1,0 +1,149 @@
+{
+  "kind": "bibliography_observed",
+  "schema_version": 1,
+  "generated_at": "2026-12-28T17:18:06+00:00",
+  "registry": "config/sources.yaml",
+  "note": "Datos tomados de las portadas visibles del ejemplar. Pendientes de verificación bibliográfica con catálogos (Q-23).",
+  "entries": [
+    {
+      "source_id": "HIR",
+      "title": "Thomae Kempensis De imitatione Christi libri quatuor",
+      "creator": "Thomas à Kempis",
+      "contributor": null,
+      "editor": "Karl Hirsche",
+      "edition_statement": "Editio altera, correcta et aucta",
+      "imprint": {
+        "place": "Berolini",
+        "publisher": "Carl Habel (Libraria Carolus Habel)",
+        "year": "1891"
+      },
+      "languages": [
+        "la",
+        "de"
+      ],
+      "bibliographic_status": "observed_on_title_page_pending_verification"
+    },
+    {
+      "source_id": "PUA",
+      "title": "De imitatione Christi libri quatuor novis curis edidit et ad fidem codicis aronensis recognovit",
+      "creator": "Thomas à Kempis",
+      "contributor": null,
+      "editor": "Pierre Édouard Puyol",
+      "edition_statement": null,
+      "imprint": {
+        "place": "Lutetiae Parisiorum",
+        "publisher": "Retaux-Bray",
+        "year": "1886"
+      },
+      "languages": [
+        "la"
+      ],
+      "bibliographic_status": "observed_on_title_page_pending_verification"
+    },
+    {
+      "source_id": "PUV",
+      "title": "Variantes du livre De imitatione Christi",
+      "creator": "Thomas à Kempis (atribuido)",
+      "contributor": null,
+      "editor": "Pierre Édouard Puyol",
+      "edition_statement": null,
+      "imprint": {
+        "place": "Paris",
+        "publisher": "Victor Retaux",
+        "year": "1898"
+      },
+      "languages": [
+        "fr",
+        "la"
+      ],
+      "bibliographic_status": "observed_on_title_page_pending_verification"
+    },
+    {
+      "source_id": "MSK",
+      "title": "The Imitation of Christ: being the autograph manuscript of Thomas à Kempis, De imitatione Christi, reproduced in facsimile from the original preserved in the Royal Library at Brussels",
+      "creator": "Thomas à Kempis",
+      "contributor": "Charles Ruelens (introduction)",
+      "editor": null,
+      "edition_statement": null,
+      "imprint": {
+        "place": "London",
+        "publisher": "Elliot Stock, 62 Paternoster Row",
+        "year": "1885"
+      },
+      "languages": [
+        "la",
+        "en"
+      ],
+      "bibliographic_status": "observed_on_title_page_pending_verification"
+    },
+    {
+      "source_id": "ADG",
+      "title": "De imitatione Christi et contemptu mundi omniumque ejus vanitatum libri IV. Codex De-Advocatis saeculi XIII",
+      "creator": "Thomas à Kempis (atribuido)",
+      "contributor": null,
+      "editor": "G. De Gregory",
+      "edition_statement": "Editio secunda, cum notis et variis lectionibus",
+      "imprint": {
+        "place": "Parisiis",
+        "publisher": "Typis Fratrum Firmin Didot",
+        "year": "1833"
+      },
+      "languages": [
+        "la"
+      ],
+      "bibliographic_status": "observed_on_title_page_pending_verification"
+    },
+    {
+      "source_id": "ADP",
+      "title": "De imitatione Christi et contemptu mundi omniumque ejus vanitatum libri IV. Codex De-Advocatis saeculi XIII",
+      "creator": "Thomas à Kempis (atribuido)",
+      "contributor": null,
+      "editor": null,
+      "edition_statement": null,
+      "imprint": {
+        "place": "Londini",
+        "publisher": "Apud Guil. Pickering",
+        "year": "1851"
+      },
+      "languages": [
+        "la",
+        "en"
+      ],
+      "bibliographic_status": "observed_on_title_page_pending_verification"
+    },
+    {
+      "source_id": "POH",
+      "title": "Thomae Hemerken a Kempis Opera omnia, volumen alterum: De imitatione Christi cum novem tractatulis",
+      "creator": "Thomas à Kempis",
+      "contributor": null,
+      "editor": "Michael Joseph Pohl",
+      "edition_statement": "Opera omnia vol. II",
+      "imprint": {
+        "place": "Friburgi Brisigavorum",
+        "publisher": "Herder",
+        "year": "1904"
+      },
+      "languages": [
+        "la"
+      ],
+      "bibliographic_status": "observed_on_title_page_pending_verification"
+    },
+    {
+      "source_id": "ROS",
+      "title": "Thomae a Kempis, canonici regularis, ordinis S. Augustini, De imitatione Christi libri quatuor, recensiti ad fidem autographi anni MCCCCXLI, cum vita ejusdem Thomae per Heribertum Rosweydum",
+      "creator": "Thomas à Kempis",
+      "contributor": null,
+      "editor": "Heribertus Rosweydus / Ioannes Bollandus (según portada y prefacio; verificar)",
+      "edition_statement": null,
+      "imprint": {
+        "place": "Lugduni",
+        "publisher": "Ex Officina Elzeviriana",
+        "year": "1658"
+      },
+      "languages": [
+        "la"
+      ],
+      "bibliographic_status": "observed_on_title_page_pending_verification"
+    }
+  ]
+}

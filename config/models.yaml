@@ -1,0 +1,88 @@
+# Configuración de modelos de IA y control de cupo.
+# Los nombres de modelo no se codifican en la lógica del proyecto (PROJECT_SPEC.md §10.2).
+# Las claves API se leen del entorno (OPENAI_API_KEY); nunca se guardan aquí.
+
+providers:
+  openai:
+    api: responses
+    api_key_env: OPENAI_API_KEY
+    batch_supported: true
+    # CUPO DIARIO Duro — informado por el responsable del proyecto el 2026-12-28.
+    # No sobrepasar bajo ninguna circunstancia. Compartido por todo el proyecto.
+    quota:
+      window: daily
+      unit: tokens
+      limit: 10000000
+      enforcement: hard
+      shared_across_tasks: true
+      informed_by: project_owner
+      informed_on: 2026-12-28
+      notes: >-
+        Cupo diario de la API de GPT-5.6 Terra. Cubre todas las pruebas,
+        OCR, extracción, validación, traducción e investigación. Ninguna
+        ejecución puede superarlo. Sin autorización expresa no se hacen
+        llamadas reales.
+
+models:
+  printed_ocr:
+    provider: openai
+    model: gpt-5.6-terra
+    reason: OCR visual diplomático de impresos
+    reasoning_effort: low
+    input: images            # no enviar el OCR preexistente del PDF en la primera lectura
+    experimental: false
+
+  variant_extraction:
+    provider: openai
+    model: gpt-5.6-terra
+    reason: Extracción estructurada de variantes de Puyol
+    reasoning_effort: medium
+    input: [transcription, image, sigla_catalog, verified_editor_rules]
+    experimental: false
+
+  discrepancy_review:
+    provider: openai
+    model: gpt-5.6-terra
+    reason: Revisión asistida de discrepancias
+    reasoning_effort: high
+    experimental: false
+
+  manuscript_transcription:
+    provider: openai
+    model: gpt-5.6-terra
+    reason: Transcripción paleográfica asistida experimental (MSK)
+    reasoning_effort: high
+    experimental: true
+    requires_human_review: true
+
+  translation_assistant:
+    provider: openai
+    model: gpt-5.6-terra
+    reason: Asistencia de traducción castellana (nunca aprobación final)
+    reasoning_effort: medium
+    experimental: true
+    requires_human_review: true
+
+execution_policy:
+  default_mode: dry_run
+  require_explicit_real_run_flag: true
+  require_budget_usd: true
+  require_authorization: true
+  max_retries: 3
+  retry_backoff: exponential
+  cache:
+    enabled: true
+    key_fields:
+      - image_sha256
+      - requested_model
+      - parameters
+      - prompt_version
+      - schema_sha256
+      - processing_version
+      - documentary_context
+  logging:
+    runs_dir: data/ocr-runs
+    usage_ledger: logs/api_usage.jsonl
+    cost_reports_dir: reports/costs
+  store_private_reasoning: false
+  record_only_observable_outputs: true

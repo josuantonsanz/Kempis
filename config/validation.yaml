@@ -1,0 +1,69 @@
+# Configuración de validaciones y alertas (PROJECT_SPEC.md §23).
+
+version: 1
+updated: 2026-12-28
+
+severities: [INFO, WARNING, ERROR, BLOCKER]
+
+checks:
+  syntactic:
+    - valid_json
+    - valid_schema
+    - required_fields
+    - valid_enumerations
+    - unique_ids
+    - existing_references
+    - valid_utf8
+  documentary:
+    - original_file_present
+    - hash_matches
+    - page_exists
+    - line_exists
+    - valid_region
+    - valid_text_interval
+    - extracted_text_locatable
+    - valid_sigla_mapping
+  philological:
+    - unknown_sigla
+    - witness_out_of_coverage
+    - incompatible_readings_same_state
+    - unresolved_collective_expressions
+    - variant_without_context
+    - omission_confused_with_lacuna
+    - source_contradictions
+    - incomplete_entries
+    - truncated_commentaries
+    - unassigned_units
+    - overlapping_variants_misassigned
+    - numbering_changes
+    - abbreviated_context_read_as_omission
+  integrity:
+    - all_pages_inventoried
+    - every_block_has_status
+    - no_silently_skipped_pages
+    - every_structured_entry_keeps_source
+    - numbering_gaps_reviewed
+    - publication_does_not_present_pending_as_certain
+
+sigla_detection:
+  # Patrones de error OCR observados; NO son reglas universales de sustitución.
+  known_ocr_confusions:
+    - { observed: "ar", hypothesis: "a1" }
+    - { observed: "at", hypothesis: "a1" }
+    - { observed: "cı", hypothesis: "c1" }
+    - { observed: "mi", hypothesis: "m1" }
+    - { observed: "el", hypothesis: "e1" }
+    - { observed: "st", hypothesis: "s1" }
+    - { observed: "11", hypothesis: "l1" }
+    - { observed: "13", hypothesis: "l3" }
+    - { observed: "22", hypothesis: "e2" }
+    - { observed: "23", hypothesis: "e3" }
+    - { observed: "24", hypothesis: "e4" }
+  require_visual_review: true
+  no_global_substitution: true
+  closed_catalogue_required: true
+
+alerts:
+  never_silently_delete: true
+  allowed_resolutions: [corrected, confirmed_as_authentic, kept_open, reclassified, documented_exception]
+  require_record: true

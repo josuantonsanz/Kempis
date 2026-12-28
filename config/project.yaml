@@ -1,0 +1,60 @@
+# Configuración general del proyecto IMITATIO
+# Los valores desconocidos se dejan como null y no se completan por suposición.
+
+project:
+  id: imitatio-christi
+  name: IMITATIO
+  work: De Imitatione Christi
+  version: 0.1.0
+  spec_version: 1.0.0
+  status: foundation
+  created: 2026-12-28
+  working_language: es
+  document_languages:
+    - la
+    - fr
+    - de
+    - it
+
+paths:
+  originals_intake: PDFs
+  corpus: corpus
+  data: data
+  manifests: manifests
+  exports: exports
+  reports: reports
+  logs: logs
+  backups: backups
+  database: data/database/imitatio.sqlite3
+
+policies:
+  originals_immutable: true
+  require_sha256: true
+  require_provenance: true
+  allow_unknown_values: true
+  unknown_representation: [null, unknown, pending_verification]
+  require_human_approval_for_ai_calls: true
+  require_human_approval_for_publication: true
+  default_review_status: unprocessed
+
+stack:
+  language: python
+  minimum_version: "3.12"
+  package_manager: uv
+  # Instrucción expresa del responsable (2026-12-28): todo con Python y uv.
+  # Sin Node.js/npm. Ver docs/decisions/ADR-008-python-uv-stack.md.
+  frontend_future: python_server_rendered   # sin cadena Node; decisión concreta en fase posterior
+
+naming:
+  source_id_pattern: "^[A-Z][A-Z0-9]{1,7}$"
+  passage_id_example: IC-B01-C001-U009-R001
+  dates: ISO-8601
+
+# Perfil editorial por defecto. Los perfiles de publicación viven en config/publication/.
+editorial:
+  base_text: HIR
+  base_text_status: established_by_spec   # §1.1 y §27.2 de PROJECT_SPEC.md
+  base_text_copy_year_observed: 1891       # ejemplar disponible; ver OPEN_QUESTIONS.md
+  preserve_rhythmic_layout: true
+  preserve_base_orthography: pending_editorial_decision
+  apparatus_mode: negative_if_supported    # EDR-004 (condicional)

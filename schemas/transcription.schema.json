@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/transcription.schema.json",
+  "title": "Transcription",
+  "description": "Transcripción documental (L3) de una página, producida por un motor (visual, humano o capa de texto preexistente). Conserva grafías, líneas físicas, abreviaturas, siglas y errores. Las incertidumbres se guardan como atributos, nunca dentro del texto.",
+  "type": "object",
+  "required": ["transcription_id", "source_id", "file_id", "pdf_page", "version", "engine", "text", "review_status"],
+  "additionalProperties": false,
+  "properties": {
+    "transcription_id": {"type": "string", "pattern": "^TR-[A-Z][A-Z0-9]{1,7}-P[0-9]{4}-[0-9a-z-]+$"},
+    "source_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}$"},
+    "file_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}-F[0-9]{3}$"},
+    "pdf_page": {"type": "integer", "minimum": 1},
+    "page_label": {"type": ["string", "null"]},
+    "version": {"type": "integer", "minimum": 1},
+    "type": {"enum": ["diplomatic", "expanded", "embedded_ocr", "normalized"]},
+    "engine": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["visual_model", "human", "embedded_pdf_text"]},
+        "model": {"type": ["string", "null"]},
+        "prompt_id": {"type": ["string", "null"]},
+        "prompt_version": {"type": ["string", "null"]},
+        "image_sha256": {"type": ["string", "null"]},
+        "run_id": {"type": ["string", "null"]}
+      }
+    },
+    "text": {
+      "type": "string",
+      "description": "Texto diplomático UTF-8 con saltos de línea \\n. Los intervalos (start/end) son de base cero, extremo final exclusivo, en puntos de código Unicode de esta cadena."
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["line_id", "text", "char_start", "char_end"],
+        "additionalProperties": false,
+        "properties": {
+          "line_id": {"type": "string"},
+          "line_role": {"enum": ["body", "heading", "rubric", "apparatus", "note", "margin", "numbering", "catchword", "signature", "other"]},
+          "text": {"type": "string"},
+          "char_start": {"type": "integer", "minimum": 0},
+          "char_end": {"type": "integer", "minimum": 0},
+          "bbox": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+          "uncertain": {"type": "boolean", "default": false}
+        }
+      }
+    },
+    "illegible": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["char_start", "char_end"],
+        "additionalProperties": false,
+        "properties": {
+          "char_start": {"type": "integer", "minimum": 0},
+          "char_end": {"type": "integer", "minimum": 0},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "abbreviations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["char_start", "char_end", "visible"],
+        "additionalProperties": false,
+        "properties": {
+          "char_start": {"type": "integer", "minimum": 0},
+          "char_end": {"type": "integer", "minimum": 0},
+          "visible": {"type": "string"},
+          "proposed_expansion": {"type": ["string", "null"], "description": "Nunca forma parte de la transcripción diplomática."}
+        }
+      }
+    },
+    "review_status": {"enum": ["unprocessed", "machine_processed", "machine_checked", "needs_review", "human_reviewed", "human_verified", "approved", "superseded", "disputed"]},
+    "review": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {"type": "string"},
+        "date": {"type": "string", "format": "date"},
+        "version": {"type": "string"}
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "supersedes": {"type": ["string", "null"]},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}

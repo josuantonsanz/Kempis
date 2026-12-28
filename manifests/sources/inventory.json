@@ -1,0 +1,326 @@
+{
+  "kind": "source_inventory",
+  "schema_version": 1,
+  "generated_at": "2026-12-28T17:18:06+00:00",
+  "intake_root": "PDFs",
+  "registry": "config/sources.yaml",
+  "note": "Instantánea generada por `imitatio manifests build`. Los hechos de archivo se verificaron en el momento de la generación.",
+  "sources": [
+    {
+      "source_id": "HIR",
+      "category": "edition",
+      "type": "printed_edition",
+      "priority": "P0",
+      "role": "base_text",
+      "related_witnesses": [
+        "W-KEMP"
+      ],
+      "file": {
+        "file_id": "HIR-F001",
+        "path": "PDFs/Hirsche - Kempensis.pdf",
+        "bytes": 7646924,
+        "sha256": "7420a452ea10ae463b41b98acafd2ad1758eff48bbf97be042979cba44144085",
+        "page_count": 431
+      },
+      "verification": {
+        "ok": true,
+        "exists": true,
+        "bytes_ok": true,
+        "sha256_ok": true,
+        "page_count_ok": true,
+        "actual_bytes": 7646924,
+        "actual_sha256": "7420a452ea10ae463b41b98acafd2ad1758eff48bbf97be042979cba44144085",
+        "actual_page_count": 431,
+        "problems": []
+      },
+      "rights": {
+        "local_storage": "assumed_allowed",
+        "local_processing": "pending",
+        "external_api_processing": "pending",
+        "public_metadata": "pending",
+        "public_transcription": "pending",
+        "public_facsimile": "pending"
+      }
+    },
+    {
+      "source_id": "PUA",
+      "category": "edition",
+      "type": "printed_edition",
+      "priority": "P0",
+      "role": "continuous_text_of_Aronensis",
+      "related_witnesses": [
+        "W-ARON"
+      ],
+      "file": {
+        "file_id": "PUA-F001",
+        "path": "PDFs/Puyol - Aronensis.pdf",
+        "bytes": 39352636,
+        "sha256": "84f884da0781de582c26bc0423d11ccf9161815c8a4633d3f2265b7506bbcb26",
+        "page_count": 584
+      },
+      "verification": {
+        "ok": true,
+        "exists": true,
+        "bytes_ok": true,
+        "sha256_ok": true,
+        "page_count_ok": true,
+        "actual_bytes": 39352636,
+        "actual_sha256": "84f884da0781de582c26bc0423d11ccf9161815c8a4633d3f2265b7506bbcb26",
+        "actual_page_count": 584,
+        "problems": []
+      },
+      "rights": {
+        "local_storage": "assumed_allowed",
+        "local_processing": "pending",
+        "external_api_processing": "pending",
+        "public_metadata": "pending",
+        "public_transcription": "pending",
+        "public_facsimile": "pending"
+      }
+    },
+    {
+      "source_id": "PUV",
+      "category": "apparatus",
+      "type": "printed_apparatus",
+      "priority": "P0",
+      "role": "collation_apparatus",
+      "related_witnesses": [],
+      "file": {
+        "file_id": "PUV-F001",
+        "path": "PDFs/Variantes_du_livre_De_imitatione_Christi.pdf",
+        "bytes": 27189644,
+        "sha256": "904b2213362610023419ddad3d396487ad40f2df0ed6dbd942d9441ae2af6edc",
+        "page_count": 884
+      },
+      "verification": {
+        "ok": true,
+        "exists": true,
+        "bytes_ok": true,
+        "sha256_ok": true,
+        "page_count_ok": true,
+        "actual_bytes": 27189644,
+        "actual_sha256": "904b2213362610023419ddad3d396487ad40f2df0ed6dbd942d9441ae2af6edc",
+        "actual_page_count": 884,
+        "problems": []
+      },
+      "rights": {
+        "local_storage": "assumed_allowed",
+        "local_processing": "pending",
+        "external_api_processing": "pending",
+        "public_metadata": "pending",
+        "public_transcription": "pending",
+        "public_facsimile": "pending"
+      }
+    },
+    {
+      "source_id": "MSK",
+      "category": "manuscript_facsimile",
+      "type": "facsimile_edition",
+      "priority": "P0",
+      "role": "manuscript_control_Kempensis",
+      "related_witnesses": [
+        "W-KEMP"
+      ],
+      "file": {
+        "file_id": "MSK-F001",
+        "path": "PDFs/C. brusselensis.pdf",
+        "bytes": 14710922,
+        "sha256": "21eaedee1da6c6225033bb93a8f6c67fd0011a9e08eedc08c9d544e2e31f8bb8",
+        "page_count": 270
+      },
+      "verification": {
+        "ok": true,
+        "exists": true,
+        "bytes_ok": true,
+        "sha256_ok": true,
+        "page_count_ok": true,
+        "actual_bytes": 14710922,
+        "actual_sha256": "21eaedee1da6c6225033bb93a8f6c67fd0011a9e08eedc08c9d544e2e31f8bb8",
+        "actual_page_count": 270,
+        "problems": []
+      },
+      "rights": {
+        "local_storage": "assumed_allowed",
+        "local_processing": "pending",
+        "external_api_processing": "pending",
+        "public_metadata": "pending",
+        "public_transcription": "pending",
+        "public_facsimile": "pending"
+      }
+    },
+    {
+      "source_id": "ADG",
+      "category": "edition",
+      "type": "printed_edition",
+      "priority": "P1",
+      "role": "printed_text_of_De_Advocatis",
+      "related_witnesses": [
+        "W-ADV"
+      ],
+      "file": {
+        "file_id": "ADG-F001",
+        "path": "PDFs/De Gregory - De Advocatis.pdf",
+        "bytes": 108818463,
+        "sha256": "ad9a31d32d1a8d2950e994257d40eb31bf8f6b02d2a5c703e08fd7354e2aa8b7",
+        "page_count": 312
+      },
+      "verification": {
+        "ok": true,
+        "exists": true,
+        "bytes_ok": true,
+        "sha256_ok": true,
+        "page_count_ok": true,
+        "actual_bytes": 108818463,
+        "actual_sha256": "ad9a31d32d1a8d2950e994257d40eb31bf8f6b02d2a5c703e08fd7354e2aa8b7",
+        "actual_page_count": 312,
+        "problems": []
+      },
+      "rights": {
+        "local_storage": "assumed_allowed",
+        "local_processing": "pending",
+        "external_api_processing": "pending",
+        "public_metadata": "pending",
+        "public_transcription": "pending",
+        "public_facsimile": "pending"
+      }
+    },
+    {
+      "source_id": "ADP",
+      "category": "edition",
+      "type": "printed_edition",
+      "priority": "P1",
+      "role": "printed_text_of_De_Advocatis",
+      "related_witnesses": [
+        "W-ADV"
+      ],
+      "file": {
+        "file_id": "ADP-F001",
+        "path": "PDFs/Pickering - De-Advocatis.pdf",
+        "bytes": 6748709,
+        "sha256": "248ad94ab459d8177d2d9a18befa9fcefcb006ff6e16c59dce52f6a13f3cf6e8",
+        "page_count": 359
+      },
+      "verification": {
+        "ok": true,
+        "exists": true,
+        "bytes_ok": true,
+        "sha256_ok": true,
+        "page_count_ok": true,
+        "actual_bytes": 6748709,
+        "actual_sha256": "248ad94ab459d8177d2d9a18befa9fcefcb006ff6e16c59dce52f6a13f3cf6e8",
+        "actual_page_count": 359,
+        "problems": []
+      },
+      "rights": {
+        "local_storage": "assumed_allowed",
+        "local_processing": "pending",
+        "external_api_processing": "pending",
+        "public_metadata": "pending",
+        "public_transcription": "pending",
+        "public_facsimile": "pending"
+      }
+    },
+    {
+      "source_id": "POH",
+      "category": "edition",
+      "type": "printed_edition",
+      "priority": "P2",
+      "role": "critical_reference_edition",
+      "related_witnesses": [
+        "W-KEMP"
+      ],
+      "file": {
+        "file_id": "POH-F001",
+        "path": "PDFs/Pohl - Kempensis.pdf",
+        "bytes": 6735283,
+        "sha256": "e68499cf32b79547c758144fdfbe7c0b1cd57848834b36e32823986c37499375",
+        "page_count": 544
+      },
+      "verification": {
+        "ok": true,
+        "exists": true,
+        "bytes_ok": true,
+        "sha256_ok": true,
+        "page_count_ok": true,
+        "actual_bytes": 6735283,
+        "actual_sha256": "e68499cf32b79547c758144fdfbe7c0b1cd57848834b36e32823986c37499375",
+        "actual_page_count": 544,
+        "problems": []
+      },
+      "rights": {
+        "local_storage": "assumed_allowed",
+        "local_processing": "pending",
+        "external_api_processing": "pending",
+        "public_metadata": "pending",
+        "public_transcription": "pending",
+        "public_facsimile": "pending"
+      }
+    },
+    {
+      "source_id": "ROS",
+      "category": "edition",
+      "type": "printed_edition",
+      "priority": "P2",
+      "role": "historical_reference_edition",
+      "related_witnesses": [],
+      "file": {
+        "file_id": "ROS-F001",
+        "path": "PDFs/Rosweydum - Kempensis.pdf",
+        "bytes": 9393620,
+        "sha256": "10ae354b74e7200f3d189a185e57607a5f28ae3ddc0beac1ea19c47ec5a4c9a2",
+        "page_count": 275
+      },
+      "verification": {
+        "ok": true,
+        "exists": true,
+        "bytes_ok": true,
+        "sha256_ok": true,
+        "page_count_ok": true,
+        "actual_bytes": 9393620,
+        "actual_sha256": "10ae354b74e7200f3d189a185e57607a5f28ae3ddc0beac1ea19c47ec5a4c9a2",
+        "actual_page_count": 275,
+        "problems": []
+      },
+      "rights": {
+        "local_storage": "assumed_allowed",
+        "local_processing": "pending",
+        "external_api_processing": "pending",
+        "public_metadata": "pending",
+        "public_transcription": "pending",
+        "public_facsimile": "pending"
+      }
+    }
+  ],
+  "not_available": [
+    {
+      "source_id": "LUP",
+      "description": "Tiburzio Lupo, edición crítica",
+      "priority": "P1",
+      "reason": "Sin archivo en PDFs/ (2026-12-28)."
+    },
+    {
+      "source_id": "DEL",
+      "description": "Delaissé, edición diplomática",
+      "priority": "P1",
+      "reason": "Sin archivo en PDFs/ (2026-12-28)."
+    },
+    {
+      "source_id": "MSA",
+      "description": "Facsímil del Aronensis",
+      "priority": "P1",
+      "reason": "Sin archivo en PDFs/ (2026-12-28)."
+    },
+    {
+      "source_id": "MSV",
+      "description": "Facsímil del De Advocatis",
+      "priority": "P1",
+      "reason": "Sin archivo en PDFs/ (2026-12-28). Solo hay ediciones impresas del texto (ADG, ADP)."
+    },
+    {
+      "source_id": "ADV",
+      "description": "Edición del De Advocatis (identificador de PROJECT_SPEC.md)",
+      "priority": "P1",
+      "reason": "Identificador reservado; candidatos disponibles: ADG (De Gregory, 1833) y ADP (Pickering, 1851). Decisión pendiente."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+source_id: ROS
+kind: edition
+canonical_registry: config/sources.yaml
+file_id: ROS-F001
+priority: P2
+role: historical_reference_edition
+related_witnesses: []
+bibliographic_status: observed_on_title_page_pending_verification
+original:
+  location: PDFs/Rosweydum - Kempensis.pdf
+  stored_in_repo: false
+  copied_into_corpus_dir: false
+derivatives: {}
+open_questions: [Q-04, Q-11]
+notes:
+  - "Identificador provisional; no figura en la tabla de fuentes de PROJECT_SPEC.md §3.2 (Q-04)."
+  - "Rosweyde/Bollandus; pie de imprenta observado: Lugduni, Ex Officina Elzeviriana, 1658 (Q-11)."

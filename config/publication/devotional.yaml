@@ -1,0 +1,11 @@
+id: devotional
+label: Lectura devocional
+base_text: HIR
+languages: [la, es]
+apparatus:
+  enabled: false
+biblical_references: true
+translation_notes: false
+layout:
+  facing_pages: false
+  preserve_rhythm: true

@@ -1,0 +1,22 @@
+id: bilingual
+label: Edición bilingüe principal
+base_text: HIR
+languages: [la, es]
+
+witnesses:
+  - W-KEMP
+  - W-ARON
+  - W-ADV
+
+apparatus:
+  enabled: true
+  mode: negative_if_supported
+  include: [LEX, MOR, SYN, ADD, OM, TRP]
+  uncertain_readings: exclude_or_mark
+
+layout:
+  facing_pages: true
+  preserve_rhythm: true
+
+biblical_references: true
+translation_notes: true

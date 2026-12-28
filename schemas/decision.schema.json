@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/decision.schema.json",
+  "title": "EditorialDecision",
+  "description": "Decisión editorial estructurada (L8). No es un dato del manuscrito ni del impreso: distingue siempre evidencia, interpretación y decisión.",
+  "type": "object",
+  "required": ["decision_id", "adr_ref", "title", "status", "date", "owner", "context", "decision", "consequences"],
+  "additionalProperties": false,
+  "properties": {
+    "decision_id": {"type": "string", "pattern": "^(ADR|EDR)-[0-9]{3}$"},
+    "adr_ref": {"type": "string", "pattern": "^docs/decisions/(ADR|EDR)-[0-9]{3}-[a-z0-9-]+\\.md$"},
+    "title": {"type": "string"},
+    "status": {"enum": ["proposed", "accepted", "superseded", "rejected", "deferred"]},
+    "date": {"type": "string", "format": "date"},
+    "owner": {"type": "string"},
+    "supersedes": {"type": ["string", "null"]},
+    "context": {"type": "string"},
+    "problem": {"type": ["string", "null"]},
+    "alternatives": {"type": "array", "items": {"type": "string"}},
+    "decision": {"type": "string"},
+    "justification": {"type": ["string", "null"]},
+    "consequences": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "file_id"],
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {"type": "string"},
+          "file_id": {"type": "string"},
+          "pdf_page": {"type": ["integer", "null"], "minimum": 1},
+          "note": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

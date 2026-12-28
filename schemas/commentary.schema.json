@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/commentary.schema.json",
+  "title": "Commentary",
+  "description": "Comentario filológico, juicio crítico, referencia o ejemplo citado en una fuente (p. ej. las Variantes de Puyol). Se conserva literal y separado de la lectura y de la decisión editorial.",
+  "type": "object",
+  "required": ["commentary_id", "source_ref", "kind", "text", "review_status"],
+  "additionalProperties": false,
+  "properties": {
+    "commentary_id": {"type": "string", "pattern": "^COM-[A-Za-z0-9_-]+$"},
+    "kind": {"enum": ["philological_note", "critical_judgement", "family_classification", "external_reference", "historical_translation", "correction_proposal", "example", "cross_reference", "gloss", "other"]},
+    "text": {"type": "string"},
+    "language": {"type": ["string", "null"], "pattern": "^[a-z]{2,3}$"},
+    "source_ref": {
+      "type": "object",
+      "required": ["source_id", "file_id", "pdf_page"],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}$"},
+        "file_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}-F[0-9]{3}$"},
+        "pdf_page": {"type": "integer", "minimum": 1},
+        "printed_page": {"type": ["string", "null"]},
+        "transcription_id": {"type": ["string", "null"]},
+        "char_start": {"type": ["integer", "null"], "minimum": 0},
+        "char_end": {"type": ["integer", "null"], "minimum": 0},
+        "line_id": {"type": ["string", "null"]}
+      }
+    },
+    "related_variant_ids": {"type": "array", "items": {"type": "string"}},
+    "related_passage_ids": {"type": "array", "items": {"type": "string"}},
+    "truncated": {"type": "boolean", "default": false},
+    "review_status": {"enum": ["unprocessed", "machine_processed", "machine_checked", "needs_review", "human_reviewed", "human_verified", "approved", "superseded", "disputed"]},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}
