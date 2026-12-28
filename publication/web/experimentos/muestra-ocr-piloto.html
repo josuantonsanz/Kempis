@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muestra OCR del piloto — Experimento — IMITATIO</title>
+<meta name="description" content="Transcripción mecánica sin revisar de la muestra inicial del piloto OCR de IMITATIO. Contenido experimental, no es la edición publicada.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="experimentos.css">
+<style>
+.ocr-warning {
+  margin: 0 0 20px;
+  padding: 15px 19px;
+  color: #8a6d3b;
+  background-color: #fcf8e3;
+  border: 1px solid #fbeed5;
+  border-radius: 4px;
+}
+.ocr-warning strong { color: #c09853; }
+.ocr-summary { margin-bottom: 20px; }
+.ocr-toc { margin: 0 0 24px; padding: 12px 19px; background: #f5f5f5; border: 1px solid #e3e3e3; border-radius: 4px; }
+.ocr-toc ul { margin: 8px 0 0; }
+.ocr-page { margin: 0 0 28px; }
+.ocr-page-head { margin-bottom: 8px; }
+.ocr-page h3 { margin: 0 0 4px; font-size: 20px; }
+.ocr-printed { margin-left: 8px; font-size: 13px; font-weight: normal; color: #777777; }
+.ocr-meta { margin: 0; font-size: 13px; color: #555555; }
+.ocr-meta span + span { margin-left: 8px; }
+.ocr-count { font-size: 14px; font-weight: normal; color: #777777; }
+.ocr-badge { display: inline-block; padding: 2px 5px; font-size: 11px; font-weight: bold; line-height: 14px; color: #ffffff; text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25); border-radius: 3px; }
+.ocr-badge--ok { background-color: #468847; }
+.ocr-badge--review { background-color: #b94a48; }
+.ocr-text {
+  margin: 0;
+  padding: 15px;
+  overflow-x: auto;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #222222;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.055);
+}
+.ocr-details { margin-top: 8px; font-size: 13px; color: #555555; }
+.ocr-details summary { cursor: pointer; }
+.ocr-details ul { margin: 6px 0 0; }
+@media (max-width: 767px) {
+  .ocr-text { padding: 10px; font-size: 15px; }
+  .ocr-meta span { display: inline-block; margin: 2px 6px 2px 0; }
+  .ocr-meta span + span { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead masthead--small">
+  <p class="wordmark" aria-label="IMITATIO">IMITATIO</p>
+  <div class="masthead-info">
+    <p class="tagline">Experimento · Muestra OCR del piloto</p>
+    <p class="lede">Transcripción mecánica sin revisión humana. Contenido experimental: no forma parte de la edición publicada.</p>
+  </div>
+</header>
+<nav class="main-nav" aria-label="Navegación">
+  <a class="brand" href="../">IMITATIO</a>
+  <ul id="menu-principal">
+    <li><a href="../">Volver al inicio</a></li>
+    <li><a href="./">Experimentos</a></li>
+    <li><a href="../#estado">Estado</a></li>
+    <li><a href="../#edicion">Edición</a></li>
+  </ul>
+</nav>
+<main id="contenido">
+  <ul class="breadcrumb" aria-label="Ruta de navegación">
+    <li><a href="../">Inicio</a></li>
+    <li><a href="./">Experimentos</a></li>
+    <li class="active" aria-current="page">Muestra OCR del piloto</li>
+  </ul>
+
+  <section aria-labelledby="intro-t">
+    <h2 id="intro-t">Muestra inicial del piloto OCR (15 páginas)</h2>
+    <div class="ocr-warning" role="note">
+      <p><strong>Texto mecánico sin revisión humana.</strong> Esta página reproduce la capa diplomática <code>text</code> que devolvió el modelo para las páginas de la muestra inicial del piloto (Libro I, capítulos 1–3; fuentes impresas HIR, PUA y PUV). <strong>No es la edición publicada ni texto aprobado:</strong> no se ha corregido, modernizado, completado ni armonizado. Puede contener errores de lectura.</p>
+      <p>El manifiesto del run marca 8 páginas como <code>completed</code> y 7 como <code>needs_review</code>. Una comprobación posterior detectó <code>lines</code> vacío y/o <code>punctuation.signs</code> vacío en parte de los artefactos, por lo que <strong>las 15 páginas requieren revisión humana</strong>. No se muestran lecturas corregidas.</p>
+    </div>
+
+    <div class="table-wrap ocr-summary" role="region" aria-label="Datos del run" tabindex="0">
+      <table class="sources-table">
+        <tbody>
+          <tr><th scope="row" class="src-id">Run</th><td><code>20261228-pilot-sample15-01</code> (real, completed)</td></tr>
+          <tr><th scope="row" class="src-id">Modelo</th><td>openai / gpt-5.6-terra</td></tr>
+          <tr><th scope="row" class="src-id">Fecha</th><td>2026-12-28T18:44:25+00:00</td></tr>
+          <tr><th scope="row" class="src-id">Páginas</th><td>15 planificadas · 8 <code>completed</code> · 7 <code>needs_review</code> · 0 fallidas</td></tr>
+          <tr><th scope="row" class="src-id">Tokens</th><td>entrada 117.027 + salida 50.241 = <strong>167.268</strong> (cacheados 20.221)</td></tr>
+          <tr><th scope="row" class="src-id">Coste</th><td>$0.800548 USD estimados con <code>usage</code></td></tr>
+          <tr><th scope="row" class="src-id">Límites</th><td>autorización: responsable del proyecto (josuantonsanz) · 320.000 tokens · $3.00 USD</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ocr-toc">
+      <strong>Índice de páginas</strong>
+      <ul><li><strong>HIR</strong> (5 páginas): <a href="#hir-58">PDF 58</a> · <a href="#hir-59">PDF 59</a> · <a href="#hir-60">PDF 60</a> · <a href="#hir-61">PDF 61</a> · <a href="#hir-62">PDF 62</a></li><li><strong>PUA</strong> (5 páginas): <a href="#pua-73">PDF 73</a> · <a href="#pua-74">PDF 74</a> · <a href="#pua-75">PDF 75</a> · <a href="#pua-76">PDF 76</a> · <a href="#pua-77">PDF 77</a></li><li><strong>PUV</strong> (5 páginas): <a href="#puv-156">PDF 156</a> · <a href="#puv-157">PDF 157</a> · <a href="#puv-158">PDF 158</a> · <a href="#puv-159">PDF 159</a> · <a href="#puv-160">PDF 160</a></li></ul>
+    </div>
+  </section>
+
+    <section aria-labelledby="hir-t">
+      <h2 id="hir-t">HIR <span class="ocr-count">(5 páginas)</span></h2>
+      
+        <article class="ocr-page" id="hir-58">
+          <header class="ocr-page-head">
+            <h3>HIR · PDF 58
+              <span class="ocr-printed">p. impresa 3</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>813 caracteres</span>
+              <span>21 líneas</span>
+              <span>23 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">    De imitatione Chriſti et contemptu omnium
+            vanitatum mundi.
+
+                Cap. I.
+
+1.  Qui ſequitur me non ambulat in tenebris:
+    dicit Dominus.
+    Hæc ſunt verba Chriſti quibus admonemur,
+    quatenus vitam ejus et mores imitemur:
+5  ſi velimus veraciter illuminari,
+    et ab omni cæcitate cordis liberari.
+    Summum igitur ſtudium noſtrum ſit:
+    in vita Jeſu Chriſti meditari.
+
+  Doctrina Chriſti omnes doctrinas ſanctorum præ-
+10 et qui ſpiritum haberet: ſcellit,
+    absconditum ibi manna inveniret.
+    Sed contingit quod multi ex frequenti auditu evan-
+          gelii parvum deſiderium ſentiunt:
+    quia ſpiritum Chriſti non habent.
+    Qui autem vult plene et ſapide Chriſti verba intelligere:
+15 oportet ut totam vitam ſuam illi ſtudeat conformare.
+
+—  3  —
+
+Digitized by Google</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (40)</summary><ul><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>punctuation.signs[0]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[1]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[2]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[3]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[4]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[5]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[6]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[7]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[8]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[9]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[10]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[11]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[14]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[15]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[16]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[17]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[18]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[19]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[20]: visible no coincide con text[char_start:char_end]</li><li>punctuation.signs[21]: visible no coincide con text[char_start:char_end]</li></ul></details>
+        </article>
+        <article class="ocr-page" id="hir-59">
+          <header class="ocr-page-head">
+            <h3>HIR · PDF 59
+              <span class="ocr-printed">p. impresa 4</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.272 caracteres</span>
+              <span>33 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">Lib. I. Cap. 1.
+II.  Quid prodeſt tibi alta de Trinitate diſputare?
+ſi careas humilitate unde diſplices Trinitati?
+Vere alta verba non faciunt ſanctum et juſtum:
+ſed virtuoſa vita efficit Deo carum.
+20 Opto magis ſentire compunctionem:
+quam ſcire ejus definitionem.
+Si ſcires totam bibliam exterius et omnium philoſopho-
+                                      [rum dicta?
+quid totum prodeſſet ſine caritate Dei et gratia?
+  Vanitas vanitatum et omnia vanitas:
+25 præter amare Deum et illi ſoli ſervire.
+  Iſta eſt ſumma ſapientia:
+  per contemptum mundi tendere ad regna cæleſtia.
+  Vanitas igitur eſt divitias perituras quærere:
+et in illis ſperare.
+30 Vanitas quoque eſt honores ambire:
+et in altum ſtatum ſe extollere.
+Vanitas eſt carnis deſideria ſequi:
+et illud deſiderare unde poſtmodum graviter oportet pu-
+                                      [niri.
+Vanitas eſt longam vitam optare:
+35 et de bona vita parum curare.
+Vanitas eſt præſentem vitam ſolum attendere:
+et quæ futura ſunt non prævidere.
+Vanitas eſt diligere quod cum omni celeritate tranſit:
+et illic non feſtinare ubi ſempiternum gaudium manet.
+
+40   Memento illius frequenter proverbii?
+quia non ſatiatur oculus viſu:
+nec auris impletur auditu.
+Stude ergo cor tuum ab amore viſibilium abstrahere:
+—  4  —</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (31)</summary><ul><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: intervalo 1220..1273 fuera de text (longitud 1272)</li><li>lines[32]: intervalo 1274..1281 fuera de text (longitud 1272)</li></ul></details>
+        </article>
+        <article class="ocr-page" id="hir-60">
+          <header class="ocr-page-head">
+            <h3>HIR · PDF 60
+              <span class="ocr-printed">p. impresa 5</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
+              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span>1.701 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">Lib. I. Cap. 1.
+
+et ad inviſibilia te transferre.
+45
+Nam frequentes suam ſenſualitatem maculant conſcien-
+et perdunt Dei gratiam.                ſtiam:
+
+Confer ad v. 1 Joan. 8, 12: Qui ſequitur me, non ambulat
+in tenebris. — Ad v. 10 et 11 Apoc. 2, 17: Qui habet aurem,
+audiat, quid ſpiritus dicat eccleſiis: Vincenti dabo manna
+abſconditum. — Ad v. 24 Eccl. 1, 2: Vanitas vanitatum, dicit
+Eccleſiaſtes; vanitas vanitatum, et omnia vanitas. — Ad v. 25
+Deut. 6, 13: Cave diligenter, ne obliviscaris Domini, qui edu-
+xit te de terra Aegypti, de domo ſervitutis. Dominum tuum
+timebis, et illi ſoli ſervies, ac per nomen illius jurabis
+(cf. etiam Matth 4, 10; Luc. 4, 8). — Ad vv. 41 et 42 Eccl.
+1, 8: Non ſaturatur oculus visu, nec auris auditu impletur.
+
+Argumentum. Duae ſunt capituli partes, ipſo titulo in-
+dicatae, quarum altera agit de imitatione Chriſti, altera de
+contemptu omnium vanitatum mundi I. (1—15). Imitatio
+Chriſti omnino efficit, ut veraciter illuminemur (1—8); eadem
+ſpecialiter efficit, ut doctrinam Chriſti plene et ſapide intelli-
+gamus (9—15). — II. (16—46). Præter ſtudium Chriſti imi-
+tandi omnia vana, quippe quæ non efficiant, ut Dei gratiam
+adipiscamur; ideoque ſapientis eſt ea contemnere (16—46)
+Vana ſcientia humilitate deſtituta (16—23). Vanum deſiderium
+inordinatum divitiarum, honorum etc. (24—39). Subjungitur
+admonitio, ne, iſtarum vanitatum mundi illecebris irretiți,
+maculemus conſcientiam et perdamos Dei gratiam (40—46).
+
+Diſpoſitio Sommalii S facit has quinque paragra-
+phos: 1) Qui ſequitur — meditari (1—8); 2) Doctrina Chriſti
+— conformare (9—15): Quid prodeſt — cæleſtia (16—27);
+4) Vanitas igitur — manet (26—39); 5) Memento illius —
+gratiam (40—46).
+
+— 5 —</pre>
+          
+        </article>
+        <article class="ocr-page" id="hir-61">
+          <header class="ocr-page-head">
+            <h3>HIR · PDF 61
+              <span class="ocr-printed">p. impresa 6</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
+              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span>1.120 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">Lib. I. Cap. 2.
+
+De humili sentire sui ipsius.
+
+Cap. II.
+
+I.  Omnis homo naturaliter ſcire deſideratϛ
+ſed ſcientia ſine timore Dei quid importat?
+Melior eſt profecto humilis ruſticus qui Deo ſervit:
+quam ſuperbus philoſophus qui ſe neglecto cursum cæli
+                                      [conſiderat.
+Qui bene ſe ipſum eugnouit ſibi ipſi vileſcit:
+nec laudibus delectatur humanis.
+Si ſcirem omnia quæ in mundo ſunt,
+et non eſſem in caritateϛ
+quid me juvaret coram Deo   qui me judicaturus eſt ex
+                                      [facto?
+
+10   Quieſce a nimio ſciendi deſiderio:
+     quia magna ibi invenitur diſtractio et deceptio.
+     Scientes libenter volunt videri et dici ſapientes.
+     Multa ſunt:
+     quæ ſcire parum vel nihil animæ proſunt.
+15   Et valde inſipiens eſt:
+     qui aliquibus intendit,
+     quam his quæ ſaluti ſuæ deſerviunt.
+     Multa verba non ſatiant animamϛ
+     ſed bona vita refrigerat mentem:
+20   et pura conſcientia,
+     magnam ad Deum præſtat confidentiam.
+
+   Quanto plus et melius ſcis:
+   tanto gravius inde judicaberis    niſi ſanctius vixeris.
+
+— 6 —
+
+Digitized by Google</pre>
+          
+        </article>
+        <article class="ocr-page" id="hir-62">
+          <header class="ocr-page-head">
+            <h3>HIR · PDF 62
+              <span class="ocr-printed">p. impresa 7</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.173 caracteres</span>
+              <span>36 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">Lib. I. Cap. 2.
+
+Noli ergo extolli de ulla arte vel ſcientia4
+25  ſed potius time de data tibi notitia.
+
+II.    Si tibi videtur quod multa ſcis et ſatis bene intel-
+ſcito tamen quia ſunt multo plura quæ neſcis.     [ſigis:
+Noli altum ſapere:
+ſed ignorantiam tuam magis ſatere.
+30  Quid te vis alicui præferre4
+quum plures doctiores te inveniantur,
+et magis in lege periti?
+Si vis utiliter aliquid ſcire et diſcere:
+ama neſciri et pro nihilo reputari.
+
+35  Hæc eſt altiſſima et utiliſſima lectio:
+ſui ipſius vera cognitio et deſpectio.
+De se ipſo nihil tenere,
+et de aliis ſemper bene et alte ſentire:
+magna ſapientia eſt et perfectio.
+40  Si videres alium aperte peccare,
+vel aliqua gravia perpetrare4
+non deberes te tamen meliorem æſtimare:
+quia neſcis quam diu poſſis in bono ſtare.
+Omnes fragiles ſumus:
+45  ſed tu neminem fragiliorem te ipſo tenebis.
+
+Confer ad v. 1 Aristot. Metaphys 1, 1: Πάντες ἄνθρω-
+ποι τοῦ εἰδέναι ὀρέγονται φύσει. — Ad vv. 3 et 4 Augustin.
+Confeſſ 5, 4: Fidelis homo — — dubitare ſtultum eſt, quin
+utique melior ſit quam menſor coeli et numerator ſiderum
+et penſor elementorum et negligens tui, qui omnia in menſura
+
+—  7  —
+
+Digitized by Google</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (30)</summary><ul><li>lines[0]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[35]: intervalo 1159..1177 fuera de text (longitud 1173)</li></ul></details>
+        </article>
+    </section>
+    <section aria-labelledby="pua-t">
+      <h2 id="pua-t">PUA <span class="ocr-count">(5 páginas)</span></h2>
+      
+        <article class="ocr-page" id="pua-73">
+          <header class="ocr-page-head">
+            <h3>PUA · PDF 73
+              <span class="ocr-printed">p. impresa 1</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
+              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span>906 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">DE
+IMITATIONE CHRISTI
+LIBER PRIMUS
+CAPUT I.
+• DE IMITATIONE CHRISTI, ET CONTEMPTU OMNIUM
+VANITATUM MUNDI.
+1 Christus    I  1 Qui séquitur me non ambulat in ténebrisᵃ,    (1) III. LVI.
+dux et lux       dicit Dóminus.    3.
+nostra;
+2 Cujus vi-    2 Hæc sunt verba Christi quibus admo-    (2) III.
+ta nobis est       némur, quáténus vitam ejus et mores imité-    XVIII. 18.
+norma viven-       mur, si volumus veraciter illuminári, et ab
+di;       omni cæcítate cordisᵇ liberári.
+    3 Summum ígitur stúdium nostrum, sit    (3) I. XXV.
+    in vita Jesu meditári.    26. III XVIII.
+    6. — LVI. 19.
+4 Et do-    II  4 Doctrína ejus omnes doctrínas San-    (4) III. LVI.
+ctrina alia       ctórum præcéllit, et qui spíritum ejus ha-    4. 19.
+quamvis illu-       béret, absconditum ibi mannaᶜ inveníret.
+strior.
+a Joann. viii. 12.
+b Cæcitate cordis. Marc. iii. 5. Ephes. iv. 18.
+c Manna absconditum. Apoc. ii. 17.</pre>
+          
+        </article>
+        <article class="ocr-page" id="pua-74">
+          <header class="ocr-page-head">
+            <h3>PUA · PDF 74
+              <span class="ocr-printed">p. impresa 2</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
+              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span>1.593 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">Caput I.     2     DE IMITATIONE CHRISTI
+
+(5) I. II. 24.
+— V. 3. —
+XXII. 17. III.
+II. 7. 16. —
+IV. 22. — XXXII.
+10.
+
+5 Sed contingit quod multi ex frequenti
+ auditione Evangelii, parvum desiderium
+ sentiunt, quia spiritum Christi non habentᵃ.
+
+(6) I. V. 3.
+III. IV. 16. —
+XLIII. 12.
+
+6 Qui autem vult plene et sápi­de Christi
+verba intelligere, oportet ut totam vitam
+suam, illi studeat conformare.
+
+(7) III. LVIII.
+31.
+
+7 Quid prodest tibi alta de Trinitate
+disputare, si careas humilitate, unde displi-
+ceas Trinitati?
+
+(8) I. II. 1.
+9. III. VII. 23.
+— XXXII. 10.
+— XLIII. I. IV.
+XVIII. 7.
+
+8 Vere alta verba non faciunt sanctum et
+justum: sed virtuosa vita efficit Deo ca-
+rum.
+
+(9) I. XX. 3.
+24. — XXI. 2.
+II. X. 14. III.
+XXXI. 14.
+
+9 Oportet magis sentire compunctionem,
+quam scire ejus definitionem.
+
+(10) I. II. 4.
+7. 10.
+
+10 Si scires totam Bibliam, et omnium Phi-
+losophorum dicta, quid totum prodesse t
+sine caritate et gratia?
+
+(11) III. VI.
+14. 15.
+
+Vanitas vanitatum, et omnia vanitasᵇ,
+præter amare Deum, et illi soli servireᶜ.
+
+(12) I. XVIII.
+10. III. XXII.
+16. — XXXIV.
+15. — XLIII.
+II. 13.
+
+12 Ista est summa sapientia, per con-
+temptum mundi tendere ad Cœlestia Re-
+gna.
+
+5 Sed gus-
+tu ejus frau-
+datur;
+
+6 Si vita
+non confor-
+matur.
+
+7 Potior hu-
+militas, quam
+scientia sub-
+limitas.
+
+8 Sanctum
+vita facit,
+non verba.
+
+10 Omnia
+vanitas, ubi
+non est chari-
+tas.
+
+12 Qui spe-
+culi mun-
+dum spernit,
+is vere sapit.
+
+a Si quis autem spiritum Christi non habet. Rom. VIII. 9.
+b Eccl. 1. 2.
+c Dominum tuum timebis, et illi soli servies. Deut. VI. 13. Et soli servies.
+Ibid. X. 20.</pre>
+          
+        </article>
+        <article class="ocr-page" id="pua-75">
+          <header class="ocr-page-head">
+            <h3>PUA · PDF 75
+              <span class="ocr-printed">p. impresa 3</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.777 caracteres</span>
+              <span>40 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">LIBER PRIMUS.                                      3     Caput I.
+
+13 Vanitas
+mera in divi-
+tis,
+
+IV 13 Vanitas igitur est, divitias perituras
+quærere, et in illis sperareᵃ.
+
+14 Hono-
+ribus,
+
+14 Vanitas quoque est honores ambire, et
+in altum se extollereᵇ.
+
+15 Volun-
+tatibus,
+
+15 Vanitas est carnis desideria sequi, et il-
+lud desiderare, unde postmodum graviter
+puniturᵈ.
+
+16 Longa
+vita,
+
+16 Vanitas est longam vitam sperare vel
+optare, et de bona vita modicum curareᶜ.
+
+17 Omni-
+busque tran-
+sitoriis.
+
+17 Vanitas est præsentem vitam solum
+attendere, et quæ futura sunt non prævi-
+déreᶠ.
+
+18 Vanitas est diligere, quod cum omni
+celeritate transitᵍ, et illuc non festinare, ubi
+sempiternum gaudium estʰ.
+
+(13) I. XXVI.
+10.
+
+(14) III. XXV.
+16. — XXIV.
+10. — XI. 21.
+— IV. 13.
+
+(17) I. XXI
+22. 23. — XXII.
+11. 17.
+
+(18) I. XXII.
+17. — XXIV.
+20. III. I. I.
+14. — XXV. I.
+— XXVIII. 9.
+
+a Qui amat divitias, fructum non capiet ex eis; et hoc ergo vanitas Eccl.
+v. 9. ; Ibid. II. 1. et 4. ad 12.
+
+b De cœrcere... quis egredietur ad Regnum... hoc vanitas et afflictio spi-
+ritus. Eccl. IV. 14. 16., Ibid. X. 5. 6. 7.
+
+c Desideria carnis non perfecielis. Galat. v. 16.
+
+d Quis deliciis affluet ut ego ?... Sed et hoc vanitas est. Eccl. II. 25. 26.,
+Ibid. XI. 10.
+
+e Si quispiam vixerit multos annos... et anima illius non utatur bonis...
+frustra venit et pergit ad tenebras. Eccl. VI. 3. 4.
+
+f Si annis multis vixerit homo, et in his omnibus lætus fuerit, meminisse
+debet tenebrosi temporis et dierum multorum, qui cum venerint, vanitatis
+arguentur præterita. Eccl. XI. 8.
+
+g Vidi in omnibus vanitatem... et nihil permanere sub sole. Eccl. II. 11.
+
+h Memento Creatoris tui, antequam... spiritus redeat ad Deum, qui dedit
+illum. Vanitas vanitatum, et omnia vanitas. Eccl. XII. 1—7. 8.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (40)</summary><ul><li>lines[0]: text no coincide con text[char_start:char_end]</li><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[34]: text no coincide con text[char_start:char_end]</li><li>lines[35]: text no coincide con text[char_start:char_end]</li><li>lines[36]: text no coincide con text[char_start:char_end]</li><li>lines[37]: text no coincide con text[char_start:char_end]</li><li>lines[38]: text no coincide con text[char_start:char_end]</li><li>lines[39]: text no coincide con text[char_start:char_end]</li></ul></details>
+        </article>
+        <article class="ocr-page" id="pua-76">
+          <header class="ocr-page-head">
+            <h3>PUA · PDF 76
+              <span class="ocr-printed">p. impresa 4</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.488 caracteres</span>
+              <span>33 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">Caput II.     4     DE IMITATIONE CHRISTI
+(19) I. xx.     V 19 Meménto illius frequentèr provérbii,     19 Nulla
+33. 40.—xxii.     quia non sálitur óculus usq́, nec auris implé-     hic felicitas,
+6.     auditúᵃ.     ubi nulla sa-
+     tietas.
+(20) I. xxii.     20 Stude ergo cor tuum ab amore visibi-     20 Facilius
+18. II. 1. 2.     lium abstrahere, et ad invisibilia te trans-     hic sauciatur
+10. 19. III.     ferre.     cor, quam
+1. 11.—xvi.     satiatur.
+4.—xxiii. 25.
+—xxvi. 7.—
+xxvii. 11.—
+xxxi. 15.—
+xxxii. 4.—
+xl. 8.—l.iii.
+18.—lvi. 1.
+     21 Nam sequentes suam sensualitatem ma-
+     culant conscientiam, et perdunt Dei gratiam.
+CAPUT II.
+DE HUMILI SENTIRE SUI IPSIUS.
+(1) I. S. 10.     1 O MNIS homo naturaliter scire desideratᵇ,     1 Scientia
+     sed scientia sine timoreᶜ quid im-     sine timore
+     pórtat?     Dei inanis.
+(2) I. ii. 10.     2 Melior est profecto humilis Rusticus qui     2 Idiota hu-
+— III. 4.     Deo servit, quam superbùs Philosophus,     milis melior
+xx. 31. III.     qui se neglecto, cursum cœli consideratᵈ.     arrogante do-
+xxxii. 9.     cto.
+a Non saturatur oculus visu, nec auris auditu impletur. Eccl. I. 8.
+b Eccl. I. 13.— Omnes homines natura scire desiderant. Arist. Metaph.
+lib. I. cap. I; interprete Card. Bessarione Opp. to. 2. pag. 1260. edit. Lugd. 1581.
+c Timor Domini scientiæ religiositas. Eccli. I. 17.
+d Melior est homo... deficiens sensu in timore: quam qui abundat sensu,
+et transgrediuntur legem Altissimi. Eccli. xix. 21.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (33)</summary><ul><li>lines[0]: text no coincide con text[char_start:char_end]</li><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: intervalo 1485..1537 fuera de text (longitud 1488)</li></ul></details>
+        </article>
+        <article class="ocr-page" id="pua-77">
+          <header class="ocr-page-head">
+            <h3>PUA · PDF 77
+              <span class="ocr-printed">p. impresa 5</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>1.512 caracteres</span>
+              <span>69 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">LIBER PRIMUS. 5 Caput II.
+3 Qui bene seipsum cognóscit, sibi ipsi
+vilescit, nec láudibus delectátur humánis.
+4 Si scírem ómnia quæ in mundo sunt, et
+non essem in caritáte, quid me juvárent coram
+Deo, qui me judicáturus est ex facto?
+II 5 Quiésce a nimio sciéndi desidério,
+quia magna ibi invenítur distráctio, et de-
+céptio.
+6 Sciéntes libénter volunt vidéri, et sa-
+pientes dici.
+7 Multa sunt, quæ scire, parum vel nihil
+ánimæ prosunt.
+8 Et valde insípiens est, qui alíquibus
+intendit, quam his quæ salúti suæ deser-
+viunt.
+9 Multa verba non sátiant ánimam, sed
+bona vita ref rígerat mentem, et pura con-
+sciéntia magnam præstat ad Deum confi-
+déntiam.
+III 10 Quanto plus et mélius scis, tanto grá-
+vius inde judicáberis, nisi sancte víxeris.
+a Si noverim mysteria omnia, et omnem scientiam.... caritatem autem
+non habuero, nihil sum. I. Cor. xiii. 2.
+b Investigare sapienter de omnibus quæ fiunt sub sole. Eccli. vii. 3.
+c Noli velle videri sapiens. Eccli. vii. 5.
+d In conscientia pura. I. Tim. iii. 9.
+4 Scientia
+charitate va-
+cuа plus ob-
+est quam pro-
+dest.
+5 Refre-
+na desideri-
+um sciendi.
+7 In his
+maxime quæ
+tam parum
+saluti confe-
+runt.
+9 Conscien-
+tiæ magis stu-
+de quam sci-
+entiæ.
+10 Nam
+sciens multo
+gravius judi-
+caberis.
+(3) III. xxi.
+26.
+(4) I. I. 10.
+(5) I. III. 31.
+32. III. xliii.
+13. — lviii.
+1. 7.
+(7) I. I. 10.
+(8) I. III. 4.
+—xxi. 2. III.
+xxvii. 19. —
+xxxii. 10.
+(9) I. I. 8.—
+III. 15. 23. —
+xx. 2. 40. 45.
+II. III. 2. —
+vi. 1. III. iv.
+20. — xliii.
+1.—lviii. 32.
+(10) I. 10.—
+II. 2. 12.</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (69)</summary><ul><li>lines[0]: text no coincide con text[char_start:char_end]</li><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[10]: text no coincide con text[char_start:char_end]</li><li>lines[11]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[34]: text no coincide con text[char_start:char_end]</li><li>lines[35]: text no coincide con text[char_start:char_end]</li><li>lines[36]: text no coincide con text[char_start:char_end]</li><li>lines[37]: text no coincide con text[char_start:char_end]</li><li>lines[38]: text no coincide con text[char_start:char_end]</li><li>lines[39]: text no coincide con text[char_start:char_end]</li><li>lines[40]: text no coincide con text[char_start:char_end]</li><li>lines[41]: text no coincide con text[char_start:char_end]</li><li>lines[42]: text no coincide con text[char_start:char_end]</li><li>lines[43]: text no coincide con text[char_start:char_end]</li><li>lines[44]: text no coincide con text[char_start:char_end]</li><li>lines[45]: text no coincide con text[char_start:char_end]</li><li>lines[46]: text no coincide con text[char_start:char_end]</li><li>lines[47]: text no coincide con text[char_start:char_end]</li><li>lines[48]: text no coincide con text[char_start:char_end]</li><li>lines[49]: text no coincide con text[char_start:char_end]</li><li>lines[50]: text no coincide con text[char_start:char_end]</li><li>lines[51]: text no coincide con text[char_start:char_end]</li><li>lines[52]: text no coincide con text[char_start:char_end]</li><li>lines[53]: text no coincide con text[char_start:char_end]</li><li>lines[54]: text no coincide con text[char_start:char_end]</li><li>lines[55]: text no coincide con text[char_start:char_end]</li><li>lines[56]: text no coincide con text[char_start:char_end]</li><li>lines[57]: text no coincide con text[char_start:char_end]</li><li>lines[58]: text no coincide con text[char_start:char_end]</li><li>lines[59]: text no coincide con text[char_start:char_end]</li><li>lines[60]: text no coincide con text[char_start:char_end]</li><li>lines[61]: text no coincide con text[char_start:char_end]</li><li>lines[62]: text no coincide con text[char_start:char_end]</li><li>lines[63]: text no coincide con text[char_start:char_end]</li><li>lines[64]: text no coincide con text[char_start:char_end]</li><li>lines[65]: text no coincide con text[char_start:char_end]</li><li>lines[66]: text no coincide con text[char_start:char_end]</li><li>lines[67]: text no coincide con text[char_start:char_end]</li><li>lines[68]: text no coincide con text[char_start:char_end]</li></ul></details>
+        </article>
+    </section>
+    <section aria-labelledby="puv-t">
+      <h2 id="puv-t">PUV <span class="ocr-count">(5 páginas)</span></h2>
+      
+        <article class="ocr-page" id="puv-156">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 156
+              <span class="ocr-printed">p. impresa 68</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
+              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span>1.336 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">- 68 -
+VARIANTES DU LIVRE I
+Titre du Premier Livre.
+Sans titre.
+Aron. a1, Raven. a2, Adr. c1, Bob. d1, Chig. e1, Flor. e2,
+Pup. e3, Venet. e4, Mont. f1, Parm. f2, Justin. g1, Sanger. g2,
+Capp. h1, Marc. h2, Univ. i1, Veron. i2, Allal. m1, Ind. 3 m2,
+Int. 1 n1, Weih. n2, Zainer n4, Bamb. p3, Rebd. q1, Pa-
+ris. 1 q2, Leb. r3, Prep. r4, Aven. 2 u1, Bles. l1, Slus. l3,
+Stump. x5.
+Qui sequitur.
+Mazarin., o1. Explicit libellus devotus de Imitatione Jesu
+Christi, dictus, Qui sequitur.
+Paris. 2, u2. Incipit secundus liber Qui sequitur me. Dans
+ce ms. le second livre, Regnum Dei, est devenu le premier.
+De Imitatione Christi.
+Angel., b1. Explicit libellus devotus de l. C. Incipit tabula
+libri secundi. Si nous avions le commencement de l&#x27;Angel.,
+nous y verrions sans doute l&#x27;inscription aussi bien que la sous-
+cription de son congénère, le Cavensis.
+Cav., b2. Incipit libellus de l. C... Explicit libellus devotus
+de l. C... Incipit liber secundus.
+Estens , c2. Incipit liber primus de l. C. et contemptu om-
+nium vanitatum mundi... Explicit liber primus. Incipit liber
+secundus.
+Georg., c3. Incipit libellus de l. C. et contemptu omnium va-
+nitatum mundi... Explicit libellus devotus de Imitatione Jesu
+Christi.
+Panor., d2. Explicit liber primus de l. C. et contemptu omnium
+vanitatum mundi... Explicit liber primus de contemptu mundi.</pre>
+          
+        </article>
+        <article class="ocr-page" id="puv-157">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 157
+              <span class="ocr-printed">p. impresa 69</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
+              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span>1.749 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">- 69 -
+
+Vatican., d3. Incipit libellus de I. C. et contemptu omnium
+vanitatum mundi. Incipit secundus.
+Palat. 2, m5. Incipit liber de I. C. et contemptu omnium
+vanitatum mundi... Explicit liber primus de I. C. et contemptu
+omnium vanitatum mundi. Incipit secundus.
+Celest., r2. Sequitur tractatus de I. C. Explicit tractatus pri-
+mus de I. C. Sequitur tractatus secundus de interna conversa-
+tione.
+Grav., s3. Incipit libellus de I. C.
+Allat., v2. Delam., v3. Sequitur liber de perfecta I. C. et de
+contemptu omnium vanitatum mundi.
+
+Admonitiones ad spiritualem vitam.
+
+Aven. 1, r1. Explicit prima pars ammonitionum ad spiritualem
+vitam utilium.
+Gaest., s1. Incipit liber exhortationis ad vitam spiritualem.
+Kemp., s2. Incipiunt ammonitiones ad spiritualem vitam
+utiles.
+Theven., s4. Ammonitiones ad spiritualem vitam... Expliciunt
+ammonitiones ad spiritualem vitam.
+Nicol., v1. Ochsenth., v2. Incipiunt ammonitiones ad spiri-
+tualem vitam utiles.
+Paris. 2, u2. Incipiunt quædam ammonitiones spiritualis vitæ
+multum utiles pro religiosis.
+Paris. 3, u3. Expliciunt ammonitiones ad spiritualem vitam
+valde utiles.
+Metens., x2. Incipiunt ammonitiones ad spiritualem vitam
+utiles.
+
+Notre livre doit donc s’intituler : De I. C. libri quatuor.
+Liber Primus. Caput I, etc.
+Les premiers éditeurs de l’Aron. avaient pressenti ce fait.
+Les titres particuliers de chacun des livres de l’I. C., tels qu’ils
+se trouvent dans le Kemp., ne se trouvent, dit Valgrave (p. 32
+des Animadv. Apol.), ni dans le ms. d’Arone, ni dans les impri-
+més antérieurs à l’Édit. de Sommalius. Valgrave ajoute : « CC.
+Mont., Car. et Allat. cum vetustioribus impressis, de I. C. inscri-
+ptionem, et nullam aliam, cunctis quatuor libris, simul vel
+seorsim, exhibent. » (Ibid., p. 35.)</pre>
+          
+        </article>
+        <article class="ocr-page" id="puv-158">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 158
+              <span class="ocr-printed">p. impresa 70</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
+              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span>2.056 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 70 —
+
+CAPUT I.
+
+Titre) et de contemptu, a1, a2, m1. La table des chapitres
+des a1 et a2 rétablit la leçon commune, et contemptu omnium
+vanitatum mundi = contemptu mundi et omnium mundi vani-
+tatum, q1; contemptu damni vanitatum mundi, n4; contemptu
+vanitatum mundi, i2, r2; contemptu omnium mundanorum, e1;
+contemptu omnium vanitatum, n2, p3; de contemptu mundi
+e: de I. C., f1.
+
+1) e1, e2, e3, e4, h2 complètent la citation évangélique:
+dicit dominus, sed habebit lumen vitæ. Cette leçon est caracté-
+ristique. Elle signale l&#x27;espèce italienne e. Il suffit de la rencon-
+trer quelque part pour reconnaître la provenance du texte. C&#x27;est
+ainsi que la traduction française primitive, celle que l&#x27;on appelle
+de Toulouse, ou de Lambert, indique dès le début qu&#x27;elle a été
+faite sur l&#x27;incunable de Venise, 1483 : Qui me ensuit, ne che-
+mine point en ténèbres (dit Notre-Seigneur) ains aura lumière
+de vie. L&#x27;Im. Cons. n&#x27;a pas ce complément de texte. Cette der-
+nière traduction est faite sur la leçon de l&#x27;espèce r.
+
+2) hæc sunt verba Christi = hæc verba sunt Christi, r2;
+verba Christi Domini, l1, l3.
+— quatenus vitam ejus = quatenus ejus vitam, e1, e2, e3,
+f1, f2, g1, g2, h1, h2, i2, r1, r2, r3, r4. Manque dans x3.
+— si volumus, a1, a2, c1, d1, d2, d3, r1, r2, r3, r4 = si ve-
+limus, celeri codices.
+
+3) studium nostrum sit = nostrum studium sit, a2, d1, m1,
+m2, q2, l1; studium sit, o2.
+a1 ponctue : nostrum, sit in. Nous ne changeons pas cette
+ponctuation. Elle coupe une série d&#x27;assonances en i par une
+homophonie en u. Toutefois, les mss. suivent ordinairement la
+ponctuation de a2 : nostrum sit, in, etc.
+— in vita Jesu meditari = in vita Jesu Christi, e1, e2, e3, e4,
+f1, g1, g2, h1, h2, i1, r1, r2, r3, s1, s2, s3, s4, u1, u2, v1,
+v2, x5; in vita Christi, r4; in vita meditari Jesu Christi, f2;
+in vita Jesu, ejus et doctrina meditari. Nam doctrina Christi, x2.
+Les variantes de ce membre de phrase méritent d&#x27;être étudiées
+avec soin : on y voit une distribution des textes peu commune.
+Habituellement, les textes du L. I se partagent de la manière</pre>
+          
+        </article>
+        <article class="ocr-page" id="puv-159">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 159
+              <span class="ocr-printed">p. impresa 71</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--ok">procesada (mecánica)</span>
+              <span>estado del artefacto: <code>machine_processed</code></span>
+              <span>2.082 caracteres</span>
+              <span>0 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 71 —
+
+suivante FI et GHK Ici nous voyons G se partager et produire
+la combinaison FdI et eHK : c’est-à-dire, d’un côté tous les
+primitifs italiens, et de l’autre tous les secondaires.
+4) Doctrina = Nimirum doctrina, d1, d2, d3.
+— Doctrina ejus, a1, a2, b2, c1, c2, c3, d1, d2 = doctrina
+omnes, d3 ; doctrina Christi, ceteri.
+La répétition du mot, ejus, (doctrina ejus, spiritum ejus) a
+donné lieu à diverses révisions. Les uns ont introduit la leçon,
+doctrina Christi ; les autres, spiritum Dei, spiritum Christi,
+spiritum haberet. Toutes les fois qu’on s’écartera du texte pri-
+mitif a, on tombera dans la diversité et la confusion. Il n’y a
+de stabilité que dans les leçons conformes au texte de l’Aron.
+Raven.
+— haberet... inveniret = habent... invenient, m1, m2, m4,
+m5, m6, n1, n2, n3, n4, p3 ; habet... inveniet, i1, q2.
+— absconditum ibi manna = ibi manna absconditum, n1,
+n2, n4 ; absconditum ibi magna, h1.
+Un certain nombre de mss. et d’éd. ponctuent : qui spiritum
+haberet absconditum, ibi manna inveniret. Une telle ponctua-
+tion détruit l’assonance, haberet... inveniret. D’ailleurs, il est
+ici question non d’esprit caché, mais de manne cachée, confor-
+mément au texte de l’Apocalypse, 11, 17 : Vincenti dabo manna
+absconditum.
+5) auditione evangelii, a1, a2 = auditu evangelii, ceteri.
+— parvum desiderium sentiunt = parvum sentiunt deside-
+rium, s1 ; parum desiderium sentiunt, d3, r1 ; parvum deside-
+rium percipiunt et sentiunt, m5 ; pium desiderium non sen-
+tiunt, l2.
+— spiritum Christi = spiritum ejus, m3, m4, m6, n3 ; spiri-
+tum Dei, m1, m2, n1, n2, n4 ; spiritum Christianum, o1 ; spiritus
+Christi, l1.
+6) vult plene et sapide = plene vult et sapide, s3, l2, x4.
+Il serait difficile de rendre raison pourquoi a1 et a2 placent
+une division après, vitam suam. Le sens ni l’homophonie ne la
+réclament. Il est vrai que l’harmonie de la phrase gagne à une
+semblable ponctuation, que nous maintenons parce qu’elle se
+trouve, non seulement dans l’a1 et l’a2, mais encore dans la
+plupart des textes primitifs.
+7) Quid prodest = Dic quæso. Quid prodest, d1, d2, d3.</pre>
+          
+        </article>
+        <article class="ocr-page" id="puv-160">
+          <header class="ocr-page-head">
+            <h3>PUV · PDF 160
+              <span class="ocr-printed">p. impresa 72</span></h3>
+            <p class="ocr-meta">
+              <span class="ocr-badge ocr-badge--review">requiere revisión</span>
+              <span>estado del artefacto: <code>needs_review</code></span>
+              <span>2.068 caracteres</span>
+              <span>40 líneas</span>
+              <span>0 signos</span>
+            </p>
+          </header>
+          <pre class="ocr-text" lang="la">— 72 —
+— tibi alta de trinitate = tibi aliquid de, d1; tibi de trinitate,
+m6; tibi alte de trinitate, x5.
+Disputer de la haute Trinité, dit la traduction Lambert,
+comme si le texte portait, altâ de trinitate. Les autres traduc-
+teurs ont lu. alta disputare, dans le sens ailleurs indiqué de,
+altum sapere, I. II, 13 ; alta speculari, II. I, 24 ; alta Dei intel-
+ligere, III. IV, 16 ; altiora scrutari volunt, IV. xviii, 6. Il semble
+bien que l’auteur n’a pas voulu appliquer le mot, alta, à la
+Sainte Trinité, mais aux disputes, car il dit au n° 8 : Vere alta
+verba, etc.
+— disputare = discutere, n4.
+8) sanctum et justum = justum et sanctum, a2, s4; hominem
+sanctum et justum, d1, d2, d3, h2.
+9) Oportet, a1, a2 = Opta, h2, i2, m2, m5, r3, x2, y3;
+Optas, y2; hinc opto, d1, d2, d3; opto, ceteri.
+10) totam Bibliam et omnium, a1, a2, b2, c1, c2, c3, d1, d2,
+d3, y3. = Les autres mss. portent la leçon, totam bibliam ex-
+terius et omnium.
+Le mot, exterius, manque encore dans Clarom., Guelf.,
+Gottweig. 3, Schyrensis, Taurinensis.
+Il manque dans le Volg. Ven. : Se tu savessi tutta la bibia et
+li detti de tutti li philosophi ; — dans le Volg. Tosc. : Se tu sa-
+pessi tutta la bibia e tutti e detti de philosophi; — dans le Volg.
+Padov.: Se tu sapessi tucta la bibia, e tutti li dicti di philosophi.
+Le mot, exterius, est traduit par le Volg. Bol. : Se tu sapessi
+tutta la Bibbia, in quanto alla scorza di fuori, et anco tutti li
+detti de filosofi.
+Se tu savais toute la Bible par cœur et tous les dictz des phi-
+losophes. Lambert. Se tu savais toute la Bible par cœur et avais
+tous les sens des Prophètes. Int. Cons.
+Si vel universas sacras litteras, atque adeo philosophorum
+omnium dicta, memoria tencas. Cast. Bibliam mentetenus, dans
+les incunables Flach. Ulm.
+Si teneres tota biblia memoriter. Ed. Fouler.
+Un annotateur du C. Leb. r3 propose de lire, et totum jus,
+au lieu de, exterius. Je ne connais pas de ms. qui puisse se
+prêter à cette lecture.
+Loco hujus vocis, exterius, doctissimus et humanissimus
+D. Lebeuf legebat, et jus. Quæ lectio mire facit ad scopum</pre>
+          <details class="ocr-details"><summary>Avisos automáticos (37)</summary><ul><li>lines[1]: text no coincide con text[char_start:char_end]</li><li>lines[2]: text no coincide con text[char_start:char_end]</li><li>lines[3]: text no coincide con text[char_start:char_end]</li><li>lines[4]: text no coincide con text[char_start:char_end]</li><li>lines[5]: text no coincide con text[char_start:char_end]</li><li>lines[6]: text no coincide con text[char_start:char_end]</li><li>lines[7]: text no coincide con text[char_start:char_end]</li><li>lines[8]: text no coincide con text[char_start:char_end]</li><li>lines[9]: text no coincide con text[char_start:char_end]</li><li>lines[12]: text no coincide con text[char_start:char_end]</li><li>lines[13]: text no coincide con text[char_start:char_end]</li><li>lines[14]: text no coincide con text[char_start:char_end]</li><li>lines[15]: text no coincide con text[char_start:char_end]</li><li>lines[16]: text no coincide con text[char_start:char_end]</li><li>lines[17]: text no coincide con text[char_start:char_end]</li><li>lines[18]: text no coincide con text[char_start:char_end]</li><li>lines[19]: text no coincide con text[char_start:char_end]</li><li>lines[20]: text no coincide con text[char_start:char_end]</li><li>lines[21]: text no coincide con text[char_start:char_end]</li><li>lines[22]: text no coincide con text[char_start:char_end]</li><li>lines[23]: text no coincide con text[char_start:char_end]</li><li>lines[24]: text no coincide con text[char_start:char_end]</li><li>lines[25]: text no coincide con text[char_start:char_end]</li><li>lines[26]: text no coincide con text[char_start:char_end]</li><li>lines[27]: text no coincide con text[char_start:char_end]</li><li>lines[28]: text no coincide con text[char_start:char_end]</li><li>lines[29]: text no coincide con text[char_start:char_end]</li><li>lines[30]: text no coincide con text[char_start:char_end]</li><li>lines[31]: text no coincide con text[char_start:char_end]</li><li>lines[32]: text no coincide con text[char_start:char_end]</li><li>lines[33]: text no coincide con text[char_start:char_end]</li><li>lines[34]: text no coincide con text[char_start:char_end]</li><li>lines[35]: text no coincide con text[char_start:char_end]</li><li>lines[36]: text no coincide con text[char_start:char_end]</li><li>lines[37]: text no coincide con text[char_start:char_end]</li><li>lines[38]: intervalo 2019..2077 fuera de text (longitud 2068)</li><li>lines[39]: intervalo 2078..2139 fuera de text (longitud 2068)</li></ul></details>
+        </article>
+    </section>
+
+  <p class="note">Página generada por <code>scripts/build_ocr_experiment.py</code> a partir de los artefactos locales del run (no versionados) el 2026-12-28T19:01:16+00:00. El texto se muestra tal cual; el HTML escapa el contenido.</p>
+</main>
+<footer class="site-footer">
+  <p><strong>IMITATIO</strong> · Experimentos · <a href="../">Volver al inicio</a></p>
+</footer>
+<script src="experimentos.js"></script>
+</body>
+</html>

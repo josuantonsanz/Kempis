@@ -43,6 +43,14 @@ versiones publicadas.
   `ADR-010`, `README.md`, `AGENTS.md` y el sitio web (`imitatio web build`):
   estado real tras la muestra, sin presentar artefactos como texto revisado.
 
+### Experimento web
+- `scripts/build_ocr_experiment.py`: genera la página experimental
+  `publication/web/experimentos/muestra-ocr-piloto.html` desde los artefactos
+  locales del run (texto diplomático escapado, avisos y estado mecánico).
+- `publication/web/experimentos/index.html`: enlace a la muestra OCR, marcada
+  explícitamente como texto mecánico pendiente de revisión humana y no
+  perteneciente a la edición publicada.
+
 ### Verificado
 - `uv run pytest -o addopts="" -q`: **130 passed** (sin API, sin red, sin
   coste).
