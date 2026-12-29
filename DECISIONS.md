@@ -24,6 +24,7 @@ No se borran las decisiones obsoletas: se marcan como superadas.
 | [ADR-012](docs/decisions/ADR-012-puyol-witness-encoding.md) | Codificación de los 67 testigos / 68 siglas de Puyol y de sus variantes | Aceptada como propuesta; catálogo pendiente de verificación humana | 2026-12-28 |
 | [ADR-013](docs/decisions/ADR-013-tei-subset.md) | Subconjunto TEI mínimo para las transcripciones del Libro I (títulos, argumento, marcas rítmicas, líneas, páginas, notas, incertidumbre, aparato) | Aceptada; esquema, validador y exportador iniciales implementados | 2026-12-28 |
 | [ADR-014](docs/decisions/ADR-014-fragment-segmentation.md) | Segmentación provisional en fragmentos (`IC-B01-CNNN-UUU` HIR) y concordancia automática HIR↔PUA | Aceptada como propuesta mecánica provisional, pendiente de revisión humana | 2026-12-29 |
+| [ADR-015](docs/decisions/ADR-015-fine-alignment.md) | Alineación fina HIR↔PUA: sección HIR como división principal y filas finas por división PUA, sin alterar el texto de HIR | Aceptada como propuesta mecánica provisional, pendiente de revisión humana | 2026-12-29 |
 
 ## Edición
 

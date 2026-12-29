@@ -59,9 +59,13 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
 5. **Limpieza, párrafos y fragmentos**: detectar párrafos/unidades, asignar
    fragmentos numerados estables y concordarlos HIR↔PUA (con revisión humana y
    sin inventar contenido). **[x] primera segmentación y concordancia mecánica
-   provisional** (ADR-014): 64 fragmentos HIR `IC-B01-CNNN-UUU`, 538
-   fragmentos PUA por versículo, 0 sin pareja (similitud 0,84–1,00);
-   **[ ] revisión humana y refinamiento**.
+   provisional** (ADR-014): 64 fragmentos HIR `IC-B01-CNNN-UUU`, 534
+   fragmentos PUA por versículo (excluidos encabezados de página), 0 sin pareja
+   (similitud 0,84–1,00). **[x] alineación fina (ADR-015):** dentro de cada
+   sección HIR se proyectan las divisiones PUA en 534 filas (0 desajustes de
+   concatenación, 1 fila sin HIR por posible duplicado OCR) y la comparativa
+   web muestra sección → filas finas HIR/PUA; **[ ] revisión humana y
+   refinamiento**.
 6. **Variantes de PUV del Libro I**: extracción estructurada con prompt que
    explicite la estructura esperada y el catálogo completo de siglas; una o
    varias pasadas con validación; codificación en variantes, atestaciones y

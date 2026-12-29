@@ -1,19 +1,19 @@
 {
   "run_id": "20261228-book1-ocr-v1-01",
-  "generated_at": "2026-12-28T23:18:55+00:00",
+  "generated_at": "2026-12-29T06:34:11+00:00",
   "status": "machine_prepared_pending_review",
   "human_reviewed": false,
   "totals": {
     "hir_fragments": 64,
     "hir_apparatus_blocks": 63,
-    "pua_fragments": 538,
+    "pua_fragments": 534,
     "matched_hir": 64,
     "unmatched_hir": 0,
     "unmatched_pua": 0
   },
   "chapters": {
     "1": {
-      "hir_title": null,
+      "hir_title": "De imitatione Christi et contemptu omnium vanitatum mundi.",
       "pua_title": "DE IMITATIONE CHRISTI, ET CONTEMPTU OMNIUM VANITATUM MUNDI.",
       "hir_fragments": 2,
       "hir_apparatus_blocks": 3,
@@ -217,7 +217,7 @@
       "pua_title": "DE COMPUNCTIONE CORDIS.",
       "hir_fragments": 3,
       "hir_apparatus_blocks": 1,
-      "pua_fragments": 25,
+      "pua_fragments": 24,
       "matched_hir": 3,
       "unmatched_hir": 0,
       "unmatched_pua": 0
@@ -227,7 +227,7 @@
       "pua_title": "DE CONSIDERATIONE HUMANÆ MISERIÆ.",
       "hir_fragments": 2,
       "hir_apparatus_blocks": 2,
-      "pua_fragments": 36,
+      "pua_fragments": 34,
       "matched_hir": 2,
       "unmatched_hir": 0,
       "unmatched_pua": 0
@@ -237,7 +237,7 @@
       "pua_title": "DE MEDITATIONE MORTIS.",
       "hir_fragments": 3,
       "hir_apparatus_blocks": 4,
-      "pua_fragments": 44,
+      "pua_fragments": 43,
       "matched_hir": 3,
       "unmatched_hir": 0,
       "unmatched_pua": 0

@@ -4,6 +4,23 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-29 - Alineación fina HIR↔PUA y comparativa web por secciones
+
+- `src/imitatio/alignment/fine.py` y `scripts/build_book1_fine_alignment.py`:
+  proyección mecánica de las divisiones PUA sobre el texto literal de HIR dentro
+  de cada sección (64 secciones, 534 filas finas, 0 desajustes de concatenación,
+  1 fila sin HIR por probable duplicado OCR, similitud media 0,9294); salida en
+  `data/structured/book-01/fine/` y resumen en
+  `manifests/fragments/book-01-fine.json` (ADR-015).
+- `src/imitatio/alignment/segments.py`: excluidos encabezados de página de PUA
+  que se colaban como versos (p. ej. `60 DE IMITATIONE CHRISTI`); PUA pasa de
+  538 a 534 fragmentos; títulos HIR de varias líneas recuperados.
+- Comparativa web `publication/web/experimentos/libro-i.html`: estructura
+  capítulo → sección HIR → filas finas HIR/PUA; actualizada tarjeta del índice
+  de experimentos.
+- Pruebas nuevas `tests/unit/test_fine_alignment.py` y de comparativa fina;
+  `uv run pytest`: **170 passed**.
+
 ## [Sin versión de paquete] - 2026-12-29 - Experimentos de extracción de variantes de PUV (una y dos pasadas)
 
 - Nuevo experimento de una pasada:

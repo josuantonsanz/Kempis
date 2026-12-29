@@ -79,3 +79,51 @@ def test_render_book1_page_empty_chapter_fallback():
     html = render_book1_page(_chapters()[1:], generated_at="2026-12-29T10:00:00+00:00")
     assert "Sin fragmentos concordados en este capítulo." in html
     assert "Cap. 2" in html
+
+
+def test_render_book1_page_uses_fine_sections_when_present():
+    chapters = _chapters()
+    chapters[0]["sections"] = [
+        {
+            "passage_id": "IC-B01-C001-U001",
+            "section_marker": "I",
+            "hir_pages": [58],
+            "rows": [
+                {
+                    "fine_id": "IC-B01-C001-U001-F001",
+                    "row_number": 1,
+                    "hir_text": "I. Qui sequitur me non ambulat in tenebris.",
+                    "similarity": 0.9,
+                    "empty_hir": False,
+                    "pua": {
+                        "seq": 1,
+                        "verse": 1,
+                        "section_marker": "I",
+                        "text": "I 1 Ut sequitur me non ambulat in tenebris.",
+                        "pages": [73],
+                    },
+                },
+                {
+                    "fine_id": "IC-B01-C001-U001-F002",
+                    "row_number": 2,
+                    "hir_text": "",
+                    "similarity": 0.0,
+                    "empty_hir": True,
+                    "pua": {
+                        "seq": 2,
+                        "verse": 2,
+                        "section_marker": None,
+                        "text": "2 Alia verba.",
+                        "pages": [73],
+                    },
+                },
+            ],
+        }
+    ]
+    html = render_book1_page(chapters, generated_at="2026-12-29T10:00:00+00:00")
+    assert "b1-section" in html
+    assert "Sección I" in html
+    assert "IC-B01-C001-U001-F001" in html
+    assert "Sin texto HIR alineado en esta fila" in html
+    assert "1 sección(es) HIR · 2 fila(s) finas PUA" in html
+    assert "cortes finos por sección" in html

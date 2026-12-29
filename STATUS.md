@@ -28,7 +28,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 166 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 170 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -93,11 +93,23 @@
   `scripts/build_book1_fragments.py` + `src/imitatio/alignment/segments.py`;
   64 fragmentos HIR `IC-B01-CNNN-UUU` validados contra
   `schemas/passage.schema.json`, 63 bloques de aparato crítico HIR separados
-  del cuerpo, 538 fragmentos PUA por versículo, 64 emparejamientos
+  del cuerpo, **534 fragmentos PUA** por versículo (excluidos encabezados de
+  página con número que se habían colado como versos), 64 emparejamientos
   `one_to_many`, 0 HIR/PUA sin pareja (similitud Dice 0,844–1,00, media
   0,9313). Todo `machine_prepared_pending_review`, `human_reviewed: false`;
   textos completos en `data/structured/book-01/` (ignorados por Git), resumen
   en `manifests/fragments/book-01.json`.
+- **Alineación fina HIR↔PUA (ADR-015, 2026-12-29):**
+  `scripts/build_book1_fine_alignment.py` + `src/imitatio/alignment/fine.py`;
+  la sección de HIR sigue siendo la división principal (64 secciones, 2–4 por
+  capítulo) y dentro se proyectan las divisiones PUA: **534 filas finas**,
+  0 desajustes de concatenación (los cortes de HIR reproducen exactamente el
+  texto original), 1 fila sin HIR (probable duplicado OCR en PUA cap. 25),
+  similitud media 0,9294. Resumen versionado en
+  `manifests/fragments/book-01-fine.json`; datos completos en
+  `data/structured/book-01/fine/`. La comparativa web
+  `publication/web/experimentos/libro-i.html` muestra ya sección → filas finas
+  HIR/PUA.
 - **Interfaz local de revisión ampliada (ADR-011, 2026-12-29):** `imitatio
   review serve` sirve por defecto las 278 páginas del Libro I (con los runs del
   piloto prevaleciendo donde existen) y un panel «Fragmentos HIR↔PUA» que lee

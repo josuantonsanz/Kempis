@@ -119,18 +119,78 @@ def _render_puv(pages: list[dict[str, Any]]) -> str:
     )
 
 
+def _render_fine_section(section: dict[str, Any]) -> str:
+    marker = section.get("section_marker")
+    label = f"Sección {_e(marker)}" if marker else "Sección"
+    pages = section.get("hir_pages") or []
+    rows = section.get("rows") or []
+    page_note = "HIR PDF " + ", ".join(str(p) for p in pages) if pages else "HIR"
+    row_html: list[str] = []
+    for row in rows:
+        pua = row.get("pua") or {}
+        verse = pua.get("verse")
+        pua_label_bits: list[str] = []
+        if verse is not None:
+            pua_label_bits.append(f"v. {_e(verse)}")
+        else:
+            pua_label_bits.append(f"frag. PUA {_e(pua.get('seq'))}")
+        if pua.get("section_marker"):
+            pua_label_bits.append(f"sección {_e(pua.get('section_marker'))}")
+        pua_pages = pua.get("pages") or []
+        if pua_pages:
+            pua_label_bits.append("PDF " + ", ".join(str(p) for p in pua_pages))
+        hir_text = str(row.get("hir_text") or "")
+        if hir_text.strip():
+            hir_body = f'<div class="b1-latin">{_e(hir_text)}</div>'
+        else:
+            hir_body = (
+                '<p class="b1-missing b1-empty-hir">Sin texto HIR alineado en esta fila '
+                '(revisar corte/OCR).</p>'
+            )
+        row_html.append(
+            '<div class="b1-row b1-row-fine">'
+            '<div class="b1-col b1-col-hir">'
+            f'<p class="b1-frag-label">{_e(row.get("fine_id"))} · '
+            f'fila {_e(row.get("row_number"))} · similitud {_e(row.get("similarity"))}</p>'
+            f"{hir_body}"
+            "</div>"
+            '<div class="b1-col b1-col-pua">'
+            f'<p class="b1-frag-label">{" · ".join(pua_label_bits)}</p>'
+            f'<div class="b1-latin">{_e(pua.get("text") or "")}</div>'
+            "</div>"
+            "</div>"
+        )
+    if not row_html:
+        row_html.append('<p class="b1-missing">Sección sin filas finas.</p>')
+    return (
+        '<div class="b1-section">'
+        '<div class="b1-section-head">'
+        f'<h3>{label} <span class="b1-section-id">{_e(section.get("passage_id"))}</span></h3>'
+        f'<p class="b1-frag-meta">{page_note} · {len(rows)} fila(s) finas HIR↔PUA · '
+        'corte mecánico provisional</p>'
+        "</div>"
+        f'{"".join(row_html)}'
+        "</div>"
+    )
+
+
 def _render_chapter(chapter: dict[str, Any], *, first: bool) -> str:
     number = int(chapter["chapter"])
     title = chapter.get("hir_title") or chapter.get("pua_title") or f"Capítulo {number}"
     matches = chapter.get("matches") or []
+    sections = chapter.get("sections") or []
     rows: list[str] = []
-    for match in matches:
-        rows.append(
-            '<div class="b1-row">'
-            f'<div class="b1-col b1-col-hir">{_render_hir_cell(match)}</div>'
-            f'<div class="b1-col b1-col-pua">{_render_pua_cell(match)}</div>'
-            "</div>"
-        )
+    if sections:
+        for section in sections:
+            rows.append(_render_fine_section(section))
+    else:
+        for match in matches:
+            rows.append(
+                '<div class="b1-row">'
+                f'<div class="b1-col b1-col-hir">{_render_hir_cell(match)}</div>'
+                f'<div class="b1-col b1-col-pua">{_render_pua_cell(match)}</div>'
+                "</div>"
+            )
     if not rows:
         rows.append('<p class="b1-missing">Sin fragmentos concordados en este capítulo.</p>')
     pua_title = chapter.get("pua_title")
@@ -142,20 +202,31 @@ def _render_chapter(chapter: dict[str, Any], *, first: bool) -> str:
     apparatus = _render_apparatus(chapter.get("hir_apparatus") or [])
     puv = _render_puv(chapter.get("puv_pages") or [])
     pua_pages = len({p for m in matches for p in (m.get("pua_pages") or [])})
+    if sections:
+        total_rows = sum(len(section.get("rows") or []) for section in sections)
+        count_meta = (
+            f"{len(sections)} sección(es) HIR · {total_rows} fila(s) finas PUA · "
+            f"HIR PDF {', '.join(str(p) for p in (matches[0].get('hir_pages') or [])) if matches else '—'} · "
+            f"PUA {pua_pages} página(s)"
+        )
+    else:
+        count_meta = (
+            f"{len(matches)} fragmento(s) HIR · "
+            f"{sum(len(m.get('pua_fragments') or []) for m in matches)} versículo(s) PUA · "
+            f"HIR PDF {', '.join(str(p) for p in (matches[0].get('hir_pages') or [])) if matches else '—'} · "
+            f"PUA {pua_pages} página(s)"
+        )
     return (
         f'<section class="b1-chapter{" active" if first else ""}" id="cap-{number}" data-chapter="{number}">'
         '<div class="b1-chapter-head">'
         f'<h2><span class="b1-cap-num">Cap. {number}</span> {_e(title)}</h2>'
-        f'<p class="b1-chapter-meta">{len(matches)} fragmento(s) HIR · '
-        f'{sum(len(m.get("pua_fragments") or []) for m in matches)} versículo(s) PUA · '
-        f'HIR PDF {", ".join(str(p) for p in (matches[0].get("hir_pages") or [])) if matches else "—"} · '
-        f'PUA {pua_pages} página(s) · estado: borrador mecánico sin revisión humana</p>'
+        f'<p class="b1-chapter-meta">{count_meta} · estado: borrador mecánico sin revisión humana</p>'
         f"{pua_note}"
         "</div>"
         '<div class="b1-parallel" role="group" aria-label="Texto HIR y texto PUA en paralelo">'
         '<div class="b1-columns-head">'
-        '<div class="b1-col-head b1-col-head-hir"><strong>HIR</strong> · Hirsche 1891 (texto base) · texto de lectura</div>'
-        '<div class="b1-col-head b1-col-head-pua"><strong>PUA</strong> · Puyol, Aronensis 1886 · versículos concordados</div>'
+        '<div class="b1-col-head b1-col-head-hir"><strong>HIR</strong> · Hirsche 1891 (texto base) · cortes finos por sección</div>'
+        '<div class="b1-col-head b1-col-head-pua"><strong>PUA</strong> · Puyol, Aronensis 1886 · versículos/divisiones finas</div>'
         "</div>"
         f'{"".join(rows)}'
         "</div>"
@@ -175,6 +246,12 @@ def render_book1_page(
     timestamp = generated_at or datetime.now(timezone.utc).isoformat(timespec="seconds")
     chapters_sorted = sorted(chapters, key=lambda c: int(c["chapter"]))
     total_hir = sum(len(c.get("matches") or []) for c in chapters_sorted)
+    total_sections = sum(len(c.get("sections") or []) for c in chapters_sorted)
+    total_rows = sum(
+        len(section.get("rows") or [])
+        for c in chapters_sorted
+        for section in (c.get("sections") or [])
+    )
     total_pua = sum(
         len(m.get("pua_fragments") or [])
         for c in chapters_sorted
@@ -290,6 +367,14 @@ def render_book1_page(
 .b1-row:last-child { border-bottom: 0; }
 .b1-col { padding: 10px 12px; min-width: 0; }
 .b1-col-pua { border-left: 1px solid #eeeeee; background: #fcfcfc; }
+.b1-section { border-bottom: 2px solid #d9d9d9; }
+.b1-section:last-child { border-bottom: 0; }
+.b1-section-head { padding: 10px 12px 8px; background: #eef4f8; border-top: 1px solid #c7ddef; border-bottom: 1px solid #c7ddef; }
+.b1-section:first-of-type .b1-section-head { border-top: 0; }
+.b1-section-head h3 { margin: 0 0 2px; font-size: 16px; color: #244a63; }
+.b1-section-id { margin-left: 6px; font-size: 11px; font-weight: normal; color: #666; }
+.b1-row-fine .b1-frag-label { font-size: 10px; color: #888; }
+.b1-empty-hir { margin: 0; font-size: 12px; color: #8a6d3b; }
 .b1-fragment + .b1-fragment { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e2e2e2; }
 .b1-frag-label, .b1-frag-meta { margin: 0 0 3px; font-size: 11px; color: #777; }
 .b1-frag-meta { margin: 4px 0 0; }
@@ -374,17 +459,20 @@ def render_book1_page(
     <strong>Libro I completo</strong> (capítulos 1–25) para poder verlo y valorarlo
     antes de la revisión humana. Se ha generado el
     <time datetime="{_e(timestamp)}">{_fmt_date(timestamp)}</time> a partir de
-    <strong>{total_hir}</strong> fragmentos de HIR (texto base) concordados con
+    <strong>{total_sections or total_hir}</strong> secciones de HIR (texto base)
+    proyectadas en <strong>{total_rows or total_pua}</strong> filas finas con los
     <strong>{total_pua}</strong> versículos de PUA, más
     <strong>{total_puv}</strong> páginas de OCR bruto del aparato de PUV en desplegables.</p>
-    <p>La columna izquierda es la lectura de HIR (Hirsche 1891; secciones
-    numeradas tal como aparecen); la derecha son los versículos de PUA (Puyol,
-    Aronensis 1886) que la concordancia automática asocia a cada fragmento. Las
-    páginas y la similitud son mecánicas y <strong>no equivalen a una
-    colación crítica revisada</strong>. El aparato crítico de Hirsche se muestra
-    separado del cuerpo; el aparato de PUV es OCR bruto sin extracción de
-    variantes. Términos como «HIR» y «PUA» remiten a las fuentes registradas en
-    el proyecto.</p>
+    <p>La división principal es la <strong>sección de HIR</strong> (2–4 bloques
+    por capítulo, con su marcador romano visible). Dentro de cada sección se
+    muestran filas finas: a la izquierda, el corte literal correspondiente de
+    HIR; a la derecha, el versículo o división de PUA (Puyol, Aronensis 1886)
+    que la alineación automática asocia a esa fila. El texto de HIR no se
+    reescribe: la unión de sus cortes reproduce el original. Las páginas y la
+    similitud son mecánicas y <strong>no equivalen a una colación crítica
+    revisada</strong>. El aparato crítico de Hirsche se muestra separado del
+    cuerpo; el aparato de PUV es OCR bruto sin extracción de variantes. Términos
+    como «HIR» y «PUA» remiten a las fuentes registradas en el proyecto.</p>
   </section>
 
   <div class="b1-toolbar" role="group" aria-label="Navegación por capítulos">

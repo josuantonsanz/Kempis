@@ -49,7 +49,11 @@ SUPERSCRIPT_RE = re.compile(rf"^([{re.escape(SUPERSCRIPT_CHARS)}]+)\s*")
 ARABIC_VERSE_RE = re.compile(r"^(\d{1,3})(?:[.,]\s*|\s+)")
 RUNNING_HIR = re.compile(r"^Lib\.?\s*I\.?\s*Cap\.?\s*[0-9IVXLC]+\.?$", re.I)
 RUNNING_PUA = re.compile(
-    r"^(?:LIBER\s+PRIMUS\b.*|Caput\s+[ivxlcIVXLC0-9]+\b.*)$"
+    r"^(?:LIBER\s+PRIMUS\b.*|Caput\.?\s+[ivxlcIVXLC0-9]+\b.*|"
+    r"\d{1,3}\s+(?:DE\s+)?(?:IMITATIONE|INITIATIONE)\s+CHRISTI\.?)$"
+)
+RUNNING_PUA_HEADER = re.compile(
+    r"^(?:DE\s+)?(?:IMITATIONE|INITIATIONE)\s+CHRISTI\.?$"
 )
 PUA_CHAPTER_HEADING = re.compile(r"^CAPUT\s+([IVXLC]+)\.?\s*$", re.I)
 HIR_CHAPTER_HEADING = re.compile(r"^Cap\.?\s*([IVXLC0-9]+)\.?\s*$", re.I)
@@ -135,8 +139,6 @@ def _is_title_line(line: str) -> bool:
     if any(ch.isdigit() for ch in s):
         return False
     if any(ch in s for ch in "—–()[]:;"):
-        return False
-    if not s[0].isupper():
         return False
     if HIR_APPARATUS_START.match(s) or HIR_APPARATUS_HINT.search(s):
         return False
@@ -400,6 +402,8 @@ def parse_pua_chapter(
             if _is_page_number_line(line):
                 continue
             if RUNNING_PUA.match(line):
+                continue
+            if RUNNING_PUA_HEADER.match(line) and not in_heading:
                 continue
             if PUA_CHAPTER_HEADING.match(line):
                 # El título del capítulo empieza tras el encabezado CAPUT;

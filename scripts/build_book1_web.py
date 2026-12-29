@@ -161,12 +161,19 @@ def load_book1_data(root: Path, run_id: str) -> list[dict[str, Any]]:
                 }
             )
         matches.sort(key=lambda item: int(item.get("unit") or 0))
+        fine_path = base / "fine" / f"chapter-{chapter:03d}.json"
+        fine = (
+            json.loads(fine_path.read_text(encoding="utf-8"))
+            if fine_path.is_file()
+            else {}
+        )
         chapters.append(
             {
                 "chapter": chapter,
                 "hir_title": meta.get("hir_title"),
                 "pua_title": meta.get("pua_title"),
                 "matches": matches,
+                "sections": fine.get("sections") or [],
                 "hir_apparatus": meta.get("hir_apparatus") or [],
                 "puv_pages": sorted(
                     puv_pages_by_chapter.get(chapter, []), key=lambda p: p["pdf_page"]

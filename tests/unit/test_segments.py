@@ -81,6 +81,9 @@ def test_parse_pua_chapter_verses_sections_and_headers():
             "pdf_page": 21,
             "text": (
                 "LIBER PRIMUS. 3 Caput i.\n"
+                "Caput. xvi. 42 DE IMITATIONE CHRISTI\n"
+                "60 DE IMITATIONE CHRISTI\n"
+                "DE IMITATIONE CHRISTI\n"
                 "4 Sed contigit quod multi.\n"
                 "I ¹NON est credendum omni verbo.\n"
                 "² Proh dolor! sæpe malum facilius.\n"
@@ -90,6 +93,7 @@ def test_parse_pua_chapter_verses_sections_and_headers():
     parsed = parse_pua_chapter(1, pages)
     assert parsed.title == "DE IMITATIONE CHRISTI."
     assert [f.verse for f in parsed.fragments] == [1, 2, 3, 4, 1, 2]
+    assert all("DE IMITATIONE CHRISTI" not in f.text for f in parsed.fragments)
     assert parsed.fragments[0].section_marker == "I"
     assert parsed.fragments[2].section_marker == "II"
     assert "Ut sequitur" in parsed.fragments[0].text
