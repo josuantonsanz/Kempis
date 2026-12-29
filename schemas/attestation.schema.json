@@ -9,7 +9,7 @@
   "properties": {
     "attestation_id": {"type": "string", "pattern": "^ATT-[A-Za-z0-9_-]+$"},
     "reading_id": {"type": "string", "pattern": "^RD-[A-Za-z0-9_-]+$"},
-    "witness_id": {"type": ["string", "null"], "pattern": "^W-[A-Z]+$"},
+    "witness_id": {"type": ["string", "null"], "pattern": "^W-[A-Z0-9]+$"},
     "siglum": {"type": ["string", "null"]},
     "siglum_system": {"type": ["string", "null"]},
     "collective_expression": {"type": ["string", "null"], "description": "Expresión literal (p. ej. 'ceteri', 'omnes'); nunca se expande sin regla verificada."},

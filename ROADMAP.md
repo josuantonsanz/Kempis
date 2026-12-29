@@ -74,8 +74,13 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
    unidad; prompts v1–v3), 268 954 tokens / $0,610667; dos pasadas v3 con 0
    errores de esquema, 0 siglas desconocidas y 34 lecturas en dos páginas
    (informe `docs/experiments/2026-12-29-extraccion-variantes-puv.md`).
-   **[ ]** fijar enfoque, convertir a `variant`/`attestation`/`commentary` y
-   asignar `passage_id` con el texto de referencia limpio.
+   **[x] conversión inicial a `variant`/`attestation`/`commentary`**
+   (`src/imitatio/extraction/variants.py`, `scripts/convert_puv_variants.py`;
+   capítulo 1 completo: 8 páginas PUV, 32 variantes, 98 lecturas, 326
+   atestaciones, 44 comentarios, 13 pendientes sin `passage_id`; ver
+   `docs/experiments/2026-12-29-capitulo1-variantes-puv.md`). **[ ]** ampliar
+   al resto del Libro I, revisar muestras y revalidar `passage_id` con el
+   texto de referencia limpio cuando esté disponible.
 7. **Colación y comprobación del Libro I por fragmentos**: alinear HIR–PUA de
    forma independiente, contrastar con PUV, revisar discrepancias (posible
    pasada de IA por fragmento); conservar evidencia, no confundir silencio con

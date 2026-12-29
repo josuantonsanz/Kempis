@@ -4,6 +4,27 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-29 - Conversión de variantes PUV y capítulo 1 completo
+
+- Nuevo `src/imitatio/extraction/variants.py` y `scripts/convert_puv_variants.py`:
+  conversión de las salidas de dos pasadas a `variant`/`attestation`/
+  `commentary` validados contra los esquemas definitivos; resolución de siglas
+  contra `config/witnesses.yaml`, colectivas literales, omisiones, comentarios
+  separados, mapeo de lema/marcador local a `passage_id` HIR y pendientes sin
+  inventar `passage_id`.
+- `schemas/attestation.schema.json`: patrón de `witness_id` corregido a
+  `^W-[A-Z0-9]+$` para los IDs reales del catálogo (`W-AVEN1`, etc.).
+- Run `puv-chapter1-variants-20261229-01` (dos pasadas v3 sobre PDF 156, 157,
+  159, 161, 162, 163): 239 850 tokens / $0,500902; convertido en 21 variantes,
+  73 lecturas, 236 atestaciones, 28 comentarios y 11 pendientes. Con el run
+  `puv-variants-2pass-20261229-03` completado el capítulo 1 (8 páginas PUV):
+  32 variantes, 98 lecturas, 326 atestaciones, 44 comentarios, 13 pendientes.
+- Informe `docs/experiments/2026-12-29-capitulo1-variantes-puv.md`; consumo
+  acumulado del día en `COSTS.md` (508 804 tokens / $1,111569; cupo restante
+  9 491 196).
+- Pruebas `tests/unit/test_variant_conversion.py`; `uv run pytest`:
+  **174 passed**.
+
 ## [Sin versión de paquete] - 2026-12-29 - Alineación fina HIR↔PUA y comparativa web por secciones
 
 - `src/imitatio/alignment/fine.py` y `scripts/build_book1_fine_alignment.py`:

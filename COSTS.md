@@ -418,3 +418,12 @@ proyectos que comparten la clave (Q-07).
   restante 9 731 046) y $0,610667 USD**; 0 errores de esquema, 0 siglas
   desconocidas en la versión v3. Detalle en
   `docs/experiments/2026-12-29-extraccion-variantes-puv.md`.
+- **2026-12-29** — **Variantes de PUV del capítulo 1 (6 páginas restantes):**
+  run `puv-chapter1-variants-20261229-01` con dos pasadas v3 sobre PDF 156,
+  157, 159, 161, 162 y 163 (autorización marco; `--max-tokens 1500000
+  --max-usd 8.00`): **239 850 tokens** y **$0,500902 USD** (6 llamadas de
+  segmentación y 56 de unidades). Convertido a `variant`/`attestation`/
+  `commentary`: 21 variantes, 73 lecturas, 236 atestaciones, 28 comentarios y
+  11 pendientes sin `passage_id` inventado. **Acumulado del día: 508 804
+  tokens (5,088 % del cupo; restante 9 491 196) y $1,111569 USD.** Detalle en
+  `docs/experiments/2026-12-29-capitulo1-variantes-puv.md`.

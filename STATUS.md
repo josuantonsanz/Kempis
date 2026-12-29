@@ -28,7 +28,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 170 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 174 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -137,9 +137,19 @@
   v2 logra 100 % de cobertura literal exacta; la pasada 2 v3 produce 12
   entradas de variante, 8 de comentario y 6 de traducción, 34 lecturas, 0
   errores de esquema, 0 siglas desconocidas y 0 citas no localizables. Informe:
-  `docs/experiments/2026-12-29-extraccion-variantes-puv.md`; aún no se ha
-  convertido al esquema definitivo ni mapeado a `passage_id` del texto de
-  referencia.
+  `docs/experiments/2026-12-29-extraccion-variantes-puv.md`.
+- **Conversión de variantes PUV y capítulo 1 completo (2026-12-29):**
+  `src/imitatio/extraction/variants.py` + `scripts/convert_puv_variants.py`
+  convierten las salidas de dos pasadas a `variant`/`attestation`/`commentary`
+  validados, con `needs_review`; mapeo de lema/marcador local a `passage_id`
+  HIR, pendientes sin `passage_id` inventado, siglas resueltas contra
+  `config/witnesses.yaml` (patrón `witness_id` corregido a `^W-[A-Z0-9]+$`).
+  Capítulo 1 completo (8 páginas PUV): run `puv-chapter1-variants-20261229-01`
+  (6 páginas restantes, 239 850 tokens / $0,500902) + run anterior
+  `puv-variants-2pass-20261229-03`; **32 variantes, 98 lecturas, 326
+  atestaciones, 44 comentarios y 13 pendientes**. Informe:
+  `docs/experiments/2026-12-29-capitulo1-variantes-puv.md`. Acumulado del día:
+  508 804 tokens / $1,111569; cupo restante 9 491 196.
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con
