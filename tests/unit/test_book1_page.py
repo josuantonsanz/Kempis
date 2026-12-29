@@ -127,3 +127,74 @@ def test_render_book1_page_uses_fine_sections_when_present():
     assert "Sin texto HIR alineado en esta fila" in html
     assert "1 sección(es) HIR · 2 fila(s) finas PUA" in html
     assert "cortes finos por sección" in html
+
+
+def test_render_book1_page_variants_at_row_and_pending_details():
+    chapters = _chapters()
+    chapters[0]["sections"] = [
+        {
+            "passage_id": "IC-B01-C001-U001",
+            "section_marker": "I",
+            "hir_pages": [58],
+            "rows": [
+                {
+                    "fine_id": "IC-B01-C001-U001-F001",
+                    "row_number": 1,
+                    "hir_text": "I. Qui sequitur me non ambulat in tenebris.",
+                    "similarity": 0.9,
+                    "empty_hir": False,
+                    "pua": {
+                        "seq": 1,
+                        "verse": 1,
+                        "section_marker": "I",
+                        "text": "I 1 Ut sequitur me non ambulat in tenebris.",
+                        "pages": [73],
+                    },
+                    "variants": [
+                        {
+                            "variant_id": "VAR-PUV-P0158-page-S007",
+                            "lemma": "hæc sunt verba Christi",
+                            "categories": ["LEX"],
+                            "locator": "PUV PDF 158 · p. 70 · entrada 2)",
+                            "readings": [
+                                {
+                                    "text": "hæc verba sunt Christi",
+                                    "kind": "variant",
+                                    "attribution": "r2",
+                                },
+                                {
+                                    "text": None,
+                                    "kind": "omission",
+                                    "attribution": "x3",
+                                },
+                            ],
+                            "commentaries": [
+                                {"kind": "philological_note", "text": "Nota de Puyol."}
+                            ],
+                            "notes": ["Extracción mecánica de PUV."],
+                        }
+                    ],
+                }
+            ],
+        }
+    ]
+    chapters[0]["pending_variants"] = [
+        {
+            "variant_id": "PUV-P0156-page__S003",
+            "lemma": "Sans titre.",
+            "categories": [],
+            "locator": "PUV PDF 156",
+            "readings": [],
+            "commentaries": [],
+            "notes": ["pendiente de asignar a fragmento"],
+        }
+    ]
+    html = render_book1_page(chapters, generated_at="2026-12-29T10:00:00+00:00")
+    assert "b1-variants" in html
+    assert "PUV · variantes de Puyol (1)" in html
+    assert "VAR-PUV-P0158-page-S007" in html
+    assert "hæc verba sunt Christi" in html
+    assert "omisión" in html and "(omisión)" in html
+    assert "Comentario de Puyol" in html
+    assert "Entradas de PUV pendientes de asignar a un fragmento (1)" in html
+    assert "1</strong> variante(s) de PUV" in html

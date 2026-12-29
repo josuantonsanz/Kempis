@@ -4,6 +4,19 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-29 - Variantes PUV visibles en la comparativa web
+
+- `scripts/build_book1_web.py` carga los directorios convertidos de
+  `data/variants/book-01/`, asigna cada variante a su fila fina (por marcador
+  local o lema) y añade las pendientes al capítulo.
+- `src/imitatio/publication/book1_page.py` y
+  `publication/web/experimentos/libro-i.html`: las 32 variantes del capítulo 1
+  se muestran a la altura de su fragmento, con lema, lecturas, tipo, siglas o
+  colectivas y comentarios desplegables; las 13 pendientes van en un
+  desplegable final. Actualizada la tarjeta del índice de experimentos.
+- `tests/unit/test_book1_page.py`: prueba de renderizado de variantes por fila
+  y pendientes; `uv run pytest`: **175 passed**.
+
 ## [Sin versión de paquete] - 2026-12-29 - Conversión de variantes PUV y capítulo 1 completo
 
 - Nuevo `src/imitatio/extraction/variants.py` y `scripts/convert_puv_variants.py`:

@@ -28,7 +28,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 174 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 175 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -150,6 +150,12 @@
   atestaciones, 44 comentarios y 13 pendientes**. Informe:
   `docs/experiments/2026-12-29-capitulo1-variantes-puv.md`. Acumulado del día:
   508 804 tokens / $1,111569; cupo restante 9 491 196.
+- **Variantes PUV en la comparativa web (2026-12-29):** `libro-i.html` muestra
+  las 32 variantes codificadas del capítulo 1 **a la altura de su fila/fragmento**
+  (lema, lecturas con tipo y atribución, colectivas literales, comentarios
+  desplegables); las 13 entradas pendientes de asignar a fragmento quedan en un
+  desplegable al final del capítulo. La tarjeta del índice de experimentos lo
+  indica. Todo marcado como borrador mecánico sin revisión humana.
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con

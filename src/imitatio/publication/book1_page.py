@@ -119,6 +119,76 @@ def _render_puv(pages: list[dict[str, Any]]) -> str:
     )
 
 
+def _render_variant_block(
+    variants: list[dict[str, Any]], *, title: str | None = None
+) -> str:
+    if not variants:
+        return ""
+    items: list[str] = []
+    for variant in variants:
+        pieces: list[str] = []
+        locator = variant.get("locator") or ""
+        cats = ", ".join(variant.get("categories") or [])
+        head_bits = [str(variant.get("variant_id") or "")]
+        if locator:
+            head_bits.append(locator)
+        if cats:
+            head_bits.append(cats)
+        pieces.append(f'<p class="b1-variant-meta">{_e(" · ".join(head_bits))}</p>')
+        lemma = variant.get("lemma")
+        if lemma:
+            pieces.append(
+                f'<p class="b1-variant-lemma"><span class="b1-variant-key">lema</span> '
+                f'<span class="b1-latin-inline">{_e(lemma)}</span></p>'
+            )
+        readings = variant.get("readings") or []
+        if readings:
+            ul = ['<ul class="b1-variant-readings">']
+            for reading in readings:
+                kind = str(reading.get("kind") or "")
+                kind_label = {
+                    "omission": "omisión",
+                    "addition": "adición",
+                    "transposition": "transposición",
+                    "variant": "variante",
+                    "base": "base",
+                    "uncertain": "incierta",
+                }.get(kind, kind)
+                text = reading.get("text")
+                text_html = _e(text) if text is not None else "<em>(omisión)</em>"
+                attribution = reading.get("attribution") or ""
+                bits = []
+                if kind_label:
+                    bits.append(f'<span class="b1-reading-kind">{_e(kind_label)}</span>')
+                bits.append(f'<span class="b1-latin-inline">{text_html}</span>')
+                if attribution:
+                    bits.append(f'<span class="b1-attribution">— {_e(attribution)}</span>')
+                ul.append("<li>" + " ".join(bits) + "</li>")
+            ul.append("</ul>")
+            pieces.append("".join(ul))
+        notes = variant.get("notes") or []
+        for commentary in variant.get("commentaries") or []:
+            pieces.append(
+                '<details class="b1-variant-commentary"><summary>Comentario de Puyol '
+                f'({_e(commentary.get("kind") or "nota")})</summary>'
+                f'<div class="b1-latin b1-commentary-text">{_e(commentary.get("text") or "")}</div>'
+                "</details>"
+            )
+        if notes:
+            pieces.append(
+                '<p class="b1-variant-notes">' + _e(" · ".join(str(n) for n in notes[:2])) + "</p>"
+            )
+        items.append('<div class="b1-variant">' + "".join(pieces) + "</div>")
+    heading = title or "PUV · variantes de Puyol"
+    return (
+        '<div class="b1-variants">'
+        f'<p class="b1-variants-title">{_e(heading)} ({len(variants)}) · '
+        'borrador mecánico sin revisión humana</p>'
+        + "".join(items)
+        + "</div>"
+    )
+
+
 def _render_fine_section(section: dict[str, Any]) -> str:
     marker = section.get("section_marker")
     label = f"Sección {_e(marker)}" if marker else "Sección"
@@ -147,7 +217,9 @@ def _render_fine_section(section: dict[str, Any]) -> str:
                 '<p class="b1-missing b1-empty-hir">Sin texto HIR alineado en esta fila '
                 '(revisar corte/OCR).</p>'
             )
+        variants_html = _render_variant_block(row.get("variants") or [])
         row_html.append(
+            '<div class="b1-fine-item">'
             '<div class="b1-row b1-row-fine">'
             '<div class="b1-col b1-col-hir">'
             f'<p class="b1-frag-label">{_e(row.get("fine_id"))} · '
@@ -159,6 +231,14 @@ def _render_fine_section(section: dict[str, Any]) -> str:
             f'<div class="b1-latin">{_e(pua.get("text") or "")}</div>'
             "</div>"
             "</div>"
+            f"{variants_html}"
+            "</div>"
+        )
+    if section.get("variants_unplaced"):
+        row_html.append(
+            '<div class="b1-section-variants">'
+            + _render_variant_block(section["variants_unplaced"])
+            + "</div>"
         )
     if not row_html:
         row_html.append('<p class="b1-missing">Sección sin filas finas.</p>')
@@ -201,6 +281,15 @@ def _render_chapter(chapter: dict[str, Any], *, first: bool) -> str:
     )
     apparatus = _render_apparatus(chapter.get("hir_apparatus") or [])
     puv = _render_puv(chapter.get("puv_pages") or [])
+    pending = chapter.get("pending_variants") or []
+    pending_details = (
+        '<details class="b1-details b1-pending">'
+        f'<summary>Entradas de PUV pendientes de asignar a un fragmento ({len(pending)})</summary>'
+        f'<div class="b1-details-body">{_render_variant_block(pending, title="PUV · pendientes")}</div>'
+        "</details>"
+        if pending
+        else ""
+    )
     pua_pages = len({p for m in matches for p in (m.get("pua_pages") or [])})
     if sections:
         total_rows = sum(len(section.get("rows") or []) for section in sections)
@@ -230,7 +319,7 @@ def _render_chapter(chapter: dict[str, Any], *, first: bool) -> str:
         "</div>"
         f'{"".join(rows)}'
         "</div>"
-        f"{apparatus}{puv}"
+        f"{pending_details}{apparatus}{puv}"
         "</section>"
     )
 
@@ -258,6 +347,25 @@ def render_book1_page(
         for m in (c.get("matches") or [])
     )
     total_puv = sum(len(c.get("puv_pages") or []) for c in chapters_sorted)
+    total_variants = 0
+    for c in chapters_sorted:
+        for section in c.get("sections") or []:
+            for row in section.get("rows") or []:
+                total_variants += len(row.get("variants") or [])
+            total_variants += len(section.get("variants_unplaced") or [])
+    pending_variants = sum(len(c.get("pending_variants") or []) for c in chapters_sorted)
+    variants_note = ""
+    if total_variants:
+        variants_note = (
+            f"Se muestran además <strong>{total_variants}</strong> variante(s) de PUV "
+            "codificadas y alineadas a la altura de su fragmento (de momento, las del "
+            "capítulo 1), con sus lecturas y atribuciones; las entradas aún sin "
+            "fragmento asignado quedan al final del capítulo en un desplegable."
+        )
+        if pending_variants:
+            variants_note += (
+                f" ({pending_variants} entrada(s) pendiente(s) de asignar a fragmento)."
+            )
 
     options = []
     nav_links = []
@@ -375,6 +483,26 @@ def render_book1_page(
 .b1-section-id { margin-left: 6px; font-size: 11px; font-weight: normal; color: #666; }
 .b1-row-fine .b1-frag-label { font-size: 10px; color: #888; }
 .b1-empty-hir { margin: 0; font-size: 12px; color: #8a6d3b; }
+.b1-fine-item { border-bottom: 1px solid #eeeeee; }
+.b1-fine-item:last-child { border-bottom: 0; }
+.b1-fine-item .b1-row { border-bottom: 0; }
+.b1-variants { padding: 8px 12px 10px; background: #fffdf5; border-top: 1px dashed #e2d4ae; }
+.b1-variants-title { margin: 0 0 6px; font-size: 11px; font-weight: bold; letter-spacing: .03em; text-transform: uppercase; color: #8a6d3b; }
+.b1-variant { padding: 6px 8px; background: #fff; border-left: 3px solid #c9a227; border-radius: 3px; }
+.b1-variant + .b1-variant { margin-top: 6px; }
+.b1-variant-meta { margin: 0 0 3px; font-size: 10px; color: #8a6d3b; }
+.b1-variant-lemma { margin: 0 0 3px; font-size: 13px; color: #333; }
+.b1-variant-key { display: inline-block; margin-right: 4px; padding: 1px 4px; font-size: 10px; font-weight: bold; text-transform: uppercase; color: #fff; background: #8a6d3b; border-radius: 2px; }
+.b1-latin-inline { font-family: Georgia, "Times New Roman", serif; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; color: #222; }
+.b1-variant-readings { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
+.b1-variant-readings li { margin: 3px 0; }
+.b1-reading-kind { display: inline-block; margin-right: 4px; padding: 1px 4px; font-size: 10px; color: #555; background: #eeeeee; border-radius: 2px; }
+.b1-attribution { font-size: 12px; color: #555; font-family: Georgia, "Times New Roman", serif; }
+.b1-variant-notes { margin: 4px 0 0; font-size: 11px; color: #777; }
+.b1-variant-commentary { margin-top: 5px; font-size: 12px; }
+.b1-variant-commentary summary { cursor: pointer; color: #555; }
+.b1-commentary-text { margin-top: 4px; padding: 6px 8px; background: #f7f5ef; border: 1px solid #e7e1cf; border-radius: 3px; font-size: 13px; }
+.b1-section-variants { padding: 8px 12px; }
 .b1-fragment + .b1-fragment { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e2e2e2; }
 .b1-frag-label, .b1-frag-meta { margin: 0 0 3px; font-size: 11px; color: #777; }
 .b1-frag-meta { margin: 4px 0 0; }
@@ -471,8 +599,9 @@ def render_book1_page(
     reescribe: la unión de sus cortes reproduce el original. Las páginas y la
     similitud son mecánicas y <strong>no equivalen a una colación crítica
     revisada</strong>. El aparato crítico de Hirsche se muestra separado del
-    cuerpo; el aparato de PUV es OCR bruto sin extracción de variantes. Términos
-    como «HIR» y «PUA» remiten a las fuentes registradas en el proyecto.</p>
+    cuerpo; el aparato de PUV completo sigue disponible en OCR bruto en
+    desplegables. {variants_note} Términos como «HIR» y «PUA» remiten a las
+    fuentes registradas en el proyecto.</p>
   </section>
 
   <div class="b1-toolbar" role="group" aria-label="Navegación por capítulos">

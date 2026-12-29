@@ -17,6 +17,7 @@ import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
 import sys
 from typing import Any
 
@@ -24,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from imitatio.alignment.segments import normalize_comparison  # noqa: E402
 from imitatio.ingest.page_maps import load_page_map  # noqa: E402
 from imitatio.publication.book1_page import render_book1_page  # noqa: E402
 
@@ -62,6 +64,207 @@ def _section_marker(record: dict[str, Any]) -> str | None:
     return None
 
 
+def _read_jsonl(path: Path) -> list[dict[str, Any]]:
+    if not path.is_file():
+        return []
+    return [
+        json.loads(line)
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+
+
+def _load_converted_variants(root: Path) -> dict[str, Any]:
+    """Carga todos los directorios convertidos de `data/variants/book-01/`."""
+    base = root / "data" / "variants" / "book-01"
+    variants: dict[str, dict[str, Any]] = {}
+    attestations: dict[str, dict[str, Any]] = {}
+    commentaries: dict[str, dict[str, Any]] = {}
+    pending: list[dict[str, Any]] = []
+    if not base.is_dir():
+        return {
+            "variants": [],
+            "attestations": attestations,
+            "commentaries": commentaries,
+            "pending": pending,
+        }
+    for run_dir in sorted(base.iterdir()):
+        if not run_dir.is_dir():
+            continue
+        if not (run_dir / "variants.jsonl").is_file():
+            continue
+        for row in _read_jsonl(run_dir / "variants.jsonl"):
+            key = str(row.get("variant_id"))
+            if key not in variants:
+                variants[key] = row
+        for row in _read_jsonl(run_dir / "attestations.jsonl"):
+            key = str(row.get("attestation_id"))
+            if key not in attestations:
+                attestations[key] = row
+        for row in _read_jsonl(run_dir / "commentaries.jsonl"):
+            key = str(row.get("commentary_id"))
+            if key not in commentaries:
+                commentaries[key] = row
+        pending.extend(_read_jsonl(run_dir / "pending.jsonl"))
+    return {
+        "variants": list(variants.values()),
+        "attestations": attestations,
+        "commentaries": commentaries,
+        "pending": pending,
+    }
+
+
+def _display_variant(
+    variant: dict[str, Any],
+    attestations: dict[str, dict[str, Any]],
+    commentaries: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    readings: list[dict[str, Any]] = []
+    for reading in variant.get("readings") or []:
+        labels: list[str] = []
+        for att_id in reading.get("attestation_ids") or []:
+            att = attestations.get(str(att_id))
+            if not att:
+                continue
+            label = (
+                att.get("collective_expression")
+                or att.get("siglum")
+                or att.get("witness_id")
+                or ""
+            )
+            if label and label not in labels:
+                labels.append(str(label))
+        readings.append(
+            {
+                "text": reading.get("text"),
+                "kind": reading.get("kind") or "",
+                "is_base_reading": bool(reading.get("is_base_reading")),
+                "attribution": ", ".join(labels),
+            }
+        )
+    comms = []
+    for com_id in variant.get("commentary_ids") or []:
+        com = commentaries.get(str(com_id))
+        if com and com.get("text"):
+            comms.append({"kind": com.get("kind"), "text": com.get("text")})
+    loc = variant.get("apparatus_locator") or {}
+    loc_bits: list[str] = []
+    if loc.get("pdf_page"):
+        loc_bits.append(f"PUV PDF {loc['pdf_page']}")
+    if loc.get("printed_page"):
+        loc_bits.append(f"p. {loc['printed_page']}")
+    if loc.get("entry_number"):
+        loc_bits.append(f"entrada {loc['entry_number']}")
+    return {
+        "variant_id": variant.get("variant_id"),
+        "lemma": (variant.get("base_reading") or {}).get("text") or None,
+        "categories": variant.get("categories") or [],
+        "readings": readings,
+        "commentaries": comms,
+        "notes": variant.get("notes") or [],
+        "locator": " · ".join(loc_bits),
+    }
+
+
+def _display_pending(item: dict[str, Any]) -> dict[str, Any]:
+    output = item.get("output") or {}
+    readings: list[dict[str, Any]] = []
+    for reading in output.get("readings") or []:
+        labels: list[str] = []
+        for key in ("explicit_sigla", "explicit_names", "collective_expressions"):
+            for value in reading.get(key) or []:
+                if str(value) not in labels:
+                    labels.append(str(value))
+        readings.append(
+            {
+                "text": reading.get("text"),
+                "kind": reading.get("kind") or "",
+                "is_base_reading": reading.get("kind") == "base",
+                "attribution": ", ".join(labels),
+            }
+        )
+    comms = []
+    if output.get("commentary"):
+        comms.append(
+            {"kind": output.get("commentary_kind"), "text": output.get("commentary")}
+        )
+    return {
+        "variant_id": item.get("call_id"),
+        "lemma": output.get("lemma"),
+        "categories": output.get("categories") or [],
+        "readings": readings,
+        "commentaries": comms,
+        "notes": [
+            f"pendiente de asignar a fragmento: {item.get('reason') or item.get('mapping', {}).get('status') or 'sin mapeo'}"
+        ],
+        "locator": f"PUV PDF {item.get('pdf_page')}",
+    }
+
+
+def _contains_subsequence(haystack: list[str], needle: list[str]) -> bool:
+    if not needle or len(needle) > len(haystack):
+        return False
+    n = len(needle)
+    return any(haystack[i:i + n] == needle for i in range(len(haystack) - n + 1))
+
+
+def _dice(a: list[str], b: list[str]) -> float:
+    if not a or not b:
+        return 0.0
+    from collections import Counter
+
+    ca, cb = Counter(a), Counter(b)
+    overlap = sum(min(count, cb[token]) for token, count in ca.items())
+    return 2.0 * overlap / (len(a) + len(b))
+
+
+def _assign_variant_to_section(
+    raw_variant: dict[str, Any],
+    display: dict[str, Any],
+    section: dict[str, Any],
+) -> None:
+    target_row: dict[str, Any] | None = None
+    locator = raw_variant.get("apparatus_locator") or {}
+    entry = str(locator.get("entry_number") or "")
+    marker = re.match(r"^\s*(\d{1,3})\s*[\).]?\s*$", entry)
+    rows = section.get("rows") or []
+    if marker:
+        verse = int(marker.group(1))
+        matches = [row for row in rows if (row.get("pua") or {}).get("verse") == verse]
+        if len(matches) == 1:
+            target_row = matches[0]
+    if target_row is None:
+        lemma_tokens = normalize_comparison(str((raw_variant.get("base_reading") or {}).get("text") or ""))
+        if lemma_tokens:
+            best_row = None
+            best_score = 0.0
+            for row in rows:
+                for field in (row.get("hir_text"), (row.get("pua") or {}).get("text")):
+                    tokens = normalize_comparison(str(field or ""))
+                    if not tokens:
+                        continue
+                    if _contains_subsequence(tokens, lemma_tokens):
+                        score = 1.0
+                    else:
+                        size = len(lemma_tokens)
+                        score = max(
+                            (
+                                _dice(lemma_tokens, tokens[i:i + size])
+                                for i in range(0, max(len(tokens) - size + 1, 1))
+                            ),
+                            default=0.0,
+                        )
+                    if score > best_score:
+                        best_score = score
+                        best_row = row
+            if best_row is not None and best_score >= 0.6:
+                target_row = best_row
+    if target_row is not None:
+        target_row.setdefault("variants", []).append(display)
+    else:
+        section.setdefault("variants_unplaced", []).append(display)
+
+
 def load_book1_data(root: Path, run_id: str) -> list[dict[str, Any]]:
     root = Path(root)
     base = root / "data" / "structured" / "book-01"
@@ -71,12 +274,14 @@ def load_book1_data(root: Path, run_id: str) -> list[dict[str, Any]]:
             "uv run python scripts/build_book1_fragments.py"
         )
     ocr_texts = _load_ocr_texts(root, run_id)
+    variants_bundle = _load_converted_variants(root)
 
     # Páginas del aparato de PUV agrupadas por capítulo (las páginas sin
     # capítulo 156-157 pertenecen al aparato del título, se muestran en cap. 1).
     puv_pages_by_chapter: dict[int, list[dict[str, Any]]] = {
         ch: [] for ch in range(1, 26)
     }
+    page_chapters: dict[int, list[int]] = {}
     try:
         puv_map = load_page_map(root, "PUV")
     except Exception:
@@ -93,6 +298,7 @@ def load_book1_data(root: Path, run_id: str) -> list[dict[str, Any]]:
         if not text.strip():
             continue
         chapters = [int(c) for c in entry.get("chapters") or [] if 1 <= int(c) <= 25]
+        page_chapters[pdf_page] = chapters
         if chapters:
             target = chapters[-1]
             role = "chapter_apparatus"
@@ -180,6 +386,42 @@ def load_book1_data(root: Path, run_id: str) -> list[dict[str, Any]]:
                 ),
             }
         )
+    # Asignar variantes PUV a la fila fina correspondiente (o a la sección si
+    # no se puede situar en una fila) y pendientes al capítulo de su página.
+    section_by_pid = {
+        str(section.get("passage_id")): section
+        for chapter_data in chapters
+        for section in (chapter_data.get("sections") or [])
+    }
+    chapters_by_num = {int(chapter_data["chapter"]): chapter_data for chapter_data in chapters}
+    for variant in variants_bundle["variants"]:
+        display = _display_variant(
+            variant,
+            variants_bundle["attestations"],
+            variants_bundle["commentaries"],
+        )
+        section = section_by_pid.get(str(variant.get("passage_id")))
+        if section is None:
+            continue
+        _assign_variant_to_section(variant, display, section)
+    seen_pending: set[str] = set()
+    for item in variants_bundle["pending"]:
+        call_id = str(item.get("call_id") or "")
+        if call_id in seen_pending:
+            continue
+        seen_pending.add(call_id)
+        page = item.get("pdf_page")
+        try:
+            pdf_page = int(page)
+        except (TypeError, ValueError):
+            continue
+        ch_list = page_chapters.get(pdf_page) or ([1] if pdf_page in (156, 157) else [])
+        if not ch_list:
+            continue
+        chapter_data = chapters_by_num.get(ch_list[-1])
+        if chapter_data is None:
+            continue
+        chapter_data.setdefault("pending_variants", []).append(_display_pending(item))
     return chapters
 
 
