@@ -4,6 +4,21 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-29 - Offset inicial MSK y visor local del manuscrito
+
+- `corpus/manuscripts/MSK/foliation.yaml`, `metadata.yaml` y `README.md`:
+  offset inicial identificado por inspección visual: PDF 30 = índice
+  manuscrito; PDF 31 = Libro I, cap. I (`Incipit liber primus… Qui sequitur
+  me…`); texto hasta PDF 260; PDF 261–267 en blanco; PDF 268–270
+  cubierta/cierre. Foliación y correlación fina pendientes; sin OCR ni
+  colación automática (Q-09, Q-14, Q-18, Q-22).
+- `review/library.py`, `review/server.py`, `review/assets/`: visor local MSK
+  (`/api/msk`, `/media/msk/<n>`) con navegación por página PDF y renderizado
+  bajo demanda del PDF original; panel «Manuscrito (MSK)» operativo en
+  `imitatio review serve`. No se publica el facsímil en la web pública.
+- `tests/unit/test_review_ui.py` y `test_corpus_metadata.py`; `uv run pytest`:
+  **176 passed**.
+
 ## [Sin versión de paquete] - 2026-12-29 - Documentado el riesgo de fronteras de página (Q-30) y el pipeline extrapolable
 
 - `OPEN_QUESTIONS.md`: nueva **Q-30** sobre unidades de PUV que cruzan

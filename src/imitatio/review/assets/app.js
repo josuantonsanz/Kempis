@@ -14,6 +14,8 @@
     book1Chapters: [],
     book1Chapter: null,
     book1Fragment: null,
+    mskInfo: null,
+    mskPage: 31,
   };
 
   var el = function (id) { return document.getElementById(id); };
@@ -195,13 +197,61 @@
     }
     el("btn-technical").setAttribute("aria-pressed", String(state.showTechnical));
 
-    el("manuscript-note").textContent = page.manuscript_note || "";
+    applyMskAvailability(page);
     var grid = el("compare-grid");
     var mpanel = el("manuscript-panel");
     mpanel.hidden = !page.manuscript_available && !state.showManuscript;
     grid.classList.toggle("has-manuscript", state.showManuscript);
     el("btn-manuscript").setAttribute("aria-pressed", String(state.showManuscript));
     if (!state.showManuscript) { mpanel.hidden = true; } else { mpanel.hidden = false; }
+  }
+
+  function applyMskAvailability(page) {
+    var info = state.mskInfo;
+    var available = Boolean((info && info.available) || (page && page.manuscript_available));
+    el("manuscript-note").textContent = (page && page.manuscript_note) || (info && info.note) || "";
+    el("msk-viewer").hidden = !available;
+    el("manuscript-placeholder").hidden = available;
+    if (available && info) {
+      el("msk-note").textContent = info.note || "";
+      el("msk-page-input").max = String(info.page_count || 270);
+      loadMskPage(state.mskPage);
+    }
+  }
+
+  function loadMskPage(page) {
+    var info = state.mskInfo;
+    if (!info || !info.available) { return; }
+    var total = Number(info.page_count || 270);
+    var target = Math.max(1, Math.min(total, Number(page) || Number(info.default_pdf_page) || 31));
+    state.mskPage = target;
+    var img = el("msk-image");
+    var missing = el("msk-missing");
+    var label = el("msk-page-label");
+    if (label) { label.textContent = "PDF " + target + " de " + total; }
+    var input = el("msk-page-input");
+    if (input) { input.value = String(target); }
+    el("msk-prev").disabled = target <= 1;
+    el("msk-next").disabled = target >= total;
+    img.hidden = false;
+    missing.hidden = true;
+    img.onload = function () { img.hidden = false; missing.hidden = true; };
+    img.onerror = function () { img.hidden = true; missing.hidden = false; };
+    img.src = "/media/msk/" + target + "?v=" + Date.now();
+    img.alt = "Facsímil del manuscrito MSK, PDF " + target;
+  }
+
+  function initMsk() {
+    api("/api/msk").then(function (info) {
+      state.mskInfo = info;
+      if (info && info.available) {
+        state.mskPage = Number(info.default_pdf_page) || 31;
+      }
+      applyMskAvailability(state.current);
+    }).catch(function (err) {
+      state.mskInfo = { available: false, note: "MSK no disponible: " + err };
+      applyMskAvailability(state.current);
+    });
   }
 
   function selectPage(source, pdfPage) {
@@ -374,6 +424,15 @@
         selectPage("PUA", state.book1Fragment.pua_pages[0]);
       }
     });
+    el("msk-prev").addEventListener("click", function () {
+      loadMskPage(state.mskPage - 1);
+    });
+    el("msk-next").addEventListener("click", function () {
+      loadMskPage(state.mskPage + 1);
+    });
+    el("msk-page-input").addEventListener("change", function (ev) {
+      loadMskPage(Number(ev.target.value));
+    });
     document.addEventListener("keydown", function (ev) {
       if (ev.target && ["INPUT", "TEXTAREA", "SELECT"].indexOf(ev.target.tagName) >= 0) { return; }
       if (ev.key === "ArrowRight" && state.currentIndex >= 0 && state.currentIndex < state.pages.length - 1) {
@@ -396,5 +455,6 @@
     el("page-list").textContent = "No se pudieron cargar las páginas: " + err;
   });
   bindControls();
+  initMsk();
   initBook1();
 })();

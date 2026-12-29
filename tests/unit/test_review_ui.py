@@ -5,12 +5,16 @@ from urllib.request import urlopen
 
 from PIL import Image
 
+import pymupdf
+
 from imitatio.review.library import (
     get_book1_chapter,
+    get_msk_info,
     get_page,
     list_book1_chapters,
     list_pages,
     page_image_path,
+    render_msk_page_png,
     resolve_runs,
 )
 from imitatio.review.server import ASSETS_DIR, make_server
@@ -267,6 +271,56 @@ def test_review_book1_fragments_library_and_api(tmp_path):
         with urlopen(base + "/assets/app.css") as response:
             css = response.read().decode("utf-8")
         assert ".book1-grid" in css
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_msk_viewer_info_render_and_media_endpoint(tmp_path):
+    pdf_path = tmp_path / "corpus" / "manuscripts" / "MSK" / "original" / "C. brusselensis.pdf"
+    pdf_path.parent.mkdir(parents=True)
+    doc = pymupdf.open()
+    for _ in range(40):
+        doc.new_page(width=195, height=264)
+    doc.save(pdf_path)
+    doc.close()
+
+    info = get_msk_info(tmp_path)
+    assert info["available"] is True
+    assert info["page_count"] == 40
+    assert info["index_pdf_page"] == 30
+    assert info["text_start_pdf_page"] == 31
+    assert info["offset_status"] == "partial_offset_identified_pending_review"
+    assert "pendientes de revisión humana" in info["note"]
+
+    png = render_msk_page_png(tmp_path, 31)
+    assert png is not None and png.startswith(b"\x89PNG")
+    assert render_msk_page_png(tmp_path, 999) is None
+    # Sin PDF MSK no hay visor disponible.
+    empty_root = tmp_path / "sin_msk"
+    empty_root.mkdir()
+    assert get_msk_info(empty_root)["available"] is False
+    assert render_msk_page_png(empty_root, 31) is None
+
+    server = make_server(tmp_path, port=0, run_ids=[])
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        with urlopen(base + "/api/msk") as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        assert payload["available"] is True
+        assert payload["page_count"] == 40
+        with urlopen(base + "/media/msk/31") as response:
+            assert response.status == 200
+            assert response.read().startswith(b"\x89PNG")
+        with urlopen(base + "/assets/index.html") as response:
+            html = response.read().decode("utf-8")
+        assert 'id="msk-viewer"' in html and "msk-image" in html
+        with urlopen(base + "/assets/app.js") as response:
+            js = response.read().decode("utf-8")
+        assert "/api/msk" in js and "/media/msk/" in js
     finally:
         server.shutdown()
         server.server_close()

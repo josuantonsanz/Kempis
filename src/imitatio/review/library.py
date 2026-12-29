@@ -17,6 +17,12 @@ import re
 from pathlib import Path
 from typing import Any
 
+MSK_PDF_REL = Path("corpus") / "manuscripts" / "MSK" / "original" / "C. brusselensis.pdf"
+MSK_INDEX_PDF_PAGE = 30  # Index capitulorum del manuscrito
+MSK_TEXT_START_PDF_PAGE = 31  # Libro I, cap. I: «Qui sequitur me…»
+MSK_TEXT_END_PDF_PAGE = 260
+MSK_BLANK_PDF_PAGES = [25, 26, 27, 28, 29, 261, 262, 263, 264, 265, 266, 267]
+
 DEFAULT_RUNS = [
     # El run del Libro I va primero para que los runs del piloto (posteriores)
     # prevalezcan en las páginas del piloto si están disponibles.
@@ -157,6 +163,58 @@ def list_pages(root: Path, run_ids: list[str] | None = None) -> list[dict[str, A
     return out
 
 
+def get_msk_info(root: Path) -> dict[str, Any]:
+    """Metadatos del visor MSK (offset inicial verificado visualmente; folios pendientes)."""
+    root = Path(root)
+    pdf_path = root / MSK_PDF_REL
+    available = pdf_path.is_file()
+    page_count = None
+    if available:
+        try:
+            import pymupdf
+
+            with pymupdf.open(pdf_path) as doc:
+                page_count = int(doc.page_count)
+        except Exception:
+            available = False
+    return {
+        "source_id": "MSK",
+        "available": available,
+        "page_count": page_count,
+        "index_pdf_page": MSK_INDEX_PDF_PAGE,
+        "text_start_pdf_page": MSK_TEXT_START_PDF_PAGE,
+        "text_end_pdf_page": MSK_TEXT_END_PDF_PAGE,
+        "blank_pdf_pages": list(MSK_BLANK_PDF_PAGES),
+        "default_pdf_page": MSK_TEXT_START_PDF_PAGE,
+        "offset_status": "partial_offset_identified_pending_review",
+        "note": (
+            "Facsímil MSK (ed. Ruelens, 1885). El índice manuscrito está en PDF 30 y el "
+            "Libro I, cap. I comienza en PDF 31 («Qui sequitur me…»); el texto llega "
+            "hasta PDF 260. La foliación y la correlación capítulo a capítulo siguen "
+            "pendientes de revisión humana (Q-09, Q-14). Sin OCR ni colación automática "
+            "del manuscrito (Q-18, Q-22)."
+        ),
+    }
+
+
+def render_msk_page_png(root: Path, pdf_page: int, *, dpi: int = 220) -> bytes | None:
+    """Renderiza una página del PDF MSK a PNG (sin OCR ni escritura de archivos)."""
+    root = Path(root)
+    pdf_path = root / MSK_PDF_REL
+    if not pdf_path.is_file():
+        return None
+    try:
+        import pymupdf
+
+        with pymupdf.open(pdf_path) as doc:
+            if pdf_page < 1 or pdf_page > doc.page_count:
+                return None
+            pix = doc[pdf_page - 1].get_pixmap(dpi=dpi, colorspace=pymupdf.csGRAY)
+            return pix.tobytes("png")
+    except Exception:
+        return None
+
+
 def get_page(root: Path, source_id: str, pdf_page: int, run_ids: list[str] | None = None) -> dict[str, Any] | None:
     """Devuelve el detalle de una página, con texto, notas y fragmentos provisionales."""
     root = Path(root)
@@ -171,6 +229,7 @@ def get_page(root: Path, source_id: str, pdf_page: int, run_ids: list[str] | Non
     text = artifact.get("text") or ""
     fragments = _split_fragments(source_id, int(pdf_page), reading)
     image_rel = _image_rel(source_id, int(pdf_page))
+    msk_info = get_msk_info(root)
     return {
         "source_id": source_id,
         "pdf_page": int(pdf_page),
@@ -188,10 +247,9 @@ def get_page(root: Path, source_id: str, pdf_page: int, run_ids: list[str] | Non
         "artifact_path": page["artifact_path"],
         "lines_count": len(artifact.get("lines") or []),
         "punctuation_signs": len((artifact.get("punctuation") or {}).get("signs") or []),
-        "manuscript_available": False,
-        "manuscript_note": (
-            "MSK no está disponible en la interfaz: su mapa de páginas sigue pendiente "
-            "y el manuscrito no se toca ni se colaciona ahora (Q-09, Q-18)."
+        "manuscript_available": bool(msk_info.get("available")),
+        "manuscript_note": msk_info.get("note") if msk_info.get("available") else (
+            "MSK no está disponible en la interfaz: no se encuentra el PDF del facsímil."
         ),
     }
 

@@ -18,10 +18,12 @@ import webbrowser
 
 from imitatio.review.library import (
     get_book1_chapter,
+    get_msk_info,
     get_page,
     list_book1_chapters,
     list_pages,
     page_image_path,
+    render_msk_page_png,
     resolve_runs,
 )
 
@@ -124,6 +126,20 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
                     self._send_text(404, "Imagen no encontrada")
                 return
             self._send_text(404, "Ruta de imagen inválida")
+            return
+        if path == "/api/msk":
+            self._send_json(200, get_msk_info(self.project_root))
+            return
+        if path.startswith("/media/msk/"):
+            raw = path[len("/media/msk/") :].strip("/")
+            if raw.isdigit():
+                image = render_msk_page_png(self.project_root, int(raw))
+                if image is not None:
+                    self._send_bytes(200, image, "image/png")
+                else:
+                    self._send_text(404, "Página MSK no encontrada")
+                return
+            self._send_text(404, "Ruta MSK inválida")
             return
         if path == "/api/health":
             self._send_json(200, {"status": "ok", "root": str(self.project_root)})

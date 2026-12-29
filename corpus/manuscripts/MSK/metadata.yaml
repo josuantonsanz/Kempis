@@ -17,6 +17,7 @@ open_questions: [Q-09, Q-14]
 notes:
   - "El registro canónico de hechos de archivo y derechos es config/sources.yaml."
   - "Facsímil de 1885 del manuscrito autógrafo (Bruxellensis) con introducción de Charles Ruelens."
-  - "El facsímil comienza unas páginas más adelante del inicio del PDF (después de la introducción); offset exacto por fijar en el mapa de páginas (Q-09, Q-14)."
+  - "Offset inicial identificado por inspección visual (2026-12-29): el índice manuscrito está en PDF 30 y el texto comienza en PDF 31 (Libro I, cap. I, incipit 'Incipit liber primus... Qui sequitur me...'); texto hasta PDF 260; páginas 261-267 en blanco. Foliación histórica y correlaciones capítulo a capítulo pendientes de revisión humana (Q-09, Q-14)."
   - "NO se hace OCR del manuscrito (decisión del responsable, 2026-12-28, Q-22): uso como facsímil de control/consulta visual."
+  - "Visor local MSK añadido a la interfaz de revisión (2026-12-29): sirve páginas renderizadas del PDF bajo demanda, sin OCR ni colación automática (Q-18, Q-22)."
   - "Derechos: allowed en todos los ámbitos (Q-05, 2026-12-28)."

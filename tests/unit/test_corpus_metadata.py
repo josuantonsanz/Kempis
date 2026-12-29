@@ -69,14 +69,19 @@ def test_witness_catalogue_consistent_with_sources():
         assert witness["status"] == "pending_verification"
 
 
-def test_msk_folder_has_empty_foliation_not_invented():
+def test_msk_folder_has_partial_offset_and_no_invented_folios():
     foliation = yaml.safe_load(
         (ROOT / "corpus" / "manuscripts" / "MSK" / "foliation.yaml").read_text(
             encoding="utf-8"
         )
     )
-    assert foliation["status"] == "not_collected"
+    assert foliation["status"] == "partial_offset_identified_pending_review"
     assert foliation["folios"] == []
+    assert foliation["facsimile"]["index_pdf_page"] == 30
+    assert foliation["facsimile"]["text_start_pdf_page"] == 31
+    assert foliation["facsimile"]["text_end_pdf_page"] == 260
+    assert foliation["facsimile"]["book_boundaries"] == {}
+    assert foliation["facsimile"]["folio_numbers"] == []
 
 
 def test_project_config_declares_python_uv_stack():

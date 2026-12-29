@@ -35,7 +35,7 @@
         <li>En los fragmentos del Libro I se comparan la imagen HIR, la imagen PUA y los textos concordados.</li>
         <li>A la derecha tienes los fragmentos provisionales, el texto diplomático y las notas.</li>
         <li>Las flechas ← y → cambian de página.</li>
-        <li>El botón «Manuscrito» muestra el hueco reservado para MSK; aún no está disponible.</li>
+        <li>El botón «Manuscrito (MSK)» abre el visor del facsímil; puede navegarse por PDF (el Libro I, cap. I empieza en PDF 31). La foliación y la correlación fina con cada página siguen pendientes de revisión humana.</li>
       </ul>
     </details>
   </aside>
@@ -138,9 +138,23 @@
         <section id="manuscript-panel" class="panel manuscript-panel" aria-labelledby="manuscript-title" hidden>
           <div class="panel-head">
             <h3 id="manuscript-title">Manuscrito (MSK)</h3>
+            <span id="msk-page-label" class="hint"></span>
           </div>
-          <div class="manuscript-placeholder">
-            <p><strong>Pendiente de integrar.</strong></p>
+          <div id="msk-viewer" hidden>
+            <div class="msk-controls" role="group" aria-label="Navegación del facsímil MSK">
+              <button id="msk-prev" type="button" aria-label="Página MSK anterior">←</button>
+              <label for="msk-page-input" class="msk-page-label">PDF</label>
+              <input id="msk-page-input" type="number" min="1" max="270" value="31" inputmode="numeric">
+              <button id="msk-next" type="button" aria-label="Página MSK siguiente">→</button>
+            </div>
+            <div class="image-scroll msk-image-scroll">
+              <img id="msk-image" alt="Facsímil del manuscrito MSK" hidden>
+              <p id="msk-missing" class="muted" hidden>No se pudo cargar la página MSK.</p>
+            </div>
+            <p id="msk-note" class="muted msk-note"></p>
+          </div>
+          <div id="manuscript-placeholder" class="manuscript-placeholder">
+            <p><strong>MSK no disponible.</strong></p>
             <p id="manuscript-note" class="muted"></p>
           </div>
         </section>

@@ -1,13 +1,28 @@
 # Mapa foliación ↔ página PDF del facsímil MSK.
-# Estado: NO LEVANTADO. Todos los campos son desconocidos (null) hasta revisión
-# visual. No rellenar por suposición.
-#
-# Esquema de cada entrada (cuando exista):
-#   folio: "1r"
-#   pdf_page: 1          # 1-based, índice del PDF
-#   side: recto|verso
-#   notes: ...
+# Estado: offset inicial identificado por inspección visual (2026-12-29);
+# la foliación histórica y las correlaciones capítulo a capítulo siguen
+# pendientes de revisión humana. No rellenar por suposición.
 source_id: MSK
-status: not_collected
+status: partial_offset_identified_pending_review
+facsimile:
+  pdf_total_pages: 270
+  frontmatter_pdf_pages: "1-24 (portada, exlibris, digitalización, título y prefacio impreso)"
+  blank_before_index_pdf_pages: [25, 26, 27, 28, 29]
+  index_pdf_page: 30
+  index_role: manuscript_index
+  text_start_pdf_page: 31
+  text_start_incipit: >-
+    Incipit liber primus de imitatione xpi et contemptu omnium vanitatum mundi.
+    Qui sequitur me non ambulat in tenebris...
+  text_end_pdf_page: 260
+  blank_after_text_pdf_pages: [261, 262, 263, 264, 265, 266, 267]
+  cover_end_pdf_pages: [268, 269, 270]
+  book_boundaries: {}
+  chapter_boundaries: {}
+  folio_numbers: []
+  correlation_status: pending_review
+  evidence: >-
+    Inspección visual de páginas renderizadas del PDF MSK (2026-12-29);
+    pendiente de verificación humana de folios y de los inicios de Libros II-IV.
 folios: []
-open_questions: [Q-09]
+open_questions: [Q-09, Q-14]

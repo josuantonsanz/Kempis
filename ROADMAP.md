@@ -95,6 +95,10 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
    `publication/web/experimentos/libro-i.html` a dos columnas por capítulos
    (HIR/PUA y aparato PUV desplegable, sin revisión humana); **[ ]** mostrar los
    fragmentos TEI numerados, edición/revisión y estado de verificación.
+   **[x] offset inicial MSK identificado** (PDF 30 índice, PDF 31 Libro I
+   cap. I; texto hasta PDF 260) y **visor local MSK** con navegación por
+   página; **[ ]** foliación/límites de libros y publicación web del
+   facsímil, pendientes de revisión humana y decisión.
 
 ## Fases de `PROJECT_SPEC.md` §35
 

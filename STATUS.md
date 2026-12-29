@@ -28,7 +28,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 175 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 176 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -156,7 +156,13 @@
   desplegables); las 13 entradas pendientes de asignar a fragmento quedan en un
   desplegable al final del capítulo. La tarjeta del índice de experimentos lo
   indica. Todo marcado como borrador mecánico sin revisión humana.
-- **Riesgo abierto Q-30 — fronteras de página de PUV (2026-12-29):** la
+- **Visor local MSK (2026-12-29):** `imitatio review serve` incorpora visor
+  del facsímil MSK (botón «Manuscrito (MSK)») con navegación por página PDF,
+  renderizado bajo demanda desde el PDF original (`/api/msk`,
+  `/media/msk/<n>`), sin OCR ni colación. Por defecto abre PDF 31 (Libro I,
+  cap. I); la página seleccionada se conserva al cambiar de página HIR/PUA.
+  No se ha publicado el facsímil en la web pública todavía.
+- **Riesgo abierto Q-30 - fronteras de página de PUV (2026-12-29):** la
   extracción página a página conserva el 100 % del texto OCR, pero parte
   unidades que cruzan página (p. ej. PDF 158→159, 160→161 y sobre todo
   163→164, con `suam sequentes sensuali-` / `tatem, m1`). Afecta a la cohesión
@@ -209,9 +215,14 @@
   fuentes en todos los ámbitos (Q-05): `local_storage`, `local_processing`,
   `external_api_processing`, `public_metadata`, `public_transcription` y
   `public_facsimile` = `allowed`. Fuentes nuevas: `pending`.
-- `MSK`: el facsímil empieza unas páginas más adelante del inicio del PDF (tras
-  la introducción de Ruelens); offset exacto pendiente en el mapa de páginas
-  (Q-09, Q-14).
+- `MSK`: **offset inicial identificado (2026-12-29, pendiente de revisión
+  humana):** PDF 30 = índice manuscrito (*Index capitulorum*), PDF 31 =
+  inicio del Libro I, cap. I (`Incipit liber primus… Qui sequitur me…`),
+  texto hasta PDF 260, PDF 261–267 en blanco, PDF 268–270 cubierta/cierre.
+  Foliación histórica, límites de Libros II–IV y correlación capítulo a
+  capítulo siguen pendientes (Q-09, Q-14). Sin OCR ni colación automática
+  (Q-18, Q-22). Registrado en `corpus/manuscripts/MSK/foliation.yaml` y
+  `README.md`.
 
 ### Discrepancias especificación ↔ intake (detalle en `OPEN_QUESTIONS.md`)
 

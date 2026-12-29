@@ -26,10 +26,28 @@ LONDON ELLIOT STOCK, 62, PATERNOSTER ROW, E.C. 1885.»
   (`prompts/paleography/manuscript-diplomatic-v1.md`) queda solo como
   referencia experimental; el rol de modelo está deshabilitado.
 
+## Offset inicial identificado (2026-12-29, pendiente de revisión humana)
+
+- PDF 1–24: portada, exlibris, digitalización, título y prefacio impreso.
+- PDF 25–29: hojas en blanco.
+- **PDF 30:** índice manuscrito (*Index capitulorum*).
+- **PDF 31:** inicio del texto, Libro I, cap. I:
+  `Incipit liber primus de imitatione xpi et contemptu omnium vanitatum mundi.`
+  `Qui sequitur me non ambulat in tenebris...`
+- PDF 31–260: texto manuscrito.
+- PDF 261–267: hojas en blanco; PDF 268–270: cubierta/cierre y código de biblioteca.
+- **Pendiente:** foliación histórica, límites de Libros II–IV y correlación capítulo a capítulo (Q-09, Q-14).
+
+## Visor local
+
+`uv run imitatio review serve` incluye el botón **Manuscrito (MSK)**, que
+renderiza bajo demanda las páginas del PDF MSK (por defecto PDF 31) y permite
+navegar por número de página. No se hace OCR ni colación automática del
+manuscrito (Q-18, Q-22).
+
 ## Pendiente
 
-- Levantar mapa folios ↔ páginas PDF (Q-09, Q-14).
-- Localizar el inicio del facsímil y el Libro I, capítulo I.
+- Levantar foliación histórica y correspondencia fina con capítulos/pasajes (Q-09, Q-14).
 - El manuscrito **no se toca ni se colaciona ahora**: el responsable lo colacionará en la aplicación cuando exista la interfaz de trabajo; hasta entonces las divisiones rítmicas quedan `not_examined` (EDR-003, Q-18).
 
 ## Derechos
