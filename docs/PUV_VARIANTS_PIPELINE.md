@@ -2,7 +2,9 @@
 
 > Estado: proceso experimental en marcha (2026-12-29). Todo el texto y las
 > variantes son borradores mecánicos `needs_review`; ninguna lectura está
-> revisada por humanos. Este documento es una guía operativa reproducible.
+> revisada por humanos. La mitigación Q-30 de fronteras de página está
+> aplicada en el Libro I (EDR-006). Este documento es una guía operativa
+> reproducible.
 
 ## 1. Objetivo
 Convertir el aparato de variantes de Puyol (PUV) en datos estructurados y
@@ -19,7 +21,9 @@ referencias a página/imagen) sin inventar lecturas, testigos ni atribuciones.
 | Catálogo de siglas | `scripts/build_puv_witness_catalog.py` | OCR páginas introductorias | `config/witnesses.yaml` (67 testigos/68 siglas) |
 | Segmentación + transformación | `scripts/extract_puv_variants_two_pass.py` | OCR PUV, prompts v2/v3, esquemas | `data/ocr-experiments/<run>/segments|variants/*.json` |
 | Conversión definitiva | `scripts/convert_puv_variants.py` + `src/imitatio/extraction/variants.py` | salida pasada 2 | `data/variants/book-01/<run>/{variants,attestations,commentaries,pending}.jsonl` |
-| Publicación experimental | `scripts/build_book1_web.py` + `publication/book1_page.py` | fragmentos + variantes | `publication/web/experimentos/libro-i.html` |
+| Auditoría de fronteras (Q-30) | `scripts/audit_puv_page_boundaries.py` + `src/imitatio/extraction/boundaries.py` | segmentos, OCR y mapa PUV | `manifests/audits/puv-book1-page-boundaries.json` |
+| Corrección de fronteras (Q-30) | `scripts/reprocess_puv_page_boundaries.py` + `scripts/convert_puv_variants.py` | auditoría + segmentos de ambas páginas | `data/ocr-experiments/<run>/boundary_units.json` + `data/variants/book-01/<run>/` con `supersedes_call_ids` |
+| Publicación experimental | `scripts/build_book1_web.py` + `publication/book1_page.py` | fragmentos + variantes con superposición | `publication/web/experimentos/libro-i.html` |
 
 ## 3. Extracción en dos pasadas
 
@@ -68,9 +72,9 @@ uv run python scripts/extract_puv_variants_two_pass.py --stage variants \
 uv run python scripts/convert_puv_variants.py --run-id "<lote>"
 ```
 
-## 5. Fronteras de página — riesgo conocido (Q-30)
+## 5. Fronteras de página — mitigación Q-30 (EDR-006)
 
-La extracción actual trabaja **página a página**. La pasada 1 cubre el 100 %
+La extracción inicial trabaja **página a página**. La pasada 1 cubre el 100 %
 del texto OCR de cada página, pero las unidades semánticas que cruzan una
 frontera quedan partidas:
 
@@ -82,16 +86,60 @@ frontera quedan partidas:
   `m1` queda troceada y se degrada su atribución aunque el texto literal se
   conserve.
 
-**Mitigación obligatoria antes de cerrar variantes de un libro:**
-1. Auditar todas las fronteras de página de PUV (última/primera línea y texto
-   OCR de páginas consecutivas).
-2. Clasificar la frontera: entrada completa, frase partida, lectura partida,
-   comentario/traducción partido, o página de encabezado.
-3. Reprocesar solo los tramos afectados con contexto de ambas páginas (o con
-   solapamiento), conservando la referencia a las dos páginas; no completar
-   texto por suposición. Dejar en `pending`/`uncertain` lo no resuelto.
-4. Para futuras extracciones grandes, considerar tramos con solapamiento o
-   pares de páginas en lugar de páginas aisladas.
+### 5.1 Procedimiento aplicado en el Libro I (2026-12-29)
+
+1. **Auditar todas las fronteras por página impresa.**
+   `scripts/audit_puv_page_boundaries.py` recorre las páginas primarias del
+   aparato ordenadas por `printed_page`, localiza el último segmento con texto
+   de una página y el primero de la siguiente, y clasifica cada frontera
+   (`not_split`, `reprocess`, `unresolved_missing_scan_pages`,
+   `separate_entries`, `ambiguous_keep_pending`). Registra las anomalías de
+   orden del escaneo: en el Libro I, PDF 279 (impreso 133) precede al PDF 280
+   (impreso 132); el orden lógico es 278 (130) → [falta 131] → 280 (132) →
+   279 (133) → 282 (134). El único hueco real es 130→132 (falta el impreso
+   131). Regenerar con:
+   `uv run python scripts/audit_puv_page_boundaries.py`.
+   El resultado del Libro I es **109 fronteras**: 39 `reprocess`, 1 hueco de
+   escaneo, 1 `separate_entries` (PDF 357→358, lista `Explicit liber primus`),
+   68 `not_split`, 0 ambiguas.
+2. **Reprocesar solo lo afectado con contexto de ambas páginas.**
+   `scripts/reprocess_puv_page_boundaries.py` construye para cada frontera
+   `reprocess` una unidad literal con los segmentos de ambas páginas
+   (`merge_boundary_components`: unión EDR-005 si hay guion de partición; si
+   no, salto de línea literal) y ejecuta la pasada 2 (prompt v3) con ese texto
+   unido. Es `dry-run` por defecto; `--real` exige `--authorized-by`,
+   `--max-tokens` y `--max-usd`; usa caché, cupo y registro. No modifica los
+   artefactos originales: escribe un run nuevo con `boundary_units.json`,
+   manifiesto, llamadas y respuestas. Dos fronteras se reclasifican con
+   criterio de auditoría documentado (no revisión humana): 235→236
+   (S011+S012+S001) y 289→290 (S016+S001).
+3. **Convertir con superposición.** `scripts/convert_puv_variants.py` detecta
+   `boundary_units.json` y usa `convert_boundary_run`, que reutiliza la
+   conversión normal, añade la procedencia de ambas páginas en los campos
+   `notes` permitidos y escribe el manifiesto con `supersedes_call_ids`. Las
+   fronteras sin solución se guardan como pendientes explícitos
+   (`page_boundary_unresolved`, `status: pending_verification`) y no sustituyen
+   entradas originales. El cargador `load_converted_variants` filtra las filas
+   originales derivadas de los `call_id` sustituidos antes de cargar la capa
+   corregida; `scripts/build_book1_web.py` lo usa.
+4. **Resultado del Libro I.** Run
+   `puv-boundary-corrections-20261229-01`: 39/39 llamadas, 0 errores de
+   esquema, 185 755 tokens / $0.510330. Capa de corrección: 15 variantes,
+   70 lecturas, 225 atestaciones, 25 comentarios, 8 pendientes sin mapeo y
+   1 pendiente de hueco; 79 `call_id` originales sustituidos. Total vigente:
+   **887 variantes, 2 397 lecturas, 6 551 atestaciones, 388 comentarios y
+   204 pendientes**. Todos `needs_review`.
+5. **Límite conocido.** El hueco de la página impresa 131 no se cose ni se
+   completa: permanece como pendiente `unresolved_missing_scan_pages`.
+
+### 5.2 Regla para extracciones futuras (Libros II–IV)
+
+- Aplicar la misma auditoría de fronteras después de la extracción o, mejor,
+  usar tramos solapados / pares de páginas que no corten unidades.
+- No unir nunca a través de páginas impresas ausentes; no fusionar listas de
+  entradas `Explicit`/`Incipit` separadas.
+- Dejar en `pending`/`uncertain` cualquier frontera no resuelta y conservar
+  siempre los artefactos originales sin modificar.
 
 ## 6. Extrapolación a los cuatro libros de la *Imitatio*
 
@@ -128,7 +176,8 @@ supera el cupo disponible.
 - [ ] Pasada 2 completada; 0 errores de esquema; 0 siglas desconocidas no
       documentadas (las desconocidas se guardan literales).
 - [ ] Conversión validada contra los tres esquemas definitivos.
-- [ ] Auditoría de fronteras de página (Q-30) hecha y afectadas reprocesadas.
+- [x] Auditoría de fronteras de página (Q-30) hecha y afectadas reprocesadas
+      (Libro I; EDR-006); repetir en cada libro nuevo.
 - [ ] `pending.jsonl` revisado y explicado.
 - [ ] Página web regenerada; `uv run pytest` en verde.
 - [ ] `STATUS.md`, `CHANGELOG.md`, `COSTS.md` y este documento actualizados.

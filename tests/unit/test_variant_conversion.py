@@ -216,3 +216,289 @@ def test_convert_entry_leaves_unmapped_lemma_pending():
     assert result["variants"] == []
     assert len(result["pending"]) == 1
     assert result["pending"][0]["reason"] == "lemma_no_mapeado_a_passage_id"
+
+
+def _write_jsonl(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
+        encoding="utf-8",
+    )
+
+
+def _write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def test_load_converted_variants_applies_supersession(tmp_path):
+    from imitatio.extraction.variants import load_converted_variants
+
+    orig = tmp_path / "001-orig"
+    overlay = tmp_path / "002-overlay"
+    orig.mkdir()
+    overlay.mkdir()
+    _write_json(orig / "manifest.json", {"run_id": "orig"})
+    _write_jsonl(
+        orig / "variants.jsonl",
+        [
+            {"variant_id": "VAR-PUV-P0001-page-S002", "passage_id": "IC-B01-C001-U001"},
+            {"variant_id": "VAR-PUV-P0001-page-S001", "passage_id": "IC-B01-C001-U001"},
+        ],
+    )
+    _write_jsonl(
+        orig / "attestations.jsonl",
+        [
+            {"attestation_id": "ATT-PUV-P0001-page-S002-R01-A01"},
+            {"attestation_id": "ATT-PUV-P0001-page-S001-R01-A01"},
+        ],
+    )
+    _write_jsonl(
+        orig / "commentaries.jsonl",
+        [
+            {"commentary_id": "COM-PUV-P0001-page-S002-C01"},
+            {"commentary_id": "COM-PUV-P0001-page-S001-C01"},
+        ],
+    )
+    _write_jsonl(
+        orig / "pending.jsonl",
+        [
+            {"call_id": "PUV-P0001-page__S002"},
+            {"call_id": "PUV-P0001-page__S009"},
+        ],
+    )
+    _write_json(
+        overlay / "manifest.json",
+        {"supersedes_call_ids": ["PUV-P0001-page__S002", "PUV-P0002-page__S001"]},
+    )
+    _write_jsonl(
+        overlay / "variants.jsonl",
+        [{"variant_id": "VAR-PUV-B0001-P0002", "passage_id": "IC-B01-C001-U001"}],
+    )
+    _write_jsonl(
+        overlay / "attestations.jsonl",
+        [{"attestation_id": "ATT-PUV-B0001-P0002-R01-A01"}],
+    )
+    _write_jsonl(
+        overlay / "commentaries.jsonl",
+        [{"commentary_id": "COM-PUV-B0001-P0002-C01"}],
+    )
+    _write_jsonl(overlay / "pending.jsonl", [{"call_id": "PUV-B0001-P0002"}])
+
+    loaded = load_converted_variants(tmp_path)
+    assert {row["variant_id"] for row in loaded["variants"]} == {
+        "VAR-PUV-B0001-P0002",
+        "VAR-PUV-P0001-page-S001",
+    }
+    assert set(loaded["attestations"]) == {
+        "ATT-PUV-B0001-P0002-R01-A01",
+        "ATT-PUV-P0001-page-S001-R01-A01",
+    }
+    assert set(loaded["commentaries"]) == {
+        "COM-PUV-B0001-P0002-C01",
+        "COM-PUV-P0001-page-S001-C01",
+    }
+    assert [row["call_id"] for row in loaded["pending"]] == [
+        "PUV-P0001-page__S009",
+        "PUV-B0001-P0002",
+    ]
+    assert loaded["superseded_call_ids"] == [
+        "PUV-P0001-page__S002",
+        "PUV-P0002-page__S001",
+    ]
+
+
+def test_convert_boundary_run_produces_overlay_and_unresolved_pending(tmp_path):
+    import shutil
+
+    from imitatio.extraction.variants import convert_boundary_run
+
+    shutil.copytree(ROOT / "schemas", tmp_path / "schemas")
+    (tmp_path / "config").mkdir(parents=True)
+    shutil.copy2(
+        ROOT / "config" / "witnesses.yaml",
+        tmp_path / "config" / "witnesses.yaml",
+    )
+    _write_json(
+        tmp_path / "manifests" / "page-maps" / "PUV.json",
+        {
+            "file_id": "PUV-F001",
+            "pages": [
+                {"pdf_page": 1, "printed_page": "1", "chapters": [1]},
+                {"pdf_page": 2, "printed_page": "2", "chapters": [1]},
+            ],
+        },
+    )
+    _write_json(
+        tmp_path / "manifests" / "audits" / "b.json",
+        {
+            "decision_counts": {"unresolved_missing_scan_pages": 1},
+            "boundaries": [
+                {
+                    "boundary_id": "PUV-B0003-P0004",
+                    "left_pdf_page": 3,
+                    "right_pdf_page": 4,
+                    "left_printed_page": "3",
+                    "right_printed_page": "5",
+                    "left_call_id": "PUV-P0003-page__S001",
+                    "right_call_id": "PUV-P0004-page__S001",
+                    "decision": "unresolved_missing_scan_pages",
+                    "flags": ["printed_page_gap"],
+                    "reasons": ["falta la pagina impresa 4"],
+                    "note": None,
+                }
+            ],
+        },
+    )
+    ocr_pages = []
+    for pdf_page in (1, 2):
+        artifact_rel = f"data/ocr-runs/ocr-test/pages/P{pdf_page}.json"
+        (tmp_path / artifact_rel).parent.mkdir(parents=True, exist_ok=True)
+        _write_json(
+            tmp_path / artifact_rel,
+            {
+                "reading_text": "Haec sunt verba.",
+                "transcription_id": f"TR-P{pdf_page}",
+            },
+        )
+        ocr_pages.append(
+            {"source_id": "PUV", "pdf_page": pdf_page, "artifact": artifact_rel}
+        )
+    _write_json(
+        tmp_path / "data" / "ocr-runs" / "ocr-test" / "run.json",
+        {"pages": ocr_pages},
+    )
+    _write_jsonl(
+        tmp_path
+        / "data"
+        / "structured"
+        / "book-01"
+        / "fragments"
+        / "HIR"
+        / "chapter-001.jsonl",
+        [{"passage_id": "IC-B01-C001-U001", "base_text": "Haec sunt verba."}],
+    )
+    exp_dir = tmp_path / "data" / "ocr-experiments" / "boundary-test"
+    _write_json(
+        exp_dir / "manifest.json",
+        {"run_id": "boundary-test", "audit": "manifests/audits/b.json"},
+    )
+    _write_json(
+        exp_dir / "boundary_units.json",
+        {
+            "units": [
+                {
+                    "boundary_id": "PUV-B0001-P0002",
+                    "call_id": "PUV-B0001-P0002",
+                    "left_pdf_page": 1,
+                    "right_pdf_page": 2,
+                    "left_printed_page": "1",
+                    "right_printed_page": "2",
+                    "split_kind": "split_variant",
+                    "merge_rules": ["line_join"],
+                    "component_call_ids": [
+                        "PUV-P0001-page__S002",
+                        "PUV-P0002-page__S001",
+                    ],
+                },
+                {
+                    "boundary_id": "PUV-B0002-P0003",
+                    "call_id": "PUV-B0002-P0003",
+                    "left_pdf_page": 2,
+                    "right_pdf_page": 3,
+                    "left_printed_page": "2",
+                    "right_printed_page": "3",
+                    "split_kind": "split_commentary",
+                    "merge_rules": ["line_join"],
+                    "component_call_ids": [
+                        "PUV-P0002-page__S009",
+                        "PUV-P0003-page__S001",
+                    ],
+                },
+            ]
+        },
+    )
+    _write_json(
+        exp_dir / "variants" / "PUV-B0001-P0002.json",
+        {
+            "segment_id": "PUV-B0001-P0002",
+            "kind": "variant_entry",
+            "chapter_marker": "CAPUT I.",
+            "local_marker": "2)",
+            "lemma": "Haec sunt verba",
+            "lemma_kind": "base_reading",
+            "readings": [
+                {
+                    "reading_id": "r1",
+                    "text": "verba sunt haec",
+                    "kind": "variant",
+                    "literal_attribution": "r2",
+                    "explicit_sigla": ["r2"],
+                    "explicit_names": [],
+                    "collective_expressions": [],
+                    "exception_expressions": [],
+                    "attribution_status": "explicit",
+                    "evidence_quote": "verba sunt haec, r2",
+                }
+            ],
+            "categories": ["LEX"],
+            "commentary": None,
+            "commentary_kind": "none",
+            "cross_references": [],
+            "source_span": "2) Haec sunt verba = verba sunt haec, r2",
+            "certainty": "high",
+            "notes": [],
+        },
+    )
+    out = tmp_path / "out"
+    summary = convert_boundary_run(
+        tmp_path,
+        "boundary-test",
+        output_dir=out,
+        ocr_run="ocr-test",
+    )
+    assert summary["counts"]["variants"] == 1
+    assert summary["counts"]["readings"] == 1
+    assert summary["counts"]["attestations"] == 1
+    assert summary["counts"]["pending"] == 1
+    assert summary["supersedes_call_ids"] == [
+        "PUV-P0001-page__S002",
+        "PUV-P0002-page__S001",
+    ]
+    by_call = {row["call_id"]: row for row in summary["boundary_corrections"]}
+    assert by_call["PUV-B0001-P0002"]["converted"] is True
+    assert by_call["PUV-B0002-P0003"]["converted"] is False
+
+    variants = [
+        json.loads(line)
+        for line in (out / "variants.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert len(variants) == 1
+    variant = variants[0]
+    assert variant["variant_id"] == "VAR-PUV-B0001-P0002"
+    assert variant["passage_id"] == "IC-B01-C001-U001"
+    assert any("Q-30" in note and "PDF 1" in note and "PDF 2" in note for note in variant["notes"])
+    _validate(variant, "variant.schema.json")
+
+    attestations = [
+        json.loads(line)
+        for line in (out / "attestations.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert len(attestations) == 1
+    assert attestations[0]["witness_id"] == "W-CELEST"
+    assert any("Q-30" in note for note in attestations[0]["notes"])
+    _validate(attestations[0], "attestation.schema.json")
+
+    pending = [
+        json.loads(line)
+        for line in (out / "pending.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert len(pending) == 1
+    assert pending[0]["boundary_id"] == "PUV-B0003-P0004"
+    assert pending[0]["reason"] == "unresolved_missing_scan_pages"
+    assert pending[0]["status"] == "pending_verification"
+    assert pending[0]["pdf_page"] == 3
+    assert pending[0]["right_pdf_page"] == 4

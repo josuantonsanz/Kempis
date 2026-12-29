@@ -262,9 +262,12 @@ def _puv_pages(existing: dict[int, dict]) -> list[dict]:
         if p in {193, 294, 357}:
             printed = {193: "85", 294: "146", 357: "177"}[p]
         if p == 279 and printed == "133":
-            # En el ejemplar falta la p. 131 o la numeración está descompuesta;
-            # se conserva el número leído y se anota.
-            notes = ["Número impreso leído 133; la secuencia salta 130→133 (posible error de imprenta o falta de escaneo)."]
+            # Verificado visualmente (Q-30): el PDF 279 está fuera de orden en
+            # el escaneo; la secuencia impresa es 278 (130) -> 280 (132) ->
+            # 279 (133). El único hueco real es 130->132 (falta el impreso 131).
+            notes = ["PDF 279 (impreso 133) está fuera de orden en el escaneo; en la secuencia impresa sigue al PDF 280 (impreso 132); el único hueco real es 130→132 (falta el impreso 131)."]
+        elif p == 280:
+            notes = ["PDF 280 (impreso 132) está fuera de orden en el escaneo; en la secuencia impresa va antes del PDF 279 (impreso 133)."]
         else:
             notes = []
         entries.append(

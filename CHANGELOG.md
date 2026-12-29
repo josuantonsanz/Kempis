@@ -4,6 +4,55 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-29 - Corrección Q-30 de fronteras de página de PUV
+
+- Nuevo `src/imitatio/extraction/boundaries.py` (clasificación y unión de
+  componentes con reglas EDR-005) y `scripts/audit_puv_page_boundaries.py`:
+  auditoría de las **109 fronteras** entre las 110 páginas primarias del
+  aparato del Libro I, ordenadas por página impresa. Resultado
+  `manifests/audits/puv-book1-page-boundaries.json`: **39 `reprocess`**,
+  **1 `unresolved_missing_scan_pages`** (PDF 278→280, falta el impreso 131),
+  **1 `separate_entries`** (PDF 357→358, `Explicit liber primus`),
+  **68 `not_split`**, 0 ambiguas/páginas sin segmentos. Se registra la anomalía
+  de orden del escaneo (PDF 279/impreso 133 precede al PDF 280/impreso 132) y
+  se corrigen las notas de `config/page-maps.yaml` y
+  `manifests/page-maps/PUV.json`.
+- Nuevo `scripts/reprocess_puv_page_boundaries.py` (dry-run por defecto,
+  `--real` con autorización, caché, cupo y topes) y run real
+  `puv-boundary-corrections-20261229-01` (dos pasadas, prompt v3,
+  `--max-tokens 400000 --max-usd 3.00 --concurrency 6`, autorización marco):
+  **39/39 llamadas `completed`**, 0 errores de esquema, **185 755 tokens**
+  (entrada 150 664, salida 35 091, caché 117 828) y **$0.510330 USD**.
+  Unidades compuestas especiales: 235→236 (S011+S012+S001) y 289→290
+  (S016+S001), con criterio de auditoría documentado (no revisión humana).
+- `src/imitatio/extraction/variants.py`: nuevo `convert_boundary_run` (convierte
+  la capa de corrección con trazabilidad de ambas páginas en `notes` y
+  manifiesto de superposición) y `load_converted_variants` (omite variantes,
+  atestaciones, comentarios y pendientes originales de los `call_id`
+  sustituidos). `scripts/convert_puv_variants.py` detecta runs de fronteras;
+  `scripts/build_book1_web.py` usa el cargador con superposición y muestra
+  notas/pendientes de doble página.
+- Overlay convertido en
+  `data/variants/book-01/puv-boundary-corrections-20261229-01/`: **79
+  `call_id` originales sustituidos** (sin duplicados) por **15 variantes,
+  70 lecturas, 225 atestaciones y 25 comentarios** corregidos, más **8
+  pendientes** sin mapeo y **1 pendiente explícito** `page_boundary_unresolved`
+  (278→280). Todos `needs_review`; artefactos originales intactos.
+- Total vigente del Libro I tras superposición: **887 variantes, 2 397
+  lecturas, 6 551 atestaciones, 388 comentarios y 204 pendientes** (antes de
+  Q-30: 889 / 2 364 / 6 431 / 411 / 216). `publication/web/experimentos/libro-i.html`
+  regenerada; `uv run imitatio web build` actualizado.
+- `docs/decisions/EDR-006-puv-page-boundaries.md`, `DECISIONS.md`,
+  `OPEN_QUESTIONS.md` (Q-30 mitigada, revisión humana pendiente),
+  `docs/PUV_VARIANTS_PIPELINE.md`, `COSTS.md` (§4.10 y totales del día),
+  `STATUS.md` y `ROADMAP.md` actualizados. Cupo 2026-12-29: **6 239 475
+  tokens**, **$11.722050 USD**, restante **3 760 525**; acumulado local
+  **11 396 527 tokens** y **$39.060928 USD**.
+- Pruebas nuevas: `tests/unit/test_boundaries.py` (clasificación, unión,
+  orden impreso/anomalía de escaneo, marcadores) y ampliación de
+  `tests/unit/test_variant_conversion.py` (`convert_boundary_run`, overlay y
+  supersesión). `uv run pytest -o addopts="" -q`: **187 passed**.
+
 ## [Sin versión de paquete] - 2026-12-29 - Variantes PUV del Libro I completo y web regenerada
 
 - Extracción de las 102 páginas primarias restantes del aparato de PUV del

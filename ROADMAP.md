@@ -1,6 +1,6 @@
 # ROADMAP.md — Fases, hitos y tareas
 
-> Última actualización: 2026-12-28
+> Última actualización: 2026-12-29
 > Detalle operativo diario en `STATUS.md`. La especificación manda: `PROJECT_SPEC.md` §35 y §45.
 
 ## Hitos tangibles (recomendación de `ideas_iniciales.md`)
@@ -80,13 +80,20 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
    atestaciones, 44 comentarios, 13 pendientes sin `passage_id`; ver
    `docs/experiments/2026-12-29-capitulo1-variantes-puv.md`). **[x] Libro I
    completo extraído y convertido (2026-12-29)**: 110/110 páginas primarias
-   del aparato, 889 variantes, 2 364 lecturas, 6 431 atestaciones, 411
-   comentarios y 216 pendientes (`needs_review`); lotes b1–b5 con 5 544 916
-   tokens / $10.100151 (ver `COSTS.md` §4.9). **[ ]** revisar muestras y
-   revalidar `passage_id` con el texto de referencia limpio cuando esté
-   disponible. **[ ] Auditoría de fronteras de página PUV (Q-30)** y reproceso
-   con contexto de ambas páginas antes de cerrar la extracción. Guía de
-   proceso y extrapolación a los cuatro libros: `docs/PUV_VARIANTS_PIPELINE.md`.
+   del aparato; extracción inicial 889 variantes, 2 364 lecturas, 6 431
+   atestaciones, 411 comentarios y 216 pendientes (`needs_review`); lotes
+   b1–b5 con 5 544 916 tokens / $10.100151 (ver `COSTS.md` §4.9).
+   **[x] Auditoría de fronteras de página PUV y corrección Q-30 (EDR-006,
+   2026-12-29):** 109 fronteras auditadas (39 `reprocess`, 1 hueco 278→280,
+   1 `separate_entries`, 68 `not_split`), run
+   `puv-boundary-corrections-20261229-01` (39/39, 185 755 tokens /
+   $0.510330), 79 `call_id` originales sustituidos mediante superposición
+   trazable; total vigente **887 variantes, 2 397 lecturas, 6 551
+   atestaciones, 388 comentarios y 204 pendientes**. **[ ]** revisar muestras
+   y revalidar `passage_id` con el texto de referencia limpio cuando esté
+   disponible; falta la revisión humana de las correcciones y del aparato.
+   Guía de proceso y extrapolación a los cuatro libros:
+   `docs/PUV_VARIANTS_PIPELINE.md`.
 7. **Colación y comprobación del Libro I por fragmentos**: alinear HIR–PUA de
    forma independiente, contrastar con PUV, revisar discrepancias (posible
    pasada de IA por fragmento); conservar evidencia, no confundir silencio con
@@ -96,8 +103,9 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
    fragmentos HIR↔PUA (`IC-B01-CNNN-UUU`) junto a las imágenes HIR/PUA, con
    aparato crítico separado y panel MSK reservado; **[x] página web experimental**
    `publication/web/experimentos/libro-i.html` a dos columnas por capítulos
-   (HIR/PUA, aparato PUV desplegable y 889 variantes PUV del Libro I a la
-   altura de su fragmento, sin revisión humana); **[ ]** mostrar los
+   (HIR/PUA, aparato PUV desplegable y 887 variantes PUV vigentes del Libro I
+   a la altura de su fragmento, con superposición Q-30 y 204 pendientes
+   visibles, sin revisión humana); **[ ]** mostrar los
    fragmentos TEI numerados, edición/revisión y estado de verificación.
    **[x] offset inicial MSK identificado** (PDF 30 índice, PDF 31 Libro I
    cap. I; Libro I PDF 31–72; Libro II PDF 73; texto hasta PDF 260),

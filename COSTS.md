@@ -1,14 +1,15 @@
 # COSTS.md — Cupo de API, tarifas y control de consumo
 
 > Última actualización: 2026-12-29
-> Estado: piloto OCR, OCR del Libro I completo y **extracción de variantes PUV
-> del Libro I completo** (110 páginas de aparato) procesados mecánicamente; todo
-> sigue pendiente de revisión humana.
-> Consumo acumulado: **11 210 772 tokens** y **$38.550598 USD** estimados con
+> Estado: piloto OCR, OCR del Libro I completo, **extracción de variantes PUV
+> del Libro I completo** (110 páginas de aparato) y **corrección Q-30 de
+> fronteras de página** procesados mecánicamente; todo sigue pendiente de
+> revisión humana.
+> Consumo acumulado: **11 396 527 tokens** y **$39.060928 USD** estimados con
 > `usage` real.
-> Consumo del día 2026-12-29: **6 053 720 tokens** (entrada 4 850 555 + salida
-> 694 361 en los lotes b1–b5; caché 4 407 384) y **$11.211720 USD**;
-> cupo restante: **3 946 280 de 10 000 000 tokens** (60.537 % consumido).
+> Consumo del día 2026-12-29: **6 239 475 tokens** (entrada 5 433 518 + salida
+> 805 957; caché 4 898 039) y **$11.722050 USD**;
+> cupo restante: **3 760 525 de 10 000 000 tokens** (62.395 % consumido).
 
 ## 1. Límite duro conocido
 
@@ -334,9 +335,58 @@ conversión mecánica (`--max-tokens 3500000 --max-usd 25.00` por lote):
   5 544 916 (b1–b5) = **6 053 720 tokens** y **$11.211720 USD**; 1 971
   entradas en `logs/api_usage.jsonl` (389 del 2026-12-28 y 1 582 del 2026-12-29).
   Cupo restante: 3 946 280 tokens.
-- **Pendiente antes de cerrar el Libro I:** auditoría de fronteras de página
-  Q-30 y reproceso con contexto de ambas páginas si procede; validación formal
-  HIR = PUA + variantes PUV; revisión humana.
+- **Pendiente antes de cerrar el Libro I:** validación formal HIR = PUA +
+  variantes PUV; revisión humana.
+
+### 4.10 Corrección Q-30 de fronteras de página de PUV (2026-12-29)
+
+Antes de cerrar la extracción se auditó el Libro I completo y se reprocesaron
+las unidades partidas entre páginas con contexto de ambas páginas (sin
+modificar los artefactos originales).
+
+- **Auditoría:** `manifests/audits/puv-book1-page-boundaries.json` (script
+  `scripts/audit_puv_page_boundaries.py`, módulo
+  `src/imitatio/extraction/boundaries.py`). 109 fronteras entre las 110 páginas
+  primarias del aparato, ordenadas por página impresa: **39 `reprocess`**
+  (37 detectadas por la heurística + 235→236 y 289→290 reclasificadas con
+  criterios de auditoría documentados), **1 `unresolved_missing_scan_pages`**
+  (PDF 278→280: falta la página impresa 131; no se une texto a través del
+  hueco), **1 `separate_entries`** (PDF 357→358, entradas `Explicit liber
+  primus`), **68 `not_split`**, 0 ambiguas y 0 páginas sin segmentos. La
+  auditoría registra la anomalía de orden del escaneo: PDF 279 (impreso 133)
+  precede al PDF 280 (impreso 132); la secuencia impresa correcta es
+  278 (130) → [falta 131] → 280 (132) → 279 (133) → 282 (134).
+- **Reproceso:** `scripts/reprocess_puv_page_boundaries.py --real
+  --authorized-by "Josua Anton Sanz (responsable) - autorizacion marco
+  2026-12-28, Q-30 boundaries" --max-tokens 400000 --max-usd 3.00 --concurrency
+  6 --write-audit`, run `puv-boundary-corrections-20261229-01` (dos pasadas,
+  prompt v3, modelo `gpt-5.6-terra`): **39/39 llamadas `completed`**, 0 fallos,
+  0 errores de esquema, 0 aciertos de caché; **185 755 tokens** (entrada
+  150 664, salida 35 091, caché 117 828) y **$0.510330 USD**. Las unidades
+  compuestas especiales fueron 235→236 (S011+S012+S001) y 289→290 (S016+S001).
+- **Conversión con superposición:** `scripts/convert_puv_variants.py --run-id
+  puv-boundary-corrections-20261229-01` escribe
+  `data/variants/book-01/puv-boundary-corrections-20261229-01/` y un manifiesto
+  con `supersedes_call_ids`: **79 `call_id` originales sustituidos** (sin
+  duplicados) por **15 variantes, 70 lecturas, 225 atestaciones y 25
+  comentarios** corregidos, más **8 pendientes** sin mapeo de lema y **1
+  pendiente explícito** por el hueco 278→280. Todos los registros corregidos
+  quedan en `needs_review`; el cargador
+  (`load_converted_variants`) omite automáticamente las entradas originales
+  sustituidas.
+- **Total vigente del Libro I tras la superposición:** **887 variantes,
+  2 397 lecturas, 6 551 atestaciones, 388 comentarios y 204 pendientes** (frente
+  a 889 / 2 364 / 6 431 / 411 / 216 antes de Q-30; se retiraron 17 variantes,
+  37 lecturas, 105 atestaciones, 48 comentarios y 21 pendientes originales).
+  Queda como lacuna irreducible el hueco de la página impresa 131 (pendiente
+  explícito `unresolved_missing_scan_pages`).
+- **Total del día 2026-12-29 actualizado:** 6 053 720 + 185 755 =
+  **6 239 475 tokens** y **$11.722050 USD**; 2 010 entradas en
+  `logs/api_usage.jsonl` (389 del 2026-12-28 y 1 621 del 2026-12-29). Cupo
+  restante: **3 760 525 tokens**. Acumulado local del proyecto:
+  **11 396 527 tokens** y **$39.060928 USD**.
+- **Pendiente:** revisión humana de los artefactos y de las correcciones;
+  validación formal HIR = PUA + variantes PUV.
 
 Después se prevé una revisión humana de los artefactos (incluidos los criterios
 de Q-29 sobre marcas de Hirsche, acentos y s alta) y una revisión de
@@ -359,8 +409,11 @@ hipotéticas como autorización de gasto.**
 
 Total local de IMITATIO: **1 207 666 tokens** de entrada + salida (entrada
 789 122, salida 418 544; 200 058 cacheados) y **$6.240667 USD** estimados
-(102 llamadas reales, 0 fallidas). El libro local no contabiliza el uso de otros
-proyectos que comparten la clave (Q-07).
+(102 llamadas reales, 0 fallidas) solo para las ejecuciones iniciales listadas
+en esta tabla. Las ejecuciones posteriores del 2026-12-29 se detallan en
+§4.6–§4.10 y §6; el acumulado local vigente está en la cabecera
+(**11 396 527 tokens** y **$39.060928 USD**). El libro local no contabiliza el
+uso de otros proyectos que comparten la clave (Q-07).
 
 ## 6. Registro de decisiones
 
@@ -469,3 +522,16 @@ proyectos que comparten la clave (Q-07).
   6 053 720 tokens (60,537 % del cupo; restante 3 946 280) y $11.211720 USD**;
   acumulado local del proyecto 11 210 772 tokens y $38.550598 USD. Detalle en
   §4.9; pendiente auditoría Q-30 y revisión humana.
+- **2026-12-29** — **Corrección Q-30 de fronteras de página de PUV:** auditoría
+  de las 109 fronteras del Libro I (39 `reprocess`, 1 hueco de escaneo
+  278→280, 1 `separate_entries`, 68 `not_split`; anomalía de orden 279/280
+  documentada) y reproceso del run `puv-boundary-corrections-20261229-01`
+  (39/39 llamadas, 0 errores, 185 755 tokens, $0.510330 USD; autorización marco,
+  `--max-tokens 400000 --max-usd 3.00`, concurrencia 6). Conversión con
+  superposición: 79 `call_id` sustituidos por 15 variantes, 70 lecturas, 225
+  atestaciones, 25 comentarios y 9 pendientes (8 sin mapeo + 1 hueco de
+  página). Total vigente del Libro I: 887 variantes, 2 397 lecturas, 6 551
+  atestaciones, 388 comentarios y 204 pendientes. **Total del día 2026-12-29:
+  6 239 475 tokens (62,395 % del cupo; restante 3 760 525) y $11.722050 USD**;
+  acumulado local 11 396 527 tokens y $39.060928 USD. Detalle en §4.10; todo
+  `needs_review`.

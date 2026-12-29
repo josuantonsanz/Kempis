@@ -45,7 +45,7 @@
 | Q-27 | Convención de identificadores para futuras fuentes | técnica | baja | abierta |
 | Q-28 | Obtención de la introducción de Puyol (apartados III, VII, IX) | alcance | media | abierta |
 | Q-29 | Representación diplomática de marcas de Hirsche, acentos y s alta | filológica | media | **resuelta 2026-12-28** (EDR-005; segunda pasada elegida en prueba A/B) |
-| Q-30 | Unidades de PUV que cruzan fronteras de página (variantes/comentarios partidos) | técnica / filológica | alta | abierta (auditoría y costura pendientes) |
+| Q-30 | Unidades de PUV que cruzan fronteras de página (variantes/comentarios partidos) | técnica / filológica | alta | mitigada 2026-12-29 (revisión humana y validación pendientes) |
 
 ---
 
@@ -407,12 +407,12 @@
   sin modificar; la integración de la segunda pasada en el runner y el
   reprocesado de las 43 páginas requieren nueva autorización y estimación.
 
-### Q-30 - Unidades de PUV que cruzan fronteras de página - ABIERTA
+### Q-30 - Unidades de PUV que cruzan fronteras de página - MITIGADA (revisión humana pendiente)
 
 - **Contexto.** Detectado por el responsable (2026-12-29) al revisar la
   extracción de variantes: una entrada de variante o una explicación puede
   empezar al final de una página de PUV y continuar al principio de la
-  siguiente. La extracción actual procesa página a página.
+  siguiente. La extracción inicial procesaba página a página.
 - **Comprobación en el capítulo 1 (2026-12-29):**
   - La pasada 1 cubre el 100 % del texto OCR de cada página: no se pierden
     caracteres.
@@ -424,19 +424,42 @@
   - En el caso 163→164 se generan dos registros `uncertain`; la lectura de
     `m1` queda troceada (`tatem`) y se degrada la atribución, aunque el texto
     literal siga en los artefactos.
-- **Mitigación propuesta (no aplicada aún):**
-  1. Auditar todas las fronteras de página de PUV (última línea / primera
-     línea) y clasificarlas: entrada completa, continuación de frase,
-     continuación de lectura, comentario partido o traducción partida.
-  2. Reprocesar solo las unidades afectadas con contexto de ambas páginas
-     (o con solapamiento de página), conservando trazabilidad de ambas
-     páginas; no reconstruir ni completar texto por suposición.
-  3. En extracciones futuras, incluir contexto de vecindad o tramos que no
-     corten unidades, y dejar en `pending`/`uncertain` cualquier frontera no
-     resuelta.
-- **Estado.** Abierta (prioridad alta). No invalida el texto literal ya
-  guardado, pero sí exige auditoría y reproceso antes de considerar cerradas
-  las variantes de PUV.
+- **Mitigación aplicada en el Libro I (2026-12-29, EDR-006):**
+  1. **Auditoría de las 109 fronteras** entre las 110 páginas primarias del
+     aparato (`manifests/audits/puv-book1-page-boundaries.json`):
+     **39 `reprocess`**, **1 `unresolved_missing_scan_pages`** (PDF 278→280;
+     falta el impreso 131), **1 `separate_entries`** (PDF 357→358, lista
+     `Explicit liber primus`), **68 `not_split`**, 0 ambiguas y 0 páginas sin
+     segmentos. El orden de auditoría es por página impresa: se registra que
+     PDF 279 (impreso 133) precede al PDF 280 (impreso 132) en el escaneo; la
+     secuencia lógica es 278 (130) → [falta 131] → 280 (132) → 279 (133) →
+     282 (134). Los mapas de página PUV llevan la nota corregida.
+  2. **Reproceso con contexto de ambas páginas** (run
+     `puv-boundary-corrections-20261229-01`, 39/39 llamadas `completed`,
+     0 errores de esquema, **185 755 tokens** y **$0.510330 USD**; autorización
+     marco, `--max-tokens 400000 --max-usd 3.00`, concurrencia 6), con las
+     reglas de unión EDR-005 (guion) o salto de línea literal, sin completar
+     texto. Unidades compuestas especiales: 235→236 (S011+S012+S001) y
+     289→290 (S016+S001), con criterio de auditoría documentado y explícito,
+     no revisión humana. Las fronteras 278→280 y 357→358 no se unen.
+  3. **Superposición trazable:** `data/variants/book-01/puv-boundary-corrections-20261229-01/`
+     declara **79 `call_id` originales sustituidos** (sin duplicados) y aporta
+     15 variantes, 70 lecturas, 225 atestaciones, 25 comentarios, 8 pendientes
+     sin mapeo y 1 pendiente explícito del hueco, todos `needs_review`. El
+     cargador `load_converted_variants` omite las entradas originales
+     sustituidas y la web ya usa la capa corregida. Los artefactos originales
+     no se modifican.
+  4. **Total vigente del Libro I:** 887 variantes, 2 397 lecturas, 6 551
+     atestaciones, 388 comentarios y 204 pendientes (frente a 889 / 2 364 /
+     6 431 / 411 / 216 antes de Q-30).
+  5. **Extracciones futuras:** aplicar la misma auditoría de fronteras o usar
+     tramos solapados que no corten unidades; dejar siempre en
+     `pending`/`uncertain` lo no resuelto.
+- **Estado.** Mitigación técnica aplicada e integrada (EDR-006). Queda
+  pendiente la **revisión humana** de las correcciones y de los artefactos, la
+  validación formal HIR = PUA + variantes PUV y la laguna irreducible de la
+  página impresa 131 (pendiente explícito `unresolved_missing_scan_pages`, sin
+  costura ni invención).
 
 ---
 
@@ -502,3 +525,10 @@
   documentada en `docs/PUV_VARIANTS_PIPELINE.md` y
   `docs/experiments/2026-12-29-capitulo1-variantes-puv.md`. Pendiente
   auditoría de fronteras y reproceso con contexto de ambas páginas.
+- **2026-12-29** — **Q-30 mitigada en el Libro I (EDR-006):** auditoría de las
+  109 fronteras (39 `reprocess`, 1 hueco 278→280, 1 `separate_entries`, 68
+  `not_split`), reproceso con contexto de ambas páginas (run
+  `puv-boundary-corrections-20261229-01`, 39/39, 185 755 tokens, $0.510330),
+  superposición de 79 `call_id` y total vigente de 887 variantes / 2 397
+  lecturas / 6 551 atestaciones / 388 comentarios / 204 pendientes. Queda
+  pendiente la revisión humana y la validación formal.

@@ -28,7 +28,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from imitatio.extraction.variants import convert_experiment_run  # noqa: E402
+from imitatio.extraction.variants import (  # noqa: E402
+    convert_boundary_run,
+    convert_experiment_run,
+)
 
 
 def main() -> None:
@@ -39,13 +42,23 @@ def main() -> None:
     parser.add_argument("--mapping-threshold", type=float, default=0.55)
     args = parser.parse_args()
     output = Path(args.output) if args.output else None
-    summary = convert_experiment_run(
-        ROOT,
-        args.run_id,
-        output_dir=output,
-        ocr_run=args.ocr_run,
-        mapping_threshold=args.mapping_threshold,
-    )
+    exp_dir = ROOT / "data" / "ocr-experiments" / args.run_id
+    if (exp_dir / "boundary_units.json").is_file():
+        summary = convert_boundary_run(
+            ROOT,
+            args.run_id,
+            output_dir=output,
+            ocr_run=args.ocr_run,
+            mapping_threshold=args.mapping_threshold,
+        )
+    else:
+        summary = convert_experiment_run(
+            ROOT,
+            args.run_id,
+            output_dir=output,
+            ocr_run=args.ocr_run,
+            mapping_threshold=args.mapping_threshold,
+        )
     counts = summary["counts"]
     print(
         f"Conversión {args.run_id}: {counts['variants']} variante(s), "

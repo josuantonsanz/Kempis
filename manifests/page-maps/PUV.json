@@ -6,7 +6,7 @@
   "source_path": "corpus/apparatus/PUV/original/Variantes_du_livre_De_imitatione_Christi.pdf",
   "source_sha256": "904b2213362610023419ddad3d396487ad40f2df0ed6dbd942d9441ae2af6edc",
   "source_page_count": 884,
-  "generated_at": "2026-12-28T23:10:02+00:00",
+  "generated_at": "2026-12-29T13:04:33+00:00",
   "generated_by": "imitatio page-map build",
   "scope": {
     "label": "Libro I completo (aparato PUV) + piloto caps. 1-3",
@@ -1540,7 +1540,7 @@
       "is_duplicate": false,
       "primary_pdf_page": null,
       "notes": [
-        "Número impreso leído 133; la secuencia salta 130→133 (posible error de imprenta o falta de escaneo)."
+        "PDF 279 (impreso 133) está fuera de orden en el escaneo; en la secuencia impresa sigue al PDF 280 (impreso 132); el único hueco real es 130→132 (falta el impreso 131)."
       ]
     },
     {
@@ -1555,7 +1555,9 @@
       "in_pilot_scope": false,
       "is_duplicate": false,
       "primary_pdf_page": null,
-      "notes": []
+      "notes": [
+        "PDF 280 (impreso 132) está fuera de orden en el escaneo; en la secuencia impresa va antes del PDF 279 (impreso 133)."
+      ]
     },
     {
       "pdf_page": 282,

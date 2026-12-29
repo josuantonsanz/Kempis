@@ -16,8 +16,9 @@
 - Estructura de directorios creada (96 carpetas; contenido vacío con `.gitkeep`
   donde procede).
 - Documentación operativa: `AGENTS.md`, `README.md`, `ROADMAP.md`,
-  `STATUS.md`, `CHANGELOG.md`, `DECISIONS.md` (+ 10 ADR y 4 EDR en
-  `docs/decisions/`), `OPEN_QUESTIONS.md` (29 cuestiones: 13 resueltas),
+  `STATUS.md`, `CHANGELOG.md`, `DECISIONS.md` (+ 15 ADR y 5 EDR en
+  `docs/decisions/`), `OPEN_QUESTIONS.md` (30 cuestiones: 14 resueltas;
+  Q-30 mitigada en lo técnico con revisión humana pendiente),
   `COSTS.md`, `BIBLIOGRAPHY.md`, `GLOSSARY.md`, `CONTRIBUTING.md`,
   `docs/LLM_UI_SMELLS.md` (guía de diseño del sitio).
 - **Licencia y visibilidad (Q-24, ADR-009):** repositorio
@@ -28,7 +29,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 176 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 187 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -76,9 +77,9 @@
   El 2026-12-28 se consumieron **5 157 052 tokens** (51,571 % del cupo diario;
   389 registros en `logs/api_usage.jsonl`; $27,338878 USD acumulados). El cupo
   se reinició a 0 a las 24:00 Europe/Madrid del 2026-12-28. El 2026-12-29 se
-  han consumido **6 053 720 tokens** (60,537 %; 1 582 registros del día;
-  $11.211720 USD), con **3 946 280 restantes**. Acumulado local del proyecto:
-  11 210 772 tokens y $38.550598 USD.
+  han consumido **6 239 475 tokens** (62,395 %; 1 621 registros del día;
+  $11.722050 USD), con **3 760 525 restantes**. Acumulado local del proyecto:
+  11 396 527 tokens y $39.060928 USD; 2 010 registros en `logs/api_usage.jsonl`.
 - **OCR del Libro I completo (2026-12-28/29):** run
   `20261228-book1-ocr-v1-01` con `--scope book1 --concurrency 6`
   (`--max-tokens 6100000 --max-usd 46.00`): 278 páginas (HIR 79, PUA 89,
@@ -159,17 +160,19 @@
   **5 544 916 tokens** (entrada 4 850 555, salida 694 361, caché 4 407 384) y
   **$10.100151 USD**. Conversión acumulada: **857 variantes, 2 266 lecturas,
   6 105 atestaciones, 367 comentarios y 203 pendientes** (`needs_review`). Con
-  el capítulo 1, el Libro I tiene **889 variantes, 2 364 lecturas, 6 431
-  atestaciones, 411 comentarios y 216 pendientes** en 25 capítulos; cobertura
-  de las 110 páginas primarias del aparato sin huecos. Detalle en `COSTS.md`
-  §4.9.
+  el capítulo 1, la extracción inicial del Libro I sumó **889 variantes,
+  2 364 lecturas, 6 431 atestaciones, 411 comentarios y 216 pendientes** en
+  25 capítulos; cobertura de las 110 páginas primarias del aparato sin huecos.
+  Tras la corrección Q-30 (siguiente punto) el total vigente es **887
+  variantes, 2 397 lecturas, 6 551 atestaciones, 388 comentarios y 204
+  pendientes**. Detalle en `COSTS.md` §4.9–§4.10.
 - **Variantes PUV en la comparativa web (2026-12-29):** `libro-i.html`
-  regenerada con las **889 variantes** del Libro I **a la altura de su
+  regenerada con las **887 variantes** vigentes del Libro I **a la altura de su
   fila/fragmento** (lema, lecturas con tipo y atribución, colectivas literales,
-  comentarios desplegables); las 216 entradas pendientes de asignar a fragmento
-  quedan en un desplegable al final de su capítulo. La tarjeta del índice de
-  experimentos lo indica. Todo marcado como borrador mecánico sin revisión
-  humana.
+  comentarios desplegables); las **204 entradas pendientes** quedan en un
+  desplegable al final de su capítulo, incluidas las 8 correcciones de frontera
+  sin mapeo y el hueco explícito 278→280. La tarjeta del índice de experimentos
+  lo indica. Todo marcado como borrador mecánico sin revisión humana.
 - **Visor local MSK (2026-12-29):** `imitatio review serve` incorpora visor
   del facsímil MSK (botón «Manuscrito (MSK)») con navegación por página PDF,
   renderizado bajo demanda desde el PDF original (`/api/msk`,
@@ -179,16 +182,32 @@
   la página tiene inicio de capítulo, título, línea/fracción aproximada,
   incipit y estado `pending_review`. No se ha publicado el facsímil en la web
   pública todavía.
-- **Riesgo abierto Q-30 - fronteras de página de PUV (2026-12-29):** la
-  extracción página a página conserva el 100 % del texto OCR, pero parte
-  unidades que cruzan página (p. ej. PDF 158→159, 160→161 y sobre todo
-  163→164, con `suam sequentes sensuali-` / `tatem, m1`). Afecta a la cohesión
-  lectura-atestación, no al texto literal. Mitigación pendiente: auditoría de
-  todas las fronteras y reproceso con contexto de ambas páginas. Proceso
-  documentado (incluida la extrapolación a los cuatro libros) en
-  `docs/PUV_VARIANTS_PIPELINE.md` y `OPEN_QUESTIONS.md` (Q-30). La extracción
-  masiva del Libro I terminó (110 páginas); los resultados deberán pasar la
-  auditoría de fronteras antes de darse por cerrados.
+- **Mitigación Q-30 - fronteras de página de PUV (2026-12-29):** auditoría
+  mecánica de las 109 fronteras entre las 110 páginas primarias del aparato
+  (`manifests/audits/puv-book1-page-boundaries.json`, EDR-006):
+  **39 `reprocess`**, **1 `unresolved_missing_scan_pages`** (PDF 278→280;
+  falta la página impresa 131; no se cose a través del hueco), **1
+  `separate_entries`** (PDF 357→358, lista `Explicit liber primus`),
+  **68 `not_split`**, 0 ambiguas. La auditoría ordena por página impresa y
+  registra la anomalía del escaneo: PDF 279 (impreso 133) precede al PDF 280
+  (impreso 132); el orden lógico es 278 (130) → [falta 131] → 280 (132) →
+  279 (133) → 282 (134). Los mapas de página PUV llevan notas corregidas.
+  Reproceso con contexto de ambas páginas (run
+  `puv-boundary-corrections-20261229-01`, 39/39 llamadas `completed`, 0 errores
+  de esquema, **185 755 tokens** y **$0.510330 USD**; autorización marco,
+  `--max-tokens 400000 --max-usd 3.00`, concurrencia 6), incluida la unidad
+  compuesta especial 235→236 (S011+S012+S001) y 289→290 (S016+S001). La
+  conversión con superposición
+  (`data/variants/book-01/puv-boundary-corrections-20261229-01/`) declara
+  **79 `call_id` originales sustituidos** (sin duplicados) y aporta 15
+  variantes, 70 lecturas, 225 atestaciones, 25 comentarios, 8 pendientes sin
+  mapeo y 1 pendiente explícito del hueco, todos `needs_review`; el cargador
+  `load_converted_variants` omite las entradas originales sustituidas. Los
+  artefactos originales quedan intactos. El Libro I vigente suma **887
+  variantes, 2 397 lecturas, 6 551 atestaciones, 388 comentarios y 204
+  pendientes**. Queda pendiente la revisión humana y la validación formal
+  HIR = PUA + variantes PUV. Proceso y extrapolación en
+  `docs/PUV_VARIANTS_PIPELINE.md` y `OPEN_QUESTIONS.md` (Q-30).
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con

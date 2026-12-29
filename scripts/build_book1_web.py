@@ -26,6 +26,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from imitatio.alignment.segments import normalize_comparison  # noqa: E402
+from imitatio.extraction.variants import load_converted_variants  # noqa: E402
 from imitatio.ingest.page_maps import load_page_map  # noqa: E402
 from imitatio.publication.book1_page import render_book1_page  # noqa: E402
 
@@ -75,43 +76,8 @@ def _read_jsonl(path: Path) -> list[dict[str, Any]]:
 
 
 def _load_converted_variants(root: Path) -> dict[str, Any]:
-    """Carga todos los directorios convertidos de `data/variants/book-01/`."""
-    base = root / "data" / "variants" / "book-01"
-    variants: dict[str, dict[str, Any]] = {}
-    attestations: dict[str, dict[str, Any]] = {}
-    commentaries: dict[str, dict[str, Any]] = {}
-    pending: list[dict[str, Any]] = []
-    if not base.is_dir():
-        return {
-            "variants": [],
-            "attestations": attestations,
-            "commentaries": commentaries,
-            "pending": pending,
-        }
-    for run_dir in sorted(base.iterdir()):
-        if not run_dir.is_dir():
-            continue
-        if not (run_dir / "variants.jsonl").is_file():
-            continue
-        for row in _read_jsonl(run_dir / "variants.jsonl"):
-            key = str(row.get("variant_id"))
-            if key not in variants:
-                variants[key] = row
-        for row in _read_jsonl(run_dir / "attestations.jsonl"):
-            key = str(row.get("attestation_id"))
-            if key not in attestations:
-                attestations[key] = row
-        for row in _read_jsonl(run_dir / "commentaries.jsonl"):
-            key = str(row.get("commentary_id"))
-            if key not in commentaries:
-                commentaries[key] = row
-        pending.extend(_read_jsonl(run_dir / "pending.jsonl"))
-    return {
-        "variants": list(variants.values()),
-        "attestations": attestations,
-        "commentaries": commentaries,
-        "pending": pending,
-    }
+    """Carga los directorios convertidos aplicando las sustituciones Q-30."""
+    return load_converted_variants(root / "data" / "variants" / "book-01")
 
 
 def _display_variant(
@@ -188,16 +154,28 @@ def _display_pending(item: dict[str, Any]) -> dict[str, Any]:
         comms.append(
             {"kind": output.get("commentary_kind"), "text": output.get("commentary")}
         )
+    notes = [
+        f"pendiente: {item.get('reason') or item.get('mapping', {}).get('status') or 'sin mapeo'}"
+    ]
+    if item.get("boundary_provenance"):
+        notes.append(str(item["boundary_provenance"]))
+    if item.get("kind") == "page_boundary_unresolved":
+        notes.extend(str(text) for text in (item.get("reasons") or []))
+        if item.get("note"):
+            notes.append(str(item["note"]))
+    locator = f"PUV PDF {item.get('pdf_page')}"
+    if item.get("right_pdf_page"):
+        locator += f" → PDF {item['right_pdf_page']}"
+        if item.get("right_printed_page"):
+            locator += f" (p. {item.get('printed_page')} → {item.get('right_printed_page')})"
     return {
         "variant_id": item.get("call_id"),
         "lemma": output.get("lemma"),
         "categories": output.get("categories") or [],
         "readings": readings,
         "commentaries": comms,
-        "notes": [
-            f"pendiente de asignar a fragmento: {item.get('reason') or item.get('mapping', {}).get('status') or 'sin mapeo'}"
-        ],
-        "locator": f"PUV PDF {item.get('pdf_page')}",
+        "notes": notes,
+        "locator": locator,
     }
 
 

@@ -483,25 +483,9 @@ def reading_count_label(readings: list[dict[str, Any]]) -> int:
     return len(readings)
 
 
-def convert_experiment_run(
-    root: Path,
-    run_id: str,
-    *,
-    output_dir: Path | None = None,
-    ocr_run: str = "20261228-book1-ocr-v1-01",
-    mapping_threshold: float = 0.55,
-) -> dict[str, Any]:
-    """Convierte un run experimental de dos pasadas a los esquemas definitivos."""
+def _load_conversion_context(root: Path, ocr_run: str) -> dict[str, Any]:
+    """Carga catálogo, mapas de página, OCR y candidatos HIR/PUA compartidos."""
     root = Path(root)
-    exp_dir = root / "data" / "ocr-experiments" / run_id
-    if not (exp_dir / "variants").is_dir():
-        raise SystemExit(f"No hay salida de pasada 2 en {exp_dir / 'variants'}")
-    out_root = output_dir or (root / "data" / "variants" / "book-01" / run_id)
-    if not out_root.is_absolute():
-        out_root = root / out_root
-    out_root = out_root.resolve()
-    out_root.mkdir(parents=True, exist_ok=True)
-
     witness_index = load_witness_index(root)
     page_map = json.loads(
         (root / "manifests" / "page-maps" / "PUV.json").read_text(encoding="utf-8")
@@ -509,7 +493,6 @@ def convert_experiment_run(
     pages_by_num = {int(p["pdf_page"]): p for p in page_map.get("pages") or []}
     file_id = page_map.get("file_id") or "PUV-F001"
 
-    # OCR de PUV para offsets de caracteres y transcription_id
     ocr_manifest = json.loads(
         (root / "data" / "ocr-runs" / ocr_run / "run.json").read_text(encoding="utf-8")
     )
@@ -526,7 +509,6 @@ def convert_experiment_run(
             "transcription_id": artifact.get("transcription_id"),
         }
 
-    # Candidatos HIR por capítulo
     hir_by_chapter: dict[int, list[dict[str, Any]]] = {}
     for chapter in range(1, 26):
         path = (
@@ -550,8 +532,6 @@ def convert_experiment_run(
             for row in rows
         ]
 
-    # Mapa versículo PUA -> conjunto de passage_id HIR por capítulo (a partir
-    # de la alineación fina), para resolver marcadores locales numéricos.
     verse_passages_by_chapter: dict[int, dict[int, set[str]]] = {}
     fine_dir = root / "data" / "structured" / "book-01" / "fine"
     if fine_dir.is_dir():
@@ -569,6 +549,43 @@ def convert_experiment_run(
                         continue
                     verse_map.setdefault(int(verse), set()).add(pid)
             verse_passages_by_chapter[chapter] = verse_map
+
+    return {
+        "witness_index": witness_index,
+        "pages_by_num": pages_by_num,
+        "file_id": file_id,
+        "ocr_pages": ocr_pages,
+        "hir_by_chapter": hir_by_chapter,
+        "verse_passages_by_chapter": verse_passages_by_chapter,
+    }
+
+
+def convert_experiment_run(
+    root: Path,
+    run_id: str,
+    *,
+    output_dir: Path | None = None,
+    ocr_run: str = "20261228-book1-ocr-v1-01",
+    mapping_threshold: float = 0.55,
+) -> dict[str, Any]:
+    """Convierte un run experimental de dos pasadas a los esquemas definitivos."""
+    root = Path(root)
+    exp_dir = root / "data" / "ocr-experiments" / run_id
+    if not (exp_dir / "variants").is_dir():
+        raise SystemExit(f"No hay salida de pasada 2 en {exp_dir / 'variants'}")
+    out_root = output_dir or (root / "data" / "variants" / "book-01" / run_id)
+    if not out_root.is_absolute():
+        out_root = root / out_root
+    out_root = out_root.resolve()
+    out_root.mkdir(parents=True, exist_ok=True)
+
+    ctx = _load_conversion_context(root, ocr_run)
+    witness_index = ctx["witness_index"]
+    pages_by_num = ctx["pages_by_num"]
+    file_id = ctx["file_id"]
+    ocr_pages = ctx["ocr_pages"]
+    hir_by_chapter = ctx["hir_by_chapter"]
+    verse_passages_by_chapter = ctx["verse_passages_by_chapter"]
 
     manifest = json.loads((exp_dir / "manifest.json").read_text(encoding="utf-8"))
     # Mapa call_id -> metadatos de la pasada 1 (página y raw_text)
@@ -751,3 +768,401 @@ def convert_experiment_run(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     return summary
+
+
+def _boundary_chapters(
+    *,
+    left_page: dict[str, Any],
+    right_page: dict[str, Any],
+    output: dict[str, Any],
+) -> list[int]:
+    chapters: set[int] = set()
+    for entry in (left_page, right_page):
+        for chapter in entry.get("chapters") or []:
+            try:
+                value = int(chapter)
+            except (TypeError, ValueError):
+                continue
+            if 1 <= value <= 25:
+                chapters.add(value)
+    if not chapters:
+        marker = str(output.get("chapter_marker") or "")
+        roman = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5}
+        key = marker.upper().replace("CAPUT", "").strip(" .")
+        if key in roman:
+            chapters.add(roman[key])
+    return sorted(chapters)
+
+
+def _boundary_provenance_note(
+    *,
+    unit: dict[str, Any],
+    left_pdf: int,
+    right_pdf: int,
+    left_printed: Any,
+    right_printed: Any,
+) -> str:
+    components = ", ".join(str(x) for x in unit.get("component_call_ids") or [])
+    rules = ", ".join(str(x) for x in unit.get("merge_rules") or []) or "ninguna"
+    return (
+        "Corrección Q-30 de frontera de página (criterio de auditoría, no revisión "
+        f"humana): unidad {unit.get('call_id')}; páginas PUV PDF {left_pdf} "
+        f"(impresa {left_printed}) y PDF {right_pdf} (impresa {right_printed}); "
+        f"componentes sustituidos: {components}; reglas de unión: {rules}; "
+        "texto literal unido y trazabilidad completos en boundary_units.json del run "
+        "de corrección."
+    )
+
+
+def convert_boundary_run(
+    root: Path,
+    run_id: str,
+    *,
+    output_dir: Path | None = None,
+    ocr_run: str = "20261228-book1-ocr-v1-01",
+    mapping_threshold: float = 0.55,
+) -> dict[str, Any]:
+    """Convierte un run Q-30 de corrección de fronteras de página de PUV.
+
+    Produce los mismos esquemas definitivos que `convert_experiment_run`, más
+    un manifiesto que declara los `call_id` originales sustituidos. Las
+    fronteras sin solución (p. ej. hueco de escaneo) se conservan como
+    pendientes explícitos y no sustituyen a las entradas originales.
+    """
+    root = Path(root)
+    exp_dir = root / "data" / "ocr-experiments" / run_id
+    units_path = exp_dir / "boundary_units.json"
+    if not units_path.is_file():
+        raise SystemExit(f"No hay unidades de frontera en {units_path}")
+    if not (exp_dir / "variants").is_dir():
+        raise SystemExit(f"No hay salida de pasada 2 en {exp_dir / 'variants'}")
+    out_root = output_dir or (root / "data" / "variants" / "book-01" / run_id)
+    if not out_root.is_absolute():
+        out_root = root / out_root
+    out_root = out_root.resolve()
+    out_root.mkdir(parents=True, exist_ok=True)
+
+    ctx = _load_conversion_context(root, ocr_run)
+    witness_index = ctx["witness_index"]
+    pages_by_num = ctx["pages_by_num"]
+    file_id = ctx["file_id"]
+    ocr_pages = ctx["ocr_pages"]
+    hir_by_chapter = ctx["hir_by_chapter"]
+    verse_passages_by_chapter = ctx["verse_passages_by_chapter"]
+
+    manifest = json.loads((exp_dir / "manifest.json").read_text(encoding="utf-8"))
+    units_doc = json.loads(units_path.read_text(encoding="utf-8"))
+    units = [u for u in units_doc.get("units") or [] if isinstance(u, dict)]
+
+    all_variants: list[dict[str, Any]] = []
+    all_attestations: list[dict[str, Any]] = []
+    all_commentaries: list[dict[str, Any]] = []
+    all_pending: list[dict[str, Any]] = []
+    superseded_call_ids: list[str] = []
+    superseded_uids: list[str] = []
+    boundary_corrections: list[dict[str, Any]] = []
+
+    for unit in units:
+        call_id = str(unit.get("call_id"))
+        variant_path = exp_dir / "variants" / f"{call_id}.json"
+        left_pdf = int(unit["left_pdf_page"])
+        right_pdf = int(unit["right_pdf_page"])
+        correction_row: dict[str, Any] = {
+            "boundary_id": unit.get("boundary_id"),
+            "call_id": call_id,
+            "left_pdf_page": left_pdf,
+            "right_pdf_page": right_pdf,
+            "left_printed_page": unit.get("left_printed_page"),
+            "right_printed_page": unit.get("right_printed_page"),
+            "component_call_ids": list(unit.get("component_call_ids") or []),
+            "converted": False,
+        }
+        if not variant_path.is_file():
+            correction_row["reason"] = "sin_salida_pasada2"
+            boundary_corrections.append(correction_row)
+            continue
+        output = json.loads(variant_path.read_text(encoding="utf-8"))
+        left_page = pages_by_num.get(left_pdf, {})
+        right_page = pages_by_num.get(right_pdf, {})
+        chapters = _boundary_chapters(
+            left_page=left_page, right_page=right_page, output=output
+        )
+        candidates: list[dict[str, Any]] = []
+        for ch in chapters:
+            candidates.extend(hir_by_chapter.get(ch, []))
+        verse_map: dict[int, set[str]] = {}
+        if len(chapters) == 1:
+            verse_map = verse_passages_by_chapter.get(chapters[0], {})
+        elif chapters:
+            for ch in chapters:
+                for verse, pids in verse_passages_by_chapter.get(ch, {}).items():
+                    verse_map.setdefault(verse, set()).update(pids)
+        left_ocr = ocr_pages.get(left_pdf, {})
+        page_meta = {
+            "pdf_page": left_pdf,
+            "printed_page": unit.get("left_printed_page"),
+            "chapters": chapters,
+        }
+        source_ref = {
+            "source_id": "PUV",
+            "file_id": file_id,
+            "pdf_page": left_pdf,
+            "printed_page": unit.get("left_printed_page"),
+            "transcription_id": left_ocr.get("transcription_id"),
+            "char_start": None,
+            "char_end": None,
+            "line_id": None,
+        }
+        converted = convert_entry(
+            output,
+            call_id=call_id,
+            page_meta=page_meta,
+            witness_index=witness_index,
+            passage_candidates=candidates,
+            source_ref=source_ref,
+            mapping_threshold=mapping_threshold,
+            verse_to_passage=verse_map,
+        )
+        provenance_note = _boundary_provenance_note(
+            unit=unit,
+            left_pdf=left_pdf,
+            right_pdf=right_pdf,
+            left_printed=unit.get("left_printed_page"),
+            right_printed=unit.get("right_printed_page"),
+        )
+        for variant in converted["variants"]:
+            variant.setdefault("notes", []).append(provenance_note)
+        for attestation in converted["attestations"]:
+            attestation.setdefault("notes", []).append(provenance_note)
+        for commentary in converted["commentaries"]:
+            commentary.setdefault("notes", []).append(provenance_note)
+        for pending in converted["pending"]:
+            pending["boundary_id"] = unit.get("boundary_id")
+            pending["right_pdf_page"] = right_pdf
+            pending["right_printed_page"] = unit.get("right_printed_page")
+            pending["boundary_provenance"] = provenance_note
+            pending["supersedes_call_ids"] = list(
+                unit.get("component_call_ids") or []
+            )
+        all_variants.extend(converted["variants"])
+        all_attestations.extend(converted["attestations"])
+        all_commentaries.extend(converted["commentaries"])
+        all_pending.extend(converted["pending"])
+
+        component_ids = [str(x) for x in unit.get("component_call_ids") or []]
+        superseded_call_ids.extend(component_ids)
+        superseded_uids.extend(_safe_uid(cid) for cid in component_ids)
+        correction_row.update(
+            {
+                "converted": True,
+                "variants": len(converted["variants"]),
+                "readings": sum(len(v["readings"]) for v in converted["variants"]),
+                "attestations": len(converted["attestations"]),
+                "commentaries": len(converted["commentaries"]),
+                "pending": len(converted["pending"]),
+                "supersedes_call_ids": component_ids,
+            }
+        )
+        boundary_corrections.append(correction_row)
+
+    # Fronteras no resueltas: se conservan como pendientes explícitos y no se
+    # sustituye ninguna entrada original.
+    audit_rel = str(
+        manifest.get("audit") or "manifests/audits/puv-book1-page-boundaries.json"
+    )
+    audit_path = root / audit_rel
+    unresolved_boundaries: list[dict[str, Any]] = []
+    audit_decisions: dict[str, int] = {}
+    if audit_path.is_file():
+        audit_data = json.loads(audit_path.read_text(encoding="utf-8"))
+        audit_decisions = dict(audit_data.get("decision_counts") or {})
+        for boundary in audit_data.get("boundaries") or []:
+            decision = str(boundary.get("decision") or "")
+            if decision not in {
+                "unresolved_missing_scan_pages",
+                "ambiguous_keep_pending",
+            }:
+                continue
+            boundary_id = str(boundary.get("boundary_id"))
+            row = {
+                "entry_uid": boundary_id,
+                "call_id": boundary_id,
+                "boundary_id": boundary_id,
+                "kind": "page_boundary_unresolved",
+                "pdf_page": boundary.get("left_pdf_page"),
+                "printed_page": boundary.get("left_printed_page"),
+                "right_pdf_page": boundary.get("right_pdf_page"),
+                "right_printed_page": boundary.get("right_printed_page"),
+                "left_call_id": boundary.get("left_call_id"),
+                "right_call_id": boundary.get("right_call_id"),
+                "decision": decision,
+                "status": "pending_verification",
+                "reason": decision,
+                "flags": list(boundary.get("flags") or []),
+                "reasons": list(boundary.get("reasons") or []),
+                "note": boundary.get("note"),
+                "left_tail_excerpt": boundary.get("left_tail_excerpt"),
+                "right_head_excerpt": boundary.get("right_head_excerpt"),
+                "human_reviewed": False,
+            }
+            all_pending.append(row)
+            unresolved_boundaries.append(row)
+
+    def write_jsonl(name: str, rows: list[dict[str, Any]]) -> None:
+        (out_root / name).write_text(
+            "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
+            encoding="utf-8",
+        )
+
+    from jsonschema import Draft202012Validator
+
+    schema_errors: list[str] = []
+    for label, rows, schema_name in (
+        ("variant", all_variants, "variant.schema.json"),
+        ("attestation", all_attestations, "attestation.schema.json"),
+        ("commentary", all_commentaries, "commentary.schema.json"),
+    ):
+        schema = json.loads((root / "schemas" / schema_name).read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema)
+        for index, row in enumerate(rows):
+            errors = list(validator.iter_errors(row))
+            for error in errors[:1]:
+                schema_errors.append(
+                    f"{label}[{index}] {error.message} en /{'/'.join(str(p) for p in error.absolute_path)}"
+                )
+    if schema_errors:
+        raise SystemExit(
+            "La conversión de fronteras produjo objetos inválidos: "
+            + "; ".join(schema_errors[:5])
+        )
+
+    write_jsonl("variants.jsonl", all_variants)
+    write_jsonl("attestations.jsonl", all_attestations)
+    write_jsonl("commentaries.jsonl", all_commentaries)
+    write_jsonl("pending.jsonl", all_pending)
+    summary = {
+        "run_id": run_id,
+        "kind": "puv_page_boundary_corrections_converted",
+        "ocr_run": ocr_run,
+        "status": "machine_processed_needs_review",
+        "human_reviewed": False,
+        "output_dir": str(out_root),
+        "audit": audit_rel,
+        "audit_decision_counts": audit_decisions,
+        "supersedes_call_ids": sorted(set(superseded_call_ids)),
+        "boundary_corrections": boundary_corrections,
+        "unresolved_boundaries": unresolved_boundaries,
+        "counts": {
+            "variants": len(all_variants),
+            "readings": sum(len(v["readings"]) for v in all_variants),
+            "attestations": len(all_attestations),
+            "commentaries": len(all_commentaries),
+            "pending": len(all_pending),
+            "superseded_call_ids": len(set(superseded_call_ids)),
+        },
+        "notes": [
+            "Corrección mecánica Q-30; todas las variantes, atestaciones y "
+            "comentarios quedan en review_status needs_review.",
+            "Cada entrada corregida sustituye a las entradas originales de las dos "
+            "páginas enlazadas; los artefactos originales no se modifican.",
+            "Las fronteras sin solución se conservan como pendientes explícitos.",
+        ],
+    }
+    (out_root / "manifest.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return summary
+
+
+def _variant_uid(variant_id: str) -> str:
+    return variant_id[4:] if variant_id.startswith("VAR-") else variant_id
+
+
+def _commentary_uid(commentary_id: str) -> str:
+    match = re.match(r"^COM-(.+)-C\d+$", commentary_id)
+    return match.group(1) if match else commentary_id
+
+
+def _attestation_uid(attestation_id: str) -> str:
+    match = re.match(r"^ATT-(.+)-R\d+-A\d+$", attestation_id)
+    return match.group(1) if match else attestation_id
+
+
+def load_converted_variants(base_dir: Path) -> dict[str, Any]:
+    """Carga directorios convertidos aplicando sustituciones Q-30 explícitas.
+
+    Los manifiestos de corrección de frontera declaran `supersedes_call_ids`.
+    Sus entradas corregidas (y las de otros runs) se cargan, pero se omiten
+    las variantes, atestaciones, comentarios y pendientes originales cuyos
+    `call_id` quedan sustituidos, evitando duplicados.
+    """
+    base = Path(base_dir)
+    variants: dict[str, dict[str, Any]] = {}
+    attestations: dict[str, dict[str, Any]] = {}
+    commentaries: dict[str, dict[str, Any]] = {}
+    pending: list[dict[str, Any]] = []
+    if not base.is_dir():
+        return {
+            "variants": [],
+            "attestations": attestations,
+            "commentaries": commentaries,
+            "pending": pending,
+            "superseded_call_ids": [],
+        }
+    run_dirs = [
+        run_dir
+        for run_dir in sorted(base.iterdir())
+        if run_dir.is_dir() and (run_dir / "variants.jsonl").is_file()
+    ]
+    superseded_call_ids: set[str] = set()
+    for run_dir in run_dirs:
+        manifest_path = run_dir / "manifest.json"
+        if not manifest_path.is_file():
+            continue
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        for call_id in manifest.get("supersedes_call_ids") or []:
+            superseded_call_ids.add(str(call_id))
+    superseded_uids = {_safe_uid(call_id) for call_id in superseded_call_ids}
+
+    def read_jsonl(path: Path) -> list[dict[str, Any]]:
+        if not path.is_file():
+            return []
+        return [
+            json.loads(line)
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+
+    for run_dir in run_dirs:
+        for row in read_jsonl(run_dir / "variants.jsonl"):
+            key = str(row.get("variant_id"))
+            if _variant_uid(key) in superseded_uids:
+                continue
+            if key not in variants:
+                variants[key] = row
+        for row in read_jsonl(run_dir / "attestations.jsonl"):
+            key = str(row.get("attestation_id"))
+            if _attestation_uid(key) in superseded_uids:
+                continue
+            if key not in attestations:
+                attestations[key] = row
+        for row in read_jsonl(run_dir / "commentaries.jsonl"):
+            key = str(row.get("commentary_id"))
+            if _commentary_uid(key) in superseded_uids:
+                continue
+            if key not in commentaries:
+                commentaries[key] = row
+        for row in read_jsonl(run_dir / "pending.jsonl"):
+            if str(row.get("call_id") or "") in superseded_call_ids:
+                continue
+            pending.append(row)
+    return {
+        "variants": list(variants.values()),
+        "attestations": attestations,
+        "commentaries": commentaries,
+        "pending": pending,
+        "superseded_call_ids": sorted(superseded_call_ids),
+    }
