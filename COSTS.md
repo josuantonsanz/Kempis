@@ -1,15 +1,14 @@
 # COSTS.md — Cupo de API, tarifas y control de consumo
 
-> Última actualización: 2026-12-28
-> Estado: **43 páginas del piloto OCR procesadas mecánicamente** en dos runs v2
-> (`20261228-pilot-sample15-01` y `20261228-pilot-rest28-01`), **prueba A/B
-> Q-29** (`q29-ab-guiones-20261228`), **reprocesado v3 con segunda pasada**
-> (`20261228-pilot-v3-pass2-01`) y **prueba HIR v3.1 text-only con
-> concurrencia** (`20261228-hir-v31-textonly-01`); todas las transcripciones
-> siguen pendientes de revisión humana.
-> Consumo acumulado: **1 264 092 tokens** (entrada 831 866 + salida 432 226;
-> 200 058 de entrada cacheados) y **$6.490339 USD** estimados con `usage` real.
-> Cupo restante: **8 735 908 de 10 000 000 tokens** (12.641 % consumido).
+> Última actualización: 2026-12-29
+> Estado: piloto OCR, OCR del Libro I completo y **extracción de variantes PUV
+> del Libro I completo** (110 páginas de aparato) procesados mecánicamente; todo
+> sigue pendiente de revisión humana.
+> Consumo acumulado: **11 210 772 tokens** y **$38.550598 USD** estimados con
+> `usage` real.
+> Consumo del día 2026-12-29: **6 053 720 tokens** (entrada 4 850 555 + salida
+> 694 361 en los lotes b1–b5; caché 4 407 384) y **$11.211720 USD**;
+> cupo restante: **3 946 280 de 10 000 000 tokens** (60.537 % consumido).
 
 ## 1. Límite duro conocido
 
@@ -306,10 +305,42 @@ llamada del intento anterior (PDF 43, fallo de serialización corregido) consumi
 5 078 tokens y **$0.011986**. Acumulado: 1 264 092 tokens (12.641 % del cupo;
 restante 8 735 908) y $6.490339; 111 entradas en el libro local.
 
+### 4.9 Variantes PUV del Libro I completo (2026-12-29)
+
+Tras los experimentos y el capítulo 1 (§6), se extrajeron las 102 páginas
+restantes del aparato de PUV del Libro I en cinco lotes con
+`scripts/extract_puv_variants_two_pass.py --concurrency 6`, dos pasadas v3 y
+conversión mecánica (`--max-tokens 3500000 --max-usd 25.00` por lote):
+
+| Lote | Páginas | Páginas PDF | Llamadas | Entrada | Salida | Caché | Tokens | Coste (USD) |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| `puv-book1-variants-20261229-b1` | 22 | 164–171, 192–205 | 311 | 1 041 715 | 143 995 | 945 608 | 1 185 710 | 2.109276 |
+| `puv-book1-variants-20261229-b2` | 20 | 206–219, 230–235 | 288 | 964 851 | 140 219 | 876 896 | 1 105 070 | 2.033917 |
+| `puv-book1-variants-20261229-b3` | 21 | 236–243, 264–267, 278–280, 282–287 | 296 | 990 197 | 138 488 | 899 800 | 1 128 685 | 2.022610 |
+| `puv-book1-variants-20261229-b4` | 15 | 288–297, 308–312 | 234 | 784 798 | 110 440 | 716 568 | 895 238 | 1.605054 |
+| `puv-book1-variants-20261229-b5` | 24 | 313–315, 326–331, 344–358 | 320 | 1 068 994 | 161 219 | 968 512 | 1 230 213 | 2.329294 |
+| **Total b1–b5** | **102** | | **1 449** | **4 850 555** | **694 361** | **4 407 384** | **5 544 916** | **10.100151** |
+
+- Todos los lotes `completed`, 0 llamadas fallidas, 0 errores de esquema.
+- Conversión acumulada b1–b5: **857 variantes, 2 266 lecturas, 6 105
+  atestaciones, 367 comentarios y 203 pendientes** (todos `needs_review`).
+  Con el capítulo 1: **889 variantes, 2 364 lecturas, 6 431 atestaciones, 411
+  comentarios y 216 pendientes** repartidos en 25 capítulos.
+- Cobertura: 102 páginas de los lotes + 6 de `puv-chapter1-variants-20261229-01`
+  + 2 de `puv-variants-2pass-20261229-03` = **110 páginas primarias del aparato
+  de PUV del Libro I** (PDF 156–358), sin duplicados ni huecos respecto al mapa
+  de páginas.
+- **Total del día 2026-12-29:** 268 954 (experimentos) + 239 850 (capítulo 1) +
+  5 544 916 (b1–b5) = **6 053 720 tokens** y **$11.211720 USD**; 1 971
+  entradas en `logs/api_usage.jsonl` (389 del 2026-12-28 y 1 582 del 2026-12-29).
+  Cupo restante: 3 946 280 tokens.
+- **Pendiente antes de cerrar el Libro I:** auditoría de fronteras de página
+  Q-30 y reproceso con contexto de ambas páginas si procede; validación formal
+  HIR = PUA + variantes PUV; revisión humana.
+
 Después se prevé una revisión humana de los artefactos (incluidos los criterios
-de Q-29 sobre marcas de Hirsche, acentos y s alta), una extracción estructurada
-de variantes y una revisión de discrepancias (roles `variant_extraction` y
-`discrepancy_review`), aún no estimadas.
+de Q-29 sobre marcas de Hirsche, acentos y s alta) y una revisión de
+discrepancias (rol `discrepancy_review`), aún no estimada.
 
 (Muestra manuscrita: **no incluida**; sin OCR del manuscrito.)
 
@@ -427,3 +458,14 @@ proyectos que comparten la clave (Q-07).
   11 pendientes sin `passage_id` inventado. **Acumulado del día: 508 804
   tokens (5,088 % del cupo; restante 9 491 196) y $1,111569 USD.** Detalle en
   `docs/experiments/2026-12-29-capitulo1-variantes-puv.md`.
+- **2026-12-29** — **Variantes PUV del Libro I completo (lotes b1–b5):**
+  102 páginas restantes del aparato (PDF 164–358 primarias, sin los duplicados
+  ya excluidos por el mapa) con dos pasadas v3,
+  `--concurrency 6`, autorización marco; 5 lotes `puv-book1-variants-20261229-b1`
+  a `-b5`, 1 449 llamadas, 0 fallos, 0 errores de esquema; **5 544 916
+  tokens** (entrada 4 850 555, salida 694 361, caché 4 407 384) y
+  **$10.100151 USD**. Conversión: 857 variantes, 2 266 lecturas, 6 105
+  atestaciones, 367 comentarios, 203 pendientes. **Total del día 2026-12-29:
+  6 053 720 tokens (60,537 % del cupo; restante 3 946 280) y $11.211720 USD**;
+  acumulado local del proyecto 11 210 772 tokens y $38.550598 USD. Detalle en
+  §4.9; pendiente auditoría Q-30 y revisión humana.

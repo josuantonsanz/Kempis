@@ -78,12 +78,15 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
    (`src/imitatio/extraction/variants.py`, `scripts/convert_puv_variants.py`;
    capítulo 1 completo: 8 páginas PUV, 32 variantes, 98 lecturas, 326
    atestaciones, 44 comentarios, 13 pendientes sin `passage_id`; ver
-   `docs/experiments/2026-12-29-capitulo1-variantes-puv.md`). **[ ]** ampliar
-   al resto del Libro I, revisar muestras y revalidar `passage_id` con el
-   texto de referencia limpio cuando esté disponible. **[ ] Auditoría de
-   fronteras de página PUV (Q-30)** y reproceso con contexto de ambas páginas
-   antes de cerrar la extracción. Guía de proceso y extrapolación a los cuatro
-   libros: `docs/PUV_VARIANTS_PIPELINE.md`.
+   `docs/experiments/2026-12-29-capitulo1-variantes-puv.md`). **[x] Libro I
+   completo extraído y convertido (2026-12-29)**: 110/110 páginas primarias
+   del aparato, 889 variantes, 2 364 lecturas, 6 431 atestaciones, 411
+   comentarios y 216 pendientes (`needs_review`); lotes b1–b5 con 5 544 916
+   tokens / $10.100151 (ver `COSTS.md` §4.9). **[ ]** revisar muestras y
+   revalidar `passage_id` con el texto de referencia limpio cuando esté
+   disponible. **[ ] Auditoría de fronteras de página PUV (Q-30)** y reproceso
+   con contexto de ambas páginas antes de cerrar la extracción. Guía de
+   proceso y extrapolación a los cuatro libros: `docs/PUV_VARIANTS_PIPELINE.md`.
 7. **Colación y comprobación del Libro I por fragmentos**: alinear HIR–PUA de
    forma independiente, contrastar con PUV, revisar discrepancias (posible
    pasada de IA por fragmento); conservar evidencia, no confundir silencio con
@@ -93,7 +96,8 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
    fragmentos HIR↔PUA (`IC-B01-CNNN-UUU`) junto a las imágenes HIR/PUA, con
    aparato crítico separado y panel MSK reservado; **[x] página web experimental**
    `publication/web/experimentos/libro-i.html` a dos columnas por capítulos
-   (HIR/PUA y aparato PUV desplegable, sin revisión humana); **[ ]** mostrar los
+   (HIR/PUA, aparato PUV desplegable y 889 variantes PUV del Libro I a la
+   altura de su fragmento, sin revisión humana); **[ ]** mostrar los
    fragmentos TEI numerados, edición/revisión y estado de verificación.
    **[x] offset inicial MSK identificado** (PDF 30 índice, PDF 31 Libro I
    cap. I; Libro I PDF 31–72; Libro II PDF 73; texto hasta PDF 260),

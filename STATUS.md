@@ -75,8 +75,10 @@
   común con proyectos hermanos coordinada por el responsable (Q-06, Q-07).
   El 2026-12-28 se consumieron **5 157 052 tokens** (51,571 % del cupo diario;
   389 registros en `logs/api_usage.jsonl`; $27,338878 USD acumulados). El cupo
-  se reinició a 0 a las 24:00 Europe/Madrid del 2026-12-28, de modo que el
-  2026-12-29 empieza con 10 000 000 disponibles.
+  se reinició a 0 a las 24:00 Europe/Madrid del 2026-12-28. El 2026-12-29 se
+  han consumido **6 053 720 tokens** (60,537 %; 1 582 registros del día;
+  $11.211720 USD), con **3 946 280 restantes**. Acumulado local del proyecto:
+  11 210 772 tokens y $38.550598 USD.
 - **OCR del Libro I completo (2026-12-28/29):** run
   `20261228-book1-ocr-v1-01` con `--scope book1 --concurrency 6`
   (`--max-tokens 6100000 --max-usd 46.00`): 278 páginas (HIR 79, PUA 89,
@@ -150,12 +152,24 @@
   atestaciones, 44 comentarios y 13 pendientes**. Informe:
   `docs/experiments/2026-12-29-capitulo1-variantes-puv.md`. Acumulado del día:
   508 804 tokens / $1,111569; cupo restante 9 491 196.
-- **Variantes PUV en la comparativa web (2026-12-29):** `libro-i.html` muestra
-  las 32 variantes codificadas del capítulo 1 **a la altura de su fila/fragmento**
-  (lema, lecturas con tipo y atribución, colectivas literales, comentarios
-  desplegables); las 13 entradas pendientes de asignar a fragmento quedan en un
-  desplegable al final del capítulo. La tarjeta del índice de experimentos lo
-  indica. Todo marcado como borrador mecánico sin revisión humana.
+- **Variantes PUV del Libro I completo (2026-12-29):** los cinco lotes
+  `puv-book1-variants-20261229-b1`…`b5` (102 páginas primarias restantes del
+  aparato, PDF 164–358) terminaron `completed` con dos pasadas v3 y
+  `--concurrency 6`: 1 449 llamadas, 0 fallos, 0 errores de esquema,
+  **5 544 916 tokens** (entrada 4 850 555, salida 694 361, caché 4 407 384) y
+  **$10.100151 USD**. Conversión acumulada: **857 variantes, 2 266 lecturas,
+  6 105 atestaciones, 367 comentarios y 203 pendientes** (`needs_review`). Con
+  el capítulo 1, el Libro I tiene **889 variantes, 2 364 lecturas, 6 431
+  atestaciones, 411 comentarios y 216 pendientes** en 25 capítulos; cobertura
+  de las 110 páginas primarias del aparato sin huecos. Detalle en `COSTS.md`
+  §4.9.
+- **Variantes PUV en la comparativa web (2026-12-29):** `libro-i.html`
+  regenerada con las **889 variantes** del Libro I **a la altura de su
+  fila/fragmento** (lema, lecturas con tipo y atribución, colectivas literales,
+  comentarios desplegables); las 216 entradas pendientes de asignar a fragmento
+  quedan en un desplegable al final de su capítulo. La tarjeta del índice de
+  experimentos lo indica. Todo marcado como borrador mecánico sin revisión
+  humana.
 - **Visor local MSK (2026-12-29):** `imitatio review serve` incorpora visor
   del facsímil MSK (botón «Manuscrito (MSK)») con navegación por página PDF,
   renderizado bajo demanda desde el PDF original (`/api/msk`,
@@ -173,9 +187,8 @@
   todas las fronteras y reproceso con contexto de ambas páginas. Proceso
   documentado (incluida la extrapolación a los cuatro libros) en
   `docs/PUV_VARIANTS_PIPELINE.md` y `OPEN_QUESTIONS.md` (Q-30). La extracción
-  masiva del resto del Libro I está en marcha por lotes con concurrencia 6;
-  los resultados deberán pasar la auditoría de fronteras antes de darse por
-  cerrados.
+  masiva del Libro I terminó (110 páginas); los resultados deberán pasar la
+  auditoría de fronteras antes de darse por cerrados.
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con

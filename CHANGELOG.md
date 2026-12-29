@@ -4,6 +4,23 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-29 - Variantes PUV del Libro I completo y web regenerada
+
+- Extracción de las 102 páginas primarias restantes del aparato de PUV del
+  Libro I en cinco lotes `puv-book1-variants-20261229-b1`…`b5` (dos pasadas v3,
+  `--concurrency 6`, autorización marco): 1 449 llamadas, 0 fallos, 0 errores
+  de esquema, **5 544 916 tokens** y **$10.100151 USD**.
+- Conversión mecánica acumulada: **857 variantes, 2 266 lecturas, 6 105
+  atestaciones, 367 comentarios y 203 pendientes** (todos `needs_review`). Con
+  el capítulo 1, el Libro I completo suma **889 variantes, 2 364 lecturas,
+  6 431 atestaciones, 411 comentarios y 216 pendientes** en 25 capítulos.
+- `publication/web/experimentos/libro-i.html`: regenerada con las 889 variantes
+  a la altura de su fragmento; `imitatio web build` actualizado. Sin revisión
+  humana; pendiente auditoría Q-30.
+- `COSTS.md`, `STATUS.md`: totales del día 2026-12-29 (6 053 720 tokens /
+  $11.211720; cupo restante 3 946 280) y acumulados.
+- Pruebas: `uv run pytest` → **176 passed**.
+
 ## [Sin versión de paquete] - 2026-12-29 - Capítulos del Libro I acotados en MSK y selector en el visor
 
 - `corpus/manuscripts/MSK/foliation.yaml`: los 25 inicios de capítulo del
@@ -14,7 +31,7 @@ versiones publicadas.
 - `review/library.py`, `review/assets/*`: `/api/msk` incluye los capítulos;
   el visor añade selector «Ir a capítulo…» y muestra en cada página los
   capítulos que empiezan, con posición aproximada, incipit y estado.
-- `corpus/manuscripts/MSK/README.md`, `STATUS.md`, `ROADMAP.md`:actualizados.
+- `corpus/manuscripts/MSK/README.md`, `STATUS.md`, `ROADMAP.md`: actualizados.
 - Pruebas: `uv run pytest` → **176 passed**.
 
 ## [Sin versión de paquete] - 2026-12-29 - Offset inicial MSK y visor local del manuscrito
