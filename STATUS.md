@@ -30,7 +30,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 191 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 193 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -131,6 +131,18 @@
   Hirsche separado y aparato PUV en OCR bruto desplegable. Se marca como
   borrador mecánico sin revisión humana; no es la edición publicada. Añadida
   tarjeta en el índice de experimentos y enlace desde la portada.
+- **Experimento «Hirsche en verso» (2026-12-29):**
+  `publication/web/experimentos/hirsche-verso.html` (generada por
+  `scripts/build_book1_minimal_experiment.py` con
+  `src/imitatio/publication/book1_verse.py`; sin API) presenta el Libro I como
+  64 estancias y **1 506 líneas** contadas por capítulo (1…N), con los números
+  impresos de Hirsche separados del cuerpo. Al margen izquierdo lleva **536
+  notas de Aronensis** (diferencias de palabras frente al texto continuo PUA,
+  Puyol 1886) y **190 notas de De Advocatis** (lecturas del aparato PUV
+  atribuidas explícitamente a `W-ADV`/c1, 55 con anclaje aproximado; ADG/ADP
+  siguen sin transcribir, Q-01). Sin revisión humana; no incluye pendientes de
+  PUV ni edita puntuación o marcas de Hirsche. Tarjeta añadida al índice de
+  experimentos.
 - **Experimentos de extracción de variantes de PUV (2026-12-29):** probados
   sobre PDF 158 y 160 con `gpt-5.6-terra` (rol `variant_extraction`):
   `scripts/extract_puv_variants_experiment.py` (una pasada; página completa y

@@ -4,6 +4,26 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-29 - Experimento «Hirsche en verso» (variantes al margen)
+
+- Nueva página experimental minimalista y autocontenida
+  `publication/web/experimentos/hirsche-verso.html`: HIR del Libro I en líneas
+  contadas por capítulo (1…N) y agrupadas en 64 estancias, con los números de
+  línea impresos de Hirsche separados del cuerpo (`data-printed-line`). Margen
+  izquierdo con **536 notas de Aronensis** (diferencias de palabras frente al
+  texto continuo PUA) y **190 notas de De Advocatis** (lecturas del aparato PUV
+  con atribución explícita a `W-ADV`/c1; 55 con anclaje aproximado; las
+  ediciones ADG/ADP no se usan, Q-01). No incluye pendientes de PUV ni edita la
+  puntuación o las marcas de Hirsche; todo es borrador mecánico sin revisión
+  humana.
+- Nuevos `src/imitatio/publication/book1_verse.py` y
+  `scripts/build_book1_minimal_experiment.py` (sin API ni coste; 25 capítulos,
+  64 estancias, 1 506 líneas). Tarjeta añadida al índice
+  `publication/web/experimentos/index.html`.
+- Pruebas nuevas `tests/unit/test_book1_verse.py` (líneas/numeración impresa,
+  notas de Aronensis y Advocatis, renderizado y escapado).
+  `uv run pytest -o addopts="" -q`: **193 passed**.
+
 ## [Sin versión de paquete] - 2026-12-29 - Auditoría cruzada HIR↔PUA + variantes PUV del Libro I
 
 - Nuevo `src/imitatio/validation/cross_audit.py` y

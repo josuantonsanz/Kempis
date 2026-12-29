@@ -112,8 +112,11 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
    `publication/web/experimentos/libro-i.html` a dos columnas por capítulos
    (HIR/PUA, aparato PUV desplegable y 887 variantes PUV vigentes del Libro I
    a la altura de su fragmento, con superposición Q-30 y 204 pendientes
-   visibles, sin revisión humana); **[ ]** mostrar los
-   fragmentos TEI numerados, edición/revisión y estado de verificación.
+   visibles, sin revisión humana); **[x] experimento minimalista «Hirsche en
+   verso»** (`publication/web/experimentos/hirsche-verso.html`: 25 capítulos,
+   64 estancias, 1 506 líneas contadas, 536 notas marginales de Aronensis y
+   190 de De Advocatis; borrador mecánico sin revisión humana); **[ ]** mostrar
+   los fragmentos TEI numerados, edición/revisión y estado de verificación.
    **[x] offset inicial MSK identificado** (PDF 30 índice, PDF 31 Libro I
    cap. I; Libro I PDF 31–72; Libro II PDF 73; texto hasta PDF 260),
    **25 capítulos del Libro I acotados visualmente** en `foliation.yaml` y
