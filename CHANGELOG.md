@@ -4,6 +4,19 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-29 - Capítulos del Libro I acotados en MSK y selector en el visor
+
+- `corpus/manuscripts/MSK/foliation.yaml`: los 25 inicios de capítulo del
+  Libro I identificados visualmente (inicial decorada/rúbrica/incipit) con
+  página PDF, fracción vertical y línea aproximada, todos `pending_review`.
+  Libro I = PDF 31–72; Libro II comienza en PDF 73. Páginas con dos capítulos:
+  PDF 36 (caps. 4 y 5) y PDF 39 (caps. 8 y 9).
+- `review/library.py`, `review/assets/*`: `/api/msk` incluye los capítulos;
+  el visor añade selector «Ir a capítulo…» y muestra en cada página los
+  capítulos que empiezan, con posición aproximada, incipit y estado.
+- `corpus/manuscripts/MSK/README.md`, `STATUS.md`, `ROADMAP.md`:actualizados.
+- Pruebas: `uv run pytest` → **176 passed**.
+
 ## [Sin versión de paquete] - 2026-12-29 - Offset inicial MSK y visor local del manuscrito
 
 - `corpus/manuscripts/MSK/foliation.yaml`, `metadata.yaml` y `README.md`:

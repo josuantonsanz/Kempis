@@ -80,8 +80,16 @@ def test_msk_folder_has_partial_offset_and_no_invented_folios():
     assert foliation["facsimile"]["index_pdf_page"] == 30
     assert foliation["facsimile"]["text_start_pdf_page"] == 31
     assert foliation["facsimile"]["text_end_pdf_page"] == 260
-    assert foliation["facsimile"]["book_boundaries"] == {}
+    assert foliation["facsimile"]["book_boundaries"]["book_1"]["text_start_pdf_page"] == 31
+    assert foliation["facsimile"]["book_boundaries"]["book_1"]["text_end_pdf_page"] == 72
+    assert foliation["facsimile"]["book_boundaries"]["book_2"]["text_start_pdf_page"] == 73
     assert foliation["facsimile"]["folio_numbers"] == []
+    chapters = foliation["book_i_chapters"]
+    assert [item["chapter"] for item in chapters] == list(range(1, 26))
+    assert all(item["status"] == "pending_review" for item in chapters)
+    assert all(31 <= item["pdf_page"] <= 68 for item in chapters)
+    assert chapters[0]["pdf_page"] == 31
+    assert chapters[-1]["pdf_page"] == 68
 
 
 def test_project_config_declares_python_uv_stack():

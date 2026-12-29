@@ -96,9 +96,11 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
    (HIR/PUA y aparato PUV desplegable, sin revisión humana); **[ ]** mostrar los
    fragmentos TEI numerados, edición/revisión y estado de verificación.
    **[x] offset inicial MSK identificado** (PDF 30 índice, PDF 31 Libro I
-   cap. I; texto hasta PDF 260) y **visor local MSK** con navegación por
-   página; **[ ]** foliación/límites de libros y publicación web del
-   facsímil, pendientes de revisión humana y decisión.
+   cap. I; Libro I PDF 31–72; Libro II PDF 73; texto hasta PDF 260),
+   **25 capítulos del Libro I acotados visualmente** en `foliation.yaml` y
+   **visor local MSK** con navegación por página y salto a capítulo;
+   **[ ]** foliación, capítulos de Libros II–IV, verificación humana de
+   posiciones y publicación web del facsímil.
 
 ## Fases de `PROJECT_SPEC.md` §35
 

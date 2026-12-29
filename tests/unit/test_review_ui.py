@@ -13,6 +13,7 @@ from imitatio.review.library import (
     get_page,
     list_book1_chapters,
     list_pages,
+    load_msk_chapters,
     page_image_path,
     render_msk_page_png,
     resolve_runs,
@@ -292,7 +293,17 @@ def test_msk_viewer_info_render_and_media_endpoint(tmp_path):
     assert info["index_pdf_page"] == 30
     assert info["text_start_pdf_page"] == 31
     assert info["offset_status"] == "partial_offset_identified_pending_review"
-    assert "pendientes de revisión humana" in info["note"]
+    assert info["chapters"] == []
+    assert "revisión humana" in info["note"]
+
+    real_chapters = load_msk_chapters(ROOT)
+    assert len(real_chapters) == 25
+    assert real_chapters[0]["chapter"] == 1 and real_chapters[0]["pdf_page"] == 31
+    assert real_chapters[-1]["chapter"] == 25 and real_chapters[-1]["pdf_page"] == 68
+    assert all(item["status"] == "pending_review" for item in real_chapters)
+    # Dos capítulos pueden comenzar en la misma página (p. ej. PDF 36 y 39).
+    pages = [item["pdf_page"] for item in real_chapters]
+    assert len(pages) > len(set(pages))
 
     png = render_msk_page_png(tmp_path, 31)
     assert png is not None and png.startswith(b"\x89PNG")

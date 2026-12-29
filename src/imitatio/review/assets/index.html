@@ -147,10 +147,17 @@
               <input id="msk-page-input" type="number" min="1" max="270" value="31" inputmode="numeric">
               <button id="msk-next" type="button" aria-label="Página MSK siguiente">→</button>
             </div>
+            <div class="msk-chapter-nav">
+              <label for="msk-chapter-select" class="msk-page-label">Libro I (MSK)</label>
+              <select id="msk-chapter-select" aria-label="Ir a un capítulo del Libro I en MSK">
+                <option value="">Ir a capítulo…</option>
+              </select>
+            </div>
             <div class="image-scroll msk-image-scroll">
               <img id="msk-image" alt="Facsímil del manuscrito MSK" hidden>
               <p id="msk-missing" class="muted" hidden>No se pudo cargar la página MSK.</p>
             </div>
+            <p id="msk-chapter-note" class="msk-chapter-note" hidden></p>
             <p id="msk-note" class="muted msk-note"></p>
           </div>
           <div id="manuscript-placeholder" class="manuscript-placeholder">

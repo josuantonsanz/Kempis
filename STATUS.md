@@ -161,7 +161,10 @@
   renderizado bajo demanda desde el PDF original (`/api/msk`,
   `/media/msk/<n>`), sin OCR ni colación. Por defecto abre PDF 31 (Libro I,
   cap. I); la página seleccionada se conserva al cambiar de página HIR/PUA.
-  No se ha publicado el facsímil en la web pública todavía.
+  Incluye selector «Ir a capítulo…» del Libro I (25 capítulos) y muestra, si
+  la página tiene inicio de capítulo, título, línea/fracción aproximada,
+  incipit y estado `pending_review`. No se ha publicado el facsímil en la web
+  pública todavía.
 - **Riesgo abierto Q-30 - fronteras de página de PUV (2026-12-29):** la
   extracción página a página conserva el 100 % del texto OCR, pero parte
   unidades que cruzan página (p. ej. PDF 158→159, 160→161 y sobre todo
@@ -219,10 +222,13 @@
   humana):** PDF 30 = índice manuscrito (*Index capitulorum*), PDF 31 =
   inicio del Libro I, cap. I (`Incipit liber primus… Qui sequitur me…`),
   texto hasta PDF 260, PDF 261–267 en blanco, PDF 268–270 cubierta/cierre.
-  Foliación histórica, límites de Libros II–IV y correlación capítulo a
-  capítulo siguen pendientes (Q-09, Q-14). Sin OCR ni colación automática
-  (Q-18, Q-22). Registrado en `corpus/manuscripts/MSK/foliation.yaml` y
-  `README.md`.
+  **Libro I: PDF 31–72** (25 capítulos acotados visualmente en
+  `foliation.yaml` → `book_i_chapters` con página, fracción vertical, línea
+  aproximada e incipit; todos `pending_review`; páginas con dos capítulos:
+  PDF 36 y 39); **Libro II comienza en PDF 73**. Foliación histórica,
+  capítulos de Libros II–IV y verificación humana de posiciones siguen
+  pendientes (Q-09, Q-14). Sin OCR ni colación automática (Q-18, Q-22).
+  Registrado en `corpus/manuscripts/MSK/foliation.yaml` y `README.md`.
 
 ### Discrepancias especificación ↔ intake (detalle en `OPEN_QUESTIONS.md`)
 

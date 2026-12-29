@@ -163,6 +163,21 @@ def list_pages(root: Path, run_ids: list[str] | None = None) -> list[dict[str, A
     return out
 
 
+def load_msk_chapters(root: Path) -> list[dict[str, Any]]:
+    """Capítulos del Libro I identificados visualmente en el facsímil MSK."""
+    path = Path(root) / "corpus" / "manuscripts" / "MSK" / "foliation.yaml"
+    if not path.is_file():
+        return []
+    try:
+        import yaml
+
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except Exception:
+        return []
+    chapters = data.get("book_i_chapters") or []
+    return [item for item in chapters if isinstance(item, dict)]
+
+
 def get_msk_info(root: Path) -> dict[str, Any]:
     """Metadatos del visor MSK (offset inicial verificado visualmente; folios pendientes)."""
     root = Path(root)
@@ -187,12 +202,13 @@ def get_msk_info(root: Path) -> dict[str, Any]:
         "blank_pdf_pages": list(MSK_BLANK_PDF_PAGES),
         "default_pdf_page": MSK_TEXT_START_PDF_PAGE,
         "offset_status": "partial_offset_identified_pending_review",
+        "chapters": load_msk_chapters(root),
         "note": (
             "Facsímil MSK (ed. Ruelens, 1885). El índice manuscrito está en PDF 30 y el "
-            "Libro I, cap. I comienza en PDF 31 («Qui sequitur me…»); el texto llega "
-            "hasta PDF 260. La foliación y la correlación capítulo a capítulo siguen "
-            "pendientes de revisión humana (Q-09, Q-14). Sin OCR ni colación automática "
-            "del manuscrito (Q-18, Q-22)."
+            "Libro I, cap. I comienza en PDF 31 («Qui sequitur me…»); el Libro I llega "
+            "hasta PDF 72 y el texto manuscrito hasta PDF 260. Capítulos del Libro I "
+            "localizados visualmente como propuesta pendiente de revisión humana "
+            "(Q-09, Q-14). Sin OCR ni colación automática del manuscrito (Q-18, Q-22)."
         ),
     }
 

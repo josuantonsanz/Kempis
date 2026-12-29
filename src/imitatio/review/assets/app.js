@@ -239,6 +239,46 @@
     img.onerror = function () { img.hidden = true; missing.hidden = false; };
     img.src = "/media/msk/" + target + "?v=" + Date.now();
     img.alt = "Facsímil del manuscrito MSK, PDF " + target;
+    updateMskChapterNote(target);
+  }
+
+  function mskChapterLabel(chapter) {
+    var title = chapter.title_hir || chapter.incipit_ref_pua || "";
+    var bits = ["Cap. " + chapter.chapter + " · PDF " + chapter.pdf_page];
+    if (chapter.approx_line) {
+      bits.push("≈ línea " + chapter.approx_line);
+    }
+    if (chapter.approx_vertical_fraction !== null && chapter.approx_vertical_fraction !== undefined) {
+      bits.push(Math.round(Number(chapter.approx_vertical_fraction) * 100) + "% de la altura");
+    }
+    bits.push("estado " + (chapter.status || "pending_review"));
+    var detail = bits.join(" · ");
+    if (title) { detail += " · " + title; }
+    if (chapter.incipit_ref_pua) { detail += " — incipit ref.: " + chapter.incipit_ref_pua; }
+    if (chapter.notes && chapter.notes.length) { detail += " · " + chapter.notes.join(" "); }
+    return detail;
+  }
+
+  function updateMskChapterNote(page) {
+    var info = state.mskInfo || {};
+    var chapters = info.chapters || [];
+    var matches = chapters.filter(function (ch) { return Number(ch.pdf_page) === Number(page); });
+    var note = el("msk-chapter-note");
+    var select = el("msk-chapter-select");
+    if (matches.length) {
+      note.textContent = matches.map(mskChapterLabel).join("  |  ");
+      note.hidden = false;
+    } else {
+      note.textContent = "";
+      note.hidden = true;
+    }
+    if (select) {
+      if (matches.length === 1) {
+        select.value = String(matches[0].chapter);
+      } else {
+        select.value = "";
+      }
+    }
   }
 
   function initMsk() {
@@ -246,6 +286,21 @@
       state.mskInfo = info;
       if (info && info.available) {
         state.mskPage = Number(info.default_pdf_page) || 31;
+      }
+      var select = el("msk-chapter-select");
+      if (select && info && info.available) {
+        select.textContent = "";
+        var placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Ir a capítulo…";
+        select.appendChild(placeholder);
+        (info.chapters || []).forEach(function (ch) {
+          var option = document.createElement("option");
+          option.value = String(ch.chapter);
+          option.textContent = "Cap. " + ch.chapter + " · PDF " + ch.pdf_page +
+            (ch.title_hir ? " · " + ch.title_hir : "") + " (pendiente de revisión)";
+          select.appendChild(option);
+        });
       }
       applyMskAvailability(state.current);
     }).catch(function (err) {
@@ -432,6 +487,14 @@
     });
     el("msk-page-input").addEventListener("change", function (ev) {
       loadMskPage(Number(ev.target.value));
+    });
+    el("msk-chapter-select").addEventListener("change", function (ev) {
+      var chapterNumber = Number(ev.target.value);
+      if (!chapterNumber || !state.mskInfo) { return; }
+      var chapter = (state.mskInfo.chapters || []).find(function (ch) {
+        return Number(ch.chapter) === chapterNumber;
+      });
+      if (chapter) { loadMskPage(Number(chapter.pdf_page)); }
     });
     document.addEventListener("keydown", function (ev) {
       if (ev.target && ["INPUT", "TEXTAREA", "SELECT"].indexOf(ev.target.tagName) >= 0) { return; }

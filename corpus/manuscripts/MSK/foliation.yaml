@@ -1,28 +1,287 @@
 # Mapa foliación ↔ página PDF del facsímil MSK.
-# Estado: offset inicial identificado por inspección visual (2026-12-29);
-# la foliación histórica y las correlaciones capítulo a capítulo siguen
-# pendientes de revisión humana. No rellenar por suposición.
+# Estado: offset inicial y capítulos del Libro I identificados visualmente
+# (2026-12-29), pendientes de revisión humana. Las posiciones (fracción
+# vertical y línea aproximada) son estimaciones para acotar la revisión manual;
+# no son transcripciones ni OCR del manuscrito. No rellenar por suposición.
 source_id: MSK
 status: partial_offset_identified_pending_review
 facsimile:
   pdf_total_pages: 270
-  frontmatter_pdf_pages: "1-24 (portada, exlibris, digitalización, título y prefacio impreso)"
-  blank_before_index_pdf_pages: [25, 26, 27, 28, 29]
+  frontmatter_pdf_pages: 1-24 (portada, exlibris, digitalización, título y prefacio impreso)
+  blank_before_index_pdf_pages:
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
   index_pdf_page: 30
   index_role: manuscript_index
   text_start_pdf_page: 31
-  text_start_incipit: >-
-    Incipit liber primus de imitatione xpi et contemptu omnium vanitatum mundi.
-    Qui sequitur me non ambulat in tenebris...
+  text_start_incipit: Incipit liber primus de imitatione xpi et contemptu omnium vanitatum mundi. Qui sequitur me non ambulat
+    in tenebris...
   text_end_pdf_page: 260
-  blank_after_text_pdf_pages: [261, 262, 263, 264, 265, 266, 267]
-  cover_end_pdf_pages: [268, 269, 270]
-  book_boundaries: {}
-  chapter_boundaries: {}
+  blank_after_text_pdf_pages:
+  - 261
+  - 262
+  - 263
+  - 264
+  - 265
+  - 266
+  - 267
+  cover_end_pdf_pages:
+  - 268
+  - 269
+  - 270
+  book_boundaries:
+    book_1:
+      text_start_pdf_page: 31
+      text_end_pdf_page: 72
+      status: pending_review
+    book_2:
+      text_start_pdf_page: 73
+      status: pending_review
+      note: Incipit liber secundus; límites y capítulos pendientes
   folio_numbers: []
   correlation_status: pending_review
-  evidence: >-
-    Inspección visual de páginas renderizadas del PDF MSK (2026-12-29);
-    pendiente de verificación humana de folios y de los inicios de Libros II-IV.
+  evidence: Inspección visual de páginas renderizadas del PDF MSK (2026-12-29); incipits y rúbricas contrastados con HIR/PUA;
+    pendiente de verificación humana de folios y posiciones.
+book_i_chapters:
+- chapter: 1
+  title_hir: De imitatione Christi et contemptu omnium vanitatum mundi.
+  incipit_ref_pua: I 1 Ut sequitur me non ambulat in tenebris,a dicit Dominus.
+  pdf_page: 31
+  approx_vertical_fraction: 0.13
+  approx_line: 1
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes:
+  - PDF 31, tras el encabezado del Libro I
+- chapter: 2
+  title_hir: De humili sentire sui ipsius.
+  incipit_ref_pua: 1 O MNIS homo naturaliter scire desideratᵇ, sed scientia sine timóre c quid impórtat?
+  pdf_page: 32
+  approx_vertical_fraction: 0.27
+  approx_line: 9
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 3
+  title_hir: De doctrina veritatis.
+  incipit_ref_pua: I FELIX quem Veritas per se docet, non per figuras, et voces transeuntes, sed sicut se habet a.
+  pdf_page: 33
+  approx_vertical_fraction: 0.58
+  approx_line: 16
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 4
+  title_hir: De providentia in agendis.
+  incipit_ref_pua: I ¹NON est credendum omni verboᵃ nec multitudinis instinctui; sed caute et longaníniter res est secundum
+    Deum ponderanda.
+  pdf_page: 36
+  approx_vertical_fraction: 0.2
+  approx_line: 5
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 5
+  title_hir: De lectione sanctarum scripturarum.
+  incipit_ref_pua: 1 VERITAS est in Scripturis sanctis quærenda, non eloquentiaᵈ.
+  pdf_page: 36
+  approx_vertical_fraction: 0.83
+  approx_line: 22
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 6
+  title_hir: De inordinatis affectionibus.
+  incipit_ref_pua: 1 QUANDOCUMQUE enim homo inordináte áppetít aliquid, statim in se inquietus fit.
+  pdf_page: 37
+  approx_vertical_fraction: 0.53
+  approx_line: 15
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 7
+  title_hir: De vana spe et elatione fugienda.
+  incipit_ref_pua: I VANUS estᵃ qui spem suam ponit in hominibusᵇ aut in creaturis.
+  pdf_page: 38
+  approx_vertical_fraction: 0.13
+  approx_line: 3
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 8
+  title_hir: De cavenda nimia familiaritate.
+  incipit_ref_pua: 1 NON omni homini revéles cor tuumᵃ, sed Cum sapiente et timénte Deum, age causam tuamᵇ.
+  pdf_page: 39
+  approx_vertical_fraction: 0.08
+  approx_line: 2
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 9
+  title_hir: De obedientia et subjectione.
+  incipit_ref_pua: 1 VALE magnum est in obedientia stare, sub Præláto vívere, et sui juris non esseᵇ.
+  pdf_page: 39
+  approx_vertical_fraction: 0.56
+  approx_line: 15
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 10
+  title_hir: De cavenda superfluitate verborum.
+  incipit_ref_pua: I. CAVEAS tumultum hominum quantum potes. Multum enim impedit tractatus sæcularium gestorum, etiamsi simplici
+    intentione proferanturᵇ.
+  pdf_page: 40
+  approx_vertical_fraction: 0.41
+  approx_line: 11
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 11
+  title_hir: De pace acquirenda et zelo proficiendi.
+  incipit_ref_pua: 1 Multam possémus pacem habére. si non vellemus nos cum aliorum dictis et factis, quæ ad nostram curam
+    non spectant occupare.
+  pdf_page: 41
+  approx_vertical_fraction: 0.25
+  approx_line: 7
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 12
+  title_hir: De utilitate adversitatis.
+  incipit_ref_pua: 1 Bonum nobis est quod aliquando habeamus aliquas gravitatesᵃ et contrarietates, quia sæpe hominem ad cor
+    révocant, quatenus se in exilio es
+  pdf_page: 42
+  approx_vertical_fraction: 0.85
+  approx_line: 23
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 13
+  title_hir: De tentationibus resistendis.
+  incipit_ref_pua: 1 QUAMDIU in mundo vivimus, sine tribulatione, et tentatione esse non possumus.
+  pdf_page: 43
+  approx_vertical_fraction: 0.53
+  approx_line: 14
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 14
+  title_hir: De temerario judicio vitando.
+  incipit_ref_pua: 1 De te ipsum óculos reflecte, et aliorum facta caveas judicare.
+  pdf_page: 46
+  approx_vertical_fraction: 0.28
+  approx_line: 8
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 15
+  title_hir: De operibus ex caritate factis.
+  incipit_ref_pua: I PRO nulla re mundi, et pro nullius hóminis dilectione, áliquod malum est faciéndum; sed pro utilitate
+    tamen indigéntis, bonum opus aliquán
+  pdf_page: 47
+  approx_vertical_fraction: 0.11
+  approx_line: 3
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 16
+  title_hir: De sufferentia defectuum aliorum.
+  incipit_ref_pua: 1 QUÆ homo in se vel in aliis emendáre non valet, debet patiéntèr sustinére, donec Deus áliter órdinet.
+  pdf_page: 48
+  approx_vertical_fraction: 0.09
+  approx_line: 2
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 17
+  title_hir: De monastica vita.
+  incipit_ref_pua: I 1 OPORTET ut discas te ipsum in multis frangere, si vis pacem et concordiam cum aliis tenere.
+  pdf_page: 49
+  approx_vertical_fraction: 0.24
+  approx_line: 6
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 18
+  title_hir: De exemplis sanctorum patrum.
+  incipit_ref_pua: 1. INUERE sanctorum Patrum vivida exémpla, in quibus vera perfectio refulsit et religio, et videbis quam
+    modicum sit, et pene nihil quod nos
+  pdf_page: 50
+  approx_vertical_fraction: 0.07
+  approx_line: 1
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes:
+  - Rúbrica al final de PDF 49
+- chapter: 19
+  title_hir: De exercitiis boni religiosi.
+  incipit_ref_pua: 1. VITA boni Religiosi omnibus virtutibus pollet debet ut sit talis intérîus. qualis vidétur extérius hominibus.
+  pdf_page: 52
+  approx_vertical_fraction: 0.2
+  approx_line: 5
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 20
+  title_hir: De amore solitudinis et silentii.
+  incipit_ref_pua: ¹ QUÆRE aptum tempus vacandi tibi, et de beneficiis Dei frequenter cógita.
+  pdf_page: 54
+  approx_vertical_fraction: 0.46
+  approx_line: 13
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 21
+  title_hir: De compunctione cordis.
+  incipit_ref_pua: 1 SI vis áliquid proficere, conserva te in timore Deiᵃ, et noli esse nimis liber, sed sub disciplina cohibe
+    omnes sensus tuos, nec inépta te
+  pdf_page: 57
+  approx_vertical_fraction: 0.52
+  approx_line: 14
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 22
+  title_hir: De consideratione humanæ miseræ.
+  incipit_ref_pua: 1 MISER es ubicumque fueris, et quocúmque te verteris, nisi ad Deum te convertas.b
+  pdf_page: 59
+  approx_vertical_fraction: 0.48
+  approx_line: 13
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 23
+  title_hir: De meditatione mortis.
+  incipit_ref_pua: 1 VALE cito erit tecum hoc factumᵃ. Vide aliter quómodo te hábeas.
+  pdf_page: 62
+  approx_vertical_fraction: 0.36
+  approx_line: 10
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 24
+  title_hir: De judicio et poenis peccatorum.
+  incipit_ref_pua: I Nómnibus rebus réspice finem, et quáliter ante districtum Júdicem stabisᶜ, cui nihil est occúltumᵈ, qui
+    múneribus non placátur, nec excusa
+  pdf_page: 65
+  approx_vertical_fraction: 0.58
+  approx_line: 16
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
+- chapter: 25
+  title_hir: De ferventi emendatione totius vitæ nostræ.
+  incipit_ref_pua: I. ESTO vigilans et diligens in Dei servitioᶜ, et cogita frequenter ad quid venisti, et cur sǽculum reliquisti?
+  pdf_page: 68
+  approx_vertical_fraction: 0.66
+  approx_line: 18
+  status: pending_review
+  method: visual_inspection_incipit_and_decorated_initial
+  notes: []
 folios: []
-open_questions: [Q-09, Q-14]
+open_questions:
+- Q-09
+- Q-14
