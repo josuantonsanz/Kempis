@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/puv-variant-unit.schema.json",
+  "title": "PuvVariantUnit",
+  "description": "Pasada 2 experimental: transformación de una unidad aislada de variante de PUV en lema, lecturas, atestaciones y comentario.",
+  "type": "object",
+  "required": [
+    "segment_id",
+    "kind",
+    "chapter_marker",
+    "local_marker",
+    "lemma",
+    "lemma_kind",
+    "readings",
+    "categories",
+    "commentary",
+    "commentary_kind",
+    "cross_references",
+    "source_span",
+    "certainty",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "segment_id": {"type": "string"},
+    "kind": {"enum": ["variant_entry", "commentary_only", "heading", "translation_example", "uncertain"]},
+    "chapter_marker": {"type": ["string", "null"]},
+    "local_marker": {"type": ["string", "null"]},
+    "lemma": {"type": ["string", "null"]},
+    "lemma_kind": {"enum": ["base_reading", "heading", "commentary_lemma", "translation", "unknown", "none"]},
+    "readings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "reading_id",
+          "text",
+          "kind",
+          "literal_attribution",
+          "explicit_sigla",
+          "explicit_names",
+          "collective_expressions",
+          "exception_expressions",
+          "attribution_status",
+          "evidence_quote"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "reading_id": {"type": "string"},
+          "text": {"type": ["string", "null"]},
+          "kind": {"enum": ["variant", "base", "omission", "addition", "transposition", "translation_citation", "uncertain"]},
+          "literal_attribution": {"type": ["string", "null"]},
+          "explicit_sigla": {"type": "array", "items": {"type": "string"}},
+          "explicit_names": {"type": "array", "items": {"type": "string"}},
+          "collective_expressions": {"type": "array", "items": {"type": "string"}},
+          "exception_expressions": {"type": "array", "items": {"type": "string"}},
+          "attribution_status": {"enum": ["explicit", "ambiguous", "unclear"]},
+          "evidence_quote": {"type": "string"}
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "enum": ["LEX", "MOR", "SYN", "ADD", "OM", "TRP", "ORT", "PUN", "RHY", "ABB", "RUB", "STR", "INT", "COR", "LAC", "UNC"]
+      }
+    },
+    "commentary": {"type": ["string", "null"]},
+    "commentary_kind": {
+      "enum": ["philological_note", "critical_judgement", "family_classification", "external_reference", "historical_translation", "correction_proposal", "example", "cross_reference", "gloss", "other", "none"]
+    },
+    "cross_references": {"type": "array", "items": {"type": "string"}},
+    "source_span": {"type": "string"},
+    "certainty": {"enum": ["high", "medium", "low"]},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}

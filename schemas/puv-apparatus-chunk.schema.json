@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/puv-apparatus-chunk.schema.json",
+  "title": "PuvApparatusChunk",
+  "description": "Salida estructurada experimental para un tramo del aparato de variantes de PUV (Puyol, Variantes du livre De imitatione Christi). Todo es borrador mecánico pendiente de revisión humana.",
+  "type": "object",
+  "required": ["chunk_id", "page", "entries", "orphan_fragments", "warnings"],
+  "additionalProperties": false,
+  "properties": {
+    "chunk_id": {
+      "type": "string",
+      "description": "Identificador del tramo recibido; se copia literalmente."
+    },
+    "page": {
+      "type": "object",
+      "required": ["source_id", "pdf_page", "printed_page", "chapter_context"],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {"type": "string"},
+        "pdf_page": {"type": "integer"},
+        "printed_page": {"type": ["string", "null"]},
+        "chapter_context": {"type": ["string", "null"]}
+      }
+    },
+    "entries": {
+      "type": "array",
+      "description": "Entradas del aparato en el orden del texto.",
+      "items": {
+        "type": "object",
+        "required": [
+          "entry_id",
+          "kind",
+          "chapter_marker",
+          "local_marker",
+          "lemma",
+          "lemma_kind",
+          "readings",
+          "categories",
+          "commentary",
+          "commentary_kind",
+          "cross_references",
+          "source_span",
+          "certainty",
+          "notes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "entry_id": {
+            "type": "string",
+            "description": "Identificador local secuencial, p. ej. E001."
+          },
+          "kind": {
+            "enum": ["variant_entry", "commentary_only", "heading", "translation_example", "uncertain"]
+          },
+          "chapter_marker": {
+            "type": ["string", "null"],
+            "description": "Marca de capítulo visible (p. ej. CAPUT I, Liber I cap. II); null si no consta."
+          },
+          "local_marker": {
+            "type": ["string", "null"],
+            "description": "Número o señal local visible (p. ej. 2), 8), —); null si no consta."
+          },
+          "lemma": {
+            "type": ["string", "null"],
+            "description": "Lema o lectura base tal como se imprime, sin normalizar; null si la entrada no tiene lema."
+          },
+          "lemma_kind": {
+            "enum": ["base_reading", "heading", "commentary_lemma", "translation", "unknown", "none"]
+          },
+          "readings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "reading_id",
+                "text",
+                "kind",
+                "literal_attribution",
+                "explicit_sigla",
+                "explicit_names",
+                "collective_expressions",
+                "exception_expressions",
+                "attribution_status",
+                "evidence_quote"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "reading_id": {
+                  "type": "string",
+                  "description": "Identificador local, p. ej. R001."
+                },
+                "text": {
+                  "type": ["string", "null"],
+                  "description": "Texto literal de la lectura; null solo para omisión o lectura no reconstruida, nunca cadena vacía."
+                },
+                "kind": {
+                  "enum": ["variant", "base", "omission", "addition", "transposition", "translation_citation", "uncertain"]
+                },
+                "literal_attribution": {
+                  "type": ["string", "null"],
+                  "description": "Atribución literal impresa para esta lectura (p. ej. r2; e1, e2, e3; ceteri codices; Manque dans x3)."
+                },
+                "explicit_sigla": {
+                  "type": "array",
+                  "items": {"type": "string"},
+                  "description": "Siglas explícitas del catálogo atribuidas a esta lectura, tal como aparecen (p. ej. r2, a1). No incluir colectivas."
+                },
+                "explicit_names": {
+                  "type": "array",
+                  "items": {"type": "string"},
+                  "description": "Nombres abreviados explícitos (p. ej. Aron., Raven., Paris. 1)."
+                },
+                "collective_expressions": {
+                  "type": "array",
+                  "items": {"type": "string"},
+                  "description": "Expresiones colectivas literales, sin expandir (p. ej. ceteri, ceteri codices, Les autres mss.)."
+                },
+                "exception_expressions": {
+                  "type": "array",
+                  "items": {"type": "string"},
+                  "description": "Excepciones literales (p. ej. sauf x3, praeter...)."
+                },
+                "attribution_status": {
+                  "enum": ["explicit", "ambiguous", "unclear"]
+                },
+                "evidence_quote": {
+                  "type": "string",
+                  "description": "Fragmento literal del tramo que justifica la atestación."
+                }
+              }
+            }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "enum": ["LEX", "MOR", "SYN", "ADD", "OM", "TRP", "ORT", "PUN", "RHY", "ABB", "RUB", "STR", "INT", "COR", "LAC", "UNC"]
+            },
+            "description": "Categorías conservadoras de la entrada; vacío solo para commentary_only o heading."
+          },
+          "commentary": {
+            "type": ["string", "null"],
+            "description": "Comentario, ejemplo, referencia o juicio crítico literal asociado; null si no hay."
+          },
+          "commentary_kind": {
+            "enum": ["philological_note", "critical_judgement", "family_classification", "external_reference", "historical_translation", "correction_proposal", "example", "cross_reference", "gloss", "other", "none"]
+          },
+          "cross_references": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Referencias cruzadas explícitas (p. ej. I. II, 13; III. IV, 16)."
+          },
+          "source_span": {
+            "type": "string",
+            "description": "Cita literal lo más exacta posible del tramo que cubre la entrada."
+          },
+          "certainty": {
+            "enum": ["high", "medium", "low"]
+          },
+          "notes": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Dudas de lectura, corte del tramo, sigla no reconocida u observaciones."
+          }
+        }
+      }
+    },
+    "orphan_fragments": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Texto del tramo que no se ha podido integrar en ninguna entrada (p. ej. continuación de una página anterior o corte al final)."
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Avisos generales sobre el tramo o la extracción."
+    }
+  }
+}

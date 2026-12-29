@@ -65,7 +65,13 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
 6. **Variantes de PUV del Libro I**: extracción estructurada con prompt que
    explicite la estructura esperada y el catálogo completo de siglas; una o
    varias pasadas con validación; codificación en variantes, atestaciones y
-   comentarios.
+   comentarios. **[x] experimentos iniciales (2026-12-29)** sobre PDF 158 y 160:
+   una pasada vs. dos pasadas (segmentación literal + transformación por
+   unidad; prompts v1–v3), 268 954 tokens / $0,610667; dos pasadas v3 con 0
+   errores de esquema, 0 siglas desconocidas y 34 lecturas en dos páginas
+   (informe `docs/experiments/2026-12-29-extraccion-variantes-puv.md`).
+   **[ ]** fijar enfoque, convertir a `variant`/`attestation`/`commentary` y
+   asignar `passage_id` con el texto de referencia limpio.
 7. **Colación y comprobación del Libro I por fragmentos**: alinear HIR–PUA de
    forma independiente, contrastar con PUV, revisar discrepancias (posible
    pasada de IA por fragmento); conservar evidencia, no confundir silencio con

@@ -406,3 +406,15 @@ proyectos que comparten la clave (Q-07).
   75 páginas sin `lines` (HIR 5, PUA 1, PUV 69) y 141 sin
   `punctuation.signs` (HIR 24, PUA 8, PUV 109); 0 errores de esquema. No se
   publica como texto editorial.
+- **2026-12-29** — **Experimentos de extracción de variantes de PUV (dos
+  páginas: PDF 158 y 160):** cuatro runs autorizados por la autorización marco
+  (`variant_extraction`, `gpt-5.6-terra`):
+  `puv-variants-exp-20261229-01` (una pasada, 4 llamadas, 30 881 tokens,
+  $0,174515); `puv-variants-2pass-20261229-01` (dos pasadas v1, 13 llamadas,
+  42 894 tokens, $0,114284); `puv-variants-2pass-20261229-02` (dos pasadas v2,
+  28 llamadas, 96 255 tokens, $0,181990); `puv-variants-2pass-20261229-03`
+  (dos pasadas v3 con segmentos v2 en caché, 26 llamadas nuevas, 98 924
+  tokens, $0,139878). **Total del día: 268 954 tokens (2,690 % del cupo;
+  restante 9 731 046) y $0,610667 USD**; 0 errores de esquema, 0 siglas
+  desconocidas en la versión v3. Detalle en
+  `docs/experiments/2026-12-29-extraccion-variantes-puv.md`.

@@ -60,11 +60,13 @@ def test_real_config_has_hard_daily_quota_of_10m(project_root):
 
 
 def test_real_config_today_is_computed_in_madrid_timezone(project_root):
-    # 2026-12-28 23:30 UTC = 2026-12-29 00:30 en Madrid -> ya es el día siguiente
-    instant = datetime(2026, 12, 28, 23, 30, tzinfo=timezone.utc)
+    # 2026-12-20 23:30 UTC = 2026-12-21 00:30 en Madrid -> ya es el día siguiente.
+    # Se elige una fecha histórica sin consumo para que la prueba no dependa del
+    # libro real de gasto acumulado durante el desarrollo del proyecto.
+    instant = datetime(2026, 12, 20, 23, 30, tzinfo=timezone.utc)
     status = quota_status(project_root, "openai", now=instant)
-    assert local_date_at(instant, MADRID) == date(2026, 12, 29)
-    assert status.used_today == 0  # sin consumo
+    assert local_date_at(instant, MADRID) == date(2026, 12, 21)
+    assert status.used_today == 0  # sin consumo en esa fecha
 
 
 def test_local_date_resets_at_madrid_midnight():

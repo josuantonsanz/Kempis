@@ -28,7 +28,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 157 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 166 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -115,6 +115,19 @@
   Hirsche separado y aparato PUV en OCR bruto desplegable. Se marca como
   borrador mecánico sin revisión humana; no es la edición publicada. Añadida
   tarjeta en el índice de experimentos y enlace desde la portada.
+- **Experimentos de extracción de variantes de PUV (2026-12-29):** probados
+  sobre PDF 158 y 160 con `gpt-5.6-terra` (rol `variant_extraction`):
+  `scripts/extract_puv_variants_experiment.py` (una pasada; página completa y
+  tramos por líneas) y `scripts/extract_puv_variants_two_pass.py` (dos pasadas:
+  segmentación literal + transformación por unidad; prompts v1–v3). Runs
+  `puv-variants-exp-20261229-01`, `puv-variants-2pass-20261229-01/-02/-03`:
+  **268 954 tokens y $0,610667** en total; cupo restante 9 731 046. La pasada 1
+  v2 logra 100 % de cobertura literal exacta; la pasada 2 v3 produce 12
+  entradas de variante, 8 de comentario y 6 de traducción, 34 lecturas, 0
+  errores de esquema, 0 siglas desconocidas y 0 citas no localizables. Informe:
+  `docs/experiments/2026-12-29-extraccion-variantes-puv.md`; aún no se ha
+  convertido al esquema definitivo ni mapeado a `passage_id` del texto de
+  referencia.
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con

@@ -19,6 +19,12 @@ PROMPT_FILES = [
     "ocr/printed-diplomatic-puyol-v2.md",
     "ocr/printed-diplomatic-puyol-v3.md",
     "extraction/puyol-variants-v1.md",
+    "extraction/puyol-apparatus-chunk-v1.md",
+    "extraction/puyol-segments-v1.md",
+    "extraction/puyol-segments-v2.md",
+    "extraction/puyol-variant-unit-v1.md",
+    "extraction/puyol-variant-unit-v2.md",
+    "extraction/puyol-variant-unit-v3.md",
     "paleography/manuscript-diplomatic-v1.md",
 ]
 
@@ -34,6 +40,9 @@ SCHEMA_FILES = [
     "commentary.schema.json",
     "decision.schema.json",
     "translation.schema.json",
+    "puv-apparatus-chunk.schema.json",
+    "puv-segments.schema.json",
+    "puv-variant-unit.schema.json",
 ]
 
 
@@ -49,7 +58,7 @@ def test_prompt_has_valid_frontmatter_and_body(rel):
     meta, body = _split_frontmatter(text)
     for key in ("prompt_id", "version", "date", "status", "model_role", "schema"):
         assert key in meta, f"Falta {key} en {rel}"
-    assert meta["status"] in {"draft", "active", "deprecated"}
+    assert meta["status"] in {"draft", "active", "experimental", "deprecated"}
     assert body, "El prompt no puede estar vacío"
     schema_rel = meta["schema"]
     assert (Path(__file__).resolve().parents[2] / schema_rel).is_file()

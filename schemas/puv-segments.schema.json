@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/puv-segments.schema.json",
+  "title": "PuvSegments",
+  "description": "Pasada 1 experimental: aislamiento de unidades textuales de un tramo del aparato de PUV, con citas literales.",
+  "type": "object",
+  "required": ["chunk_id", "segments", "warnings"],
+  "additionalProperties": false,
+  "properties": {
+    "chunk_id": {"type": "string"},
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["segment_id", "kind", "raw_text", "marker", "notes"],
+        "additionalProperties": false,
+        "properties": {
+          "segment_id": {"type": "string", "description": "Identificador local secuencial, p. ej. S001."},
+          "kind": {
+            "enum": [
+              "chapter_heading",
+              "book_heading",
+              "variant_unit",
+              "commentary",
+              "translation_example",
+              "page_marker",
+              "other"
+            ]
+          },
+          "raw_text": {
+            "type": "string",
+            "description": "Texto literal exacto del segmento, sin reescribir ni completar."
+          },
+          "marker": {
+            "type": ["string", "null"],
+            "description": "Marcador visible de la unidad de variante (p. ej. 2), 8), —) o null."
+          },
+          "notes": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  }
+}

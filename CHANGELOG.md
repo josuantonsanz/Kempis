@@ -4,6 +4,31 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-29 - Experimentos de extracción de variantes de PUV (una y dos pasadas)
+
+- Nuevo experimento de una pasada:
+  `scripts/extract_puv_variants_experiment.py`,
+  `prompts/extraction/puyol-apparatus-chunk-v1.md` y
+  `schemas/puv-apparatus-chunk.schema.json`.
+- Nuevo experimento de dos pasadas:
+  `scripts/extract_puv_variants_two_pass.py`,
+  `prompts/extraction/puyol-segments-v1.md`,
+  `prompts/extraction/puyol-segments-v2.md`,
+  `prompts/extraction/puyol-variant-unit-v1.md`,
+  `prompts/extraction/puyol-variant-unit-v2.md`,
+  `prompts/extraction/puyol-variant-unit-v3.md`,
+  `schemas/puv-segments.schema.json` y
+  `schemas/puv-variant-unit.schema.json`.
+- Cuatro runs reales sobre PDF 158 y 160 (`puv-variants-exp-20261229-01`,
+  `puv-variants-2pass-20261229-01/-02/-03`): 268 954 tokens y $0,610667;
+  dos pasadas v3 con 0 errores de esquema, 0 siglas desconocidas, 0 citas no
+  localizables y 34 lecturas; informe en
+  `docs/experiments/2026-12-29-extraccion-variantes-puv.md`; consumo en
+  `COSTS.md`.
+- `tests/unit/test_prompts_schemas.py`: incluye los nuevos prompts y esquemas;
+  `test_quota.py` deja de depender del consumo real del día en el libro de
+  gasto; `uv run pytest`: **166 passed**.
+
 ## [Sin versión de paquete] - 2026-12-29 - Página web experimental del Libro I a dos columnas
 
 - `src/imitatio/publication/book1_page.py` y `scripts/build_book1_web.py`:
