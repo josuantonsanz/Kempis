@@ -1,0 +1,81 @@
+from imitatio.publication.book1_page import render_book1_page
+
+
+def _chapters():
+    return [
+        {
+            "chapter": 1,
+            "hir_title": "De imitatione Christi <et contemptu>.",
+            "pua_title": "DE IMITATIONE CHRISTI.",
+            "matches": [
+                {
+                    "passage_id": "IC-B01-C001-U001",
+                    "unit": 1,
+                    "section_marker": "I",
+                    "hir_text": "I. Qui sequitur me & non ambulat <in> tenebris.",
+                    "hir_pages": [58],
+                    "pua_fragments": [
+                        {
+                            "seq": 1,
+                            "verse": 1,
+                            "section_marker": "I",
+                            "text": "I 1 Ut sequitur me non ambulat in tenebris.",
+                            "pages": [73],
+                        }
+                    ],
+                    "pua_pages": [73],
+                    "relation": "one_to_many",
+                    "similarity": 0.9,
+                }
+            ],
+            "hir_apparatus": [
+                {"pdf_page": 60, "text": "Confer ad v. 1 & argumentum."}
+            ],
+            "puv_pages": [
+                {
+                    "pdf_page": 156,
+                    "printed_page": "68",
+                    "role": "title_apparatus",
+                    "text": "VARIANTES DU LIVRE I / <TITRE> & texte.",
+                }
+            ],
+        },
+        {
+            "chapter": 2,
+            "hir_title": "De humili sentire sui ipsius.",
+            "pua_title": "DE HUMILI SENTIRE SUI IPSIUS.",
+            "matches": [],
+            "hir_apparatus": [],
+            "puv_pages": [],
+        },
+    ]
+
+
+def test_render_book1_page_two_columns_and_escaping():
+    html = render_book1_page(
+        _chapters(), generated_at="2026-12-29T10:00:00+00:00", run_id="test-run"
+    )
+    assert "HIR y PUA a dos columnas" in html
+    assert "Borrador mecánico" in html
+    assert "No es la edición publicada" in html
+    assert 'id="cap-1"' in html
+    assert 'id="cap-2"' in html
+    assert "IC-B01-C001-U001" in html
+    assert "Hirsche 1891" in html and "Puyol, Aronensis 1886" in html
+    assert "Qui sequitur me &amp; non ambulat &lt;in&gt; tenebris." in html
+    assert "De imitatione Christi &lt;et contemptu&gt;." in html
+    assert "Confer ad v. 1 &amp; argumentum." in html
+    assert "VARIANTES DU LIVRE I / &lt;TITRE&gt; &amp; texte." in html
+    assert "Aparato crítico de Hirsche" in html
+    assert "Aparato de variantes de PUV" in html
+    assert "test-run" in html
+    # El texto de los datos nunca se inyecta como HTML/script.
+    assert "<et contemptu>" not in html
+    assert "<in> tenebris" not in html
+    assert "&lt;TITRE&gt;" in html
+
+
+def test_render_book1_page_empty_chapter_fallback():
+    html = render_book1_page(_chapters()[1:], generated_at="2026-12-29T10:00:00+00:00")
+    assert "Sin fragmentos concordados en este capítulo." in html
+    assert "Cap. 2" in html

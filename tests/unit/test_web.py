@@ -76,6 +76,7 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
     assert "43 páginas" in html
     assert "pendientes de revisión humana" in html
     assert "experimentos/muestra-ocr-piloto.html" in html
+    assert "experimentos/libro-i.html" in html
     for source_id in ("HIR", "PUA", "PUV", "MSK", "ADG", "ADP", "POH", "ROS"):
         assert source_id in html
     assert 'href="experimentos/"' in html

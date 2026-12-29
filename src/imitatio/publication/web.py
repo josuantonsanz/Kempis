@@ -366,6 +366,10 @@ relleno ni lecturas inventadas.</p>
 <ul class="edition-plan">
 {planned}
 </ul>
+<p class="note">El Libro I completo (278 páginas de OCR mecánico de HIR, PUA y
+PUV, sin revisión humana) puede verse como borrador en la
+<a href="experimentos/libro-i.html">lectura experimental a dos columnas
+(HIR y PUA)</a>; no forma parte de la edición publicada.</p>
 <p class="note">El manuscrito MSK no se transcribe ni se colaciona ahora; queda
 reservado como facsímil de control visual cuando exista la interfaz de trabajo.</p>
 """

@@ -73,7 +73,9 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
 8. **Interfaz de escritorio**: prototipo local ya iniciado (`imitatio review
    serve`, ADR-011); **[x] ampliado** para mostrar las páginas del Libro I y los
    fragmentos HIR↔PUA (`IC-B01-CNNN-UUU`) junto a las imágenes HIR/PUA, con
-   aparato crítico separado y panel MSK reservado; **[ ]** mostrar los
+   aparato crítico separado y panel MSK reservado; **[x] página web experimental**
+   `publication/web/experimentos/libro-i.html` a dos columnas por capítulos
+   (HIR/PUA y aparato PUV desplegable, sin revisión humana); **[ ]** mostrar los
    fragmentos TEI numerados, edición/revisión y estado de verificación.
 
 ## Fases de `PROJECT_SPEC.md` §35

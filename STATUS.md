@@ -28,7 +28,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 155 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 157 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -107,6 +107,14 @@
   crítico HIR separado; botones para abrir la página HIR/PUA en el visor de
   páginas. Panel MSK sigue reservado y sin facsímil. Reiniciar el servidor si
   estaba en marcha para cargar la nueva versión.
+- **Página web experimental del Libro I (2026-12-29):**
+  `publication/web/experimentos/libro-i.html` (generada por
+  `scripts/build_book1_web.py` con `src/imitatio/publication/book1_page.py`)
+  muestra el Libro I completo (25 capítulos) a dos columnas: HIR (texto base) y
+  versículos PUA concordados, con navegación por capítulos, aparato crítico de
+  Hirsche separado y aparato PUV en OCR bruto desplegable. Se marca como
+  borrador mecánico sin revisión humana; no es la edición publicada. Añadida
+  tarjeta en el índice de experimentos y enlace desde la portada.
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con

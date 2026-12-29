@@ -4,6 +4,19 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-29 - Página web experimental del Libro I a dos columnas
+
+- `src/imitatio/publication/book1_page.py` y `scripts/build_book1_web.py`:
+  generan `publication/web/experimentos/libro-i.html` (25 capítulos, 64
+  fragmentos HIR, 538 versículos PUA, 110 páginas de aparato PUV en OCR bruto),
+  con dos columnas HIR/PUA por fragmento, navegación por capítulos, aparato
+  crítico HIR separado y desplegables de PUV; todo marcado como borrador
+  mecánico sin revisión humana.
+- `publication/web/experimentos/index.html`: tarjeta de la nueva página;
+  `web.py`: enlace desde la portada a la lectura experimental del Libro I.
+- `tests/unit/test_book1_page.py` y `test_web.py`; `uv run pytest`:
+  **157 passed**.
+
 ## [Sin versión de paquete] - 2026-12-29 - Interfaz local con páginas y fragmentos del Libro I
 
 - `review/library.py`: runs por defecto con `20261228-book1-ocr-v1-01` y
