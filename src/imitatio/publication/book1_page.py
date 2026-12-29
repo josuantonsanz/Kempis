@@ -356,11 +356,28 @@ def render_book1_page(
     pending_variants = sum(len(c.get("pending_variants") or []) for c in chapters_sorted)
     variants_note = ""
     if total_variants:
+        chapters_with_variants = []
+        for c in chapters_sorted:
+            count = sum(
+                len(row.get("variants") or [])
+                for section in (c.get("sections") or [])
+                for row in (section.get("rows") or [])
+            ) + sum(
+                len(section.get("variants_unplaced") or [])
+                for section in (c.get("sections") or [])
+            )
+            if count:
+                chapters_with_variants.append(int(c["chapter"]))
+        scope = (
+            "capítulos " + ", ".join(str(n) for n in chapters_with_variants)
+            if chapters_with_variants and len(chapters_with_variants) <= 25
+            else "el Libro I"
+        )
         variants_note = (
             f"Se muestran además <strong>{total_variants}</strong> variante(s) de PUV "
-            "codificadas y alineadas a la altura de su fragmento (de momento, las del "
-            "capítulo 1), con sus lecturas y atribuciones; las entradas aún sin "
-            "fragmento asignado quedan al final del capítulo en un desplegable."
+            f"codificadas y alineadas a la altura de su fragmento ({scope}), con sus "
+            "lecturas y atribuciones; las entradas aún sin fragmento asignado quedan "
+            "al final del capítulo en un desplegable."
         )
         if pending_variants:
             variants_note += (

@@ -59,6 +59,24 @@ Todo con `gpt-5.6-terra` rol `variant_extraction`, prompts
 
 Cupo restante al cerrar este bloque: **9 491 196 / 10 000 000 tokens**.
 
+## Fronteras de página (hallazgo 2026-12-29, Q-30)
+La extracción trabaja página a página. La pasada 1 cubre el 100 % del texto
+OCR de cada página, pero algunas unidades semánticas se parten entre páginas:
+
+- **PDF 158 → 159:** comentario cortado en `… de la manière` / `suivante Fl et
+  GHK…` (ambos textos se conservan por separado).
+- **PDF 160 → 161:** `… Quæ lectio mire facit ad scopum` continúa en
+  `autoris, docentiis disciplinas…`; salen dos `commentary_only` sin enlace.
+- **PDF 163 → 164:** caso más grave: `21) sequentes suam sensualitatem = suam
+  sequentes sensuali-` / `tatem, m1; sequentes suam voluntatem…, x4.`; se
+  generan dos registros `uncertain`; la lectura de `m1` queda troceada y su
+  atribución degradada, aunque el texto literal siga en los artefactos.
+
+Mitigación pendiente de aplicar (Q-30): auditar todas las fronteras y
+reprocesar solo las afectadas con contexto de ambas páginas, sin completar por
+suposición. El proceso completo y la extrapolación a los cuatro libros están en
+`docs/PUV_VARIANTS_PIPELINE.md`.
+
 ## Limitaciones y siguientes pasos
 - Ninguna variante, atestación ni comentario está revisado por humanos.
 - Los `passage_id` se apoyan en la segmentación HIR provisional y en nuestra

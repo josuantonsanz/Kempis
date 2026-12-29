@@ -80,7 +80,10 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
    atestaciones, 44 comentarios, 13 pendientes sin `passage_id`; ver
    `docs/experiments/2026-12-29-capitulo1-variantes-puv.md`). **[ ]** ampliar
    al resto del Libro I, revisar muestras y revalidar `passage_id` con el
-   texto de referencia limpio cuando esté disponible.
+   texto de referencia limpio cuando esté disponible. **[ ] Auditoría de
+   fronteras de página PUV (Q-30)** y reproceso con contexto de ambas páginas
+   antes de cerrar la extracción. Guía de proceso y extrapolación a los cuatro
+   libros: `docs/PUV_VARIANTS_PIPELINE.md`.
 7. **Colación y comprobación del Libro I por fragmentos**: alinear HIR–PUA de
    forma independiente, contrastar con PUV, revisar discrepancias (posible
    pasada de IA por fragmento); conservar evidencia, no confundir silencio con

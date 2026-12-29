@@ -4,6 +4,22 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-29 - Documentado el riesgo de fronteras de página (Q-30) y el pipeline extrapolable
+
+- `OPEN_QUESTIONS.md`: nueva **Q-30** sobre unidades de PUV que cruzan
+  páginas; ejemplos comprobados en PDF 158→159, 160→161 y 163→164; mitigación
+  propuesta de auditoría y reproceso con contexto de ambas páginas.
+- `docs/PUV_VARIANTS_PIPELINE.md`: guía operativa del pipeline completo
+  (mapas, OCR, catálogo de siglas, dos pasadas v3, concurrencia 6, topes,
+  conversión, publicación) con extrapolación a los Libros II–IV y lista de
+  comprobaciones.
+- `docs/experiments/2026-12-29-capitulo1-variantes-puv.md`: añadido el
+  hallazgo de fronteras de página.
+- `scripts/extract_puv_variants_two_pass.py`: soporte de `--concurrency 1-8`
+  con reserva de cupo/presupuesto y registro concurrente seguro.
+- `STATUS.md` y `ROADMAP.md`: registrado Q-30 como pendiente antes de cerrar
+  las variantes del Libro I.
+
 ## [Sin versión de paquete] - 2026-12-29 - Variantes PUV visibles en la comparativa web
 
 - `scripts/build_book1_web.py` carga los directorios convertidos de

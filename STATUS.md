@@ -156,6 +156,17 @@
   desplegables); las 13 entradas pendientes de asignar a fragmento quedan en un
   desplegable al final del capítulo. La tarjeta del índice de experimentos lo
   indica. Todo marcado como borrador mecánico sin revisión humana.
+- **Riesgo abierto Q-30 — fronteras de página de PUV (2026-12-29):** la
+  extracción página a página conserva el 100 % del texto OCR, pero parte
+  unidades que cruzan página (p. ej. PDF 158→159, 160→161 y sobre todo
+  163→164, con `suam sequentes sensuali-` / `tatem, m1`). Afecta a la cohesión
+  lectura-atestación, no al texto literal. Mitigación pendiente: auditoría de
+  todas las fronteras y reproceso con contexto de ambas páginas. Proceso
+  documentado (incluida la extrapolación a los cuatro libros) en
+  `docs/PUV_VARIANTS_PIPELINE.md` y `OPEN_QUESTIONS.md` (Q-30). La extracción
+  masiva del resto del Libro I está en marcha por lotes con concurrencia 6;
+  los resultados deberán pasar la auditoría de fronteras antes de darse por
+  cerrados.
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con

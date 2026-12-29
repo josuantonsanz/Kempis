@@ -185,6 +185,7 @@ def main() -> None:
     parser.add_argument("--ocr-run", default="20261228-book1-ocr-v1-01")
     parser.add_argument("--pages", default="158,160")
     parser.add_argument("--max-output-tokens", type=int, default=6000)
+    parser.add_argument("--concurrency", type=int, default=1, help="Llamadas en paralelo (1-8).")
     parser.add_argument("--stage", choices=["segments", "variants", "both"], default="segments")
     parser.add_argument(
         "--segments-prompt",
@@ -400,6 +401,7 @@ def main() -> None:
             "ocr_run": args.ocr_run,
             "pages": pages,
             "max_output_tokens": args.max_output_tokens,
+            "concurrency": args.concurrency,
             "calls": [],
             "usage": {"input_tokens": 0, "output_tokens": 0, "cached_tokens": 0, "total_tokens": 0, "cost_usd": 0.0},
             "errors": [],
@@ -418,25 +420,17 @@ def main() -> None:
         }
         return _analyze_output(wrapper, text, sigla, schema_errors=errors)
 
-    # El cierre anterior necesita guardar la salida real antes de analizar;
-    # se reescribe execute_call de forma más directa para evitar ambigüedad.
     def run_calls(calls: list[dict[str, Any]]) -> bool:
         nonlocal spent_tokens, spent_cost, manifest
-        for call in calls:
+        from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+
+        reserved_tokens = 0
+        reserved_cost = 0.0
+        stop_status: str | None = None
+
+        def write_request(call: dict[str, Any]) -> None:
             stage = call["stage"]
             call_id = call["call_id"]
-            record: dict[str, Any] = {
-                "stage": stage,
-                "call_id": call_id,
-                "metadata": call["metadata"],
-                "cache_key": call["cache_key"],
-                "cache_hit": call["cache_hit"],
-                "status": None,
-                "usage": None,
-                "cost_usd": 0.0,
-                "schema_errors": [],
-                "analysis": None,
-            }
             _json_write(
                 run_dir / "requests" / stage / f"{call_id}.json",
                 {
@@ -449,149 +443,267 @@ def main() -> None:
                     "user_text": call["user_text"],
                 },
             )
-            parsed: dict[str, Any] | None = None
-            errors: list[str] = []
-            if call["cache_hit"]:
-                parsed = call["cached_output"]
-                errors = _schema_errors(parsed, call["schema"]) if parsed is not None else ["caché sin salida"]
-                record.update({"status": "cached", "schema_errors": errors})
-            else:
-                call_tokens = call["input_tokens_est"] + args.max_output_tokens
-                if spent_tokens + call_tokens > args.max_tokens:
-                    manifest["errors"].append({"stage": stage, "call_id": call_id, "error": "tope de tokens"})
-                    manifest["status"] = "stopped_on_limit"
-                    return False
-                if spent_cost + call["worst_cost_usd"] > args.max_usd + 1e-9:
-                    manifest["errors"].append({"stage": stage, "call_id": call_id, "error": "tope de USD"})
-                    manifest["status"] = "stopped_on_limit"
-                    return False
-                try:
-                    check_quota(ROOT, call_tokens, provider=provider_name)
-                except Exception as exc:
-                    manifest["errors"].append({"stage": stage, "call_id": call_id, "error": str(exc)})
-                    manifest["status"] = "stopped_on_quota"
-                    return False
-                request = VisionRequest(
-                    model=model_name,
-                    system_prompt=call["system_prompt"],
-                    user_text=call["user_text"],
-                    image_bytes=b"",
-                    image_mime_type="image/png",
-                    image_sha256=sha256_text(call["chunk_text"]),
-                    response_schema=call["api_schema"],
-                    schema_name="puv_segments" if stage == "segments" else "puv_variant_unit",
-                    detail="original",
-                    max_output_tokens=args.max_output_tokens,
-                    reasoning_effort=reasoning_effort,
-                    store=False,
-                    include_image=False,
-                )
-                print(f"  [{stage}] {call_id} ({len(call['chunk_text'])} chars)…")
-                try:
-                    result = provider.transcribe_vision(request)
-                except ProviderError as exc:
-                    manifest["errors"].append({"stage": stage, "call_id": call_id, "error": str(exc)})
-                    manifest["status"] = "stopped_on_error"
-                    record["status"] = "provider_error"
-                    manifest["calls"].append(record)
-                    _json_write(run_dir / "manifest.json", manifest)
-                    return False
-                cost = pricing.estimate_cost(
-                    input_tokens=result.input_tokens,
-                    output_tokens=result.output_tokens,
-                    cached_input_tokens=result.cached_tokens,
-                )
-                spent_tokens += result.total_tokens
-                spent_cost += cost
-                if result.total_tokens > 0:
-                    record_usage(
-                        ROOT,
-                        model=model_name,
-                        input_tokens=result.input_tokens,
-                        output_tokens=result.output_tokens,
-                        run_id=args.run_id,
-                        provider=provider_name,
-                        extra={
-                            "experiment": "puv-apparatus-2pass",
-                            "stage": stage,
-                            "call_id": call_id,
-                            "pdf_page": call["metadata"].get("pdf_page"),
-                            "cached_tokens": result.cached_tokens,
-                            "response_id": result.response_id,
-                            "prompt_id": manifest["prompts"][stage].get("prompt_id"),
-                            "prompt_version": manifest["prompts"][stage].get("version"),
-                        },
-                    )
-                manifest["usage"]["input_tokens"] += result.input_tokens
-                manifest["usage"]["output_tokens"] += result.output_tokens
-                manifest["usage"]["cached_tokens"] += result.cached_tokens
-                manifest["usage"]["total_tokens"] += result.total_tokens
-                manifest["usage"]["cost_usd"] = round(spent_cost, 6)
-                _json_write(
-                    run_dir / "responses" / stage / f"{call_id}.json",
+
+        def base_record(call: dict[str, Any]) -> dict[str, Any]:
+            return {
+                "stage": call["stage"],
+                "call_id": call["call_id"],
+                "metadata": call["metadata"],
+                "cache_key": call["cache_key"],
+                "cache_hit": call["cache_hit"],
+                "status": None,
+                "usage": None,
+                "cost_usd": 0.0,
+                "schema_errors": [],
+                "analysis": None,
+            }
+
+        def finalize_output(
+            call: dict[str, Any],
+            record: dict[str, Any],
+            parsed: dict[str, Any] | None,
+            errors: list[str],
+        ) -> None:
+            if parsed is None or errors:
+                return
+            stage = call["stage"]
+            if not call["cache_hit"]:
+                _write_cache(
+                    ROOT,
+                    call["cache_key"],
                     {
-                        "status": result.status,
-                        "response_id": result.response_id,
-                        "model": result.response_model,
-                        "usage": result.raw.get("usage") if isinstance(result.raw, dict) else None,
-                        "raw": result.raw,
+                        "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                        "model": model_name,
+                        "call_id": call["call_id"],
+                        "output": parsed,
                     },
                 )
-                if result.status == "completed" and result.output_text:
-                    try:
-                        parsed = json.loads(result.output_text)
-                        errors = _schema_errors(parsed, call["schema"])
-                    except json.JSONDecodeError as exc:
-                        errors = [str(exc)]
-                else:
-                    errors = [f"{result.status}: {result.error}"]
-                record.update(
-                    {
-                        "status": result.status,
-                        "usage": {
-                            "input_tokens": result.input_tokens,
-                            "output_tokens": result.output_tokens,
-                            "cached_tokens": result.cached_tokens,
-                            "total_tokens": result.total_tokens,
-                        },
-                        "cost_usd": round(cost, 6),
-                        "schema_errors": errors,
-                    }
+            subdir = "segments" if stage == "segments" else "variants"
+            _json_write(run_dir / subdir / f"{call['call_id']}.json", parsed)
+            if stage == "segments":
+                record["analysis"] = _segments_analysis(parsed, call["chunk_text"])
+            else:
+                record["analysis"] = _analyze_single(
+                    parsed, call["chunk_text"], known_sigla, errors
                 )
-                if errors:
-                    manifest["errors"].append({"stage": stage, "call_id": call_id, "schema_errors": errors})
-                if result.status != "completed":
-                    manifest["status"] = "stopped_on_error"
-            if parsed is not None and not errors:
-                if not call["cache_hit"]:
-                    _write_cache(
-                        ROOT,
-                        call["cache_key"],
-                        {
-                            "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                            "model": model_name,
-                            "call_id": call_id,
-                            "output": parsed,
-                        },
-                    )
-                subdir = "segments" if stage == "segments" else "variants"
-                _json_write(run_dir / subdir / f"{call_id}.json", parsed)
-                if stage == "segments":
-                    record["analysis"] = _segments_analysis(parsed, call["chunk_text"])
-                else:
-                    record["analysis"] = _analyze_single(parsed, call["chunk_text"], known_sigla, errors)
-            manifest["calls"].append(record)
-            _json_write(run_dir / "manifest.json", manifest)
-            analysis = record.get("analysis") or {}
-            print(
-                f"    {record['status']}: "
-                + (f"{record['usage']['total_tokens']:,} tokens, " if record.get("usage") else "")
-                + f"errores esquema {len(record.get('schema_errors') or [])}"
-                + (f", unidades {analysis.get('entries')}" if stage == "segments" and analysis else "")
-                + (f", lecturas {analysis.get('readings')}" if stage == "variants" and analysis else "")
+
+        def cached_record(call: dict[str, Any]) -> dict[str, Any]:
+            record = base_record(call)
+            parsed = call["cached_output"]
+            errors = (
+                _schema_errors(parsed, call["schema"])
+                if parsed is not None
+                else ["caché sin salida"]
             )
-            if manifest["status"] in {"stopped_on_limit", "stopped_on_error", "stopped_on_quota"}:
-                return False
+            record.update({"status": "cached", "schema_errors": errors})
+            finalize_output(call, record, parsed, errors)
+            return record
+
+        def api_call(call: dict[str, Any]) -> Any:
+            stage = call["stage"]
+            request = VisionRequest(
+                model=model_name,
+                system_prompt=call["system_prompt"],
+                user_text=call["user_text"],
+                image_bytes=b"",
+                image_mime_type="image/png",
+                image_sha256=sha256_text(call["chunk_text"]),
+                response_schema=call["api_schema"],
+                schema_name="puv_segments" if stage == "segments" else "puv_variant_unit",
+                detail="original",
+                max_output_tokens=args.max_output_tokens,
+                reasoning_effort=reasoning_effort,
+                store=False,
+                include_image=False,
+            )
+            return provider.transcribe_vision(request)
+
+        def result_record(call: dict[str, Any], result: Any) -> dict[str, Any]:
+            nonlocal spent_tokens, spent_cost
+            stage = call["stage"]
+            call_id = call["call_id"]
+            record = base_record(call)
+            cost = pricing.estimate_cost(
+                input_tokens=result.input_tokens,
+                output_tokens=result.output_tokens,
+                cached_input_tokens=result.cached_tokens,
+            )
+            spent_tokens += result.total_tokens
+            spent_cost += cost
+            if result.total_tokens > 0:
+                record_usage(
+                    ROOT,
+                    model=model_name,
+                    input_tokens=result.input_tokens,
+                    output_tokens=result.output_tokens,
+                    run_id=args.run_id,
+                    provider=provider_name,
+                    extra={
+                        "experiment": "puv-apparatus-2pass",
+                        "stage": stage,
+                        "call_id": call_id,
+                        "pdf_page": call["metadata"].get("pdf_page"),
+                        "cached_tokens": result.cached_tokens,
+                        "response_id": result.response_id,
+                        "prompt_id": manifest["prompts"][stage].get("prompt_id"),
+                        "prompt_version": manifest["prompts"][stage].get("version"),
+                    },
+                )
+            manifest["usage"]["input_tokens"] += result.input_tokens
+            manifest["usage"]["output_tokens"] += result.output_tokens
+            manifest["usage"]["cached_tokens"] += result.cached_tokens
+            manifest["usage"]["total_tokens"] += result.total_tokens
+            manifest["usage"]["cost_usd"] = round(spent_cost, 6)
+            _json_write(
+                run_dir / "responses" / stage / f"{call_id}.json",
+                {
+                    "status": result.status,
+                    "response_id": result.response_id,
+                    "model": result.response_model,
+                    "usage": result.raw.get("usage") if isinstance(result.raw, dict) else None,
+                    "raw": result.raw,
+                },
+            )
+            parsed: dict[str, Any] | None = None
+            errors: list[str] = []
+            if result.status == "completed" and result.output_text:
+                try:
+                    parsed = json.loads(result.output_text)
+                    errors = _schema_errors(parsed, call["schema"])
+                except json.JSONDecodeError as exc:
+                    errors = [str(exc)]
+            else:
+                errors = [f"{result.status}: {result.error}"]
+            record.update(
+                {
+                    "status": result.status,
+                    "usage": {
+                        "input_tokens": result.input_tokens,
+                        "output_tokens": result.output_tokens,
+                        "cached_tokens": result.cached_tokens,
+                        "total_tokens": result.total_tokens,
+                    },
+                    "cost_usd": round(cost, 6),
+                    "schema_errors": errors,
+                }
+            )
+            if errors:
+                manifest["errors"].append(
+                    {"stage": stage, "call_id": call_id, "schema_errors": errors}
+                )
+            finalize_output(call, record, parsed, errors)
+            return record
+
+        with ThreadPoolExecutor(max_workers=max(1, args.concurrency)) as pool:
+            inflight: dict[Any, tuple[dict[str, Any], int, float]] = {}
+            index = 0
+            while index < len(calls) or inflight:
+                while (
+                    stop_status is None
+                    and index < len(calls)
+                    and len(inflight) < max(1, args.concurrency)
+                ):
+                    call = calls[index]
+                    index += 1
+                    write_request(call)
+                    if call["cache_hit"]:
+                        record = cached_record(call)
+                        manifest["calls"].append(record)
+                        _json_write(run_dir / "manifest.json", manifest)
+                        analysis = record.get("analysis") or {}
+                        print(
+                            f"  [{call['stage']}] {call['call_id']}: cached"
+                            + (f", unidades {analysis.get('entries')}" if call["stage"] == "segments" and analysis else "")
+                            + (f", lecturas {analysis.get('readings')}" if call["stage"] == "variants" and analysis else "")
+                        )
+                        continue
+                    call_tokens = call["input_tokens_est"] + args.max_output_tokens
+                    if spent_tokens + reserved_tokens + call_tokens > args.max_tokens:
+                        manifest["errors"].append(
+                            {"stage": call["stage"], "call_id": call["call_id"], "error": "tope de tokens"}
+                        )
+                        stop_status = "stopped_on_limit"
+                        break
+                    if spent_cost + reserved_cost + call["worst_cost_usd"] > args.max_usd + 1e-9:
+                        manifest["errors"].append(
+                            {"stage": call["stage"], "call_id": call["call_id"], "error": "tope de USD"}
+                        )
+                        stop_status = "stopped_on_limit"
+                        break
+                    try:
+                        check_quota(ROOT, call_tokens + reserved_tokens, provider=provider_name)
+                    except Exception as exc:
+                        manifest["errors"].append(
+                            {"stage": call["stage"], "call_id": call["call_id"], "error": str(exc)}
+                        )
+                        stop_status = "stopped_on_quota"
+                        break
+                    reserved_tokens += call_tokens
+                    reserved_cost += call["worst_cost_usd"]
+                    print(f"  [{call['stage']}] {call['call_id']} ({len(call['chunk_text'])} chars)…")
+                    future = pool.submit(api_call, call)
+                    inflight[future] = (call, call_tokens, call["worst_cost_usd"])
+
+                if not inflight:
+                    if stop_status is not None:
+                        break
+                    continue
+                done, _ = wait(inflight, return_when=FIRST_COMPLETED)
+                for future in done:
+                    call, call_tokens, worst_cost = inflight.pop(future)
+                    reserved_tokens -= call_tokens
+                    reserved_cost -= worst_cost
+                    record = base_record(call)
+                    try:
+                        result = future.result()
+                    except ProviderError as exc:
+                        manifest["errors"].append(
+                            {"stage": call["stage"], "call_id": call["call_id"], "error": str(exc)}
+                        )
+                        record["status"] = "provider_error"
+                        manifest["calls"].append(record)
+                        _json_write(run_dir / "manifest.json", manifest)
+                        stop_status = "stopped_on_error"
+                        print(f"    [{call['stage']}] {call['call_id']}: error de proveedor")
+                        continue
+                    record = result_record(call, result)
+                    manifest["calls"].append(record)
+                    if result.status != "completed":
+                        stop_status = "stopped_on_error"
+                    _json_write(run_dir / "manifest.json", manifest)
+                    analysis = record.get("analysis") or {}
+                    print(
+                        f"    [{call['stage']}] {call['call_id']}: {record['status']}: "
+                        + (f"{record['usage']['total_tokens']:,} tokens, " if record.get("usage") else "")
+                        + f"errores esquema {len(record.get('schema_errors') or [])}"
+                        + (f", unidades {analysis.get('entries')}" if call["stage"] == "segments" and analysis else "")
+                        + (f", lecturas {analysis.get('readings')}" if call["stage"] == "variants" and analysis else "")
+                    )
+                if stop_status is not None:
+                    # Dejar terminar las llamadas ya en vuelo y registrarlas.
+                    while inflight:
+                        done2, _ = wait(inflight, return_when=FIRST_COMPLETED)
+                        for future in done2:
+                            call, call_tokens, worst_cost = inflight.pop(future)
+                            reserved_tokens -= call_tokens
+                            reserved_cost -= worst_cost
+                            try:
+                                result = future.result()
+                            except ProviderError as exc:
+                                manifest["errors"].append(
+                                    {"stage": call["stage"], "call_id": call["call_id"], "error": str(exc)}
+                                )
+                                record = base_record(call)
+                                record["status"] = "provider_error"
+                                manifest["calls"].append(record)
+                                continue
+                            record = result_record(call, result)
+                            manifest["calls"].append(record)
+                            _json_write(run_dir / "manifest.json", manifest)
+                    break
+        if stop_status is not None:
+            manifest["status"] = stop_status
+            return False
         return True
 
     ok = True

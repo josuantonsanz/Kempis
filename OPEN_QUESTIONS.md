@@ -1,6 +1,6 @@
 # OPEN_QUESTIONS.md — Cuestiones abiertas
 
-> Última actualización: 2026-12-28
+> Última actualización: 2026-12-29
 > Ninguna cuestión de este documento debe resolverse por suposición de un
 > agente. Las decisiones filológicas y de alcance corresponden al responsable
 > del proyecto. Cuando se resuelve una cuestión se anota la respuesta con fecha
@@ -45,6 +45,7 @@
 | Q-27 | Convención de identificadores para futuras fuentes | técnica | baja | abierta |
 | Q-28 | Obtención de la introducción de Puyol (apartados III, VII, IX) | alcance | media | abierta |
 | Q-29 | Representación diplomática de marcas de Hirsche, acentos y s alta | filológica | media | **resuelta 2026-12-28** (EDR-005; segunda pasada elegida en prueba A/B) |
+| Q-30 | Unidades de PUV que cruzan fronteras de página (variantes/comentarios partidos) | técnica / filológica | alta | abierta (auditoría y costura pendientes) |
 
 ---
 
@@ -406,6 +407,37 @@
   sin modificar; la integración de la segunda pasada en el runner y el
   reprocesado de las 43 páginas requieren nueva autorización y estimación.
 
+### Q-30 - Unidades de PUV que cruzan fronteras de página - ABIERTA
+
+- **Contexto.** Detectado por el responsable (2026-12-29) al revisar la
+  extracción de variantes: una entrada de variante o una explicación puede
+  empezar al final de una página de PUV y continuar al principio de la
+  siguiente. La extracción actual procesa página a página.
+- **Comprobación en el capítulo 1 (2026-12-29):**
+  - La pasada 1 cubre el 100 % del texto OCR de cada página: no se pierden
+    caracteres.
+  - Pero sí se parten unidades semánticas: PDF 158→159 (`… de la manière` /
+    `suivante Fl et GHK…`), PDF 160→161 (`… ad scopum` / `autoris,
+    docentiis…`) y sobre todo PDF 163→164:
+    `21) sequentes suam sensualitatem = suam sequentes sensuali-` /
+    `tatem, m1; … x4.`
+  - En el caso 163→164 se generan dos registros `uncertain`; la lectura de
+    `m1` queda troceada (`tatem`) y se degrada la atribución, aunque el texto
+    literal siga en los artefactos.
+- **Mitigación propuesta (no aplicada aún):**
+  1. Auditar todas las fronteras de página de PUV (última línea / primera
+     línea) y clasificarlas: entrada completa, continuación de frase,
+     continuación de lectura, comentario partido o traducción partida.
+  2. Reprocesar solo las unidades afectadas con contexto de ambas páginas
+     (o con solapamiento de página), conservando trazabilidad de ambas
+     páginas; no reconstruir ni completar texto por suposición.
+  3. En extracciones futuras, incluir contexto de vecindad o tramos que no
+     corten unidades, y dejar en `pending`/`uncertain` cualquier frontera no
+     resuelta.
+- **Estado.** Abierta (prioridad alta). No invalida el texto literal ya
+  guardado, pero sí exige auditoría y reproceso antes de considerar cerradas
+  las variantes de PUV.
+
 ---
 
 ## Discrepancias detectadas entre la especificación y el intake (2026-12-28)
@@ -466,3 +498,7 @@
   `20261228-pilot-v3-pass2-01` autorizado y completado (43/43 páginas, 0
   fallos, 583 202 tokens, $2.945733 USD; todas `needs_review`, 120 notas
   marginales y 36 a pie). Página experimental actualizada con la versión v3.
+- **2026-12-29** — Abierta **Q-30**: unidades de PUV partidas entre páginas;
+  documentada en `docs/PUV_VARIANTS_PIPELINE.md` y
+  `docs/experiments/2026-12-29-capitulo1-variantes-puv.md`. Pendiente
+  auditoría de fronteras y reproceso con contexto de ambas páginas.

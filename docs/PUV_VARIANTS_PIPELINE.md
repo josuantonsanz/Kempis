@@ -1,0 +1,134 @@
+# Pipeline de extracción de variantes de PUV (Puyol) y extrapolación a los cuatro libros
+
+> Estado: proceso experimental en marcha (2026-12-29). Todo el texto y las
+> variantes son borradores mecánicos `needs_review`; ninguna lectura está
+> revisada por humanos. Este documento es una guía operativa reproducible.
+
+## 1. Objetivo
+Convertir el aparato de variantes de Puyol (PUV) en datos estructurados y
+trazables (`variant`, `attestation`, `commentary`, con `passage_id` HIR y
+referencias a página/imagen) sin inventar lecturas, testigos ni atribuciones.
+
+## 2. Piezas del pipeline
+
+| Fase | Script/módulo | Entrada | Salida |
+|---|---|---|---|
+| Mapas de página | `scripts/build_book1_page_maps.py` | PDF PUV + OCR/texto | `config/page-maps.yaml`, `manifests/page-maps/PUV.json` |
+| Imágenes OCR | `imitatio images extract PUV --pages ... --dpi 300` | PDF PUV | `data/images/PUV/300dpi/` |
+| OCR diplomático | `imitatio ocr run --scope book1 ... --concurrency 6` | imágenes PUV | `data/ocr-runs/<run>/pages/PUV-P####.json` |
+| Catálogo de siglas | `scripts/build_puv_witness_catalog.py` | OCR páginas introductorias | `config/witnesses.yaml` (67 testigos/68 siglas) |
+| Segmentación + transformación | `scripts/extract_puv_variants_two_pass.py` | OCR PUV, prompts v2/v3, esquemas | `data/ocr-experiments/<run>/segments|variants/*.json` |
+| Conversión definitiva | `scripts/convert_puv_variants.py` + `src/imitatio/extraction/variants.py` | salida pasada 2 | `data/variants/book-01/<run>/{variants,attestations,commentaries,pending}.jsonl` |
+| Publicación experimental | `scripts/build_book1_web.py` + `publication/book1_page.py` | fragmentos + variantes | `publication/web/experimentos/libro-i.html` |
+
+## 3. Extracción en dos pasadas
+
+1. **Pasada 1 — segmentación** (`prompts/extraction/puyol-segments-v2.md`,
+   `schemas/puv-segments.schema.json`): aísla unidades literales
+   (`variant_unit`, `commentary`, `translation_example`, `chapter_heading`,
+   `page_marker`). Exige cobertura literal exacta del texto OCR de la página.
+2. **Pasada 2 — transformación** (`prompts/extraction/puyol-variant-unit-v3.md`,
+   `schemas/puv-variant-unit.schema.json`): convierte cada unidad no-encabezado
+   en lema, lecturas, siglas/nombres explícitos, colectivas, omisiones y
+   comentario. El catálogo completo de siglas se incluye en el prompt.
+3. **Conversión** (`scripts/convert_puv_variants.py`): valida contra
+   `variant.schema.json`, `attestation.schema.json` y
+   `commentary.schema.json`. Resuelve siglas con `config/witnesses.yaml`,
+   conserva colectivas literales, omite `passage_id` si el mapeo no es seguro y
+   deja la entrada en `pending.jsonl`.
+
+## 4. Lotes, concurrencia y control de gasto
+
+- El script de dos pasadas admite `--concurrency 1-8` (usado 6 en los lotes del
+  Libro I), `--max-tokens` y `--max-usd` por ejecución, caché por hash
+  (`data/ocr-cache/variants/`) y registro en `logs/api_usage.jsonl`.
+- El cupo diario duro es de 10 000 000 tokens/día (entrada + salida, incluidos
+  cacheados) en Europe/Madrid; antes de lanzar un lote comprobar
+  `uv run imitatio quota status`.
+- Estrategia observada en el Libro I (capítulo 1, 8 páginas): ~42 000
+  tokens/página y ~$0,08/página con dos pasadas v3; la pasada 1 de 6 páginas
+  costó 18 140 tokens y la pasada 2 (56 unidades) 221 710 tokens.
+- Los lotes se organizan por capítulos/rangos de páginas con topes propios; el
+  límite de seguridad del script es el techo teórico (`input_est + max_output`
+  por llamada) y el consumo real se registra tras cada respuesta.
+- `--max-output-tokens`: usar 4 000–5 000 en lotes grandes (máximo observado en
+  capítulo 1: 2 698 tokens de salida).
+
+### Secuencia reproducida por lote
+```powershell
+uv run python scripts/extract_puv_variants_two_pass.py --stage segments \
+  --pages "<lista>" --real --authorized-by "<responsable / autorización marco>" \
+  --max-tokens 3500000 --max-usd 25.00 --run-id "<lote>" --concurrency 6
+
+uv run python scripts/extract_puv_variants_two_pass.py --stage variants \
+  --unit-prompt prompts/extraction/puyol-variant-unit-v3.md \
+  --pages "<lista>" --real --authorized-by "<...>" \
+  --max-tokens 3500000 --max-usd 25.00 --run-id "<lote>" --concurrency 6
+
+uv run python scripts/convert_puv_variants.py --run-id "<lote>"
+```
+
+## 5. Fronteras de página — riesgo conocido (Q-30)
+
+La extracción actual trabaja **página a página**. La pasada 1 cubre el 100 %
+del texto OCR de cada página, pero las unidades semánticas que cruzan una
+frontera quedan partidas:
+
+- Ejemplo PDF 158→159: `… de la manière` / `suivante Fl et GHK…`.
+- Ejemplo PDF 160→161: comentario `… ad scopum` / `autoris, docentiis…`;
+  quedan dos `commentary_only` separados y sin relación.
+- Ejemplo PDF 163→164: `21) sequentes suam sensualitatem = suam sequentes
+  sensuali-` / `tatem, m1; … x4.`; se generan dos `uncertain`, la lectura de
+  `m1` queda troceada y se degrada su atribución aunque el texto literal se
+  conserve.
+
+**Mitigación obligatoria antes de cerrar variantes de un libro:**
+1. Auditar todas las fronteras de página de PUV (última/primera línea y texto
+   OCR de páginas consecutivas).
+2. Clasificar la frontera: entrada completa, frase partida, lectura partida,
+   comentario/traducción partido, o página de encabezado.
+3. Reprocesar solo los tramos afectados con contexto de ambas páginas (o con
+   solapamiento), conservando la referencia a las dos páginas; no completar
+   texto por suposición. Dejar en `pending`/`uncertain` lo no resuelto.
+4. Para futuras extracciones grandes, considerar tramos con solapamiento o
+   pares de páginas en lugar de páginas aisladas.
+
+## 6. Extrapolación a los cuatro libros de la *Imitatio*
+
+Lo ya construido es específico del Libro I en los mapas (`book == 1`) y en la
+numeración (`IC-B01-...`). Para los Libros II–IV:
+
+1. **Fuentes y mapas:** crear `page-maps` de HIR/PUA/PUV para Libros II–IV
+   (capítulos según la obra; PUV tiene aparato de los cuatro libros en el mismo
+   volumen). Comprobar páginas, duplicados y saltos de numeración.
+2. **OCR e imágenes:** renderizar a 300 ppp las páginas de texto HIR/PUA y las
+   páginas primarias del aparato PUV; OCR solo de fuentes impresas (MSK sigue
+   sin OCR ni colación; Q-22).
+3. **Segmentación/concordancia:** extender `segments.py`, `fine.py` y los
+   scripts de Libro I para aceptar `book` y capítulos variables; generar
+   `IC-B<NN>-C<CH>-U<UU>` y filas finas equivalentes.
+4. **Extracción PUV:** aplicar exactamente las dos pasadas v3 por lotes, con
+   auditoría de fronteras de página (Q-30), catálogo de siglas y conversión a
+   `variant`/`attestation`/`commentary` incluyendo `book` en `passage_id`.
+5. **Validación:** conservar todos los `pending` y avisos; revisar muestras
+   humanas; no mezclar libros en la misma numeración.
+6. **Publicación:** crear/adaptar la página experimental por libro o una
+   navegación común (capítulo → sección HIR → filas finas + variantes PUV),
+   siempre marcada como borrador mecánico sin revisión humana.
+
+Coste orientativo: el Libro I tiene 110 páginas primarias de aparato PUV y se
+estimó en ~4,5 M tokens (con dos pasadas v3 y caché de prompts); los tres
+libros restantes se estimarán cuando existan sus mapas y longitud reales. El
+límite diario de 10 M tokens obliga a trocear en varios días si el total
+supera el cupo disponible.
+
+## 7. Comprobaciones antes de dar un libro por extraído
+- [ ] `imitatio quota status` y presupuesto del lote registrados.
+- [ ] Pasada 1 con cobertura literal 100 % por página (o avisos explícitos).
+- [ ] Pasada 2 completada; 0 errores de esquema; 0 siglas desconocidas no
+      documentadas (las desconocidas se guardan literales).
+- [ ] Conversión validada contra los tres esquemas definitivos.
+- [ ] Auditoría de fronteras de página (Q-30) hecha y afectadas reprocesadas.
+- [ ] `pending.jsonl` revisado y explicado.
+- [ ] Página web regenerada; `uv run pytest` en verde.
+- [ ] `STATUS.md`, `CHANGELOG.md`, `COSTS.md` y este documento actualizados.
