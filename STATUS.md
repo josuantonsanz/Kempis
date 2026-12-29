@@ -16,9 +16,10 @@
 - Estructura de directorios creada (96 carpetas; contenido vacío con `.gitkeep`
   donde procede).
 - Documentación operativa: `AGENTS.md`, `README.md`, `ROADMAP.md`,
-  `STATUS.md`, `CHANGELOG.md`, `DECISIONS.md` (+ 15 ADR y 5 EDR en
+  `STATUS.md`, `CHANGELOG.md`, `DECISIONS.md` (+ 15 ADR y 6 EDR en
   `docs/decisions/`), `OPEN_QUESTIONS.md` (30 cuestiones: 14 resueltas;
-  Q-30 mitigada en lo técnico con revisión humana pendiente),
+  Q-30 mitigada en lo técnico con revisión humana pendiente; auditoría cruzada
+  del Libro I aplicada mecánicamente, EDR-007),
   `COSTS.md`, `BIBLIOGRAPHY.md`, `GLOSSARY.md`, `CONTRIBUTING.md`,
   `docs/LLM_UI_SMELLS.md` (guía de diseño del sitio).
 - **Licencia y visibilidad (Q-24, ADR-009):** repositorio
@@ -29,7 +30,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 187 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 191 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -205,9 +206,27 @@
   `load_converted_variants` omite las entradas originales sustituidas. Los
   artefactos originales quedan intactos. El Libro I vigente suma **887
   variantes, 2 397 lecturas, 6 551 atestaciones, 388 comentarios y 204
-  pendientes**. Queda pendiente la revisión humana y la validación formal
-  HIR = PUA + variantes PUV. Proceso y extrapolación en
-  `docs/PUV_VARIANTS_PIPELINE.md` y `OPEN_QUESTIONS.md` (Q-30).
+  pendientes**. La validación cruzada mecánica HIR↔PUA↔PUV se realizó después
+  (siguiente punto); queda pendiente la revisión humana. Proceso y
+  extrapolación en `docs/PUV_VARIANTS_PIPELINE.md` y `OPEN_QUESTIONS.md`
+  (Q-30).
+- **Validación cruzada HIR↔PUA + variantes PUV del Libro I (EDR-007,
+  2026-12-29):** `src/imitatio/validation/cross_audit.py` y
+  `scripts/validate_book1_cross_audit.py` (sin API ni coste) generan
+  `manifests/audits/book-01-hir-pua-puv-cross-audit.json`: **556 casos** en
+  25 capítulos y 64 secciones; **265** cubiertos por variantes PUV activas
+  (58 ambos lados, 122 solo HIR, 85 solo PUA; lectura HIR respaldada en 180
+  casos y PUA en 143; niveles de coincidencia 28 exacta / 216 contexto / 79
+  contexto_uno), **57** candidatos en entradas pendientes sin mapeo, **3**
+  menciones en comentarios, **211** no reportadas (153 con forma superficial
+  próxima, sin afirmar OCR/ortografía) y **20** mecánicas (17
+  `ocr_join_split`, 2 `pua_duplicate_fragment`, 1 `paratext`). Ruido excluido
+  solo para comparación: 1 marcador romano en HIR, 36 en PUA, 34 letras de
+  nota OCR sueltas en PUA y 1 encabezado corrido PUA. La hipótesis queda en
+  **`partial_not_confirmed`**; los 556 casos están en `needs_review`
+  (`human_reviewed: false`) y la puntuación queda fuera de alcance. Detalle,
+  método y límites en `docs/decisions/EDR-007-cross-audit-hir-pua-puv.md` y
+  `docs/PUV_VARIANTS_PIPELINE.md` §6.
 - **Sitio estático:** `imitatio web build` genera `publication/web/`
   (aire Bootstrap clásico circa 2010: contenedor de 940 px, barra gris con
   degradado, enlaces azules `#0088cc`, tablas rayadas, «well» y botones con

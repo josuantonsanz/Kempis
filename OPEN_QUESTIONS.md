@@ -45,7 +45,7 @@
 | Q-27 | Convención de identificadores para futuras fuentes | técnica | baja | abierta |
 | Q-28 | Obtención de la introducción de Puyol (apartados III, VII, IX) | alcance | media | abierta |
 | Q-29 | Representación diplomática de marcas de Hirsche, acentos y s alta | filológica | media | **resuelta 2026-12-28** (EDR-005; segunda pasada elegida en prueba A/B) |
-| Q-30 | Unidades de PUV que cruzan fronteras de página (variantes/comentarios partidos) | técnica / filológica | alta | mitigada 2026-12-29 (revisión humana y validación pendientes) |
+| Q-30 | Unidades de PUV que cruzan fronteras de página (variantes/comentarios partidos) | técnica / filológica | alta | mitigada 2026-12-29 (validación mecánica EDR-007 hecha; revisión humana pendiente) |
 
 ---
 
@@ -456,10 +456,19 @@
      tramos solapados que no corten unidades; dejar siempre en
      `pending`/`uncertain` lo no resuelto.
 - **Estado.** Mitigación técnica aplicada e integrada (EDR-006). Queda
-  pendiente la **revisión humana** de las correcciones y de los artefactos, la
-  validación formal HIR = PUA + variantes PUV y la laguna irreducible de la
-  página impresa 131 (pendiente explícito `unresolved_missing_scan_pages`, sin
-  costura ni invención).
+  pendiente la **revisión humana** de las correcciones y de los artefactos y
+  la laguna irreducible de la página impresa 131 (pendiente explícito
+  `unresolved_missing_scan_pages`, sin costura ni invención).
+- **Validación cruzada mecánica posterior (EDR-007, 2026-12-29):**
+  `scripts/validate_book1_cross_audit.py` generó
+  `manifests/audits/book-01-hir-pua-puv-cross-audit.json` con **556 casos**
+  HIR↔PUA: **265** cubiertos por variantes PUV activas (58 ambos lados, 122
+  solo HIR, 85 solo PUA), **57** candidatos en entradas pendientes sin mapeo,
+  **3** menciones en comentarios, **211** no reportadas y **20** mecánicas. La
+  hipótesis «HIR = PUA + variantes PUV» queda en `partial_not_confirmed`; no
+  se corrige ni se reasigna nada automáticamente. La revisión humana de los
+  556 casos, la concordancia con el texto limpio de referencia y la laguna de
+  la página 131 siguen pendientes.
 
 ---
 
@@ -531,4 +540,9 @@
   `puv-boundary-corrections-20261229-01`, 39/39, 185 755 tokens, $0.510330),
   superposición de 79 `call_id` y total vigente de 887 variantes / 2 397
   lecturas / 6 551 atestaciones / 388 comentarios / 204 pendientes. Queda
-  pendiente la revisión humana y la validación formal.
+  pendiente la revisión humana.
+- **2026-12-29** — **Auditoría cruzada HIR↔PUA + variantes PUV (EDR-007):**
+  556 casos en el Libro I (265 cubiertos por PUV activo, 57 candidatos en
+  pendientes, 3 menciones en comentarios, 211 no reportadas, 20 mecánicas);
+  hipótesis `partial_not_confirmed`, 556 casos `needs_review`. Sin llamadas a
+  la API.

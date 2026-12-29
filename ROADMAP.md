@@ -97,7 +97,14 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
 7. **Colación y comprobación del Libro I por fragmentos**: alinear HIR–PUA de
    forma independiente, contrastar con PUV, revisar discrepancias (posible
    pasada de IA por fragmento); conservar evidencia, no confundir silencio con
-   acuerdo y mantener revisión humana final.
+   acuerdo y mantener revisión humana final. **[x] Auditoría cruzada mecánica
+   HIR↔PUA + variantes PUV (EDR-007, 2026-12-29):**
+   `manifests/audits/book-01-hir-pua-puv-cross-audit.json`; **556 casos**:
+   265 cubiertos por PUV activo (58 ambos lados, 122 solo HIR, 85 solo PUA;
+   180 con lectura HIR respaldada), 57 candidatos en pendientes sin mapeo,
+   3 menciones en comentarios, 211 no reportadas (153 de forma próxima) y
+   20 mecánicas; hipótesis `partial_not_confirmed`. **[ ]** revisión humana
+   de los 556 casos y contraste con el texto limpio de referencia.
 8. **Interfaz de escritorio**: prototipo local ya iniciado (`imitatio review
    serve`, ADR-011); **[x] ampliado** para mostrar las páginas del Libro I y los
    fragmentos HIR↔PUA (`IC-B01-CNNN-UUU`) junto a las imágenes HIR/PUA, con

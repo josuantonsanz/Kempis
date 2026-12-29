@@ -4,6 +4,38 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-29 - Auditoría cruzada HIR↔PUA + variantes PUV del Libro I
+
+- Nuevo `src/imitatio/validation/cross_audit.py` y
+  `scripts/validate_book1_cross_audit.py` (sin API ni coste): alineación por
+  capítulo de tokens normalizados solo para comparación (N1/N2 mínimo, sin
+  puntuación, cifras, superíndices, `⟨marca⟩` ni ruido estructural; guiones
+  unidos) y contraste de cada lado no vacío de una diferencia con lemas/bases y
+  lecturas de las variantes PUV activas del mismo `passage_id` (superposición
+  Q-30 aplicada), exigiendo lectura exacta o al menos un token de contexto
+  adyacente. Las entradas pendientes se buscan como candidatos y los
+  comentarios como mención documental separada.
+- Informe versionado `manifests/audits/book-01-hir-pua-puv-cross-audit.json`
+  (estado `machine_audit_needs_review`, `human_reviewed: false`): **556 casos**
+  en 25 capítulos y 64 secciones:
+  **265** cubiertos por PUV activo (**58** ambos lados, **122** solo HIR, **85**
+  solo PUA; lectura HIR respaldada en 180 casos y PUA en 143; niveles 28
+  `exact_reading`, 216 `context`, 79 `context_one`), **57** candidatos en
+  entradas pendientes sin mapeo, **3** menciones en comentarios, **211** no
+  reportadas (153 con `surface_near`), **20** mecánicas (17 `ocr_join_split`,
+  2 `pua_duplicate_fragment`, 1 `paratext`). Ruido excluido solo para
+  comparación: 1 marcador romano HIR, 36 PUA, 34 letras de nota OCR PUA y 1
+  encabezado corrido PUA. La hipótesis «HIR = PUA + variantes PUV» queda en
+  **`partial_not_confirmed`**; todos los casos quedan `needs_review`.
+- Nuevo `docs/decisions/EDR-007-cross-audit-hir-pua-puv.md`; actualizados
+  `DECISIONS.md`, `STATUS.md` (pruebas 191), `ROADMAP.md`,
+  `OPEN_QUESTIONS.md` (Q-30), `docs/PUV_VARIANTS_PIPELINE.md` (§6) y
+  `CHANGELOG.md`.
+- Pruebas nuevas `tests/unit/test_cross_audit.py` (tokenización/normalización,
+  coincidencias con contexto y lectura exacta, comentarios conservadores y
+  auditoría sintética de extremo a extremo). `uv run pytest -o addopts="" -q`:
+  **191 passed**.
+
 ## [Sin versión de paquete] - 2026-12-29 - Corrección Q-30 de fronteras de página de PUV
 
 - Nuevo `src/imitatio/extraction/boundaries.py` (clasificación y unión de

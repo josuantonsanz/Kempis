@@ -141,7 +141,35 @@ frontera quedan partidas:
 - Dejar en `pending`/`uncertain` cualquier frontera no resuelta y conservar
   siempre los artefactos originales sin modificar.
 
-## 6. Extrapolación a los cuatro libros de la *Imitatio*
+## 6. Validación cruzada HIR ↔ PUA + variantes PUV (EDR-007)
+
+Con la capa PUV vigente (superposición Q-30) puede comprobarse mecánicamente la
+hipótesis «HIR = PUA + variantes PUV» a nivel de palabras, sin puntuación ni
+correcciones:
+
+```bash
+uv run python scripts/validate_book1_cross_audit.py
+```
+
+El módulo `src/imitatio/validation/cross_audit.py` alinea por capítulo los
+tokens normalizados solo para comparación (N1/N2 mínimo, sin `⟨marca⟩`,
+cifras, superíndices, puntuación ni ruido estructural; guiones unidos) y
+contrasta cada lado no vacío de cada diferencia con lemas/bases y lecturas de
+las variantes PUV activas del mismo `passage_id`, exigiendo lectura exacta o al
+menos un token de contexto adyacente. Las entradas pendientes se buscan aparte
+como candidatos y los comentarios como mención documental separada.
+
+Resultado del Libro I (2026-12-29,
+`manifests/audits/book-01-hir-pua-puv-cross-audit.json`): **556 casos**;
+**265** cubiertos por variantes PUV activas (58 ambos lados, 122 solo HIR, 85
+solo PUA), **57** candidatos en pendientes, **3** menciones en comentarios,
+**211** no reportadas (153 de forma superficial próxima), **20** mecánicas (17
+`ocr_join_split`, 2 `pua_duplicate_fragment`, 1 `paratext`). La hipótesis queda
+en **`partial_not_confirmed`** y todos los casos en `needs_review`; los 57
+candidatos pendientes no cuentan como cobertura. La revisión humana y la
+concordancia con el texto limpio de referencia siguen pendientes.
+
+## 7. Extrapolación a los cuatro libros de la *Imitatio*
 
 Lo ya construido es específico del Libro I en los mapas (`book == 1`) y en la
 numeración (`IC-B01-...`). Para los Libros II–IV:
@@ -158,8 +186,9 @@ numeración (`IC-B01-...`). Para los Libros II–IV:
 4. **Extracción PUV:** aplicar exactamente las dos pasadas v3 por lotes, con
    auditoría de fronteras de página (Q-30), catálogo de siglas y conversión a
    `variant`/`attestation`/`commentary` incluyendo `book` en `passage_id`.
-5. **Validación:** conservar todos los `pending` y avisos; revisar muestras
-   humanas; no mezclar libros en la misma numeración.
+5. **Validación:** conservar todos los `pending` y avisos; aplicar la auditoría
+   cruzada EDR-007; revisar muestras humanas; no mezclar libros en la misma
+   numeración.
 6. **Publicación:** crear/adaptar la página experimental por libro o una
    navegación común (capítulo → sección HIR → filas finas + variantes PUV),
    siempre marcada como borrador mecánico sin revisión humana.
@@ -170,7 +199,7 @@ libros restantes se estimarán cuando existan sus mapas y longitud reales. El
 límite diario de 10 M tokens obliga a trocear en varios días si el total
 supera el cupo disponible.
 
-## 7. Comprobaciones antes de dar un libro por extraído
+## 8. Comprobaciones antes de dar un libro por extraído
 - [ ] `imitatio quota status` y presupuesto del lote registrados.
 - [ ] Pasada 1 con cobertura literal 100 % por página (o avisos explícitos).
 - [ ] Pasada 2 completada; 0 errores de esquema; 0 siglas desconocidas no
@@ -178,6 +207,8 @@ supera el cupo disponible.
 - [ ] Conversión validada contra los tres esquemas definitivos.
 - [x] Auditoría de fronteras de página (Q-30) hecha y afectadas reprocesadas
       (Libro I; EDR-006); repetir en cada libro nuevo.
+- [ ] Auditoría cruzada HIR ↔ PUA + variantes PUV (EDR-007) ejecutada y casos
+      revisados humanamente (Libro I: mecánica hecha, 556 casos pendientes).
 - [ ] `pending.jsonl` revisado y explicado.
 - [ ] Página web regenerada; `uv run pytest` en verde.
 - [ ] `STATUS.md`, `CHANGELOG.md`, `COSTS.md` y este documento actualizados.
