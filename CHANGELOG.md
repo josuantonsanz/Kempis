@@ -4,6 +4,31 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Extracción PUV completa del Libro II y lector con aparato
+
+- **Extracción PUV del Libro II (API, 3 lotes + corrección de fronteras):**
+  - `puv-book2-variants-20261230-b1` (PDF 359–391): 20 segmentación + 300
+    variantes, 1 214 248 tokens / $2.126874.
+  - `puv-book2-variants-20261230-b2` (PDF 402–421): 20 + 312, 1 262 362
+    tokens / $2.184909.
+  - `puv-book2-variants-20261230-b3` (PDF 442–463): 22 + 291, 1 198 446
+    tokens / $2.217598.
+  - `puv-book2-boundary-corrections-20261230-01`: 22/22 fronteras, 106 548
+    tokens / $0.298965.
+  - Total: **3 781 604 tokens / $6.828346 USD**, 0 errores de esquema.
+- **Auditoría y corrección de fronteras:** nuevo
+  `manifests/audits/puv-book-02-page-boundaries.json` (61 fronteras: 22
+  `reprocess`, 1 hueco de escaneo, 1 `separate_entries`, 37 `not_split`).
+  `audit_puv_page_boundaries.py` interpola solo la posición de páginas sin
+  número impreso o con número duplicado (`376`, `416`, `419`) sin tocar el
+  mapa; prueba nueva en `test_boundaries.py`.
+- **Capa convertida del Libro II:** 687 variantes, 3 696 atestaciones,
+  151 comentarios y 80 pendientes; 43 `call_id` sustituidos. El lector
+  público regenerado en `publication/web/data/reader.json` incluye ya el
+  aparato del Libro II (417 entradas PUA y 327 HIR); `test_web.py`
+  actualizado. Cuota diaria tras la extracción: 5 953 212 tokens consumidos,
+  4 046 788 restantes.
+
 ## [Sin versión de paquete] - 2026-12-30 - Interfaz multi-libro (mesa local y lector público) y dry-run PUV del Libro II
 
 - **Mesa de trabajo local multi-libro:** nuevo selector de libro (`Libro I` /

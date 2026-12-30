@@ -73,14 +73,16 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
     book2 = reader["books"][1]
     assert book2["label"] == "Libro II"
     assert book2["stats"]["chapters"] == 12
-    assert book2["stats"]["total_variants"] == 0
+    assert book2["stats"]["total_variants"] > 0
+    assert book2["stats"]["PUA"]["entries"] > 0
+    assert book2["stats"]["HIR"]["entries"] > 0
     assert len(book2["chapters"]) == 12
     book2_chone = book2["chapters"][0]
     assert book2_chone["titles"]["HIR"] == "De interna conversatione."
     for version in ("PUA", "HIR"):
         assert book2_chone["versions"][version]["sections"]
-        assert book2_chone["versions"][version]["marks"] == 0
-        assert book2_chone["versions"][version]["total_variants"] == 0
+        assert book2_chone["versions"][version]["marks"] > 0
+        assert book2_chone["versions"][version]["total_variants"] > 0
     chapter_one = reader["chapters"][0]
     assert chapter_one["chapter"] == 1
     for version in ("PUA", "HIR"):

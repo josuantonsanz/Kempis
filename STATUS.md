@@ -240,11 +240,21 @@
   variantes PUV todavía; texto HIR/PUA visible). El servidor local se relanzó en
   `0.0.0.0:8765` tras los cambios. Suite completa: **229 passed** (`test_web.py`
   regenerado con Libro II y pruebas multi-libro nuevas).
-- **Dry-run PUV del Libro II (2026-12-30, sin API):** 62 páginas primarias de
-  aparato; pasada 1 planificada = 62 llamadas, techo 438 241 tokens /
-  $3.976482; estimación orientativa de ambas pasadas ~3,4 M tokens / ~$6.1.
-  Documentado en `docs/PUV_VARIANTS_PIPELINE.md` §7.1; no se ha llamado a la
-  API ni ejecutado lote real.
+- **PUV del Libro II completada (2026-12-30):** 62 páginas primarias en 3
+  lotes de dos pasadas (`puv-book2-variants-20261230-b1/b2/b3`; 20/20/22
+  páginas; 0 errores de esquema) y corrección de 22 fronteras
+  (`puv-book2-boundary-corrections-20261230-01`): total **3 781 604 tokens /
+  $6.828346 USD** (b1 1 214 248/$2.126874; b2 1 262 362/$2.184909; b3
+  1 198 446/$2.217598; fronteras 106 548/$0.298965). Auditoría:
+  `manifests/audits/puv-book-02-page-boundaries.json` (61 fronteras: 22
+  `reprocess`, 1 hueco de escaneo `375→377`, 1 `separate_entries`, 37
+  `not_split`; revisar números impresos dudosos `376`, `416`, `419`). Capa
+  convertida vigente: **687 variantes, 3 696 atestaciones, 151 comentarios y
+  80 pendientes**; 43 `call_id` sustituidos. El lector público
+  (`publication/web/data/reader.json`) ya incluye el aparato del Libro II (417
+  entradas PUA / 327 HIR). Cupo diario consumido: **5 953 212 tokens**, quedan
+  **4 046 788**. Todo pendiente de revisión humana. Documentado en
+  `docs/PUV_VARIANTS_PIPELINE.md` §7.1.
 - **Lector público minimalista en GitHub Pages (ADR-016, 2026-12-30):** la
   portada de `publication/web/` se rehace como lector único del Libro I, con
   estilo sobrio de humanidades: columna central de lectura (≈ 1/3 de pantalla),

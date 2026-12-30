@@ -101,13 +101,46 @@ def page_map(root: Path, book: int = 1) -> list[dict[str, Any]]:
         and not p.get("is_duplicate")
         and (p.get("book") == book or (book == 1 and p.get("book") is None))
     ]
-    pages.sort(
-        key=lambda p: (
-            _printed_page_int(p) is None,
-            _printed_page_int(p) if _printed_page_int(p) is not None else 0,
-            int(p["pdf_page"]),
+    # Algunos mapas tienen páginas sin número impreso o con un número impreso
+    # duplicado/erróneo. Para ordenar la auditoría se usan esos valores solo si
+    # son únicos; si no, se interpola únicamente la posición entre las páginas
+    # PDF vecinas con número válido (sin modificar el mapa ni inventar un
+    # número impreso en los datos).
+    by_pdf = {int(p["pdf_page"]): _printed_page_int(p) for p in pages}
+    counts: dict[int, int] = {}
+    for value in by_pdf.values():
+        if value is not None:
+            counts[value] = counts.get(value, 0) + 1
+    valid = {
+        pdf_page: value
+        for pdf_page, value in by_pdf.items()
+        if value is not None and counts.get(value) == 1
+    }
+    ordered_pdfs = sorted(by_pdf)
+
+    def _sort_key(page: dict[str, Any]) -> tuple[float, int]:
+        pdf_page = int(page["pdf_page"])
+        value = by_pdf.get(pdf_page)
+        if value is not None and counts.get(value) == 1:
+            return float(value), pdf_page
+        position = ordered_pdfs.index(pdf_page)
+        previous = next(
+            (valid[ordered_pdfs[i]] for i in range(position - 1, -1, -1) if ordered_pdfs[i] in valid),
+            None,
         )
-    )
+        following = next(
+            (valid[ordered_pdfs[i]] for i in range(position + 1, len(ordered_pdfs)) if ordered_pdfs[i] in valid),
+            None,
+        )
+        if previous is not None and following is not None and following > previous:
+            return (previous + following) / 2, pdf_page
+        if previous is not None:
+            return float(previous) + 0.5, pdf_page
+        if following is not None:
+            return float(following) - 0.5, pdf_page
+        return 0.0, pdf_page
+
+    pages.sort(key=_sort_key)
     return pages
 
 

@@ -1,0 +1,3009 @@
+{
+  "kind": "puv_page_boundary_audit",
+  "source_id": "PUV",
+  "book": 2,
+  "status": "machine_audit_needs_review",
+  "human_reviewed": false,
+  "primary_pages": 62,
+  "boundaries_total": 61,
+  "missing_segment_pages": [],
+  "logical_page_order": [
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    359,
+    360,
+    361,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    388,
+    389,
+    390,
+    391,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    442,
+    443,
+    444,
+    445,
+    446,
+    447,
+    448,
+    449,
+    450,
+    451,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462,
+    463
+  ],
+  "scan_order_anomalies": [
+    {
+      "logical_index": 0,
+      "expected_pdf_page": 359,
+      "actual_pdf_page": 362,
+      "printed_page": "172"
+    },
+    {
+      "logical_index": 1,
+      "expected_pdf_page": 360,
+      "actual_pdf_page": 363,
+      "printed_page": "173"
+    },
+    {
+      "logical_index": 2,
+      "expected_pdf_page": 361,
+      "actual_pdf_page": 364,
+      "printed_page": "174"
+    },
+    {
+      "logical_index": 3,
+      "expected_pdf_page": 362,
+      "actual_pdf_page": 365,
+      "printed_page": "175"
+    },
+    {
+      "logical_index": 4,
+      "expected_pdf_page": 363,
+      "actual_pdf_page": 366,
+      "printed_page": "176"
+    },
+    {
+      "logical_index": 5,
+      "expected_pdf_page": 364,
+      "actual_pdf_page": 367,
+      "printed_page": "177"
+    },
+    {
+      "logical_index": 6,
+      "expected_pdf_page": 365,
+      "actual_pdf_page": 368,
+      "printed_page": "178"
+    },
+    {
+      "logical_index": 7,
+      "expected_pdf_page": 366,
+      "actual_pdf_page": 359,
+      "printed_page": "179"
+    },
+    {
+      "logical_index": 8,
+      "expected_pdf_page": 367,
+      "actual_pdf_page": 360,
+      "printed_page": "180"
+    },
+    {
+      "logical_index": 9,
+      "expected_pdf_page": 368,
+      "actual_pdf_page": 361,
+      "printed_page": "181"
+    }
+  ],
+  "decision_counts": {
+    "reprocess": 22,
+    "unresolved_missing_scan_pages": 1,
+    "ambiguous_keep_pending": 0,
+    "separate_entries": 1,
+    "not_split": 37,
+    "missing_segments": 0,
+    "empty_segments": 0
+  },
+  "split_type_counts": {
+    "split_variant": 14,
+    "split_commentary": 8,
+    "split_translation": 0,
+    "split_variant_commentary": 0,
+    "ambiguous_continuation": 0
+  },
+  "review_required": 23,
+  "no_obvious_issue": 38,
+  "note": "Detección mecánica por indicios y reglas documentadas; no confirma por sí sola unidades partidas ni reemplaza la revisión humana. Los artefactos originales no se modifican (Q-30).",
+  "boundaries": [
+    {
+      "boundary_id": "PUV-B0362-P0363",
+      "left_pdf_page": 362,
+      "right_pdf_page": 363,
+      "left_printed_page": "172",
+      "right_printed_page": "173",
+      "chapters_left": [
+        1
+      ],
+      "chapters_right": [
+        1
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S016",
+      "right_segment_id": "S002",
+      "left_call_id": "PUV-P0362-page__S016",
+      "right_call_id": "PUV-P0363-page__S002",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "commentary",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "13) multos, manque dans i1.",
+      "right_head_excerpt": "S. Bonaventure ou l'auteur quel qu'il soit des Collationes ad\nTolosanos a inséré dans son recueil les numéros 13, 14, 15, 18,\n24, 27, 29, 30, 31, 32.\nLa leçon des Collationes ne se rapporte pas aux manuscrits\nconnus. Elle contient des leçons particulières :",
+      "left_previous_excerpt": "— essent futura = futura essent, a2; essent ventura, u2.\n",
+      "right_next_excerpt": "13, à perfecta",
+      "ocr_boundary": {
+        "left_last_line": "13) multos, manque dans i1.",
+        "right_first_line": "— 173 —"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0363-P0364",
+      "left_pdf_page": 363,
+      "right_pdf_page": 364,
+      "left_printed_page": "173",
+      "right_printed_page": "174",
+      "chapters_left": [
+        1
+      ],
+      "chapters_right": [
+        1
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S019",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0363-page__S019",
+      "right_call_id": "PUV-P0364-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad termina al final del tramo y podría continuar fuera de él."
+      ],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "18) subtrahere se violenter = subtrahere violenter, i2, l1, y1,\ny2; se subtrahere violenter, m1, m2, m5, n1, n2, n4.",
+      "right_head_excerpt": "— ad quod = ab eo ad quod, r1, r2, r3, x1, x4.",
+      "left_previous_excerpt": "— etiamsi plures = etsi plures, i1.",
+      "right_next_excerpt": "— inclinatur = inclinetur, d1; se inclinat, y1.\n",
+      "ocr_boundary": {
+        "left_last_line": "y2; se subtrahere violenter, m1, m2, m5, n1, n2, n4.",
+        "right_first_line": "— ad quod = ab eo ad quod, r1, r2, r3, x1, x4."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0364-P0365",
+      "left_pdf_page": 364,
+      "right_pdf_page": 365,
+      "left_printed_page": "174",
+      "right_printed_page": "175",
+      "chapters_left": [
+        1
+      ],
+      "chapters_right": [
+        1
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S017",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0364-page__S017",
+      "right_call_id": "PUV-P0365-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "28) in cor nostrum veniret = in cor veniret nostrum, h1;\nmanque dans r4.",
+      "right_head_excerpt": "29) capit quæ = capit ea quæ, l2.",
+      "left_previous_excerpt": "27) in sanctissima vita et passione = in sanctissima vita domini Jesu salvatoris nostri, n2, n3.\net passione, manque dans d1, d2, r4.\n",
+      "right_next_excerpt": "quæ illi jubentur. Cod. Clarom., vel occurrerint, unde Valart\naddit, et occurrunt. In sequenti versu, editor idem omittit, cum\nDessau et Cajetan., ex C. Aron., super tribulationem, licet alibi\nsimiliter, tristitiam super tristitiam habere, sit locutio auctoris e\nScriptura. (Gence.) Les mots, super tribulationem, se trouvent\ndans l’Aron. et le Raven.\n",
+      "ocr_boundary": {
+        "left_last_line": "manque dans r4.",
+        "right_first_line": "29) capit quæ = capit ea quæ, l2."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0365-P0366",
+      "left_pdf_page": 365,
+      "right_pdf_page": 366,
+      "left_printed_page": "175",
+      "right_printed_page": "176",
+      "chapters_left": [
+        1
+      ],
+      "chapters_right": [
+        1
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S016",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0365-page__S016",
+      "right_call_id": "PUV-P0366-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "commentary",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "cienses\ncluniacenses, r1; attende cartusiensium cistercensium cluniacensium et diversi, r4; attende cluniacenses cistercienses et diversa, r3; attende cartusienses cluniacenses cistercienses et diversa, x2; ac diversæ, b1, b2, c1, c2, c3; diversæ legionis, e2.",
+      "right_head_excerpt": "Les mss. d’Avignon énumèrent parmi les religieux dignes\nd’être imités : les Célestins. Si à cet endroit le texte était pur,\nl’I. C. n’aurait pu être citée par saint Bonaventure mort plus\nde vingt ans avant que les Célestins ne prissent leur nom, s’il\nest vrai ",
+      "left_previous_excerpt": "— prolongant = perlongant, r1.\n",
+      "right_next_excerpt": "36) ad psallendum Domino ut tu debes. Et ideo turpe est te\nin tam sancto opere pigritare, r1.\n   surgunt ut tu deberes et ideo turpe est et detestabile te pigritare, r4.\n   turpe esset, c1, c2, c3, m5, n1, n2, n4, q1.\n   dormitare et pigritari, c1 ; pigritari, s2, s3.\n",
+      "ocr_boundary": {
+        "left_last_line": "cluniacenses, r1; attende cartusiensium cistercensium cluniacensium et diversi, r4; attende cluniacenses cistercienses et diversa, r3; attende cartusienses cluniacenses cistercienses et diversa, x2; ac diversæ, b1, b2, c1, c2, c3; diversæ legionis, e2.",
+        "right_first_line": "Les mss. d’Avignon énumèrent parmi les religieux dignes"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0366-P0367",
+      "left_pdf_page": 366,
+      "right_pdf_page": 367,
+      "left_printed_page": "176",
+      "right_printed_page": "177",
+      "chapters_left": [
+        1
+      ],
+      "chapters_right": [
+        1
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S011",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0366-page__S011",
+      "right_call_id": "PUV-P0367-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [
+        "La unidad parece continuar desde un lema o contexto anterior al tramo."
+      ],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "49) ad majores = ad majora, b1, b2, c1, c2, c3, d3, h2, l1,\nl3, m2, m5, o1, o2, q1, p3, s3, y1, y2, y3.",
+      "right_head_excerpt": "50) semper de vespere = b1, b2, c1, c2, c3, l1, l3, m1, m2,\nm5, n1, n2, n4, o1, o2, p3, q1, q2, s1, s3, x2.",
+      "left_previous_excerpt": "48) vitiis et passionibus = vitiis peccatis et passionibus, n1,\nn2, n4 ; vitiis quam corporalibus, m4 ; resistere passionibus et\nvitiis, s1.\n",
+      "right_next_excerpt": "— diem expendas = diem expendis, d2, d3, e1, e2, r1 ; diem\nexpendes, b2, c1 ; diem expenderis, u2.\n",
+      "ocr_boundary": {
+        "left_last_line": "l3, m2, m5, o1, o2, q1, p3, s3, y1, y2, y3.",
+        "right_first_line": "50) semper de vespere = b1, b2, c1, c2, c3, l1, l3, m1, m2,"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0367-P0368",
+      "left_pdf_page": 367,
+      "right_pdf_page": 368,
+      "left_printed_page": "177",
+      "right_printed_page": "178",
+      "chapters_left": [
+        1
+      ],
+      "chapters_right": [
+        1
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S014",
+      "right_segment_id": "S002",
+      "left_call_id": "PUV-P0367-page__S014",
+      "right_call_id": "PUV-P0368-page__S002",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad puede continuar fuera del tramo."
+      ],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo: no presenta marcador visible inicial en este fragmento."
+      ],
+      "decision": "separate_entries",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_lowercase",
+        "explicit_entry_list"
+      ],
+      "reasons": [
+        "la página derecha comienza una entrada independiente (lista de Explicit/Incipit); no hay continuación sintáctica"
+      ],
+      "note": null,
+      "left_tail_excerpt": "d2 Explicit liber primus de I. C. et contemplu omnium vanitatum mundi.",
+      "right_head_excerpt": "d3 Explicit liber primus de I. C. et contemptu omnium vanitatum mundi.\ne1 Explicit liber primus.\ne2 Explicit liber primus.\ne3 Explicit liber primus. Deo Gratias. Amen.\ne4 Explicit liber primus.\nf2 Explicit liber primus.\ng1 Explicit liber primus.\ng2 Explicit li",
+      "left_previous_excerpt": "d1 Finit liber primus.\n",
+      "right_next_excerpt": null,
+      "ocr_boundary": {
+        "left_last_line": "d2 Explicit liber primus de I. C. et contemplu omnium vanitatum mundi.",
+        "right_first_line": "— 178 —"
+      },
+      "status": "separate_entries"
+    },
+    {
+      "boundary_id": "PUV-B0368-P0359",
+      "left_pdf_page": 368,
+      "right_pdf_page": 359,
+      "left_printed_page": "178",
+      "right_printed_page": "179",
+      "chapters_left": [
+        1
+      ],
+      "chapters_right": [
+        1
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S002",
+      "right_segment_id": "S002",
+      "left_call_id": "PUV-P0368-page__S002",
+      "right_call_id": "PUV-P0359-page__S002",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "book_heading",
+      "left_notes": [
+        "La unidad parece continuar desde antes del tramo: no presenta marcador visible inicial en este fragmento."
+      ],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_is_heading"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "us Deo semper.\nu3 Expliciunt ammonitiones ad spiritualem vitam valde utiles.\nx2 Expliciunt ammonitiones ad spiritualem vitam utiles.\ny1 Explicit tractatus de modo vitandi vitia et peccata, sed et\nvirtutes etiam sequendi vel acquirendi.\ny3 Sic terminatur liber.",
+      "right_head_excerpt": "VARIANTES DU LIVRE II",
+      "left_previous_excerpt": null,
+      "right_next_excerpt": "TITRE PARTICULIER DU LIVRE II.",
+      "ocr_boundary": {
+        "left_last_line": "y3 Sic terminatur liber.",
+        "right_first_line": "— 179 —"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0359-P0360",
+      "left_pdf_page": 359,
+      "right_pdf_page": 360,
+      "left_printed_page": "179",
+      "right_printed_page": "180",
+      "chapters_left": [
+        1
+      ],
+      "chapters_right": [
+        1
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S007",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0359-page__S007",
+      "right_call_id": "PUV-P0360-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [
+        "Entrada sin marcador visible; parece corresponder a lecturas de título o encabezamiento."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_variant",
+      "merge_rule": "line_join",
+      "flags": [
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "ries quæ te trahunt ad\ninternas admonitiones et sunt duodecim.\np2 Incipiunt duodecimæ monitiones ad interna trahentes.\np3 Incipiunt admonitiones ad intra trahentes.\np5 Incipiunt admonitiones ad interna trahentes.\nq1 Incipiunt admonitiones ad interna trahentes.",
+      "right_head_excerpt": "r1 Incipiunt admonitiones ad interna trahentes.\nr2 Expliciunt monitiones ad interna trahentes.",
+      "left_previous_excerpt": "Regnum Dei.\nu1 Explicit liber Regnum Dei.",
+      "right_next_excerpt": " Dans l’incipit,\nle Celest., ainsi que nous l’avons indiqué plus haut, a donné au\nlivre II le titre : De interna conversatione.",
+      "ocr_boundary": {
+        "left_last_line": "q1 Incipiunt admonitiones ad interna trahentes.",
+        "right_first_line": "r1 Incipiunt admonitiones ad interna trahentes."
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0360-P0361",
+      "left_pdf_page": 360,
+      "right_pdf_page": 361,
+      "left_printed_page": "180",
+      "right_printed_page": "181",
+      "chapters_left": [
+        1
+      ],
+      "chapters_right": [
+        1
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S021",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0360-page__S021",
+      "right_call_id": "PUV-P0361-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "commentary",
+      "left_notes": [],
+      "right_notes": [
+        "El comentario parece continuar una unidad anterior fuera del tramo."
+      ],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— et mansionem apud eum = et apud eum mansionem, m7.",
+      "right_head_excerpt": "Juxta Scripturæ verba, CC. Mell. 2 et Allat., ob pluralem\npersonam, et ad eum veniemus, præponunt, et Pater meus diliget eum : quod etiam a Valart additum, servavit Beauzée, de\nhac re a Cl. Larcher (in litteris ad nos scriptis) minime comprobatus, quum omnino ",
+      "left_previous_excerpt": "9) servabit et ad eum veniemus = servabit, et pater meus diliget eum et ad eum, b1, b2, d1, d2, d3, m1, m3, m7, q1, r4; diliget cum veniemus et, p2.",
+      "right_next_excerpt": "10) Da ergo Christo = Da Christo, e4.\n",
+      "ocr_boundary": {
+        "left_last_line": "— et mansionem apud eum = et apud eum mansionem, m7.",
+        "right_first_line": "Juxta Scripturæ verba, CC. Mell. 2 et Allat., ob pluralem"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0361-P0372",
+      "left_pdf_page": 361,
+      "right_pdf_page": 372,
+      "left_printed_page": "181",
+      "right_printed_page": "182",
+      "chapters_left": [
+        1
+      ],
+      "chapters_right": [
+        1
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S017",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0361-page__S017",
+      "right_call_id": "PUV-P0372-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— et e converso = et e contrario, d3; et similiter e converso, r4.",
+      "right_head_excerpt": "— e converso sæpe ut = e converso ut, m1, m7.",
+      "left_previous_excerpt": "15) contrariari possunt = contrarii esse possunt, f1; tibi contrariari possunt, m5; contrariari tibi possunt, r3, v2, v3; tibi\npossunt esse contrarii, r4.\n",
+      "right_next_excerpt": "— aura vertuntur = aura mutantur, b1, d1, d2, p3, s3.",
+      "ocr_boundary": {
+        "left_last_line": "— et e converso = et e contrario, d3; et similiter e converso, r4.",
+        "right_first_line": "— e converso sæpe ut = e converso ut, m1, m7."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0372-P0373",
+      "left_pdf_page": 372,
+      "right_pdf_page": 373,
+      "left_printed_page": "182",
+      "right_printed_page": "183",
+      "chapters_left": [
+        1
+      ],
+      "chapters_right": [
+        1
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S023",
+      "right_segment_id": "S002",
+      "left_call_id": "PUV-P0372-page__S023",
+      "right_call_id": "PUV-P0373-page__S002",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— verba detrahentium A, l2, l3, m1, m3, m7, p1, p3, p5, s3.\nverba detrahentia B.",
+      "right_head_excerpt": "— perferes = proferes, l1 ; pertrahes, l2 ; præferes, s3.",
+      "left_previous_excerpt": "— hominum despectiones = despectiones hominum, e3.",
+      "right_next_excerpt": "25) Christus fuit = Jesus Christus dominus, c1.",
+      "ocr_boundary": {
+        "left_last_line": "verba detrahentia B.",
+        "right_first_line": "— 183 —"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0373-P0374",
+      "left_pdf_page": 373,
+      "right_pdf_page": 374,
+      "left_printed_page": "183",
+      "right_printed_page": "184",
+      "chapters_left": [
+        1
+      ],
+      "chapters_right": [
+        1
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S019",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0373-page__S019",
+      "right_call_id": "PUV-P0374-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad continúa hacia después del tramo."
+      ],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_variant",
+      "merge_rule": "line_join",
+      "flags": [
+        "left_no_terminal_punctuation",
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página izquierda no cierra con puntuación terminal",
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "33) Amator Jesu et verus internus = Amator Jesu et veritatis",
+      "right_head_excerpt": "et verus internus, l1, l3, p1, p3, p5, s1, s2, s3, u1, y2, y3;\nAmator Jesu et veritatis internus et liber, p2.",
+      "left_previous_excerpt": "Dans Kemp. le mot, sapuisses, est omis. Il a été suppléé à la\nmarge, de même encre et de même caractère, dit Spitzen\n(Nouv. Déf., p. 148). De même caractère, j’en doute ; de même\nencre, ce n’est pas probable.",
+      "right_next_excerpt": "Verba hæc, et veritatis, abundare docet ipsa ratio, contextusque sermonis : non enim hic de veritate, sed de homine qui\nvere internus seu verus internus sit, sermo est. (Quatrem aire.)\nL'observation de Quatrem aire est irréfragable. Elle est confirmée par Gence, qui ne doit cependant avoir blâmé qu'avec\npeine une leçon du Gram.\n",
+      "ocr_boundary": {
+        "left_last_line": "33) Amator Jesu et verus internus = Amator Jesu et veritatis",
+        "right_first_line": "et verus internus, l1, l3, p1, p3, p5, s1, s2, s3, u1, y2, y3;"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0374-P0375",
+      "left_pdf_page": 374,
+      "right_pdf_page": 375,
+      "left_printed_page": "184",
+      "right_printed_page": "185",
+      "chapters_left": [
+        1
+      ],
+      "chapters_right": [
+        1,
+        2
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S015",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0374-page__S015",
+      "right_call_id": "PUV-P0375-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "commentary",
+      "right_kind": "commentary",
+      "left_notes": [],
+      "right_notes": [
+        "Comentario que continúa una discusión anterior al tramo."
+      ],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "Edd. Paris. 1542 et Lugdun. 1555, cum Germanico-Gallica\ninterp., mutabiles. Ed. Valart autem, miserabiles, cum Intern.",
+      "right_head_excerpt": "Consol., æque ac in D. Leonis lib. De vocatione Gentium, miserabiles, loco, mirabiles (operationis effectus), editum reperitur.\nVerum hic absque ulla contractionis nota, Codd. et Edd. latin.\nvetust. lectionem exhibent, mirabiles (id est, mirificos) et perverso",
+      "left_previous_excerpt": "38) non curat mirabiles et perversos = non curat perversos et\nmirabiles, n2, n4, r3; nunc autem mirabiles, d3.\n",
+      "right_next_excerpt": "30) attrahit = attrahitur, l1, l2, m6, n1, n2, n3, q1, r2.\n",
+      "ocr_boundary": {
+        "left_last_line": "interp., mutabiles. Ed. Valart autem, miserabiles, cum Intern.",
+        "right_first_line": "Consol., æque ac in D. Leonis lib. De vocatione Gentium, miserabiles, loco, mirabiles (operationis effectus), editum reperitur."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0375-P0376",
+      "left_pdf_page": 375,
+      "right_pdf_page": 376,
+      "left_printed_page": "185",
+      "right_printed_page": null,
+      "chapters_left": [
+        1,
+        2
+      ],
+      "chapters_right": [
+        2
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S014",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0375-page__S014",
+      "right_call_id": "PUV-P0376-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "commentary",
+      "right_kind": "commentary",
+      "left_notes": [
+        "Comentario truncado al final del tramo."
+      ],
+      "right_notes": [
+        "El segmento comienza en continuación de texto anterior."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_commentary",
+      "merge_rule": "edr005_hyphen_join",
+      "flags": [
+        "left_ends_hyphen",
+        "left_no_terminal_punctuation",
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página izquierda termina en guion de partición",
+        "la página izquierda no cierra con puntuación terminal",
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "Titre) Il s'agit vraiment dans ce chapitre de l'humble soumission\naux supérieurs, et non de l'humble soumission se rapportant en\ngénéral à Dieu, à la raison, à la règle, etc. Dans tout le cours\ndu chapitre,notre auteur ne parle que des reproches et des con-",
+      "right_head_excerpt": "fusions qu’on peut recevoir des prélats, et de la manière dont il\nfaut leur opposer le silence, la patience et l’humilité.\n    nisi in humili subjectione sub prælatì regimine, I. ix, 4; De\nhumili submissione sub prælati regimine, II. 11, titre.\n    Dans le pre",
+      "left_previous_excerpt": "CAP. II.\n",
+      "right_next_excerpt": "    1) Non magni pendas = Non magnum pendas, l1, l2, r1;\nperpendas, n4.\n",
+      "ocr_boundary": {
+        "left_last_line": "du chapitre,notre auteur ne parle que des reproches et des con-",
+        "right_first_line": "fusions qu’on peut recevoir des prélats, et de la manière dont il"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0376-P0377",
+      "left_pdf_page": 376,
+      "right_pdf_page": 377,
+      "left_printed_page": null,
+      "right_printed_page": "187",
+      "chapters_left": [
+        2
+      ],
+      "chapters_right": [
+        2,
+        3
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S013",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0376-page__S013",
+      "right_call_id": "PUV-P0377-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad queda truncada al final del tramo."
+      ],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_variant",
+      "merge_rule": "line_join",
+      "flags": [
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— debes te illi A, n4.",
+      "right_head_excerpt": "te debes illi B; te illi debes, m1, m7, p1; illi te resignare\ndebes, m5.",
+      "left_previous_excerpt": "    — tempus et modum = modum et tempus, s3.\n",
+      "right_next_excerpt": "6) Dei est = Dei enim est, s3.\n",
+      "ocr_boundary": {
+        "left_last_line": "— debes te illi A, n4.",
+        "right_first_line": "te debes illi B; te illi debes, m1, m7, p1; illi te resignare"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0377-P0388",
+      "left_pdf_page": 377,
+      "right_pdf_page": 388,
+      "left_printed_page": "187",
+      "right_printed_page": "188",
+      "chapters_left": [
+        2,
+        3
+      ],
+      "chapters_right": [
+        3
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S026",
+      "right_segment_id": "S002",
+      "left_call_id": "PUV-P0377-page__S026",
+      "right_call_id": "PUV-P0388-page__S002",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad parece continuar hacia después del tramo."
+      ],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "6) Dicit sæpe = sæpe dicit, r4.",
+      "right_head_excerpt": "— quod dicere = quod omnino dicere, n4.",
+      "left_previous_excerpt": "4) Bonus pacificus homo = bonus homo pacificus, c1.\n",
+      "right_next_excerpt": "— non deberet = non debet, b1, b2, c2, c3, h1, p5; non\ndebetur, n2.",
+      "ocr_boundary": {
+        "left_last_line": "6) Dicit sæpe = sæpe dicit, r4.",
+        "right_first_line": "— 188 —"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0388-P0389",
+      "left_pdf_page": 388,
+      "right_pdf_page": 389,
+      "left_printed_page": "188",
+      "right_printed_page": "189",
+      "chapters_left": [
+        3
+      ],
+      "chapters_right": [
+        3,
+        4
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S017",
+      "right_segment_id": "S002",
+      "left_call_id": "PUV-P0388-page__S017",
+      "right_call_id": "PUV-P0389-page__S002",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— indignari vel irasci A; indignari nec irasci, e1, e2.\nirasci vel indignari B; irasci novit vel indignari, m1, m5, m7.\nn1, n2, n4, q1, r1, r2; irasci novit et indignari, r3; irasci aut\nindignari, p1, l1, y3.",
+      "right_head_excerpt": "— nisi tantum sibiipsi A.\nnisi tantum sibi B ; nisi sibi tantum, m1, m5, l1, y2.",
+      "left_previous_excerpt": "12) es adhuc = adhuc es, s3.",
+      "right_next_excerpt": "13) libenter pacem habet = libenter habet pacem, m1, m5,\nm7 ; pacem libenter habet, p2, r4.",
+      "ocr_boundary": {
+        "left_last_line": "indignari, p1, l1, y3.",
+        "right_first_line": "— 189 —"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0389-P0390",
+      "left_pdf_page": 389,
+      "right_pdf_page": 390,
+      "left_printed_page": "189",
+      "right_printed_page": "190",
+      "chapters_left": [
+        3,
+        4
+      ],
+      "chapters_right": [
+        4
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S019",
+      "right_segment_id": "S002",
+      "left_call_id": "PUV-P0389-page__S019",
+      "right_call_id": "PUV-P0390-page__S002",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "commentary",
+      "right_kind": "commentary",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "Hic, C. Parc. 2 (l2) cessat ab inscriptionibus. Unde et apparet\nquod si in aliquibus codicibus desunt inscriptiones, non id ex auctoris animo, sed ex amanuensium neglectu ortum habuit.",
+      "right_head_excerpt": "(Quatremaire.) C’est ce qu’on peut encore déduire de l’examen\ndu Bob. (d1). Les titres des chapitres sont interrompus du\nc. xv du L. I jusqu’au c. I du L. II. Ils s’interrompent encore\nau c. vii du L. II pour être repris sans interruption du commencement du L.",
+      "left_previous_excerpt": "Titre) De parva mente et simplici intentione, c2 ; De simplici\ncitate et puritate cordis, n1 ; De pura et simplici intentione, l2.",
+      "right_next_excerpt": "1) simplicicate scilicet = scilicet simplicitate, c1.\n",
+      "ocr_boundary": {
+        "left_last_line": "quod si in aliquibus codicibus desunt inscriptiones, non id ex auctoris animo, sed ex amanuensium neglectu ortum habuit.",
+        "right_first_line": "— 190 —"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0390-P0391",
+      "left_pdf_page": 390,
+      "right_pdf_page": 391,
+      "left_printed_page": "190",
+      "right_printed_page": "191",
+      "chapters_left": [
+        4
+      ],
+      "chapters_right": [
+        4
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b1",
+      "left_segment_id": "S014",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0390-page__S014",
+      "right_call_id": "PUV-P0391-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "translation_example",
+      "right_kind": "commentary",
+      "left_notes": [],
+      "right_notes": [
+        "Le commentaire parece continuar desde una unidad anterior al tramo."
+      ],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "Quelques traducteurs suivent ces mss. : vous auriez en toutes\nles créatures (Marillac); toutes les créatures vous deviendraient\n(Sacy).",
+      "right_head_excerpt": "La leçon, tibi esset, ne me parait nullement imposée, ni par\nles mss., ni par le sens.",
+      "left_previous_excerpt": "Aux mss. plus haut signalés, donnant la leçon, tibi esset, il\nfaut ajouter, d’après M. Gence, Wibling. et Weing.\n",
+      "right_next_excerpt": "7) bonitatem Dei A, r1.\nDei bonitatem B ; Dei et bonitatem, p5.\n",
+      "ocr_boundary": {
+        "left_last_line": "(Sacy).",
+        "right_first_line": "La leçon, tibi esset, ne me parait nullement imposée, ni par"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0391-P0402",
+      "left_pdf_page": 391,
+      "right_pdf_page": 402,
+      "left_printed_page": "191",
+      "right_printed_page": "192",
+      "chapters_left": [
+        4
+      ],
+      "chapters_right": [
+        4,
+        5
+      ],
+      "left_run": "puv-book2-variants-20261230-b1",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S014",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0391-page__S014",
+      "right_call_id": "PUV-P0402-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "commentary",
+      "right_kind": "commentary",
+      "left_notes": [
+        "El comentario queda truncado al final del tramo."
+      ],
+      "right_notes": [
+        "El comentario parece continuar desde antes del tramo."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_commentary",
+      "merge_rule": "line_join",
+      "flags": [
+        "left_no_terminal_punctuation",
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página izquierda no cierra con puntuación terminal",
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "CC. Ghesq., Rebdorf., Allat., Ed. Z., etc., a corpore, sive hac",
+      "right_head_excerpt": "voce, propter verbum, exuitur, eo proclivius lecta quod sit\nlapsus facilis a littera t ad litteram c, sive ultro exscripta, sed\nminus apta, quum de conversione, non de discessu ad Deum\nagatur, nec corpus nisi figurative, sed nimis coacte sumi possit,\nat vero t",
+      "left_previous_excerpt": "— a torpore = a corpore, e1, e2, h1, l1, l3, m1, m3, m5, m6,\nm7, n4, p1, p3, p5, r1, r2, r4, s3, u1, y2.\n",
+      "right_next_excerpt": "La remarque de Gence est juste. A corpore, ne se peut soutenir. A torpore, s’impose.",
+      "ocr_boundary": {
+        "left_last_line": "CC. Ghesq., Rebdorf., Allat., Ed. Z., etc., a corpore, sive hac",
+        "right_first_line": "voce, propter verbum, exuitur, eo proclivius lecta quod sit"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0402-P0403",
+      "left_pdf_page": 402,
+      "right_pdf_page": 403,
+      "left_printed_page": "192",
+      "right_printed_page": "193",
+      "chapters_left": [
+        4,
+        5
+      ],
+      "chapters_right": [
+        5
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S023",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0402-page__S023",
+      "right_call_id": "PUV-P0403-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— ad teipsum specialiter = ad te Christum spiritualiter, l1.",
+      "right_head_excerpt": "— respexeris = aspexeris, e3.",
+      "left_previous_excerpt": "10) de alienis = de aliis, c1.",
+      "right_next_excerpt": "Quatremàire voudrait lire, de aliis silueris, conformément à la\nlocution précédente, faciliter de aliis tacet.\n",
+      "ocr_boundary": {
+        "left_last_line": "— ad teipsum specialiter = ad te Christum spiritualiter, l1.",
+        "right_first_line": "— respexeris = aspexeris, e3."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0403-P0404",
+      "left_pdf_page": 403,
+      "right_pdf_page": 404,
+      "left_printed_page": "193",
+      "right_printed_page": "194",
+      "chapters_left": [
+        5
+      ],
+      "chapters_right": [
+        5,
+        6
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S013",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0403-page__S013",
+      "right_call_id": "PUV-P0404-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "15) aliquid = aliquod, s3.",
+      "right_head_excerpt": "16) Nil altum nil magnum A, m5.\nNil magnum nil altum B; nil magnum nil acceptum nil gratum nil altum, r3, r4.\n— nil gratum nil acceptum = nil acceptum nil gratum, s3.\n— nisi pure Deus = nisi purus deus, h1.\n— aut de Deo sit = aut quod de Deo sit, a2, e1, l1, l",
+      "left_previous_excerpt": "— temporali cura = cura temporali, c3.\n",
+      "right_next_excerpt": "17) æstima = existima, a2, etc.\n— occurrit = occurrerit, b1, b2, d1, h1.",
+      "ocr_boundary": {
+        "left_last_line": "15) aliquid = aliquod, s3.",
+        "right_first_line": "16) Nil altum nil magnum A, m5."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0404-P0405",
+      "left_pdf_page": 404,
+      "right_pdf_page": 405,
+      "left_printed_page": "194",
+      "right_printed_page": "195",
+      "chapters_left": [
+        5,
+        6
+      ],
+      "chapters_right": [
+        6
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S017",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0404-page__S017",
+      "right_call_id": "PUV-P0405-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "Entrada sin marcador visible; truncada al final del tramo."
+      ],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_variant",
+      "merge_rule": "edr005_hyphen_join",
+      "flags": [
+        "left_ends_hyphen",
+        "left_no_terminal_punctuation",
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página izquierda termina en guion de partición",
+        "la página izquierda no cierra con puntuación terminal",
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "sic enim gloriari, est gloriari in cruce domini B; sic enim\ngloriari oportet in cruce domini, n4; si enim gloriari est, glo-",
+      "right_head_excerpt": "riari in cruce D. N. J. C., r4; si enim gloriari est, in cruce\ndomini gloriari, l1; si enim gloriari est, gloriari in cruce domini, l2, l3.",
+      "left_previous_excerpt": "Ce dernier, gloriari, manque dans c2, f1, p3, u1.",
+      "right_next_excerpt": "10) Brevis gloria = brevis est gloria, m1, m5, m7; brevis\ngloria est, n4, q1.",
+      "ocr_boundary": {
+        "left_last_line": "gloriari oportet in cruce domini, n4; si enim gloriari est, glo-",
+        "right_first_line": "riari in cruce D. N. J. C., r4; si enim gloriari est, in cruce"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0405-P0406",
+      "left_pdf_page": 405,
+      "right_pdf_page": 406,
+      "left_printed_page": "195",
+      "right_printed_page": "196",
+      "chapters_left": [
+        6
+      ],
+      "chapters_right": [
+        6,
+        7
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S016",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0405-page__S016",
+      "right_call_id": "PUV-P0406-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad parece continuar hacia después del tramo."
+      ],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "20) loquantur homines foris A, s1, s3; loquentur, a2; quid\nde te loquatur foris, l1, l2, l3.\nloquantur homines B; loquuntur homines, m1, n4, q1; loquantur homines exterius, r3.",
+      "right_head_excerpt": "21) Deus autem in corde = deus autem intuetur cor, m1, q1.",
+      "left_previous_excerpt": "— Deo teste = teste te, l3; te teste, l2.",
+      "right_next_excerpt": "22) Deus pensat A ; deus autem pensat, f1, l2, s3 ; deus autem intentiones pensat, e2.\ndeus vero pensat B ; deus vero intentiones pensat, l3 ; deus vero cogitationes pensat, m1, m3, m6, n3, r1 ; deus vero pensat etiam intentiones, n4.",
+      "ocr_boundary": {
+        "left_last_line": "loquantur homines B; loquuntur homines, m1, n4, q1; loquantur homines exterius, r3.",
+        "right_first_line": "21) Deus autem in corde = deus autem intuetur cor, m1, q1."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0406-P0407",
+      "left_pdf_page": 406,
+      "right_pdf_page": 407,
+      "left_printed_page": "196",
+      "right_printed_page": "197",
+      "chapters_left": [
+        6,
+        7
+      ],
+      "chapters_right": [
+        7
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S015",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0406-page__S015",
+      "right_call_id": "PUV-P0407-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "commentary",
+      "right_kind": "commentary",
+      "left_notes": [
+        "El comentario queda truncado al final del tramo."
+      ],
+      "right_notes": [
+        "El tramo comienza en continuación de un comentario o unidad anterior."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_commentary",
+      "merge_rule": "line_join",
+      "flags": [
+        "left_no_terminal_punctuation",
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página izquierda no cierra con puntuación terminal",
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "CC. Brug., August. 2, Allat., re, non persona, objectum verbi\neffecta, Oportet dilectum pro dilecto omnia relinquere, quia",
+      "right_head_excerpt": "nempe Jesus vult super omnia amari. Et sic, ut melius, jubet\nlegi Cajetanus. Sed quæ sequuntur, dilectio creaturæ fallax, et,\ndilectio Jesu fidelis, dilectum dilecto pure opponi ostendunt,\nnec Deum sensu perceptum, Deo spiritualiter concepto, ut excogitat Werl",
+      "left_previous_excerpt": "Cajetan (Resp. Apolog., p. 66) avait déjà proposé la correction, propter dilectum.",
+      "right_next_excerpt": "Ces contestations démontrent combien il est nécessaire de se\nformer une conviction préalable sur l'autorité des textes : sinon,\non révise et on corrige, lorsqu'il s'agirait d'éditer purement et\nsimplement.",
+      "ocr_boundary": {
+        "left_last_line": "effecta, Oportet dilectum pro dilecto omnia relinquere, quia",
+        "right_first_line": "nempe Jesus vult super omnia amari. Et sic, ut melius, jubet"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0407-P0408",
+      "left_pdf_page": 407,
+      "right_pdf_page": 408,
+      "left_printed_page": "197",
+      "right_printed_page": "198",
+      "chapters_left": [
+        7
+      ],
+      "chapters_right": [
+        7
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S012",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0407-page__S012",
+      "right_call_id": "PUV-P0408-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad puede continuar hacia después del tramo."
+      ],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": ", e1, e2, e3; potest\nte juvare, b1, c2, c3, e4, h2, l1, m1, m5, m7, n1, n2, n4, p5,\nq1, r1, r2, r3, y3; potest te adjuvare, c1; te potest juvare, f1,\nf2, g1, g2, h1, i1, i2, m1, p1, p2, p3, s1, s2, s3, u1; solus\npotest adjuvare, r4; te solus potest juvare, y2.",
+      "right_head_excerpt": "9) Si scires te bene ab omni = si scires te ab omni, b1, b2,\nc1, c2, c3, f1 ; si scires bene te ab omni, r1.",
+      "left_previous_excerpt": "Cod. Cel., ac vives moriens : quod non hic æque convenit ut\nalibi (cap. xii, § 14), morientem te oportet ducere vitam. Est\nautem, vivens ac moriens (Intern. Consol., vivant et mourant),\nfere idem dictum quod tritum istud gallice, à la vie et à la mort,\net latine (lib. III, cap. XLIX, sub fine), sive per vitam, sive per\nmortem. (Gence.)",
+      "right_next_excerpt": "\nA propos de, bene, qui ne se trouve pas dans l’Adv., Grégory\ndit : Ad quid adverbium, bene ? Est-ce qu’il est indifférent de\ndire, si tu savais bien, ou, si tu savais ? Est-ce que l’adverbe de\nredondance, bien, bene, n’est pas d’usage fréquent en latin aussi\nbien qu’en français et en italien ? se tu ti savesse bene separare\nda ogni creatura. Volg. Ven., Vol",
+      "ocr_boundary": {
+        "left_last_line": "potest adjuvare, r4; te solus potest juvare, y2.",
+        "right_first_line": "9) Si scires te bene ab omni = si scires te ab omni, b1, b2,"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0408-P0409",
+      "left_pdf_page": 408,
+      "right_pdf_page": 409,
+      "left_printed_page": "198",
+      "right_printed_page": "199",
+      "chapters_left": [
+        7
+      ],
+      "chapters_right": [
+        7,
+        8
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S012",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0408-page__S012",
+      "right_call_id": "PUV-P0409-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad queda truncada al final del tramo."
+      ],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo; no muestra marcador inicial visible."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_variant",
+      "merge_rule": "line_join",
+      "flags": [
+        "left_no_terminal_punctuation",
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página izquierda no cierra con puntuación terminal",
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "16) Plus enim homo nocivior sibi, a1, a2, b1, c3, d1, d3, e1,\ne2, g1, i1, i2, p2, p3, p5, u1; plus est enim homo nocivior\nsibi, b2, e4, f1, f2, h1, h2; plus enim homo nocivior est sibi,\nc1, c2, d2, e3, l1, l2, m1, m5, m7, n1, n2, n4, q1, r2, s1, s2,",
+      "right_head_excerpt": "s3; plus homo nocivior sibi, g2; magis enim homo nocivior\nest sibi, m3; plus enim nocivior est sibi, p1; plus enim homo est\nsibi nocivior, r3, r4; plus enim nocivior sibi est, y2, y3.",
+      "left_previous_excerpt": "\n15) invenies etiam teipsum, manque dans b2, i1.",
+      "right_next_excerpt": "— sui adversarii = adversarii sui, p2, s1, s3; adversarii ejus,\nf1; adversarii, n3, r1, r2, r4.",
+      "ocr_boundary": {
+        "left_last_line": "c1, c2, d2, e3, l1, l2, m1, m5, m7, n1, n2, n4, q1, r2, s1, s2,",
+        "right_first_line": "s3; plus homo nocivior sibi, g2; magis enim homo nocivior"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0409-P0410",
+      "left_pdf_page": 409,
+      "right_pdf_page": 410,
+      "left_printed_page": "199",
+      "right_printed_page": "200",
+      "chapters_left": [
+        7,
+        8
+      ],
+      "chapters_right": [
+        8
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S014",
+      "right_segment_id": "S002",
+      "left_call_id": "PUV-P0409-page__S014",
+      "right_call_id": "PUV-P0410-page__S002",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad continúa hacia después del tramo."
+      ],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_variant",
+      "merge_rule": "line_join",
+      "flags": [
+        "left_no_terminal_punctuation",
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página izquierda no cierra con puntuación terminal",
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "7) si cupis aliquid = si cupis aliquem, c3, y2, y3; si cupias",
+      "right_head_excerpt": "aliquid, r1, r2, r3, r4; si cupis extra Jesum, m7; si cupis aliud\nextra Jesum, d1; si quæris aliquid, b2.",
+      "left_previous_excerpt": "— vocal de = vocat te de, c1.",
+      "right_next_excerpt": "Les nᵒs 7, 8, 9 manquent dans Bles., Slus.",
+      "ocr_boundary": {
+        "left_last_line": "7) si cupis aliquid = si cupis aliquem, c3, y2, y3; si cupias",
+        "right_first_line": "— 200 —"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0410-P0411",
+      "left_pdf_page": 410,
+      "right_pdf_page": 411,
+      "left_printed_page": "200",
+      "right_printed_page": "201",
+      "chapters_left": [
+        8
+      ],
+      "chapters_right": [
+        8
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S021",
+      "right_segment_id": "S002",
+      "left_call_id": "PUV-P0410-page__S021",
+      "right_call_id": "PUV-P0411-page__S002",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": ". 22) totum mundum habere == habere totum mundum, c1.",
+      "right_head_excerpt": "23) sit Jesus == sit tibi Jesus, e3.",
+      "left_previous_excerpt": "Le mot, confidis,\nmanque dans m7.",
+      "right_next_excerpt": "— Jesus dilectus specialis == dilectus Jesus specialis, d1, d2,\nd3 ; sit Jesus specialis, h1 ; dilectus et specialis, m1, m3, m7 ; sit\nsolus specialis dilectus, u1 ; sit Jesus solus dilectus, s1, s2.",
+      "ocr_boundary": {
+        "left_last_line": ". 22) totum mundum habere == habere totum mundum, c1.",
+        "right_first_line": "— 201 —"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0411-P0412",
+      "left_pdf_page": 411,
+      "right_pdf_page": 412,
+      "left_printed_page": "201",
+      "right_printed_page": "202",
+      "chapters_left": [
+        8
+      ],
+      "chapters_right": [
+        8
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S015",
+      "right_segment_id": "S002",
+      "left_call_id": "PUV-P0411-page__S015",
+      "right_call_id": "PUV-P0412-page__S002",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "commentary",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "Le commentaire queda truncado al final del tramo."
+      ],
+      "right_notes": [
+        "Fragmento de una unidad que continúa desde antes del tramo."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_commentary",
+      "merge_rule": "line_join",
+      "flags": [
+        "left_no_terminal_punctuation",
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página izquierda no cierra con puntuación terminal",
+        "la página derecha empieza en minúscula sin marcador de unidad",
+        "tipos de segmento distintos en la frontera (commentary → variant_unit)"
+      ],
+      "note": null,
+      "left_tail_excerpt": "Cette leçon de l’Aron. ne\nprésente aucun sens et est d’une grammaire défectueuse. Il convient donc d’y renoncer. Le texte du Raven. est plausible, in te,",
+      "right_head_excerpt": "præ omni bono homine.",
+      "left_previous_excerpt": "— inter omni bono homine. == ",
+      "right_next_excerpt": "Cependant, il est seul à donner cette\nleçon. Les anciennes traductions italiennes, comme tous les\nautres textes, suivent la leçon, in te et in omni bono homine,\nqui complète excellemment la pensée de l’auteur : in te e in\nogni bono homo. Volg. Ven.; in te et in ciasumo homo. Volg.\nTosc.; in te ed in ogni buono homo. Volg. Bol. Nous avons\nadopté la leçon : in",
+      "ocr_boundary": {
+        "left_last_line": "présente aucun sens et est d’une grammaire défectueuse. Il convient donc d’y renoncer. Le texte du Raven. est plausible, in te,",
+        "right_first_line": "— 202 —"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0412-P0413",
+      "left_pdf_page": 412,
+      "right_pdf_page": 413,
+      "left_printed_page": "202",
+      "right_printed_page": "203",
+      "chapters_left": [
+        8
+      ],
+      "chapters_right": [
+        8,
+        9
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S016",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0412-page__S016",
+      "right_call_id": "PUV-P0413-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "commentary",
+      "right_kind": "commentary",
+      "left_notes": [
+        "Fragmento de comentario cortado al final del tramo."
+      ],
+      "right_notes": [
+        "Le commentaire parece continuar desde un tramo anterior."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_commentary",
+      "merge_rule": "edr005_hyphen_join",
+      "flags": [
+        "left_ends_hyphen",
+        "left_no_terminal_punctuation",
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página izquierda termina en guion de partición",
+        "la página izquierda no cierra con puntuación terminal",
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "Voici les observations que fait Gence sur ce passage. On y re-",
+      "right_head_excerpt": "connaitra le goût du commentaire, qui caractérise les interprètes du commencement de ce siècle.",
+      "left_previous_excerpt": "— serenitas magna A.\nmagna serenitas B; magna securitas, l3, p5.",
+      "right_next_excerpt": "Italicum vetus, dopo el verno seguita la state, et Hispan.\nL. Granat., despues del invierno viene el verano. Sed auctor\nhic latius, ne dicam ex divisione annua veterum semestri (vide\nAnnal. Thucydid. apud Dodwell, § 6), aestatem hiemi, ut nocti\ndiem et tempestati serenitatem, opposite confert. (Gence.)",
+      "ocr_boundary": {
+        "left_last_line": "Voici les observations que fait Gence sur ce passage. On y re-",
+        "right_first_line": "connaitra le goût du commentaire, qui caractérise les interprètes du commencement de ce siècle."
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0413-P0414",
+      "left_pdf_page": 413,
+      "right_pdf_page": 414,
+      "left_printed_page": "203",
+      "right_printed_page": "204",
+      "chapters_left": [
+        8,
+        9
+      ],
+      "chapters_right": [
+        9
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S018",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0413-page__S018",
+      "right_call_id": "PUV-P0414-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad puede continuar hacia después del tramo."
+      ],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— clementer ferebat = dementer ferebat, i1.",
+      "right_head_excerpt": "8) beneplacitum magis elegit = beneplacitum elegi, l3; elegit magis, p3.",
+      "left_previous_excerpt": "Gence conjecture que la leçon primitive aurait bien pu être,\nDei suum sacerdotem. Aucun document n’autorise une semblable hypothèse.",
+      "right_next_excerpt": "10) quum ab amico.\n",
+      "ocr_boundary": {
+        "left_last_line": "— clementer ferebat = dementer ferebat, i1.",
+        "right_first_line": "8) beneplacitum magis elegit = beneplacitum elegi, l3; elegit magis, p3."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0414-P0415",
+      "left_pdf_page": 414,
+      "right_pdf_page": 415,
+      "left_printed_page": "204",
+      "right_printed_page": "205",
+      "chapters_left": [
+        9
+      ],
+      "chapters_right": [
+        9
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S014",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0414-page__S014",
+      "right_call_id": "PUV-P0415-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— esse intellige, a1, a2 = intellige esse, ceteri.",
+      "right_head_excerpt": "— meritum et noli extolli A.\nmeritum. Noli extolli B; noli extolli, manque dans r4.",
+      "left_previous_excerpt": "— spiritualis consolatio a Deo datur A; a deo spiritualis consolatio datur, i2.\nspiritualis a Deo consolatio datur B; spiritualis consolatio a\ndeo tibi datur, m1; spiritualis a deo datur consolatio, l3; spiritualis consolatio datur, s1.\n",
+      "right_next_excerpt": "15) inaniter præsumere = inaniter extollere vel præsumere,\ne3.",
+      "ocr_boundary": {
+        "left_last_line": "— esse intellige, a1, a2 = intellige esse, ceteri.",
+        "right_first_line": "— meritum et noli extolli A."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0415-P0416",
+      "left_pdf_page": 415,
+      "right_pdf_page": 416,
+      "left_printed_page": "205",
+      "right_printed_page": null,
+      "chapters_left": [
+        9
+      ],
+      "chapters_right": [
+        9
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S020",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0415-page__S020",
+      "right_call_id": "PUV-P0416-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— nisi in sola magna misericordia Dei A, p1, p3, p5, s1, s2, y3.",
+      "right_head_excerpt": "B nisi in sola misericordia Dei magna, m1, m5, m7, r3, s3 ;\nnisi in sola Dei misericordia magna, l3, n1, n2, n4, r2, r4 ;\nnisi in sola Dei magna misericordia, p2.",
+      "left_previous_excerpt": "— confidere debeo nisi = confidere nisi, s1.",
+      "right_next_excerpt": "— Dei = domini, c1, c2.",
+      "ocr_boundary": {
+        "left_last_line": "— nisi in sola magna misericordia Dei A, p1, p3, p5, s1, s2, y3.",
+        "right_first_line": "B nisi in sola misericordia Dei magna, m1, m5, m7, r3, s3 ;"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0416-P0417",
+      "left_pdf_page": 416,
+      "right_pdf_page": 417,
+      "left_printed_page": null,
+      "right_printed_page": "207",
+      "chapters_left": [
+        9
+      ],
+      "chapters_right": [
+        9,
+        10
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S017",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0416-page__S017",
+      "right_call_id": "PUV-P0417-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— dignus est contemplatione = contemplatione dignus est, c1.",
+      "right_head_excerpt": "31) tentatio = tribulatio, c1.",
+      "left_previous_excerpt": "30) Non enim. = L’I. C. ne recule pas devant l’emploi des\nconjonctions. Ici, enim, est employé au commencement de 30 et\nde 31, sans préjudice de, nam, employé au milieu de 31. De\ntelles répétitions sont fréquentes dans notre pieux livre.",
+      "right_next_excerpt": "— probatis cœlestis promittitur consolatio = cœleste promittitur regnum, n1, n2, n4 ; probatis esse signum cœlestis permittitur, d3.\n",
+      "ocr_boundary": {
+        "left_last_line": "— dignus est contemplatione = contemplatione dignus est, c1.",
+        "right_first_line": "31) tentatio = tribulatio, c1."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0417-P0418",
+      "left_pdf_page": 417,
+      "right_pdf_page": 418,
+      "left_printed_page": "207",
+      "right_printed_page": "208",
+      "chapters_left": [
+        9,
+        10
+      ],
+      "chapters_right": [
+        10
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S017",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0417-page__S017",
+      "right_call_id": "PUV-P0418-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad continúa potencialmente fuera del tramo."
+      ],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo recibido."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_variant",
+      "merge_rule": "line_join",
+      "flags": [
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— aut turpes sunt aut vanæ A, s1 ; aut turpes aut vanæ sunt,\nc1, f1.",
+      "right_head_excerpt": "aut vanæ sunt aut turpes B ; sunt vanæ et turpes, n2, n4.",
+      "left_previous_excerpt": "— deliciæ mundanæ = divitiæ mundanæ, c2 ; deliciæ mundi,\nd1, d2, d3, e1, e3, f2, g1, g2, h2, i1 ; mundi delicias, e2, p3,\ny2 ; lætitia mundanæ, l3.\n",
+      "right_next_excerpt": "3) Quis enim = quis etiam, c1.\n",
+      "ocr_boundary": {
+        "left_last_line": "c1, f1.",
+        "right_first_line": "aut vanæ sunt aut turpes B ; sunt vanæ et turpes, n2, n4."
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0418-P0419",
+      "left_pdf_page": 418,
+      "right_pdf_page": 419,
+      "left_printed_page": "208",
+      "right_printed_page": "200",
+      "chapters_left": [
+        10
+      ],
+      "chapters_right": [
+        10
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S024",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0418-page__S024",
+      "right_call_id": "PUV-P0419-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "16) quidquid Dei est A.\nquod Dei est B.",
+      "right_head_excerpt": "— adscribe = inscribe, b2.",
+      "left_previous_excerpt": "15) quidquid boni = quidquam boni, c1, e4, s1, s2, s3.\n",
+      "right_next_excerpt": "— gratia tribuens, a1 = gratia retribue, a2, b1, b2, r4; tribuere, e1, e2, l3, q1, u1 ; attribuere, l2 ; tribue, ceteri.",
+      "ocr_boundary": {
+        "left_last_line": "quod Dei est B.",
+        "right_first_line": "— adscribe = inscribe, b2."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0419-P0420",
+      "left_pdf_page": 419,
+      "right_pdf_page": 420,
+      "left_printed_page": "200",
+      "right_printed_page": "210",
+      "chapters_left": [
+        10
+      ],
+      "chapters_right": [
+        10,
+        11
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S014",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0419-page__S014",
+      "right_call_id": "PUV-P0420-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "unresolved_missing_scan_pages",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "printed_page_gap"
+      ],
+      "reasons": [
+        "faltan páginas impresas en el escaneo entre ambas páginas ([201, 202, 203, 204, 205, 206, 207, 208, 209]); no se une texto a través del hueco"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— contemptibile = contemptibiles, b2.",
+      "right_head_excerpt": "25) A aut munus vile, a1, c1, d2, e4, f1, g1, g2, i1, l1, l3, p1,\np3, q1; aut minus vile, a2, b1, b2, c1, c3, d1, e1, e2, e3, f2,\nh1, h2, i2, l1, r1; nullum datum per unum aut minus vile, c2.\nB aut nimis vile, m1, m3, m5, m7, n1, n2, n3, n4, p2, p5,\nr2, s2, s3",
+      "left_previous_excerpt": "24) minimum etiam pro maximo et magis = etiam, et, magis,\nmanquent dans c1.",
+      "right_next_excerpt": "Il est évident que les leçons, minus vile, nimis vile, ne satisfait ni le sens, ni les références scripturaires. Il faut s’en tenir\nnécessairement au texte de l’Aron. : munus vile.\n",
+      "ocr_boundary": {
+        "left_last_line": "— contemptibile = contemptibiles, b2.",
+        "right_first_line": "25) A aut munus vile, a1, c1, d2, e4, f1, g1, g2, i1, l1, l3, p1,"
+      },
+      "status": "unresolved_missing_scan_pages"
+    },
+    {
+      "boundary_id": "PUV-B0420-P0421",
+      "left_pdf_page": 420,
+      "right_pdf_page": 421,
+      "left_printed_page": "210",
+      "right_printed_page": "211",
+      "chapters_left": [
+        10,
+        11
+      ],
+      "chapters_right": [
+        11
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b2",
+      "left_segment_id": "S011",
+      "right_segment_id": "S002",
+      "left_call_id": "PUV-P0420-page__S011",
+      "right_call_id": "PUV-P0421-page__S002",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "1) Habet Jesus nunc = habet nunc Jesus, d1, d2, d3, e1, e3,\nl3, m5, r1; habet Jesus autem, b1, c2, c3, h1; habet autem\nJesus, b2, c1; habet Jesus multos, i1.",
+      "right_head_excerpt": "— regni sui = sui regni, c1, s3.",
+      "left_previous_excerpt": "Titre) amatorum crucis Jesu = amatorum crucis, c1, p3, y3;\namicorum crucis Jesu, h1; amatorum crucis Christi, c1, p3, y2;\namatorum crucis Jesu Christi, p5; amicorum Christi, m1, n2;\namicorum crucis Christi, m5, p5, s3; de cruce portanda post\nJesum, n1.\n",
+      "right_next_excerpt": "2) Habet multos A.\nMultos habet B.\nLe n° 2 manque dans b1, b2, c1, c2, c3.\n",
+      "ocr_boundary": {
+        "left_last_line": "Jesus, b2, c1; habet Jesus multos, i1.",
+        "right_first_line": "— 211 —"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0421-P0442",
+      "left_pdf_page": 421,
+      "right_pdf_page": 442,
+      "left_printed_page": "211",
+      "right_printed_page": "212",
+      "chapters_left": [
+        11
+      ],
+      "chapters_right": [
+        11
+      ],
+      "left_run": "puv-book2-variants-20261230-b2",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S014",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0421-page__S014",
+      "right_call_id": "PUV-P0442-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_variant",
+      "merge_rule": "line_join",
+      "flags": [
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— absconderet... relinqueret A; abscondiderit... reliquerit, c1;\nabsconderit... relinquerit, d3.",
+      "right_head_excerpt": "absconderit... reliquerit B; sese ab eis absconderit, m1.",
+      "left_previous_excerpt": "9) se Jesus = Jesus se, b2, c1, s1, s2, s3.\n",
+      "right_next_excerpt": "— aut in dejectionem A, n4, s3; aut dejectionem, n1, n3, r3,\nr4; aut detractionem, l3.\nvel in dejectionem B; vel dejectionem, l1, p1, r1, r2, y2.",
+      "ocr_boundary": {
+        "left_last_line": "absconderit... relinquerit, d3.",
+        "right_first_line": "absconderit... reliquerit B; sese ab eis absconderit, m1."
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0442-P0443",
+      "left_pdf_page": 442,
+      "right_pdf_page": 443,
+      "left_printed_page": "212",
+      "right_printed_page": "213",
+      "chapters_left": [
+        11
+      ],
+      "chapters_right": [
+        11
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S007",
+      "right_segment_id": "S002",
+      "left_call_id": "PUV-P0442-page__S007",
+      "right_call_id": "PUV-P0443-page__S002",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "commentary",
+      "right_kind": "commentary",
+      "left_notes": [
+        "El comentario queda truncado al final del tramo."
+      ],
+      "right_notes": [
+        "Le segment comienza a mitad de una frase procedente de antes del tramo y queda truncado al final del tramo."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_commentary",
+      "merge_rule": "edr005_hyphen_join",
+      "flags": [
+        "left_ends_hyphen",
+        "left_no_terminal_punctuation",
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página izquierda termina en guion de partición",
+        "la página izquierda no cierra con puntuación terminal",
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "Si cette note de Gence avait été connue de Spitzen, elle lui\naurait sans doute fait éviter la page suivante (Déf. Nouv., p. 145):\n« Ce passage à lui seul suffit pour prouver que le ms. de Kempis\nest indubitablement l’autographe primitif de l’I. C. Cette pé-",
+      "right_head_excerpt": "riode, Ét si Jesus vellet quod irent in infernum, ibi quoque contenti essent nec eum minus amarent, est raturée et une ligne\nrouge est tirée le long de la rature, de sorte que l’on ne peut\nplus qu’à grand’peine distinguer les mots biffés. Il est évident\nque la",
+      "left_previous_excerpt": "iter\nexcessisset auctor De Imitatione Christi? Nam quidem usque\nrenuit amorem proprii boni in terris; at nunquam spem communis boni in cœlis, advertente Bossuet (lib. De Mystic., II, 15),\nullatenus imminui intendit, quum hic etiam, sectatores crucis\nJesu, expresse spectaret, Deum semper laudaturos, vel si nunquam eis Jesus consolationem dare vellet. (Gence.)",
+      "right_next_excerpt": null,
+      "ocr_boundary": {
+        "left_last_line": "est indubitablement l’autographe primitif de l’I. C. Cette pé-",
+        "right_first_line": "— 213 —"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0443-P0444",
+      "left_pdf_page": 443,
+      "right_pdf_page": 444,
+      "left_printed_page": "213",
+      "right_printed_page": "214",
+      "chapters_left": [
+        11
+      ],
+      "chapters_right": [
+        11
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S002",
+      "right_segment_id": "S002",
+      "left_call_id": "PUV-P0443-page__S002",
+      "right_call_id": "PUV-P0444-page__S002",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "commentary",
+      "right_kind": "commentary",
+      "left_notes": [
+        "Le segment comienza a mitad de una frase procedente de antes del tramo y queda truncado al final del tramo."
+      ],
+      "right_notes": [
+        "Le segment parece continuar una cita o comentario iniciado antes del tramo."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_commentary",
+      "merge_rule": "line_join",
+      "flags": [
+        "left_no_terminal_punctuation",
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página izquierda no cierra con puntuación terminal",
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "\nvouloir la remplacer par la période biffée : c’eut été embarrasser\nles futurs lecteurs par une déplorable incertitude du texte. (Il\nest à croire que c’est l’impossibilité de maintenir dans l’I. C.\nune proposition digne de toute réprobation, qui a déterminé le",
+      "right_head_excerpt": "biffage ) L’autographe seul de l’auteur, on le voit, se prêtait à\nun pareil biffage. (Un biffage, encore une fois, témoigne d’une\ncorrection, qui peut être le fait d’un copiste aussi bien que d’un\nauteur.) »",
+      "left_previous_excerpt": null,
+      "right_next_excerpt": "— Mon opinion est toute contraire à celle de Spitzen. L’interpolation de la proposition de Gerlac est incontestable : elle est le\nfait de Kempis, qui l’a introduite entre les n° 10 et 11. Elle a\nété raturée après coup par Kempis ou un correcteur, peu importe. Le fait seul d’avoir accueilli cette proposition, et de\nl’avoir glissée dans le texte de l’I. C., es",
+      "ocr_boundary": {
+        "left_last_line": "une proposition digne de toute réprobation, qui a déterminé le",
+        "right_first_line": "- 214 -"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0444-P0445",
+      "left_pdf_page": 444,
+      "right_pdf_page": 445,
+      "left_printed_page": "214",
+      "right_printed_page": "215",
+      "chapters_left": [
+        11
+      ],
+      "chapters_right": [
+        11
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S014",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0444-page__S014",
+      "right_call_id": "PUV-P0445-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "commentary",
+      "right_kind": "commentary",
+      "left_notes": [
+        "El comentario queda truncado al final del tramo."
+      ],
+      "right_notes": [
+        "El comentario parece continuar desde antes del tramo."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_commentary",
+      "merge_rule": "line_join",
+      "flags": [
+        "left_no_terminal_punctuation",
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página izquierda no cierra con puntuación terminal",
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "Teste instrumento de mss. coram D. archiepiscopo Paris.\nHarlæo exhibitis anno 1671, deprehensa est in Thomæo Codice",
+      "right_head_excerpt": "omissio verbi, invenitur. Repetitum autem illic sæpius idem\nverbum, etiam in CC. pluribus aliis, tunc pariter productis, eo\nloco abest, vel in C. Gerard. Sed, nec in C. Weingart. nec in\nC. Mell. veterrimis deest. (Gence.)",
+      "left_previous_excerpt": "16) Raro invenitur tam spiritualis aliquis = raro invenietur\naliquis tam spiritualis, r4; raro invenietur talis spiritualis aliquis, n1, n2; raro tam spiritualis aliquis est, p2; raro tam spiritualis aliquis, l1, l2, l3, s2, s3, u1, y2, y3.",
+      "right_next_excerpt": "L’omission de, invenitur, dans le ms. de Kempis et dans\nquelques autres mss. de peu d’autorité, ne peut être considérée\ncomme une amélioration du texte. Il est à remarquer combien\nKempis, dans sa copie, s’est montré réfractaire à tout acte d’examen et de critique. Il reproduit les textes placés sous ses yeux,\nsans y opérer la moindre modification. Non seulem",
+      "ocr_boundary": {
+        "left_last_line": "Harlæo exhibitis anno 1671, deprehensa est in Thomæo Codice",
+        "right_first_line": "omissio verbi, invenitur. Repetitum autem illic sæpius idem"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0445-P0446",
+      "left_pdf_page": 445,
+      "right_pdf_page": 446,
+      "left_printed_page": "215",
+      "right_printed_page": "216",
+      "chapters_left": [
+        11
+      ],
+      "chapters_right": [
+        11
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S015",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0445-page__S015",
+      "right_call_id": "PUV-P0446-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad parece continuar después del tramo."
+      ],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo; no muestra marcador inicial visible."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_variant",
+      "merge_rule": "line_join",
+      "flags": [
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "23) Unum scilicet quod sibi summe A, s1.",
+      "right_head_excerpt": "scilicet unum quod summe sibi B; scilicet unum quod sibi\nsumme, l3, m1, m5, m7, r3; sed unum quod sibi summe, r1,\nr2; scilicet unum summe sibi necessarium est, r4; si unum\nquod summe necessarium est, u1.",
+      "left_previous_excerpt": "— adhuc multum sibi deest = adhuc sibi multum deest, b1,\nb2, c1, c3, m1, p2; adhuc multum deest, c2, m1, m7; adhuc\nsibi multum sibi deest, q1; nimis sibi adhuc deest, l3.",
+      "right_next_excerpt": "24) Quid illud = quid illud est, b2: quid igitur, e3, quod\nillud, y3; quid est illud, l3, m1, m5, m7, p3, r3.\n",
+      "ocr_boundary": {
+        "left_last_line": "23) Unum scilicet quod sibi summe A, s1.",
+        "right_first_line": "scilicet unum quod summe sibi B; scilicet unum quod sibi"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0446-P0447",
+      "left_pdf_page": 446,
+      "right_pdf_page": 447,
+      "left_printed_page": "216",
+      "right_printed_page": "217",
+      "chapters_left": [
+        11
+      ],
+      "chapters_right": [
+        11,
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S012",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0446-page__S012",
+      "right_call_id": "PUV-P0447-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "commentary",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "e texte transalpin, quod grande, ont été\namenés à adopter le sens de la leçon italienne, quod grandis.\nEntre autres, Gence lui-même. Il me semble qu’on doit s’en\ntenir à une traduction littérale : qu’il ne tienne pas grand cas\nde ce qu’on peut l’estimer grand.",
+      "right_head_excerpt": "— servum inutilem se = servum se inutilem, h2, m5, n1,\nn4, r2, r3 ; se servum inutilem, n4, r4.",
+      "left_previous_excerpt": "E non faza grande stima che lui possa essere estimato grande : ma in veritate se chiami servo inutile.\nVolg. Ven. ",
+      "right_next_excerpt": "27) Quum feceritis omnia quæ = quum feceritis hæc omnia,\nu1 ; quum bene feceritis omnia, l2.\n",
+      "ocr_boundary": {
+        "left_last_line": "de ce qu’on peut l’estimer grand.",
+        "right_first_line": "— servum inutilem se = servum se inutilem, h2, m5, n1,"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0447-P0448",
+      "left_pdf_page": 447,
+      "right_pdf_page": 448,
+      "left_printed_page": "217",
+      "right_printed_page": "218",
+      "chapters_left": [
+        11,
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S014",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0447-page__S014",
+      "right_call_id": "PUV-P0448-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "Titre) De regia via sanctæ Crucis = de utilitate portandi\ncrucem, n1.",
+      "right_head_excerpt": "1) Durus hic multis videtur sermo A; durus hic videtur sermo multis, f2.\nDurus multis videtur hic sermo B; durus videtur multis hic\nsermo, p1, p5; durus videtur hic sermo multis, l3; durus videtur in multis hic sermo, r1.",
+      "left_previous_excerpt": "CAP. XII.\n",
+      "right_next_excerpt": "— crucem tuam et = crucem et, e3.",
+      "ocr_boundary": {
+        "left_last_line": "crucem, n1.",
+        "right_first_line": "1) Durus hic multis videtur sermo A; durus hic videtur sermo multis, f2."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0448-P0449",
+      "left_pdf_page": 448,
+      "right_pdf_page": 449,
+      "left_printed_page": "218",
+      "right_printed_page": "219",
+      "chapters_left": [
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S015",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0448-page__S015",
+      "right_call_id": "PUV-P0449-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad parece continuar más allá del tramo recibido."
+      ],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "11) Crucem et A.",
+      "right_head_excerpt": "Crucem tuam et B.",
+      "left_previous_excerpt": "— perfectio sanctitatis = professio sanctitatis, d1; profectio\nsanctitatis, y3; protectio et perfectio sanctitatis, l2.",
+      "right_next_excerpt": "— ut tu etiam A ; et tu etiam, c2, d3 ; ut etiam, f1.\nut et tu tuam B ; portes et tu ergo tuam, r1.",
+      "ocr_boundary": {
+        "left_last_line": "11) Crucem et A.",
+        "right_first_line": "Crucem tuam et B."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0449-P0450",
+      "left_pdf_page": 449,
+      "right_pdf_page": 450,
+      "left_printed_page": "219",
+      "right_printed_page": "220",
+      "chapters_left": [
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S015",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0449-page__S015",
+      "right_call_id": "PUV-P0450-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad parece continuar hacia después del tramo."
+      ],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— aut sponte aut invite = libere aut sponte, d1, s3 ; aut\nsponte et invite, n4.",
+      "right_head_excerpt": "18) in corpore dolorem = in corde dolorem, d3 ; dolorem in\ncorpore, b2, h1, i1, m7, r1, r3, r4, u1, y3.",
+      "left_previous_excerpt": "— nisi semper aliquid pati debere = debere, manque dans\nd1, s3 ; nisi aliquid pati debere, m1, m5, m7 ; nisi aliquid\nsemper pati, r3 ; si per aliquid pati, l2.",
+      "right_next_excerpt": "\n19) a Deo relinqueris = a deo reliqueris, e2, r2 ; a domino\nrelinqueris, l3 ; a deo derelinqueris, m1, m7.",
+      "ocr_boundary": {
+        "left_last_line": "sponte et invite, n4.",
+        "right_first_line": "18) in corpore dolorem = in corde dolorem, d3 ; dolorem in"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0450-P0451",
+      "left_pdf_page": 450,
+      "right_pdf_page": 451,
+      "left_printed_page": "220",
+      "right_printed_page": "221",
+      "chapters_left": [
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S019",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0450-page__S019",
+      "right_call_id": "PUV-P0451-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— ubicumque, a1, a2, b2, e1, e2, e3, e4, f2, g1, g2, h1, h2,\ni2 = ubique, ceteri.",
+      "right_head_excerpt": "26) et deducet te A.\net ducet ad B; et ducet te, l1, m1, p2, q1, r1, r3, r4; et ducit te, m5.",
+      "left_previous_excerpt": "\n— et necesse est te = necesse est tibi, p2, p5 ; necesse te, x2;\nest necesse ubique, d1.",
+      "right_next_excerpt": "— scilicet finis patiendi = finis scilicet patiendi, d3 ; finis\nerit patiendi, m1, m5, m7, n1, n2, n4, r2, r4; scilicet, manque\ndans e3.",
+      "ocr_boundary": {
+        "left_last_line": "n1, n2, n4.",
+        "right_first_line": "26) et deducet te A."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0451-P0452",
+      "left_pdf_page": 451,
+      "right_pdf_page": 452,
+      "left_printed_page": "221",
+      "right_printed_page": "222",
+      "chapters_left": [
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S015",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0451-page__S015",
+      "right_call_id": "PUV-P0452-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "tæ crucis = hanc regiam\nquæ est via sanctæ crucis, c1, d1, d2, h2, r2 ; hanc viam regiam quæ est via sanctæ crucis, n4, y2 ; hanc regiam viam\nsanctæ crucis, s3 ; hanc regiam viam quæ est regia via sanctæ\ncrucis, p1 ; viam hanc regiam quæ est sanctæ crucis, r4.",
+      "right_head_excerpt": "Crucis? Si ergo Christus patiendo intravit in suam : quomodo\ntu intrare vis in alienam gaudendo? Et quomodo seu qua fronte\naliam viam quaeris, quam hanc regiam quæ est via sanctæ crucis? Tota, etc., d2.",
+      "left_previous_excerpt": "33) viam quæris = viam crucem quæris, c1.",
+      "right_next_excerpt": "34) tu tibi = tu ibi, s1.",
+      "ocr_boundary": {
+        "left_last_line": "crucis, p1 ; viam hanc regiam quæ est sanctæ crucis, r4.",
+        "right_first_line": "Crucis? Si ergo Christus patiendo intravit in suam : quomodo"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0452-P0453",
+      "left_pdf_page": 452,
+      "right_pdf_page": 453,
+      "left_printed_page": "222",
+      "right_printed_page": "223",
+      "chapters_left": [
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S007",
+      "right_segment_id": "S002",
+      "left_call_id": "PUV-P0452-page__S007",
+      "right_call_id": "PUV-P0453-page__S002",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad queda cortada al final del tramo."
+      ],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo; no presenta marcador visible en este fragmento."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_variant",
+      "merge_rule": "line_join",
+      "flags": [
+        "left_no_terminal_punctuation",
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página izquierda no cierra con puntuación terminal",
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "37) multipliciter affectus = simpliciter affectus, e3.\n— fructum magnum sibi A.\nfructum maximum sibi B; fructum sibi maximum, l1, m5,\nm7, n1, n2, n4, r2 ; fructum sibi maxime, m1; fructum maxime",
+      "right_head_excerpt": "sibi, p5; fructum maximum senti sibi, p1; sibi fructum maximum, l3; maximum sibi scit accrescere, r3.",
+      "left_previous_excerpt": "rt indifféremment de l’expression, spiritus\nChristi, comme I. I, 5, ou du simple mot, spiritus. Ainsi : seipsum vincit et in spiritu mortificat, I. c. xxv, n° 15 ; quanto quis\naltius in spiritu profecerit, II. c. xii, n° 36 ; si spiritum amo, de\nspiritualibus cogitare delector, III. c. xlviii, n° 36 ; ad gustandam in spiritu suavitatem tuam, IV. c. iv, n° 3.",
+      "right_next_excerpt": "Pourquoi, dans les Transalpins, ce changement de, magnum,\nen, maximum, ce qui donne un sens outré?",
+      "ocr_boundary": {
+        "left_last_line": "m7, n1, n2, n4, r2 ; fructum sibi maxime, m1; fructum maxime",
+        "right_first_line": "— 223 —"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0453-P0454",
+      "left_pdf_page": 453,
+      "right_pdf_page": 454,
+      "left_printed_page": "223",
+      "right_printed_page": "224",
+      "chapters_left": [
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S017",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0453-page__S017",
+      "right_call_id": "PUV-P0454-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad parece continuar después del tramo."
+      ],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_variant",
+      "merge_rule": "line_join",
+      "flags": [
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— virtus hominis A.",
+      "right_head_excerpt": "hominis virtus B; omnis virtus seu gratia, m5.",
+      "left_previous_excerpt": "42) Non est illud A, s1, s3; non est id virtus, d1, h2.\nNon est istud B, c1; non est hominis, m1, m7, q1; non est\nomnis, m5.",
+      "right_next_excerpt": "\n— quæ tanta potest = quo tanta, c1; quæ est tanta, d3; quæ\ntantum potest, e2; qui tanto, q1, y3; qui cuncta, u1; agere\npotest et agit, l2.",
+      "ocr_boundary": {
+        "left_last_line": "— virtus hominis A.",
+        "right_first_line": "hominis virtus B; omnis virtus seu gratia, m5."
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0454-P0455",
+      "left_pdf_page": 454,
+      "right_pdf_page": 455,
+      "left_printed_page": "224",
+      "right_printed_page": "225",
+      "chapters_left": [
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S019",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0454-page__S019",
+      "right_call_id": "PUV-P0455-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "49) Oportet te ita esse A.\nOportet ita esse B.",
+      "right_head_excerpt": "— remedium evadendi = remedium evadendum. l3.",
+      "left_previous_excerpt": "\n— revera eum invenies A, manque dans e1, e2.\nrevera invenies B; revera te invenies, y2, y3.",
+      "right_next_excerpt": "— quam ut te patiaris = quam ut patiaris te, d3; quam ut\npatiaris, m1, r4, s3; quam ut tu patiaris, m5, r2, r3; quam\ninvite patiaris, m7.",
+      "ocr_boundary": {
+        "left_last_line": "Oportet ita esse B.",
+        "right_first_line": "— remedium evadendi = remedium evadendum. l3."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0455-P0456",
+      "left_pdf_page": 455,
+      "right_pdf_page": 456,
+      "left_printed_page": "225",
+      "right_printed_page": "226",
+      "chapters_left": [
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S010",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0455-page__S010",
+      "right_call_id": "PUV-P0456-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad continúa más allá del final del tramo."
+      ],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_variant",
+      "merge_rule": "line_join",
+      "flags": [
+        "left_no_terminal_punctuation",
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página izquierda no cierra con puntuación terminal",
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": " sapit, a1, a2, b1, p5; dulcis erit et sapiet, c1;\ndulcis sit et sapit, c2; tibi tribulatio dulcis est et sapit, e1, e2;\nsit tibi dulcis et sapit, f1; tibi dulcis est et sapit, b2, c3, d1, d2,\nd3, e3, e4, f2, g1, g2, h1, h2, i1, i2, l2, l3, n1, n2, n4, p1, p2,",
+      "right_head_excerpt": "p3, r1, r2, r4, s1, s2, s3, u1, y2, y3; quod tibi tribulationes\ndulces sunt et sapiunt, m1, m3, m7; quod tribulationes tibi\ndulces sunt et sapiunt, m5, q1; quod tribulatio dulcis est et\nsapit, r3.",
+      "left_previous_excerpt": "53) Quando ad hoc veneris = quando adhuc veneris, q1;\nquando ad hoc venerit, y3; quando advenerit, l3; quando\npervenies, p1; quando ad homo veneris, l1.",
+      "right_next_excerpt": "— bene tecum esse æstima = tunc bene tecum existima esse.\na2; tecum bene esse existima, c2; bene tecum esse existima,\nd1, d2, d3; tunc bene tecum æstima, b2, c3, n4, p3, r3, s1,\ny2; tunc bene tecum æstima esse, m1, m3, m7; bene esse\ntecum æstima, l1, p1; bene tecum esse æstimo, q1.",
+      "ocr_boundary": {
+        "left_last_line": "d3, e3, e4, f2, g1, g2, h1, h2, i1, i2, l2, l3, n1, n2, n4, p1, p2,",
+        "right_first_line": "p3, r1, r2, r4, s1, s2, s3, u1, y2, y3; quod tibi tribulationes"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0456-P0457",
+      "left_pdf_page": 456,
+      "right_pdf_page": 457,
+      "left_printed_page": "226",
+      "right_printed_page": "227",
+      "chapters_left": [
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S014",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0456-page__S014",
+      "right_call_id": "PUV-P0457-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad queda truncada al final del tramo."
+      ],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_variant",
+      "merge_rule": "edr005_hyphen_join",
+      "flags": [
+        "left_ends_hyphen",
+        "left_no_terminal_punctuation",
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página izquierda termina en guion de partición",
+        "la página izquierda no cierra con puntuación terminal",
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— pauci tamen pati velint = pati pauci, b1, b2; pauci tan-",
+      "right_head_excerpt": "tum, d₁; pauci pati velint, c₁, c₃, d₁, e₁, h₁, n₁, n₂, n₄, p₁,\nr₃, r₄.",
+      "left_previous_excerpt": "60) recommandant = commendant, c1, d2, d3, e1, m1, m3,\nm7, r4, s1.",
+      "right_next_excerpt": "61) deberes libenter modicum pati = deberes modicum libenter, b₁, b₂, c₃; deberes modicum pati, c₁; deberes libenter\npati modicum, l₁, l₃, m₁, m5, m7; merito deberes pati, u₁;\nlibenter deberes modicum pati, n₄.",
+      "ocr_boundary": {
+        "left_last_line": "— pauci tamen pati velint = pati pauci, b1, b2; pauci tan-",
+        "right_first_line": "tum, d₁; pauci pati velint, c₁, c₃, d₁, e₁, h₁, n₁, n₂, n₄, p₁,"
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0457-P0458",
+      "left_pdf_page": 457,
+      "right_pdf_page": 458,
+      "left_printed_page": "227",
+      "right_printed_page": "228",
+      "chapters_left": [
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S018",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0457-page__S018",
+      "right_call_id": "PUV-P0458-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad parece continuar hacia después del tramo."
+      ],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [
+        "right_starts_unit_marker"
+      ],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "64) ad portandum pro Christo = ad portandum adversa pro\nChristo, f₂; ad portandum adversa, h₁, r₁; ad portandum pro\nChristo fortiter adversa, l₂; ad portandum, manque dans p5.",
+      "right_head_excerpt": "65) sibi salubrius, a1 = tibi salubrius, a2, etc.",
+      "left_previous_excerpt": "— tanto Deo magis A; tanto magis, f₂.\ntanto magis Deo B; tanto magis plus vivere Deo, p₁; tanto\nDeo vivere, q₁; tanto magis vivere Deo, r₄, y₂.",
+      "right_next_excerpt": "L’Aron. est seul à donner la leçon, sibi salubrius. Il n’y a pas\nde raison pour modifier ce texte, conforme à une manière de\ns’exprimer ordinaire à notre auteur.\n",
+      "ocr_boundary": {
+        "left_last_line": "Christo fortiter adversa, l₂; ad portandum, manque dans p5.",
+        "right_first_line": "65) sibi salubrius, a1 = tibi salubrius, a2, etc."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0458-P0459",
+      "left_pdf_page": 458,
+      "right_pdf_page": 459,
+      "left_printed_page": "228",
+      "right_printed_page": "229",
+      "chapters_left": [
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S016",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0458-page__S016",
+      "right_call_id": "PUV-P0459-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "other",
+      "left_notes": [],
+      "right_notes": [
+        "Etiqueta de sección no clasificable con certeza como unidad de variante o encabezado."
+      ],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": ". Ad quod regnum nos perducat ille qui in trinitate perfecta\nvivit et regnat. Amen, l2 ; dei. quod nobis præstare dignetur,\nm5 ; dei. quod nobis præstare dignetur jesus christus qui cum\ndeo patre et spiritu sancto vivit et regnat in secula seculorum.\nAmen, m1.",
+      "right_head_excerpt": "A",
+      "left_previous_excerpt": "— intrare in regnum Dei = intrare in regnum cœlorum Dei,\na2 ; intrare regnum Dei, b1, b2, c3, m5, n4 ; in regnum cœlorum, l3, r1 ; in regnum Dei, m1; introire in regnum Dei, d2,\nd3, e1, r4.\n",
+      "right_next_excerpt": "Explicit liber secundus, a1, b1, b2, d2, e1, e2, e3, e4, f2,\ng1, g2, h1, h2, i2.",
+      "ocr_boundary": {
+        "left_last_line": "Amen, m1.",
+        "right_first_line": "A"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0459-P0460",
+      "left_pdf_page": 459,
+      "right_pdf_page": 460,
+      "left_printed_page": "229",
+      "right_printed_page": "230",
+      "chapters_left": [
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S029",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0459-page__S029",
+      "right_call_id": "PUV-P0460-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "commentary",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "Expliciunt admonitiones ad interna trahentes, y3.",
+      "right_head_excerpt": "Note sur la ponctuation du L. II.\nOn a pu s'apercevoir, par tout ce que j'ai eu occasion de dire\nsouvent, et par l'examen de l'édition dont on suit ici le texte\npas à pas (in-8°, 1898, Victor Retaux, Paris), que je me suis\nproposé de dégager le texte de l'I. C",
+      "left_previous_excerpt": "Expliciunt admonitiones ad interna trahentes, y2.",
+      "right_next_excerpt": "I, 12 : tuus et fidelis. Aron.\n        tuus, et fidelis *. Rav., Car., Georg.",
+      "ocr_boundary": {
+        "left_last_line": "Expliciunt admonitiones ad interna trahentes, y3.",
+        "right_first_line": "Note sur la ponctuation du L. II."
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0460-P0461",
+      "left_pdf_page": 460,
+      "right_pdf_page": 461,
+      "left_printed_page": "230",
+      "right_printed_page": "231",
+      "chapters_left": [
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S008",
+      "right_segment_id": "S002",
+      "left_call_id": "PUV-P0460-page__S008",
+      "right_call_id": "PUV-P0461-page__S002",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "II, 5 : auxilium. Ipse *. Rav., Car., Georg.\n        auxilium ipse. Aron.",
+      "right_head_excerpt": "III, 3 : bonum in malum *. Rav., Cav.\nbonum, in malum. Aron., Georg.",
+      "left_previous_excerpt": "— 33 : quiescere. Cui *. Car., Georg.\n        quiescere, cui. Aron., Rav.",
+      "right_next_excerpt": "VII, 4 : vilis est. Si autem *. Rav., Georg.\nvilis est si autem. Aron., Cav.",
+      "ocr_boundary": {
+        "left_last_line": "auxilium ipse. Aron.",
+        "right_first_line": "— 231 —"
+      },
+      "status": "no_split_detected"
+    },
+    {
+      "boundary_id": "PUV-B0461-P0462",
+      "left_pdf_page": 461,
+      "right_pdf_page": 462,
+      "left_printed_page": "231",
+      "right_printed_page": "232",
+      "chapters_left": [
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S021",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0461-page__S021",
+      "right_call_id": "PUV-P0462-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "variant_unit",
+      "right_kind": "variant_unit",
+      "left_notes": [
+        "La unidad parece continuar fuera del tramo recibido."
+      ],
+      "right_notes": [
+        "La unidad parece continuar desde antes del tramo."
+      ],
+      "decision": "reprocess",
+      "split_kind": "split_variant",
+      "merge_rule": "line_join",
+      "flags": [
+        "right_starts_lowercase"
+      ],
+      "reasons": [
+        "la página derecha empieza en minúscula sin marcador de unidad"
+      ],
+      "note": null,
+      "left_tail_excerpt": "— 67 : nostri, in. Cav., Georg.",
+      "right_head_excerpt": "nostri in *. Aron., Rav.\nXII, 69 : sequentes se. Rav., Cav., Georg.\nsequentes, se *. Aron.\n.",
+      "left_previous_excerpt": "— 49 : esse, et *. Rav., Cav., Georg.\nesse et. Aron.",
+      "right_next_excerpt": "\nOn demandera pourquoi la ponctuation de l’Aron. n’a pas été\nplus souvent modifiée dans cette nouvelle édition, et remaniée\ntoutes les fois qu’elle est troublante pour la construction grammaticale.\nIl faut, à mon sens, être d’autant plus réservé, je dirai même,\nd’autant plus craintif, dans les retouches de la ponctuation de\nl’Aron., que nous connaissons moin",
+      "ocr_boundary": {
+        "left_last_line": "— 67 : nostri, in. Cav., Georg.",
+        "right_first_line": "nostri in *. Aron., Rav."
+      },
+      "status": "split_reprocess_candidate"
+    },
+    {
+      "boundary_id": "PUV-B0462-P0463",
+      "left_pdf_page": 462,
+      "right_pdf_page": 463,
+      "left_printed_page": "232",
+      "right_printed_page": "233",
+      "chapters_left": [
+        12
+      ],
+      "chapters_right": [
+        12
+      ],
+      "left_run": "puv-book2-variants-20261230-b3",
+      "right_run": "puv-book2-variants-20261230-b3",
+      "left_segment_id": "S006",
+      "right_segment_id": "S001",
+      "left_call_id": "PUV-P0462-page__S006",
+      "right_call_id": "PUV-P0463-page__S001",
+      "extra_left_segment_ids": [],
+      "context_strategy": "left_last_plus_right_first",
+      "left_kind": "commentary",
+      "right_kind": "commentary",
+      "left_notes": [],
+      "right_notes": [],
+      "decision": "not_split",
+      "split_kind": null,
+      "merge_rule": null,
+      "flags": [],
+      "reasons": [
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
+      ],
+      "note": null,
+      "left_tail_excerpt": "e que\nje me suis imposée, en même temps que la correction du manuscrit.\nL’Aron. ponctue de la manière suivante : Si renuis consolari\nexterius, poteris speculari cœlestia, et frequenter interius jubilare. (II. I, 43.) La phrase se présente ainsi sans assonance.",
+      "right_head_excerpt": "Les textes transalpins ont corrigé ce qu’ils ont tenu pour une\nfaute, et ils ont écrit, jubilare interius. Mais ne peut-on pas admettre que l’auteur a voulu obéir dans cette phrase, non à la\npréoccupation de la rime, mais à celle des cursus?",
+      "left_previous_excerpt": "— Aron. : Amore igitur creatoris, amorem hominis superavit,\net pro humano solatio, divinum beneplacitum magis elegit. (II.\nVIII, 8.)\nRav., Cav., Georg. suppriment la première et la troisième\nvirgule.",
+      "right_next_excerpt": "consolari exterius\nspeculari cœlestia\ninterius jubilare.",
+      "ocr_boundary": {
+        "left_last_line": "exterius, poteris speculari cœlestia, et frequenter interius jubilare. (II. I, 43.) La phrase se présente ainsi sans assonance.",
+        "right_first_line": "Les textes transalpins ont corrigé ce qu’ils ont tenu pour une"
+      },
+      "status": "no_split_detected"
+    }
+  ]
+}

@@ -205,32 +205,43 @@ libros restantes se estimarán cuando existan sus mapas y longitud reales. El
 límite diario de 10 M tokens obliga a trocear en varios días si el total
 supera el cupo disponible.
 
-### 7.1 Estado del Libro II y dry-run preparado (2026-12-30)
+### 7.1 Libro II: extracción PUV completada (2026-12-30)
 
 - OCR del Libro II completado: run `20261230-book2-ocr-v1-06` (153 páginas
   HIR/PUA/PUV, 0 fallos). Fragmentos y alineación fina locales generados con
   `--book 2` (28 secciones HIR, 331 fragmentos PUA, 300 filas finas).
 - **Páginas primarias del aparato PUV del Libro II:** 62
   (`PDF 359–368, 372–377, 388–391, 402–421, 442–463`; sin duplicados).
-- **Dry-run de la pasada 1 (segmentación):** ejecutado con
-  `--stage segments --ocr-run 20261230-book2-ocr-v1-06 --pages "<62 páginas>"
-  --run-id puv-book2-variants-20261230-b1 --max-output-tokens 5000`:
-  **62 llamadas planificadas**, techo **438 241 tokens / $3.976482 USD**.
-  No se ha hecho ninguna llamada real ni se ha escrito nada.
-- **Estimación orientativa de las dos pasadas:** el Libro I consumió
-  5 542 916 tokens / $10.100151 en 102 páginas de aparato con dos pasadas v3
-  (~54 300 tokens y ~$0.10 por página); extrapolado a 62 páginas daría unos
-  **3,4 M tokens / ~$6.1 USD**, pendiente de confirmar cuando existan los
-  segmentos de la pasada 1. La pasada 2 se planificará después con
-  `--stage variants --unit-prompt prompts/extraction/puyol-variant-unit-v3.md`.
-- **Cuota disponible:** 7 828 392 tokens restantes al cierre del OCR del
-  Libro II (2026-12-30). Antes de ejecutar: comprobar `imitatio quota status`
-  y, si se comparte la clave con otros proyectos o se quiere revisar por
-  tramos, dividir las 62 páginas en lotes (p. ej. 20/20/22) con
-  `--max-tokens`/`--max-usd` propios y autorización expresa.
-- Conversión posterior prevista:
-  `uv run python scripts/convert_puv_variants.py --book 2 --run-id <lote>
-  --ocr-run 20261230-book2-ocr-v1-06`.
+- **Dry-run de la pasada 1:** 62 llamadas de segmentación planificadas, techo
+  **438 241 tokens / $3.976482 USD**; sin llamadas ni escritura.
+- **Ejecución real por lotes (dos pasadas v2/v3, concurrencia 6):**
+
+  | Lote | Páginas | Llamadas | Tokens | USD |
+  |---|---|---:|---:|---:|
+  | `puv-book2-variants-20261230-b1` | PDF 359–391 (20) | 20 + 300 | 1 214 248 | $2.126874 |
+  | `puv-book2-variants-20261230-b2` | PDF 402–421 (20) | 20 + 312 | 1 262 362 | $2.184909 |
+  | `puv-book2-variants-20261230-b3` | PDF 442–463 (22) | 22 + 291 | 1 198 446 | $2.217598 |
+  | `puv-book2-boundary-corrections-20261230-01` | 22 fronteras | 22 | 106 548 | $0.298965 |
+
+  Todos los lotes terminaron con **0 errores de esquema**; total PUV Libro II:
+  **3 781 604 tokens / $6.828346 USD**. La segmentación produjo 903 unidades
+  de pasada 2 (300 + 312 + 291); la unidad `PUV-P0443-page__S002` (2487
+  caracteres) y algunos fragmentos muy breves se procesaron según el esquema.
+- **Auditoría de fronteras (`manifests/audits/puv-book-02-page-boundaries.json`):**
+  61 fronteras en orden lógico; **22 `reprocess`**, 1 hueco de escaneo
+  (`375→377`, sin PDF intermedio en el mapa), 1 `separate_entries` y 37
+  `not_split`. El orden de auditoría interpola solo la posición de páginas sin
+  número impreso o con número duplicado (`376`, `416`, `419`), sin modificar el
+  mapa ni inventar números; se recomienda revisar esos tres valores del mapa.
+- **Capa PUV vigente del Libro II** (tras reconvertir los cuatro runs con
+  `convert_puv_variants.py --book 2 --all --ocr-run 20261230-book2-ocr-v1-06`):
+  **687 variantes, 3 696 atestaciones, 151 comentarios y 80 pendientes**;
+  43 `call_id` sustituidos por correcciones de frontera. Todos los registros
+  quedan `needs_review` / `machine_prepared_pending_review`, sin revisión
+  humana. El lector público ya muestra las variantes ancladas del Libro II
+  (417 entradas PUA y 327 HIR en `data/reader.json`).
+- **Cuota diaria al cierre (2026-12-30):** 5 953 212 tokens consumidos,
+  **4 046 788 restantes**.
 
 ## 8. Comprobaciones antes de dar un libro por extraído
 - [ ] `imitatio quota status` y presupuesto del lote registrados.
