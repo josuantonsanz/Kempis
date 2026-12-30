@@ -55,6 +55,8 @@
   };
 
   var editionPopoverTimer = null;
+  var witnessPopoverTimer = null;
+  var witnessPopoverAnchor = null;
 
   function el(id) { return document.getElementById(id); }
 
@@ -260,6 +262,7 @@
     var legend = el("witness-legend");
     if (legend) { legend.hidden = mode !== "edition"; }
     hideEditionPopover();
+    if (mode !== "edition") { hideWitnessPopover(); }
     state.selectedId = null;
     state.viewer.itemId = null;
     renderChapterHeader();
@@ -865,6 +868,76 @@
     return sigla.length ? sigla.join(", ") : (witness.witness_id || "—");
   }
 
+  function cancelWitnessPopoverHide() {
+    if (witnessPopoverTimer) {
+      clearTimeout(witnessPopoverTimer);
+      witnessPopoverTimer = null;
+    }
+  }
+
+  function hideWitnessPopover() {
+    cancelWitnessPopoverHide();
+    var popover = el("witness-popover");
+    if (popover) {
+      popover.hidden = true;
+      popover.textContent = "";
+    }
+    witnessPopoverAnchor = null;
+  }
+
+  function scheduleHideWitnessPopover() {
+    cancelWitnessPopoverHide();
+    witnessPopoverTimer = setTimeout(hideWitnessPopover, 200);
+  }
+
+  function positionWitnessPopover(anchor) {
+    var popover = el("witness-popover");
+    if (!popover || popover.hidden) { return; }
+    var rect = anchor.getBoundingClientRect();
+    var margin = 8;
+    var width = popover.offsetWidth;
+    var height = popover.offsetHeight;
+    var left = rect.left + rect.width / 2 - width / 2;
+    left = Math.max(margin, Math.min(window.innerWidth - width - margin, left));
+    var top = rect.bottom + 8;
+    if (top + height > window.innerHeight - margin) {
+      top = rect.top - height - 8;
+    }
+    top = Math.max(margin, Math.min(window.innerHeight - height - margin, top));
+    popover.style.left = Math.round(left) + "px";
+    popover.style.top = Math.round(top) + "px";
+  }
+
+  function showWitnessPopover(anchor, witnessId) {
+    var witness = state.witnessById[witnessId];
+    var popover = el("witness-popover");
+    if (!witness || !popover) { return; }
+    cancelWitnessPopoverHide();
+    popover.textContent = "";
+    var label = witnessSiglaLabel(witness);
+    var header = textNode("div", "popover-head");
+    header.appendChild(textNode("strong", null, "Testigo " + label));
+    header.appendChild(textNode("span", "popover-close", "Esc"));
+    popover.appendChild(header);
+    var title = witness.name || "";
+    if (witness.editorial_name && witness.editorial_name !== title) {
+      title += (title ? " · " : "") + witness.editorial_name;
+    }
+    if (title) {
+      popover.appendChild(textNode("div", "witness-popover-name", title));
+    }
+    popover.appendChild(textNode(
+      "p",
+      "witness-popover-description",
+      witness.brief_description || "Sin descripción disponible."
+    ));
+    popover.hidden = false;
+    popover.style.visibility = "hidden";
+    positionWitnessPopover(anchor);
+    popover.style.visibility = "visible";
+    witnessPopoverAnchor = anchor;
+  }
+
   function renderWitnessLegend() {
     var list = el("witness-legend-list");
     if (!list) { return; }
@@ -911,6 +984,28 @@
         witness.name,
         witness.editorial_name,
       ].filter(Boolean).join(" · ");
+      item.tabIndex = 0;
+      item.setAttribute("role", "button");
+      item.setAttribute("aria-label", "Ver descripción de " + label);
+      item.addEventListener("mouseenter", function () {
+        showWitnessPopover(item, witness.witness_id);
+      });
+      item.addEventListener("mouseleave", scheduleHideWitnessPopover);
+      item.addEventListener("focus", function () {
+        showWitnessPopover(item, witness.witness_id);
+      });
+      item.addEventListener("blur", scheduleHideWitnessPopover);
+      item.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        showWitnessPopover(item, witness.witness_id);
+      });
+      item.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          showWitnessPopover(item, witness.witness_id);
+        }
+        if (ev.key === "Escape") { hideWitnessPopover(); }
+      });
       list.appendChild(item);
     });
     var count = el("witness-legend-count");
@@ -1901,6 +1996,7 @@
     var legendFilter = el("witness-legend-filter");
     if (legendFilter) {
       legendFilter.addEventListener("input", function () {
+        hideWitnessPopover();
         filterWitnessLegend(legendFilter.value);
       });
     }
@@ -1909,15 +2005,30 @@
       popover.addEventListener("mouseenter", cancelEditionPopoverHide);
       popover.addEventListener("mouseleave", scheduleHideEditionPopover);
     }
+    var witnessPopover = el("witness-popover");
+    if (witnessPopover) {
+      witnessPopover.addEventListener("mouseenter", cancelWitnessPopoverHide);
+      witnessPopover.addEventListener("mouseleave", scheduleHideWitnessPopover);
+    }
     document.addEventListener("click", function (ev) {
       var current = el("edition-popover");
-      if (!current || current.hidden) { return; }
-      if (current.contains(ev.target)) { return; }
-      if (ev.target && ev.target.closest && ev.target.closest(".edition-mark")) { return; }
-      hideEditionPopover();
+      if (current && !current.hidden &&
+          !current.contains(ev.target) &&
+          !(ev.target && ev.target.closest && ev.target.closest(".edition-mark"))) {
+        hideEditionPopover();
+      }
+      var witnessCurrent = el("witness-popover");
+      if (witnessCurrent && !witnessCurrent.hidden &&
+          !witnessCurrent.contains(ev.target) &&
+          !(ev.target && ev.target.closest && ev.target.closest(".witness-legend-list li"))) {
+        hideWitnessPopover();
+      }
     });
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") { hideEditionPopover(); }
+      if (ev.key === "Escape") {
+        hideEditionPopover();
+        hideWitnessPopover();
+      }
     });
     var itemList = el("item-list");
     if (itemList) {
@@ -1925,7 +2036,14 @@
         if (state.mode === "edition") { hideEditionPopover(); }
       }, { passive: true });
     }
-    window.addEventListener("resize", hideEditionPopover);
+    var legendBody = document.querySelector(".witness-legend-body");
+    if (legendBody) {
+      legendBody.addEventListener("scroll", hideWitnessPopover, { passive: true });
+    }
+    window.addEventListener("resize", function () {
+      hideEditionPopover();
+      hideWitnessPopover();
+    });
   }
 
   function init() {

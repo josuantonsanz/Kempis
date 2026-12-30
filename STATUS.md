@@ -186,7 +186,10 @@
   base iguales al lema muestran solo sus testigos y las colectivas se conservan
   literales. Las variantes sin anclaje literal seguro van a un desplegable
   «Aparato sin anclar / revisar». En el panel derecho, encima del PDF, se puede
-  consultar y filtrar el significado de cada sigla de testigo. Vista derivada
+  consultar y filtrar el significado de cada sigla de testigo; al pasar el
+  cursor o pulsar una entrada se abre un popover con su descripción breve
+  determinista (tipo, biblioteca, signatura, libros contenidos y notas
+  registradas, sin inventar datos ausentes). Vista derivada
   de solo lectura, recalculada con la capa local; endpoint
   `GET /api/workbench/book1/edition/<capítulo>?source=PUA`; pulsar una variante
   en el popover abre su página PUV en el visor. El Libro I queda en 1 066

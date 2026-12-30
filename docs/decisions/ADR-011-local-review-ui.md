@@ -105,7 +105,10 @@ variantes PUV editables junto a su PDF.
   consta. Las variantes sin lema localizable literalmente van a un desplegable
   «Aparato sin anclar / revisar» sin número inventado. En el panel derecho,
   encima del PDF, hay una leyenda desplegable y filtrable con el significado de
-  cada sigla de testigo. Es de solo lectura, se recalcula con la capa local y
+  cada sigla de testigo; al pasar el cursor o pulsar una entrada se muestra un
+  popover con una descripción breve determinista del testigo (tipo, biblioteca,
+  signatura, libros contenidos y notas registradas, sin completar campos
+  ausentes). Es de solo lectura, se recalcula con la capa local y
   no modifica originales; pulsar una variante en el popover abre su página PUV
   en el visor. Endpoint local:
   `GET /api/workbench/book1/edition/<capítulo>?source=PUA`.

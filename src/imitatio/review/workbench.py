@@ -715,6 +715,82 @@ def _base_chapter(
     }
 
 
+_WITNESS_KIND_LABELS = {
+    "manuscript": "Manuscrito",
+    "printed_edition": "Edición impresa",
+    "unknown": "Testigo sin descripción localizada",
+}
+
+_ROMAN_BOOK_NUMBERS = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V"}
+
+_WITNESS_NOTE_PREFIXES_TO_SKIP = (
+    "Extraído de PUV, páginas introductorias:",
+    "Mencionado en los perfiles de publicación",
+)
+
+
+def _witness_brief_description(witness: dict[str, Any]) -> str:
+    """Descripción breve y determinista a partir de los datos observados.
+
+    No añade información externa ni completa campos ausentes: solo reorganiza
+    en frases legibles los campos de ``config/witnesses.yaml``.
+    """
+    kind_key = str(witness.get("witness_kind") or "unknown")
+    kind_label = _WITNESS_KIND_LABELS.get(kind_key, "Testigo")
+    parts: list[str] = [kind_label + "."]
+
+    library = witness.get("library")
+    shelfmark = witness.get("shelfmark")
+    if library or shelfmark:
+        location = "Biblioteca: " + (str(library) if library else "no registrada")
+        if shelfmark:
+            location += f"; signatura {shelfmark}"
+        parts.append(location + ".")
+
+    books_sequence = [
+        int(book)
+        for book in (witness.get("books_sequence") or [])
+        if str(book).isdigit()
+    ]
+    if books_sequence:
+        labels = [_ROMAN_BOOK_NUMBERS.get(book, str(book)) for book in books_sequence]
+        suffix = " (en ese orden)" if books_sequence != sorted(books_sequence) else ""
+        if len(labels) == 1:
+            parts.append(f"Contiene el libro {labels[0]}{suffix}.")
+        else:
+            books_text = ", ".join(labels[:-1]) + " y " + labels[-1]
+            parts.append(f"Contiene los libros {books_text}{suffix}.")
+
+    books_note = str(witness.get("books_note") or "").strip()
+    if books_note:
+        label = "Contenido" if books_sequence else "Nota"
+        parts.append(f"{label}: {books_note}")
+
+    related_sources = [
+        str(item).strip()
+        for item in (witness.get("related_sources") or [])
+        if str(item).strip()
+    ]
+    if related_sources:
+        parts.append("Fuentes relacionadas: " + ", ".join(related_sources) + ".")
+
+    joined = " ".join(parts)
+    for raw_note in witness.get("notes") or []:
+        note = str(raw_note or "").strip()
+        if not note:
+            continue
+        if note.startswith(_WITNESS_NOTE_PREFIXES_TO_SKIP):
+            continue
+        if note in joined:
+            continue
+        parts.append(note)
+        joined += " " + note
+
+    if str(witness.get("status") or "") == "pending_verification":
+        parts.append("Pendiente de verificación humana.")
+    return " ".join(parts)
+
+
 def list_witness_catalog(root: Path) -> list[dict[str, Any]]:
     """Catálogo local de testigos de Puyol para los selectores de la interfaz."""
     path = Path(root) / "config" / "witnesses.yaml"
@@ -732,6 +808,7 @@ def list_witness_catalog(root: Path) -> list[dict[str, Any]]:
             continue
         sigla = witness.get("puyol_sigla") or []
         siglum = witness.get("puyol_siglum") or (sigla[0] if sigla else None)
+        books_sequence = witness.get("books_sequence")
         out.append(
             {
                 "witness_id": str(witness.get("witness_id") or ""),
@@ -740,6 +817,22 @@ def list_witness_catalog(root: Path) -> list[dict[str, Any]]:
                 "name": witness.get("abbreviated_name"),
                 "editorial_name": witness.get("editorial_name"),
                 "status": witness.get("status"),
+                "witness_kind": witness.get("witness_kind"),
+                "library": witness.get("library"),
+                "shelfmark": witness.get("shelfmark"),
+                "books_sequence": (
+                    [int(book) for book in books_sequence if str(book).isdigit()]
+                    if isinstance(books_sequence, list)
+                    else None
+                ),
+                "books_note": witness.get("books_note"),
+                "contains_book_i": witness.get("contains_book_i"),
+                "proposed_sigla": witness.get("proposed_sigla"),
+                "related_sources": [
+                    str(item) for item in (witness.get("related_sources") or [])
+                ],
+                "notes": [str(item) for item in (witness.get("notes") or [])],
+                "brief_description": _witness_brief_description(witness),
             }
         )
     out.sort(key=lambda item: (str(item.get("siglum") or ""), str(item.get("witness_id") or "")))

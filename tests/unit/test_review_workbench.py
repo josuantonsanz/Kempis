@@ -391,6 +391,21 @@ def test_workbench_witnesses_catalog_and_editing(tmp_path):
     catalog = list_witness_catalog(tmp_path)
     assert len(catalog) >= 60
     assert any(item["witness_id"] == "W-ADV" and item["siglum"] == "c1" for item in catalog)
+    by_id = {item["witness_id"]: item for item in catalog}
+    aron = by_id["W-ARON"]
+    assert aron["library"] == "Bibl. Roy. de Turin"
+    assert aron["books_sequence"] == [1, 2, 3, 4]
+    assert "Manuscrito." in aron["brief_description"]
+    assert "Bibl. Roy. de Turin" in aron["brief_description"]
+    assert "libros I, II, III y IV" in aron["brief_description"]
+    assert "Pendiente de verificación humana." in aron["brief_description"]
+    kemp = by_id["W-KEMP"]
+    assert "5855-5861" in kemp["brief_description"]
+    assert "I, II, IV y III (en ese orden)" in kemp["brief_description"]
+    parc2 = by_id["W-PARC2"]
+    assert "Testigo sin descripción localizada." in parc2["brief_description"]
+    assert "Posible Parcensis 2" in parc2["brief_description"]
+    assert "Extraído de PUV" not in parc2["brief_description"]
     chapter = build_workbench_chapter(tmp_path, 1)
     reading = chapter["variants"][0]["readings"][0]
     assert reading["witness_ids_explicit"] == ["W-ARON"]
@@ -539,7 +554,10 @@ def test_workbench_http_endpoints(tmp_path):
     try:
         with urlopen(base + "/api/workbench/book1/witnesses") as response:
             catalog = json.loads(response.read().decode("utf-8"))
-        assert any(item["witness_id"] == "W-ADV" for item in catalog["witnesses"])
+        assert any(
+            item["witness_id"] == "W-ADV" and item.get("brief_description")
+            for item in catalog["witnesses"]
+        )
         with urlopen(base + "/api/workbench/book1/chapters/1") as response:
             chapter = json.loads(response.read().decode("utf-8"))
         assert chapter["counts"]["variants"] == 1
@@ -1338,10 +1356,12 @@ def test_workbench_edition_http_endpoint(tmp_path):
         assert 'data-mode="edition"' in html
         assert 'id="witness-legend"' in html
         assert 'id="edition-popover"' in html
+        assert 'id="witness-popover"' in html
         with urlopen(base + "/assets/app.js") as response:
             script = response.read().decode("utf-8")
         assert "renderEdition" in script
         assert "renderWitnessLegend" in script
+        assert "showWitnessPopover" in script
         assert "buildEditionLine" in script
         assert "/api/workbench/book1/edition/" in script
     finally:

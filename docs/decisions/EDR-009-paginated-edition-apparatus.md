@@ -84,11 +84,18 @@ Decisiones expresas del responsable:
   (cerrado por defecto) con su referencia de versículo y el motivo. El motivo,
   el estado de anclaje y las marcas (`start`, `end`, `variant_ids` por línea)
   quedan en la respuesta JSON.
-- **Leyenda de siglas.** En la misma pestaña, en el panel derecho y encima del
-  PDF, se muestra un panel desplegable y filtrable con todas las siglas de
-  testigos del catálogo de Puyol (`siglum` → nombre abreviado y nombre
-  editorial). Kempensis (`s2`) aparece destacado y primero. El panel tiene
-  altura máxima y scroll propio para no desbordar el visor.
+- **Leyenda de siglas y descripciones breves.** En la misma pestaña, en el
+  panel derecho y encima del PDF, se muestra un panel desplegable y filtrable
+  con todas las siglas de testigos del catálogo de Puyol (`siglum` → nombre
+  abreviado y nombre editorial). Kempensis (`s2`) aparece destacado y primero.
+  Al pasar el cursor o pulsar una entrada se abre un popover con una
+  **descripción breve determinista** del testigo, construida solo con los datos
+  observados de `config/witnesses.yaml` y de las páginas introductorias de PUV:
+  tipo de testigo, biblioteca, signatura, libros contenidos y orden, notas
+  registradas y estado pendiente de verificación. No se añaden siglos,
+  materiales, folios ni procedencias que no consten; los testigos sin
+  descripción localizada lo indican explícitamente. El panel y el popover
+  tienen tamaño máximo y scroll propio para no desbordar el visor.
 - **Interfaz y API local.** Nueva pestaña **Edición paginada** en la mesa de
   trabajo, con selector de fuente (Puyol activo; Hirsche indicado como
   próximamente). Endpoint local

@@ -24,6 +24,16 @@ versiones publicadas.
   nombre abreviado y nombre editorial); Kempensis (`s2`) aparece destacado y
   primero. Altura máxima con scroll propio para no invadir ni desbordar el
   visor.
+- **Descripciones breves de testigos en popover.** La leyenda de siglas de la
+  derecha muestra ahora, al pasar el cursor o pulsar una entrada, un popover
+  con la descripción breve del testigo, generada de forma determinista desde
+  `config/witnesses.yaml` y las páginas introductorias de PUV: tipo de testigo,
+  biblioteca, signatura, libros contenidos y orden, notas registradas y aviso de
+  verificación pendiente. Los testigos sin descripción localizada lo indican
+  expresamente; no se añaden siglos, materiales ni procedencias no observados.
+  El catálogo local (`/api/workbench/book1/witnesses`) expone los campos
+  estructurados y `brief_description`; pruebas actualizadas en
+  `tests/unit/test_review_workbench.py`.
 - **Resumen y vista estrecha.** El resumen indica cuántas marcas subrayadas hay
   y avisa si el servidor no devuelve marcas (servidor antiguo sin reiniciar).
   En pantallas estrechas la edición paginada ocupa el ancho completo y el texto
