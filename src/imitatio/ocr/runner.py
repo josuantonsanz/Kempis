@@ -1165,6 +1165,7 @@ def execute_plan(
         reserved_cost = 0.0
         round_failed: list[dict[str, Any]] = []
         consecutive_errors = 0
+        consecutive_limit = max(max_consecutive_page_errors, concurrency * 2)
 
         def _submit_next(executor: Any) -> None:
             nonlocal reserved_tokens, reserved_cost
@@ -1241,10 +1242,7 @@ def execute_plan(
                 if outcome["failed"]:
                     round_failed.append(page)
                     consecutive_errors += 1
-                    if (
-                        max_consecutive_page_errors
-                        and consecutive_errors >= max_consecutive_page_errors
-                    ):
+                    if consecutive_errors >= consecutive_limit:
                         stopped = True
                 else:
                     consecutive_errors = 0
