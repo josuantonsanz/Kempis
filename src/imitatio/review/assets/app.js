@@ -49,8 +49,12 @@
       chapter: null,
       loading: false,
       error: null,
+      entryById: {},
+      popoverAnchor: null,
     },
   };
+
+  var editionPopoverTimer = null;
 
   function el(id) { return document.getElementById(id); }
 
@@ -253,12 +257,15 @@
     if (workbench) { workbench.classList.toggle("edition-mode", mode === "edition"); }
     var onlyMainLabel = el("only-main") ? el("only-main").parentElement : null;
     if (onlyMainLabel) { onlyMainLabel.style.visibility = mode === "edition" ? "hidden" : ""; }
+    var legend = el("witness-legend");
+    if (legend) { legend.hidden = mode !== "edition"; }
+    hideEditionPopover();
     state.selectedId = null;
     state.viewer.itemId = null;
     renderChapterHeader();
     if (mode === "edition") {
       renderList();
-      clearViewer("Pulsa una entrada del aparato crítico para abrir su página PUV.");
+      clearViewer("Pasa el cursor sobre una palabra subrayada para ver su aparato; pulsa una variante para abrir su página PUV.");
       loadEdition(true);
       return;
     }
@@ -442,6 +449,189 @@
     });
   }
 
+  function cancelEditionPopoverHide() {
+    if (editionPopoverTimer) {
+      clearTimeout(editionPopoverTimer);
+      editionPopoverTimer = null;
+    }
+  }
+
+  function hideEditionPopover() {
+    cancelEditionPopoverHide();
+    var popover = el("edition-popover");
+    if (popover) {
+      popover.hidden = true;
+      popover.textContent = "";
+    }
+    state.edition.popoverAnchor = null;
+  }
+
+  function scheduleHideEditionPopover() {
+    cancelEditionPopoverHide();
+    editionPopoverTimer = setTimeout(hideEditionPopover, 200);
+  }
+
+  function positionEditionPopover(anchor) {
+    var popover = el("edition-popover");
+    if (!popover || popover.hidden) { return; }
+    var rect = anchor.getBoundingClientRect();
+    var margin = 8;
+    var width = popover.offsetWidth;
+    var height = popover.offsetHeight;
+    var left = rect.left + rect.width / 2 - width / 2;
+    left = Math.max(margin, Math.min(window.innerWidth - width - margin, left));
+    var top = rect.bottom + 8;
+    if (top + height > window.innerHeight - margin) {
+      top = rect.top - height - 8;
+    }
+    top = Math.max(margin, Math.min(window.innerHeight - height - margin, top));
+    popover.style.left = Math.round(left) + "px";
+    popover.style.top = Math.round(top) + "px";
+  }
+
+  function buildEditionPopoverEntry(entry) {
+    var block = document.createElement("div");
+    block.className = "edition-popover-entry";
+    block.tabIndex = 0;
+    block.setAttribute("role", "button");
+    block.title = "Abrir variante y página PUV";
+    var apparatus = textNode("div", "popover-apparatus");
+    apparatus.appendChild(textNode("span", "apparatus-label", entry.label || "s. l."));
+    apparatus.appendChild(document.createTextNode(" "));
+    apparatus.appendChild(textNode(
+      "span",
+      "apparatus-lemma",
+      (entry.lemma || "(sin lema)") + "]"
+    ));
+    apparatus.appendChild(document.createTextNode(" "));
+    apparatus.appendChild(textNode(
+      "span",
+      "apparatus-readings",
+      entry.readings_text || ""
+    ));
+    block.appendChild(apparatus);
+    if (entry.commentary) {
+      block.appendChild(textNode(
+        "div",
+        "popover-commentary",
+        " | " + entry.commentary
+      ));
+    }
+    var metaBits = ["PUV"];
+    if (entry.printed_page) { metaBits.push("p. impresa " + entry.printed_page); }
+    if (entry.pdf_page) { metaBits.push("PDF " + entry.pdf_page); }
+    if (entry.entry_number && entry.entry_number !== "—") {
+      metaBits.push("entrada " + entry.entry_number);
+    }
+    if (entry.edited) { metaBits.push("editado"); }
+    block.appendChild(textNode("div", "popover-meta", metaBits.join(" · ")));
+    function open(ev) {
+      ev.stopPropagation();
+      hideEditionPopover();
+      openEditionVariant(entry.variant_id, null);
+    }
+    block.addEventListener("click", open);
+    block.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        open(ev);
+      }
+    });
+    return block;
+  }
+
+  function showEditionPopover(anchor) {
+    var ids = String(anchor.dataset.variantIds || "")
+      .split(",")
+      .filter(Boolean);
+    if (!ids.length) { return; }
+    var popover = el("edition-popover");
+    if (!popover) { return; }
+    cancelEditionPopoverHide();
+    popover.textContent = "";
+    var header = textNode("div", "popover-head");
+    header.appendChild(textNode(
+      "strong",
+      null,
+      ids.length > 1
+        ? "Aparato crítico · " + ids.length + " variantes"
+        : "Aparato crítico"
+    ));
+    header.appendChild(textNode("span", "popover-close", "Esc"));
+    popover.appendChild(header);
+    var added = 0;
+    ids.forEach(function (id) {
+      var entry = state.edition.entryById[id];
+      if (!entry) { return; }
+      popover.appendChild(buildEditionPopoverEntry(entry));
+      added += 1;
+    });
+    if (!added) {
+      popover.hidden = true;
+      return;
+    }
+    popover.hidden = false;
+    popover.style.visibility = "hidden";
+    positionEditionPopover(anchor);
+    popover.style.visibility = "visible";
+    state.edition.popoverAnchor = anchor;
+  }
+
+  function buildEditionLine(line) {
+    var row = textNode(
+      "div",
+      "edition-line" + (line.verse_start ? " verse-start" : "")
+    );
+    row.dataset.line = String(line.line_number);
+    row.appendChild(textNode("span", "edition-line-no", String(line.line_number)));
+    var textSpan = textNode("span", "edition-line-text");
+    var text = line.text || "";
+    var marks = (line.marks || []).slice().sort(function (left, right) {
+      return Number(left.start) - Number(right.start);
+    });
+    var cursor = 0;
+    marks.forEach(function (mark) {
+      var start = Math.max(cursor, Math.min(text.length, Number(mark.start) || 0));
+      var end = Math.max(start, Math.min(text.length, Number(mark.end) || 0));
+      if (start > cursor) {
+        textSpan.appendChild(document.createTextNode(text.slice(cursor, start)));
+      }
+      if (end > start) {
+        var markEl = textNode("span", "edition-mark", text.slice(start, end));
+        markEl.tabIndex = 0;
+        markEl.setAttribute("role", "button");
+        markEl.dataset.variantIds = (mark.variant_ids || []).join(",");
+        markEl.setAttribute("aria-label", "Ver aparato crítico");
+        markEl.addEventListener("mouseenter", function () { showEditionPopover(markEl); });
+        markEl.addEventListener("mouseleave", scheduleHideEditionPopover);
+        markEl.addEventListener("focus", function () { showEditionPopover(markEl); });
+        markEl.addEventListener("blur", scheduleHideEditionPopover);
+        markEl.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          showEditionPopover(markEl);
+        });
+        markEl.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            showEditionPopover(markEl);
+          }
+          if (ev.key === "Escape") { hideEditionPopover(); }
+        });
+        textSpan.appendChild(markEl);
+      }
+      cursor = Math.max(cursor, end);
+    });
+    if (cursor < text.length) {
+      textSpan.appendChild(document.createTextNode(text.slice(cursor)));
+    }
+    row.appendChild(textSpan);
+    if (line.verse_start) {
+      row.title = "v. " + line.verse +
+        (line.verse_inferred ? " (número inferido)" : "");
+    }
+    return row;
+  }
+
   function loadEdition(force) {
     var chapterNumber = state.chapterNumber;
     if (!chapterNumber) { return Promise.resolve(null); }
@@ -560,7 +750,7 @@
     toolbar.appendChild(textNode(
       "span",
       "hint",
-      "Borrador derivado de la capa local; los originales no se modifican"
+      "Pasa el cursor o pulsa sobre las palabras subrayadas para ver su aparato"
     ));
     container.appendChild(toolbar);
 
@@ -581,6 +771,15 @@
       return;
     }
     var data = edition.data;
+    edition.entryById = {};
+    (data.pages || []).forEach(function (page) {
+      (page.apparatus || []).forEach(function (entry) {
+        if (entry.variant_id) { edition.entryById[entry.variant_id] = entry; }
+      });
+    });
+    (data.unanchored || []).forEach(function (entry) {
+      if (entry.variant_id) { edition.entryById[entry.variant_id] = entry; }
+    });
     var summary = data.source_label + " · " +
       ((data.summary && data.summary.pages) || 0) + " página(s) · " +
       ((data.summary && data.summary.lines) || 0) + " líneas · " +
@@ -617,63 +816,101 @@
 
       var textBox = textNode("div", "edition-text");
       (page.lines || []).forEach(function (line) {
-        var row = textNode(
-          "div",
-          "edition-line" + (line.verse_start ? " verse-start" : "")
-        );
-        row.dataset.line = String(line.line_number);
-        row.appendChild(textNode("span", "edition-line-no", String(line.line_number)));
-        row.appendChild(textNode("span", "edition-line-text", line.text));
-        if (line.verse_start) {
-          row.title = "v. " + line.verse + (line.verse_inferred ? " (número inferido)" : "");
-        }
-        textBox.appendChild(row);
+        textBox.appendChild(buildEditionLine(line));
       });
       pageEl.appendChild(textBox);
-
-      var apparatus = textNode("section", "edition-apparatus");
-      var appHead = textNode("div", "edition-apparatus-head");
-      appHead.appendChild(textNode("strong", null, "Aparato crítico PUV"));
-      appHead.appendChild(textNode(
-        "span",
-        "hint",
-        " " + (page.apparatus || []).length + " entrada(s)"
-      ));
-      apparatus.appendChild(appHead);
-      if (!(page.apparatus || []).length) {
-        apparatus.appendChild(textNode(
-          "p",
-          "edition-empty-apparatus",
-          "Sin variantes ancladas en esta página."
-        ));
-      } else {
-        (page.apparatus || []).forEach(function (entry) {
-          apparatus.appendChild(buildEditionEntry(entry));
-        });
-      }
-      pageEl.appendChild(apparatus);
       container.appendChild(pageEl);
     });
 
     if (data.unanchored && data.unanchored.length) {
-      var unanchored = textNode("section", "edition-unanchored");
-      var unHead = textNode("div", "edition-apparatus-head");
-      unHead.appendChild(textNode(
-        "strong",
+      var details = document.createElement("details");
+      details.className = "edition-unanchored-details";
+      details.appendChild(textNode(
+        "summary",
         null,
         "Aparato sin anclar / revisar (" + data.unanchored.length + ")"
       ));
-      unanchored.appendChild(unHead);
-      unanchored.appendChild(textNode(
+      details.appendChild(textNode(
         "p",
         "hint",
-        "El lema no se localiza literalmente en el versículo paginado o falta la referencia; no se asigna número de línea por aproximación."
+        "El lema no se localiza literalmente en el versículo paginado o falta la referencia; no se subraya ni se asigna número de línea por aproximación."
       ));
+      var list = textNode("div", "edition-unanchored-list");
       data.unanchored.forEach(function (entry) {
-        unanchored.appendChild(buildEditionEntry(entry));
+        list.appendChild(buildEditionEntry(entry));
       });
-      container.appendChild(unanchored);
+      details.appendChild(list);
+      container.appendChild(details);
     }
+  }
+
+  function witnessSiglaLabel(witness) {
+    var sigla = witness.sigla && witness.sigla.length
+      ? witness.sigla.slice()
+      : (witness.siglum ? [witness.siglum] : []);
+    return sigla.length ? sigla.join(", ") : (witness.witness_id || "—");
+  }
+
+  function renderWitnessLegend() {
+    var list = el("witness-legend-list");
+    if (!list) { return; }
+    list.textContent = "";
+    var witnesses = (state.witnesses || []).slice();
+    witnesses.sort(function (left, right) {
+      if (left.witness_id === "W-KEMP" && right.witness_id !== "W-KEMP") { return -1; }
+      if (right.witness_id === "W-KEMP" && left.witness_id !== "W-KEMP") { return 1; }
+      return String(left.siglum || "~").localeCompare(
+        String(right.siglum || "~"),
+        undefined,
+        { numeric: true, sensitivity: "base" }
+      );
+    });
+    witnesses.forEach(function (witness) {
+      var label = witnessSiglaLabel(witness);
+      var item = textNode(
+        "li",
+        witness.witness_id === "W-KEMP" ? "preferred" : ""
+      );
+      item.dataset.search = [
+        label,
+        witness.name,
+        witness.editorial_name,
+        witness.witness_id,
+      ].filter(Boolean).join(" ").toLowerCase();
+      item.appendChild(textNode("span", "witness-siglum", label));
+      var meaning = witness.name || "";
+      if (witness.editorial_name && witness.editorial_name !== meaning) {
+        meaning += (meaning ? " · " : "") + witness.editorial_name;
+      }
+      if (meaning) {
+        item.appendChild(textNode("span", "witness-meaning", " " + meaning));
+      }
+      if (witness.witness_id === "W-KEMP") {
+        item.appendChild(textNode(
+          "span",
+          "witness-preferred-badge",
+          " preferido en Puyol"
+        ));
+      }
+      item.title = [
+        witness.witness_id,
+        witness.name,
+        witness.editorial_name,
+      ].filter(Boolean).join(" · ");
+      list.appendChild(item);
+    });
+    var count = el("witness-legend-count");
+    if (count) {
+      count.textContent = "(" + witnesses.length + " testigos · Puyol)";
+    }
+  }
+
+  function filterWitnessLegend(value) {
+    var query = String(value || "").trim().toLowerCase();
+    document.querySelectorAll("#witness-legend-list li").forEach(function (item) {
+      item.hidden = Boolean(query) &&
+        (item.dataset.search || "").indexOf(query) < 0;
+    });
   }
 
   function buildCardHeader(item) {
@@ -1483,11 +1720,12 @@
         state.edition.chapter = null;
         if (state.mode === "edition") {
           if (chapter.msk_start_page) { state.mskPage = chapter.msk_start_page; }
+          hideEditionPopover();
           state.selectedId = null;
           state.viewer.itemId = null;
           renderChapterHeader();
           renderList();
-          clearViewer("Pulsa una entrada del aparato crítico para abrir su página PUV.");
+          clearViewer("Pasa el cursor sobre una palabra subrayada para ver su aparato; pulsa una variante para abrir su página PUV.");
           loadEdition(true);
           return chapter;
         }
@@ -1644,6 +1882,34 @@
       state.drag = null;
       scroll.classList.remove("dragging");
     });
+    var legendFilter = el("witness-legend-filter");
+    if (legendFilter) {
+      legendFilter.addEventListener("input", function () {
+        filterWitnessLegend(legendFilter.value);
+      });
+    }
+    var popover = el("edition-popover");
+    if (popover) {
+      popover.addEventListener("mouseenter", cancelEditionPopoverHide);
+      popover.addEventListener("mouseleave", scheduleHideEditionPopover);
+    }
+    document.addEventListener("click", function (ev) {
+      var current = el("edition-popover");
+      if (!current || current.hidden) { return; }
+      if (current.contains(ev.target)) { return; }
+      if (ev.target && ev.target.closest && ev.target.closest(".edition-mark")) { return; }
+      hideEditionPopover();
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") { hideEditionPopover(); }
+    });
+    var itemList = el("item-list");
+    if (itemList) {
+      itemList.addEventListener("scroll", function () {
+        if (state.mode === "edition") { hideEditionPopover(); }
+      }, { passive: true });
+    }
+    window.addEventListener("resize", hideEditionPopover);
   }
 
   function init() {
@@ -1663,6 +1929,7 @@
       state.witnesses.forEach(function (witness) {
         if (witness.witness_id) { state.witnessById[witness.witness_id] = witness; }
       });
+      renderWitnessLegend();
       populateChapterSelect();
       initMskControls();
       if (!state.chapters.length) {

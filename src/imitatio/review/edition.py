@@ -15,9 +15,11 @@ separan en un bloque «sin anclar / revisar» con su referencia de versículo.
 from __future__ import annotations
 
 from pathlib import Path
+import re
 from typing import Any
+import unicodedata
 
-from imitatio.alignment.segments import normalize_comparison
+from imitatio.alignment.segments import SUPERSCRIPT_CHARS, normalize_comparison
 from imitatio.review.workbench import (
     build_workbench_chapter,
     list_witness_catalog,
@@ -76,23 +78,106 @@ def _flatten_lines(text: str | None) -> str:
     return out
 
 
-def _wrap_line_text(text: str, width: int) -> list[str]:
-    words = text.split()
-    if not words:
-        return []
-    lines: list[str] = []
-    current = ""
-    for word in words:
-        if not current:
-            current = word
-        elif len(current) + 1 + len(word) <= width:
-            current += " " + word
+def _normalized_tokens_with_spans(text: str) -> list[dict[str, Any]]:
+    """Tokeniza como ``normalize_comparison`` conservando el tramo original.
+
+    Cada token lleva ``token`` normalizado y ``start``/``end`` (índices de
+    carácter en el texto recibido) para poder subrayar en la edición la palabra
+    o expresión exacta sin alterar el texto visible.
+    """
+    tokens: list[dict[str, Any]] = []
+    chars: list[str] = []
+    start: int | None = None
+    end: int | None = None
+
+    def flush() -> None:
+        nonlocal chars, start, end
+        if chars and start is not None and end is not None:
+            tokens.append({"token": "".join(chars), "start": start, "end": end})
+        chars = []
+        start = None
+        end = None
+
+    index = 0
+    length = len(text)
+    while index < length:
+        if text.startswith("⟨marca⟩", index):
+            flush()
+            index += len("⟨marca⟩")
+            continue
+        ch = text[index]
+        if ch in "æÆœŒ":
+            mapped = {"æ": "ae", "Æ": "Ae", "œ": "oe", "Œ": "Oe"}[ch]
+            if start is None:
+                start = index
+            chars.extend(mapped.lower())
+            end = index + 1
+            index += 1
+            continue
+        if ch in SUPERSCRIPT_CHARS or unicodedata.category(ch) == "Lm":
+            index += 1
+            continue
+        kept: list[str] = []
+        for decomposed in unicodedata.normalize("NFKD", ch):
+            category = unicodedata.category(decomposed)
+            if category.startswith("M") or category in {"No", "Nl"}:
+                continue
+            if decomposed.isalpha():
+                lowered = decomposed.lower()
+                if all("a" <= letter <= "z" for letter in lowered):
+                    kept.append(lowered)
+                else:
+                    # Normalize_comparison deja estos caracteres fuera de sus
+                    # tokens [a-z]+; actúan como separador de token.
+                    flush()
+            elif decomposed.isspace():
+                flush()
+        if kept:
+            if start is None:
+                start = index
+            chars.extend(kept)
+            end = index + 1
+        index += 1
+    flush()
+    return tokens
+
+
+def _wrap_text_spans(text: str, width: int) -> list[dict[str, Any]]:
+    spans: list[dict[str, Any]] = []
+    current_start: int | None = None
+    current_end: int | None = None
+    current_length = 0
+    for match in re.finditer(r"\S+", text):
+        word_start = match.start()
+        word_end = match.end()
+        word = match.group(0)
+        if current_start is None:
+            current_start = word_start
+            current_end = word_end
+            current_length = len(word)
+        elif current_length + 1 + len(word) <= width:
+            current_end = word_end
+            current_length += 1 + len(word)
         else:
-            lines.append(current)
-            current = word
-    if current:
-        lines.append(current)
-    return lines
+            spans.append(
+                {
+                    "start": current_start,
+                    "end": current_end,
+                    "text": text[current_start:current_end],
+                }
+            )
+            current_start = word_start
+            current_end = word_end
+            current_length = len(word)
+    if current_start is not None and current_end is not None:
+        spans.append(
+            {
+                "start": current_start,
+                "end": current_end,
+                "text": text[current_start:current_end],
+            }
+        )
+    return spans
 
 
 def _edition_lines(
@@ -101,20 +186,21 @@ def _edition_lines(
     lines: list[dict[str, Any]] = []
     line_number = 0
     for record in chapter_data.get("puyol_verses") or []:
-        verse_text = _flatten_lines(record.get("text"))
-        wrapped = _wrap_line_text(verse_text, width)
+        verse_text = " ".join(_flatten_lines(record.get("text")).split())
+        wrapped = _wrap_text_spans(verse_text, width)
         if not wrapped:
             continue
-        for index, text in enumerate(wrapped):
+        for index, span in enumerate(wrapped):
             line_number += 1
             lines.append(
                 {
                     "line_number": line_number,
-                    "text": text,
+                    "text": span["text"],
                     "verse": record.get("verse"),
                     "verse_start": index == 0,
                     "verse_inferred": bool(record.get("inferred")),
                     "fragment_id": record.get("fragment_id"),
+                    "marks": [],
                 }
             )
     return lines
@@ -320,18 +406,19 @@ def _make_entry(
     }
 
 
-def _find_occurrences(tokens: list[str], lemma: list[str]) -> list[int]:
+def _find_occurrences(tokens: list[dict[str, Any]], lemma: list[str]) -> list[int]:
     if not lemma:
         return []
+    values = [item["token"] for item in tokens]
     found: list[int] = []
     start = 0
-    last_start = len(tokens) - len(lemma)
+    last_start = len(values) - len(lemma)
     while start <= last_start:
         try:
-            index = tokens.index(lemma[0], start)
+            index = values.index(lemma[0], start)
         except ValueError:
             break
-        if tokens[index:index + len(lemma)] == lemma:
+        if values[index:index + len(lemma)] == lemma:
             found.append(index)
         start = index + 1
     return found
@@ -344,6 +431,7 @@ def _build_apparatus(
     known_labels: set[str],
     preferred_witness: str | None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    line_by_number = {int(line["line_number"]): line for line in lines}
     lines_by_verse: dict[int, list[dict[str, Any]]] = {}
     for line in lines:
         verse = line.get("verse")
@@ -351,16 +439,17 @@ def _build_apparatus(
             continue
         lines_by_verse.setdefault(int(verse), []).append(line)
 
-    verse_token_data: dict[int, tuple[list[str], list[int]]] = {}
+    verse_token_data: dict[int, tuple[list[dict[str, Any]], list[int]]] = {}
     for verse, verse_lines in lines_by_verse.items():
-        tokens: list[str] = []
+        tokens: list[dict[str, Any]] = []
         token_lines: list[int] = []
         for line in verse_lines:
-            line_tokens = normalize_comparison(line.get("text") or "")
-            tokens.extend(line_tokens)
-            token_lines.extend([int(line["line_number"])] * len(line_tokens))
+            for token in _normalized_tokens_with_spans(line.get("text") or ""):
+                tokens.append(token)
+                token_lines.append(int(line["line_number"]))
         verse_token_data[verse] = (tokens, token_lines)
 
+    line_marks: dict[int, list[tuple[int, int, str]]] = {}
     title = _flatten_lines(chapter_data.get("puyol_title"))
     entries: list[dict[str, Any]] = []
     unanchored: list[dict[str, Any]] = []
@@ -401,9 +490,33 @@ def _build_apparatus(
                 tokens, token_lines = verse_token_data[verse_number]
                 occurrences = _find_occurrences(tokens, lemma_tokens)
                 if len(occurrences) == 1:
-                    line_number = int(token_lines[occurrences[0]])
+                    start_index = occurrences[0]
+                    line_number = int(token_lines[start_index])
                     label = f"{line_number}."
                     anchor_status = "exact"
+                    variant_id = str(
+                        variant.get("variant_id") or variant.get("id") or ""
+                    )
+                    spans_by_line: dict[int, list[int]] = {}
+                    for offset in range(len(lemma_tokens)):
+                        token = tokens[start_index + offset]
+                        token_line = int(token_lines[start_index + offset])
+                        char_start = int(token["start"])
+                        char_end = int(token["end"])
+                        if token_line not in spans_by_line:
+                            spans_by_line[token_line] = [char_start, char_end]
+                        else:
+                            spans_by_line[token_line][0] = min(
+                                spans_by_line[token_line][0], char_start
+                            )
+                            spans_by_line[token_line][1] = max(
+                                spans_by_line[token_line][1], char_end
+                            )
+                    for token_line, (char_start, char_end) in spans_by_line.items():
+                        if char_end > char_start and variant_id:
+                            line_marks.setdefault(token_line, []).append(
+                                (char_start, char_end, variant_id)
+                            )
                 elif len(occurrences) > 1:
                     anchor_status = "lema_ambiguo"
                     anchor_note = (
@@ -438,6 +551,29 @@ def _build_apparatus(
             entries.append(entry)
         else:
             unanchored.append(entry)
+
+    for line_number, raw_marks in line_marks.items():
+        line = line_by_number.get(line_number)
+        if line is None:
+            continue
+        raw_marks.sort(key=lambda item: (item[0], item[1]))
+        merged: list[dict[str, Any]] = []
+        for char_start, char_end, variant_id in raw_marks:
+            if char_end <= char_start:
+                continue
+            if merged and char_start < merged[-1]["end"]:
+                merged[-1]["end"] = max(merged[-1]["end"], char_end)
+                if variant_id not in merged[-1]["variant_ids"]:
+                    merged[-1]["variant_ids"].append(variant_id)
+            else:
+                merged.append(
+                    {
+                        "start": char_start,
+                        "end": char_end,
+                        "variant_ids": [variant_id],
+                    }
+                )
+        line["marks"] = merged
     return entries, unanchored
 
 

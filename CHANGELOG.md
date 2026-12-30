@@ -4,6 +4,30 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Edición paginada de Puyol: variantes inline, popover y leyenda de siglas
+
+- **Aparato inline sin desbordes (EDR-009 revisado).** La edición paginada de
+  Puyol ya no muestra el aparato debajo de cada página: las palabras o
+  expresiones con variantes aparecen subrayadas en el texto y, al pasar el
+  cursor o pulsar, un popover fijo muestra su aparato crítico tradicional
+  (`N. lema] lectura testigos; om. testigos | comentario`). El popover se
+  recoloca dentro de la ventana, tiene ancho y altura máximos con scroll
+  vertical interno y no provoca overflow horizontal. Pulsar una entrada del
+  popover abre la variante y su página PUV en el visor derecho.
+- **Marcas exactas en el backend.** `src/imitatio/review/edition.py` conserva
+  los tramos de carácter de cada lema anclado (`marks`: `start`, `end`,
+  `variant_ids` por línea), fusiona solapamientos y reparte por líneas los lemas
+  que cruzan saltos de línea. Las variantes sin anclaje literal seguro siguen
+  en un desplegable «Aparato sin anclar / revisar» cerrado por defecto.
+- **Leyenda de siglas de testigos.** En el panel derecho, encima del PDF, panel
+  desplegable y filtrable con todas las siglas del catálogo de Puyol (sigla,
+  nombre abreviado y nombre editorial); Kempensis (`s2`) aparece destacado y
+  primero. Altura máxima con scroll propio para no invadir ni desbordar el
+  visor.
+- **Pruebas actualizadas** en `tests/unit/test_review_workbench.py` (marcas
+  exactas, lema que cruza líneas, endpoint y presencia de popover/leyenda en los
+  assets). `uv run pytest -o addopts="" -q`: **219 passed**.
+
 ## [Sin versión de paquete] - 2026-12-30 - Edición paginada de Puyol con aparato crítico tradicional
 
 - **Nueva vista «Edición paginada» (EDR-009).** Dentro de `imitatio review

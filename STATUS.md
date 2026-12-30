@@ -177,17 +177,21 @@
 - **Edición paginada con aparato crítico (EDR-009, 2026-12-30):** nueva
   pestaña **Edición paginada** en la mesa de trabajo local, de momento con
   **Puyol · Aronensis** (Hirsche reservado para la fase siguiente). Recompone el
-  texto efectivo en páginas y líneas numeradas de nuevo siguiendo el texto y
-  muestra debajo de cada página el aparato PUV tradicional
-  (`N. lema] lectura testigos; om. testigos | comentario`). En Puyol,
+  texto efectivo en páginas y líneas numeradas de nuevo siguiendo el texto.
+  Las palabras o expresiones con variantes aparecen subrayadas y, al pasar el
+  cursor o pulsar, un popover fijo muestra el aparato PUV tradicional
+  (`N. lema] lectura testigos; om. testigos | comentario`) de ese tramo, sin
+  bloques de aparato debajo de las páginas ni desbordes horizontales. En Puyol,
   Kempensis (`s2`) aparece primero cuando consta en la lectura; las lecturas
   base iguales al lema muestran solo sus testigos y las colectivas se conservan
-  literales. Las variantes sin anclaje literal seguro van a «Aparato sin anclar
-  / revisar». Vista derivada de solo lectura, recalculada con la capa local;
-  endpoint `GET /api/workbench/book1/edition/<capítulo>?source=PUA`; pulsar una
-  entrada abre su página PUV en el visor. El Libro I queda en 1 066 entradas de
-  aparato: 830 ancladas (25 de título) y 236 sin anclar por lema no localizado,
-  vacío o referencia ausente, sin inventar números.
+  literales. Las variantes sin anclaje literal seguro van a un desplegable
+  «Aparato sin anclar / revisar». En el panel derecho, encima del PDF, se puede
+  consultar y filtrar el significado de cada sigla de testigo. Vista derivada
+  de solo lectura, recalculada con la capa local; endpoint
+  `GET /api/workbench/book1/edition/<capítulo>?source=PUA`; pulsar una variante
+  en el popover abre su página PUV en el visor. El Libro I queda en 1 066
+  entradas de aparato: 830 ancladas (25 de título) y 236 sin anclar por lema no
+  localizado, vacío o referencia ausente, sin inventar números.
 - **Página web experimental del Libro I (2026-12-29):**
   `publication/web/experimentos/libro-i.html` (generada por
   `scripts/build_book1_web.py` con `src/imitatio/publication/book1_page.py`)

@@ -1058,6 +1058,39 @@ def _configure_edition_variants(root: Path) -> None:
                 },
                 "review_status": "needs_review",
             },
+            {
+                "variant_id": "VAR-PUV-TEST-F",
+                "passage_id": "IC-B01-C001-U001",
+                "source_id": "PUV",
+                "apparatus_locator": {
+                    "source_id": "PUV",
+                    "pdf_page": 158,
+                    "printed_page": "70",
+                    "entry_number": "—",
+                    "transcription_id": "T1",
+                    "char_start": 0,
+                    "char_end": 10,
+                },
+                "base_reading": {"text": "me non ambulat", "edition": "HIR"},
+                "categories": ["LEX"],
+                "readings": [
+                    {
+                        "reading_id": "RD-F-1",
+                        "text": "me ambulat",
+                        "witness_ids_explicit": ["W-ARON"],
+                    }
+                ],
+                "commentary_ids": [],
+                "apparatus_reference": {
+                    "chapter": 1,
+                    "kind": "verse",
+                    "verse": 1,
+                    "inferred": False,
+                    "resolution": "guion_continuacion",
+                    "order": 5,
+                },
+                "review_status": "needs_review",
+            },
         ],
     )
     _write_jsonl(
@@ -1095,6 +1128,22 @@ def test_edition_puyol_paginates_and_builds_traditional_apparatus(tmp_path):
     assert all(len(line["text"]) <= edition["line_width"] for line in lines)
     assert lines[0]["verse"] == 1
     assert sum(1 for line in lines if line["verse_start"]) == 2
+    # Las variantes ancladas generan marcas inline sobre la palabra/expresión.
+    assert any(line["marks"] for line in lines)
+    for line in lines:
+        assert isinstance(line["marks"], list)
+        for mark in line["marks"]:
+            assert 0 <= mark["start"] < mark["end"] <= len(line["text"])
+            assert mark["variant_ids"]
+    line_one = lines[0]
+    mark_a = next(
+        mark for mark in line_one["marks"] if "VAR-PUV-TEST-A" in mark["variant_ids"]
+    )
+    assert line_one["text"][mark_a["start"]:mark_a["end"]] == "Ut sequitur"
+    mark_f = next(
+        mark for mark in line_one["marks"] if "VAR-PUV-TEST-F" in mark["variant_ids"]
+    )
+    assert line_one["text"][mark_f["start"]:mark_f["end"]] == "me non ambulat"
 
     entries = [
         entry for page in edition["pages"] for entry in page["apparatus"]
@@ -1119,6 +1168,10 @@ def test_edition_puyol_paginates_and_builds_traditional_apparatus(tmp_path):
     )
     assert "s2" in variant_a["readings_text"]
     assert variant_a["readings"][0]["witness_labels"] == ["s2", "a1"]
+
+    variant_f = by_id["VAR-PUV-TEST-F"]
+    assert variant_f["line_number"] == 1
+    assert variant_f["lemma"] == "me non ambulat"
 
     variant_b = by_id["VAR-PUV-TEST-B"]
     assert variant_b["line_number"] == 2
@@ -1164,6 +1217,24 @@ def test_edition_puyol_reflow_pages_and_respects_limits(tmp_path):
     assert sum(len(page["apparatus"]) for page in edition["pages"]) + len(
         edition["unanchored"]
     ) == edition["summary"]["apparatus_entries"]
+    # Un lema que cruza dos líneas deja una marca en cada línea, con el mismo
+    # variant_id, y cada marca apunta al texto exacto de su línea.
+    cross_marks = [
+        (line, mark)
+        for page in edition["pages"]
+        for line in page["lines"]
+        for mark in line["marks"]
+        if "VAR-PUV-TEST-F" in mark["variant_ids"]
+    ]
+    assert len(cross_marks) == 2
+    assert cross_marks[0][0]["line_number"] == 1
+    assert cross_marks[1][0]["line_number"] == 2
+    assert cross_marks[0][0]["text"][
+        cross_marks[0][1]["start"]:cross_marks[0][1]["end"]
+    ].strip() == "me non"
+    assert cross_marks[1][0]["text"][
+        cross_marks[1][1]["start"]:cross_marks[1][1]["end"]
+    ].strip() == "ambulat"
 
 
 def test_edition_puyol_recalculates_with_local_edits(tmp_path):
@@ -1246,10 +1317,10 @@ def test_workbench_edition_http_endpoint(tmp_path):
             data = json.loads(response.read().decode("utf-8"))
         assert response.status == 200
         assert data["source_label"] == "Puyol · Aronensis"
-        assert data["summary"]["apparatus_entries"] == 5
+        assert data["summary"]["apparatus_entries"] == 6
         with urlopen(base + "/api/workbench/book1/chapters/1") as response:
             chapter = json.loads(response.read().decode("utf-8"))
-        assert chapter["counts"]["variants"] == 5
+        assert chapter["counts"]["variants"] == 6
         try:
             urlopen(base + "/api/workbench/book1/edition/1?source=HIR")
         except HTTPError as exc:
@@ -1265,9 +1336,13 @@ def test_workbench_edition_http_endpoint(tmp_path):
         with urlopen(base + "/") as response:
             html = response.read().decode("utf-8")
         assert 'data-mode="edition"' in html
+        assert 'id="witness-legend"' in html
+        assert 'id="edition-popover"' in html
         with urlopen(base + "/assets/app.js") as response:
             script = response.read().decode("utf-8")
         assert "renderEdition" in script
+        assert "renderWitnessLegend" in script
+        assert "buildEditionLine" in script
         assert "/api/workbench/book1/edition/" in script
     finally:
         server.shutdown()

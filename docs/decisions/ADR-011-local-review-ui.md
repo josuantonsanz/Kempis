@@ -95,14 +95,18 @@ variantes PUV editables junto a su PDF.
 - **Edición paginada (EDR-009, 2026-12-30).** Nueva pestaña **Edición
   paginada** en la mesa de trabajo: de momento muestra **Puyol · Aronensis**
   (selector con Hirsche reservado para la fase siguiente). Recompone el texto
-  efectivo en páginas y líneas numeradas de nuevo siguiendo el texto, y debajo
-  de cada página muestra el aparato crítico PUV en formato tradicional
-  (`N. lema] lectura testigos; om. testigos | comentario`). Las lecturas base
+  efectivo en páginas y líneas numeradas de nuevo siguiendo el texto. Las
+  palabras o expresiones con variantes se subrayan y, al pasar el cursor o
+  pulsar, un popover fijo muestra el aparato crítico PUV de ese tramo en
+  formato tradicional (`N. lema] lectura testigos; om. testigos | comentario`),
+  sin bloques de aparato debajo de las páginas ni desbordes. Las lecturas base
   que coinciden con el lema se muestran solo con sus testigos, las colectivas
   se conservan literales y en Puyol Kempensis (`s2`) se coloca primero cuando
-  consta. Las variantes sin lema localizable literalmente van a «Aparato sin
-  anclar / revisar» sin número inventado. Es de solo lectura, se recalcula con
-  la capa local y no modifica originales; pulsar una entrada abre su página PUV
+  consta. Las variantes sin lema localizable literalmente van a un desplegable
+  «Aparato sin anclar / revisar» sin número inventado. En el panel derecho,
+  encima del PDF, hay una leyenda desplegable y filtrable con el significado de
+  cada sigla de testigo. Es de solo lectura, se recalcula con la capa local y
+  no modifica originales; pulsar una variante en el popover abre su página PUV
   en el visor. Endpoint local:
   `GET /api/workbench/book1/edition/<capítulo>?source=PUA`.
 - **Notas.** Se incluyen el aparato crítico HIR separado y las notas marginales
