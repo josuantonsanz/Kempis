@@ -4,6 +4,27 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Resaltado y desplazamiento al PDF en la mesa de trabajo
+
+- Nuevo módulo `src/imitatio/review/locate.py`: localiza fragmentos HIR/PUA y
+  variantes PUV en la capa de texto con coordenadas de los PDFs originales
+  (PyMuPDF), comparando tokens normalizados solo para localización y
+  devolviendo cajas normalizadas 0..1. Si no hay coincidencia suficiente o no
+  hay capa de texto, devuelve lista vacía sin inventar coordenadas.
+- `src/imitatio/review/workbench.py`: cada `page_link` de fragmentos HIR/PUA y
+  variantes puede incluir `highlights`; las variantes usan el intervalo OCR del
+  localizador (`char_start`/`char_end`) y los fragmentos su texto original, con
+  indicio vertical para desambiguar coincidencias breves y caché de página y
+  resultado. Cálculo local, sin API.
+- Interfaz (`index.html`, `app.css`, `app.js`): escenario `viewer-stage` con
+  capa de resaltado superpuesta a la imagen; al seleccionar un elemento se
+  resaltan las cajas localizadas y el visor se desplaza hasta la zona; el zoom
+  mantiene alineado el resaltado. MSK sigue teniendo su propio visor sin
+  resaltado; si no hay cajas se conserva el comportamiento de página completa.
+- Pruebas nuevas en `tests/unit/test_locate.py` y
+  `tests/unit/test_review_workbench.py`; ADR-011 actualizada.
+  `uv run pytest -o addopts="" -q`: **209 passed**.
+
 ## [Sin versión de paquete] - 2026-12-30 - Variantes PUV agrupadas por versículo de Puyol (EDR-008)
 
 - Nueva capa de referencia de aparato (`src/imitatio/alignment/apparatus.py`,

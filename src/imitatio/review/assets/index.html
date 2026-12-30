@@ -46,7 +46,7 @@
       <details class="help">
         <summary>Cómo editar y qué se guarda</summary>
         <ul>
-          <li>Haz clic en un fragmento o variante para ver su página en el panel derecho.</li>
+          <li>Haz clic en un fragmento o variante para ver su página en el panel derecho. Si la capa de texto del PDF permite localizarla, el visor resalta esa zona y se desplaza hasta ella; si no, muestra la página completa.</li>
           <li>El texto es editable: al salir del campo se guarda en la capa local de trabajo (<code>data/reviews/book-01/workbench_events.jsonl</code>). Los artefactos originales no se modifican.</li>
           <li><strong>Rol</strong> permite marcar un fragmento como <em>texto principal</em>, <em>nota</em>, <em>número de página</em>, <em>encabezado</em>, <em>otro</em> o <em>excluido</em>. «Mostrar solo texto principal» oculta lo demás.</li>
           <li>Las flechas ↑ / ↓ reordenan el fragmento dentro de su grupo. «Restaurar» devuelve el texto, rol, versículo o campos editados a su versión original.</li>
@@ -55,7 +55,7 @@
           <li>Cada lectura muestra sus <strong>testigos explícitos</strong> como etiquetas: puedes quitar una sigla con × o añadir otra del catálogo de Puyol con «+ testigo…». Las expresiones colectivas se muestran aparte.</li>
           <li>Puedes borrar números de línea o de sección dentro del texto editable: el cambio queda solo en la capa local y no altera los identificadores, la concordancia ni el original.</li>
           <li><strong>Dividir aquí</strong> parte el fragmento en la posición del cursor en dos fragmentos (el segundo aparece justo debajo, con su propio rol editable). «Restaurar» en cualquiera de las dos partes deshace la división y recupera el fragmento original.</li>
-          <li>El botón <strong>MSK</strong> abre el facsímil del manuscrito en el visor derecho, con zoom y navegación por página. El zoom y el arrastre funcionan en las imágenes de página y en MSK.</li>
+          <li>El botón <strong>MSK</strong> abre el facsímil del manuscrito en el visor derecho, con zoom y navegación por página. El zoom y el arrastre funcionan en las imágenes de página y en MSK. El resaltado de la zona localizada es orientativo y se apoya en la capa de texto del PDF.</li>
         </ul>
       </details>
       <span id="layer-status" class="muted"></span>
@@ -94,7 +94,10 @@
     </div>
 
     <div id="viewer-scroll" class="viewer-scroll">
-      <img id="viewer-image" alt="" hidden>
+      <div id="viewer-stage" class="viewer-stage" hidden>
+        <img id="viewer-image" alt="" hidden>
+        <div id="viewer-highlights" class="viewer-highlights" aria-hidden="true"></div>
+      </div>
       <p id="viewer-missing" class="muted" hidden>Selecciona un fragmento para ver su página.</p>
       <div id="msk-wrap" hidden>
         <img id="msk-image" alt="Facsímil del manuscrito MSK" hidden>

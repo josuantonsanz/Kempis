@@ -58,6 +58,18 @@ variantes PUV editables junto a su PDF.
   versículo (`v.`) de cada fragmento PUA se muestra como «inferido» cuando el
   OCR no lo traía y puede confirmarse o corregirse con el evento local
   `set_verse` (sin tocar el fragmento original).
+- **Localización y resaltado en el PDF (2026-12-30).** Al seleccionar un
+  fragmento HIR, un fragmento PUA o una variante PUV, el servidor localiza su
+  texto en la capa de texto con coordenadas de los PDFs de HIR/PUA/PUV
+  (`src/imitatio/review/locate.py`, PyMuPDF) comparando tokens normalizados
+  solo para localización. La respuesta añade cajas normalizadas
+  (`highlights`) a cada `page_link`; la interfaz las superpone a la imagen de
+  la página y desplaza el visor hasta la primera caja. La localización es
+  auxiliar: si no hay capa de texto o la coincidencia no es suficiente, se
+  muestra la página completa como antes, sin inventar coordenadas. En las
+  variantes se usa el intervalo OCR del localizador (`char_start`/`char_end`)
+  y en los fragmentos su texto original, con un indicio vertical para
+  desambiguar coincidencias breves.
 - **Notas.** Se incluyen el aparato crítico HIR separado y las notas marginales
   y a pie de PUA de las páginas del capítulo, con texto editable, rol y orden.
 - **API local nueva:**
@@ -80,10 +92,13 @@ variantes PUV editables junto a su PDF.
   (Q-09, Q-18, Q-22).
 
 ## Limitaciones conocidas (2026-12-30)
-- El visor muestra la **página completa** del PDF, no un recorte automático del
-  fragmento: los artefactos OCR actuales no guardan coordenadas de línea o de
-  fragmento (solo texto y desplazamientos de carácter). El recorte por
-  coordenadas queda para cuando existan esas cajas.
+- El visor muestra la **página completa** del PDF (no un recorte automático del
+  fragmento): los artefactos OCR actuales no guardan coordenadas de línea o de
+  fragmento (solo texto y desplazamientos de carácter). El resaltado y el
+  desplazamiento usan la capa de texto embebida en los PDFs cuando la
+  coincidencia de tokens es suficiente; no sustituyen a un recorte ni a una
+  verificación humana de la zona. Los versículos sin texto OCR PUA y las
+  coincidencias dudosas caen al comportamiento anterior de página completa.
 - La capa de trabajo es local y de un solo usuario; no es todavía el estado
   editorial SQLite definitivo (ADR-002) ni se publica en el sitio estático.
 - Las variantes pendientes de mapeo no se editan todavía en esta mesa. La
@@ -96,9 +111,11 @@ variantes PUV editables junto a su PDF.
   [--run-id ...]`.
 - Módulos `src/imitatio/review/library.py`, `server.py` y
   `workbench.py`; assets `assets/{index.html,app.css,app.js}`.
-- Pruebas sin red ni coste en `tests/unit/test_review_ui.py` y
+- Pruebas sin red ni coste en `tests/unit/test_review_ui.py`,
   `tests/unit/test_review_workbench.py` (capítulo base, eventos, restauración,
-  validación, API y servidor HTTP).
+  validación, API, servidor HTTP y resaltado en capa de texto) y
+  `tests/unit/test_locate.py` (localización por coordenadas con PDFs de
+  prueba).
 - La edición y el guardado de correcciones ya se pueden probar localmente sin
   riesgo para los originales; la integración TEI/SQLite, el recorte por
   coordenadas y la edición de variantes pendientes quedan para iteraciones

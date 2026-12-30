@@ -26,6 +26,7 @@ from imitatio.alignment.apparatus import (
     split_pua_fragment_text,
 )
 from imitatio.extraction.variants import load_converted_variants
+from imitatio.review.locate import locate_in_page
 from imitatio.review.library import (
     _image_rel,
     _load_artifacts,
@@ -84,6 +85,106 @@ def _page_links(root: Path, source_id: str, pages: list[int]) -> list[dict[str, 
             }
         )
     return links
+
+
+def _artifact_reading_text(
+    artifacts: dict[tuple[str, int], dict[str, Any]],
+    source_id: str,
+    page_number: int,
+) -> str:
+    entry = artifacts.get((str(source_id).upper(), int(page_number)))
+    if not entry:
+        return ""
+    artifact = entry.get("artifact") or {}
+    return str(artifact.get("reading_text") or artifact.get("text") or "")
+
+
+def _hint_fraction(page_text: str, target: str) -> float | None:
+    if not page_text or not target:
+        return None
+    value = target.strip()
+    if not value:
+        return None
+    needles: list[str] = []
+    first_line = value.splitlines()[0].strip()
+    if len(first_line) >= 8:
+        needles.append(first_line[:70])
+    needles.append(value[:70])
+    for needle in needles:
+        if not needle:
+            continue
+        position = page_text.find(needle)
+        if position >= 0:
+            fraction = (position + len(needle) / 2) / max(1, len(page_text))
+            return max(0.0, min(1.0, fraction))
+    return None
+
+
+def _attach_page_highlights(
+    root: Path,
+    items: list[dict[str, Any]],
+    artifacts: dict[tuple[str, int], dict[str, Any]],
+) -> None:
+    """Añade cajas normalizadas del PDF a los enlaces de página de cada elemento."""
+    for item in items:
+        links = item.get("page_links") or []
+        if not links:
+            continue
+        is_variant = item.get("target_type") == "variant"
+        source_id = "PUV" if is_variant else str(item.get("source_id") or "HIR")
+        target = str(
+            item.get("original_base_text")
+            if is_variant
+            else item.get("original_text")
+        ) if (item.get("original_base_text") or item.get("original_text")) else str(
+            item.get("base_text") if is_variant else item.get("text") or ""
+        )
+        locator = item.get("locator") or {}
+        target_page = int(
+            locator.get("pdf_page") or item.get("pdf_page") or 0
+        ) if is_variant else 0
+        char_start = locator.get("char_start") if is_variant else None
+        char_end = locator.get("char_end") if is_variant else None
+        if is_variant and target_page:
+            page_text = _artifact_reading_text(artifacts, "PUV", target_page)
+            if (
+                page_text
+                and isinstance(char_start, int)
+                and isinstance(char_end, int)
+                and 0 <= char_start < char_end <= len(page_text)
+            ):
+                span = page_text[char_start:char_end].strip()
+                if span:
+                    target = span
+        for link in links:
+            page_number = int(link.get("pdf_page") or 0)
+            if not page_number:
+                continue
+            page_text = _artifact_reading_text(artifacts, source_id, page_number)
+            hint: float | None = None
+            if (
+                is_variant
+                and page_number == target_page
+                and isinstance(char_start, int)
+                and isinstance(char_end, int)
+                and char_end > char_start
+                and page_text
+            ):
+                hint = max(
+                    0.0,
+                    min(1.0, ((char_start + char_end) / 2) / max(1, len(page_text))),
+                )
+            elif page_text:
+                hint = _hint_fraction(page_text, target)
+            highlights = locate_in_page(
+                root,
+                source_id,
+                page_number,
+                target,
+                hint_fraction=hint,
+            )
+            if highlights:
+                link["highlights"] = highlights
 
 
 def _read_events(root: Path) -> list[dict[str, Any]]:
@@ -298,6 +399,7 @@ def _base_chapter(
             )
 
     variants = _base_variants(root, prefix)
+    _attach_page_highlights(root, hir_fragments + pua_fragments + variants, artifacts)
     msk_info = get_msk_info(root)
     msk_chapter = next(
         (

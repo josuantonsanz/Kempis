@@ -705,3 +705,43 @@ def test_workbench_variant_groups_and_editable_verse(tmp_path):
     assert pua["verse_effective"] == 1
     assert pua["verse_inferred"] is True
     assert pua["edited"] is False
+
+def test_workbench_attaches_pdf_highlights_to_page_links(tmp_path):
+    import pymupdf
+    import yaml
+
+    _make_workbench_project(tmp_path)
+    pdf_path = tmp_path / "corpus" / "editions" / "PUA" / "original" / "test.pdf"
+    pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    doc = pymupdf.open()
+    for _ in range(72):
+        doc.new_page(width=300, height=500)
+    page = doc.new_page(width=300, height=500)
+    page.insert_text((20, 80), "I 1 Ut sequitur me non ambulat", fontsize=10)
+    page.insert_text((20, 120), "2 Haec sunt verba Christi.", fontsize=10)
+    doc.save(pdf_path)
+    doc.close()
+    (tmp_path / "config" / "sources.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "sources": [
+                    {
+                        "source_id": "PUA",
+                        "file": {"path": pdf_path.relative_to(tmp_path).as_posix()},
+                    }
+                ]
+            },
+            allow_unicode=True,
+        ),
+        encoding="utf-8",
+    )
+    chapter = build_workbench_chapter(tmp_path, 1)
+    assert chapter is not None
+    first = chapter["pua_fragments"][0]
+    highlights = first["page_links"][0].get("highlights") or []
+    assert len(highlights) >= 1
+    assert 0.0 <= highlights[0]["y"] < 0.5
+    second = chapter["pua_fragments"][1]
+    second_highlights = second["page_links"][0].get("highlights") or []
+    assert len(second_highlights) >= 1
+    assert second_highlights[0]["y"] > highlights[0]["y"]

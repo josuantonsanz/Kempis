@@ -36,6 +36,7 @@
       index: 0,
       zoom: 1,
       fit: true,
+      highlights: [],
     },
     mskInfo: null,
     mskPage: 31,
@@ -881,6 +882,9 @@
     el("viewer-title").textContent = "Sin fragmento seleccionado";
     el("viewer-meta").textContent = "";
     el("viewer-page-tabs").textContent = "";
+    el("viewer-stage").hidden = true;
+    el("viewer-highlights").textContent = "";
+    state.viewer.highlights = [];
     el("viewer-image").hidden = true;
     el("viewer-image").removeAttribute("src");
     el("msk-wrap").hidden = true;
@@ -930,13 +934,57 @@
     }
   }
 
+  function renderHighlights(highlights) {
+    var container = el("viewer-highlights");
+    container.textContent = "";
+    (highlights || []).forEach(function (box) {
+      var highlight = textNode("div", "viewer-highlight");
+      highlight.style.left = (Number(box.x) * 100) + "%";
+      highlight.style.top = (Number(box.y) * 100) + "%";
+      highlight.style.width = (Number(box.w) * 100) + "%";
+      highlight.style.height = (Number(box.h) * 100) + "%";
+      container.appendChild(highlight);
+    });
+  }
+
+  function focusHighlight() {
+    var scroll = el("viewer-scroll");
+    var img = el("viewer-image");
+    var highlights = state.viewer.highlights || [];
+    if (!highlights.length || img.hidden) { return; }
+    var box = highlights[0];
+    var scrollRect = scroll.getBoundingClientRect();
+    var imgRect = img.getBoundingClientRect();
+    if (!imgRect.height || !imgRect.width) { return; }
+    var contentTop = (imgRect.top - scrollRect.top) + scroll.scrollTop;
+    var contentLeft = (imgRect.left - scrollRect.left) + scroll.scrollLeft;
+    var targetTop = contentTop + Number(box.y) * imgRect.height;
+    var targetLeft = contentLeft + Number(box.x) * imgRect.width;
+    var boxWidth = Number(box.w) * imgRect.width;
+    var desiredTop = targetTop - Math.max(48, scroll.clientHeight * 0.22);
+    scroll.scrollTop = Math.max(0, desiredTop);
+    if (scroll.scrollWidth > scroll.clientWidth + 1) {
+      var desiredLeft = targetLeft - Math.max(24, (scroll.clientWidth - boxWidth) / 2);
+      scroll.scrollLeft = Math.max(
+        0,
+        Math.min(scroll.scrollWidth - scroll.clientWidth, desiredLeft)
+      );
+    } else {
+      scroll.scrollLeft = 0;
+    }
+  }
+
   function loadViewerPage(index) {
     var pages = state.viewer.pages || [];
     var img = el("viewer-image");
+    var stage = el("viewer-stage");
     var missing = el("viewer-missing");
     resetViewerScroll();
+    el("viewer-highlights").textContent = "";
+    state.viewer.highlights = [];
     if (!pages.length) {
       img.hidden = true;
+      stage.hidden = true;
       img.removeAttribute("src");
       missing.hidden = false;
       missing.textContent = "Este elemento no tiene página asociada.";
@@ -944,12 +992,20 @@
     }
     state.viewer.index = index;
     var page = pages[index];
+    state.viewer.highlights = page.highlights || [];
     if (page.image_url) {
+      stage.hidden = false;
       img.hidden = false;
       missing.hidden = true;
-      img.onload = function () { applyZoom(); };
+      renderHighlights(state.viewer.highlights);
+      img.onload = function () {
+        applyZoom();
+        renderHighlights(state.viewer.highlights);
+        focusHighlight();
+      };
       img.onerror = function () {
         img.hidden = true;
+        stage.hidden = true;
         missing.hidden = false;
         missing.textContent = "No se pudo cargar la imagen de la página PDF " + page.pdf_page + ".";
       };
@@ -957,6 +1013,7 @@
       img.alt = "Imagen de la página PDF " + page.pdf_page;
     } else {
       img.hidden = true;
+      stage.hidden = true;
       img.removeAttribute("src");
       missing.hidden = false;
       missing.textContent = "No hay imagen renderizada para la página PDF " + page.pdf_page + ".";
@@ -978,6 +1035,7 @@
     el("msk-image").hidden = true;
     el("msk-image").removeAttribute("src");
     el("msk-chapter-note").hidden = true;
+    state.viewer.highlights = [];
     el("viewer-title").textContent = itemLabel(item);
     el("viewer-meta").textContent = viewerDescription(item);
     el("viewer-note").textContent = item.target_type === "variant"
@@ -992,16 +1050,32 @@
     var img = isMsk ? el("msk-image") : el("viewer-image");
     if (!img || img.hidden || !img.getAttribute("src")) { return; }
     var label = el("zoom-label");
+    var baseWidth = Math.max(260, scroll.clientWidth - 28);
+    if (isMsk) {
+      if (state.viewer.fit) {
+        img.classList.add("fit");
+        img.style.width = "";
+        label.textContent = "Ajustar";
+      } else {
+        img.classList.remove("fit");
+        img.style.width = Math.round(baseWidth * state.viewer.zoom) + "px";
+        label.textContent = Math.round(state.viewer.zoom * 100) + "%";
+      }
+      return;
+    }
+    var stage = el("viewer-stage");
+    var displayWidth = state.viewer.fit
+      ? baseWidth
+      : Math.round(baseWidth * state.viewer.zoom);
     if (state.viewer.fit) {
       img.classList.add("fit");
-      img.style.width = "";
       label.textContent = "Ajustar";
     } else {
       img.classList.remove("fit");
-      var baseWidth = Math.max(260, scroll.clientWidth - 28);
-      img.style.width = Math.round(baseWidth * state.viewer.zoom) + "px";
       label.textContent = Math.round(state.viewer.zoom * 100) + "%";
     }
+    img.style.width = displayWidth + "px";
+    stage.style.width = displayWidth + "px";
   }
 
   function updateMskChapterNote(page) {
@@ -1072,6 +1146,7 @@
       el("msk-image").hidden = true;
       el("msk-chapter-note").hidden = true;
       el("viewer-image").hidden = false;
+      el("viewer-stage").hidden = false;
       el("viewer-missing").hidden = true;
       loadViewerPage(state.viewer.index);
       return;
@@ -1080,6 +1155,9 @@
     state.viewer.zoom = 1;
     state.viewer.fit = true;
     el("btn-msk").setAttribute("aria-pressed", "true");
+    el("viewer-stage").hidden = true;
+    el("viewer-highlights").textContent = "";
+    state.viewer.highlights = [];
     el("viewer-image").hidden = true;
     el("viewer-missing").hidden = true;
     el("msk-viewer").hidden = false;

@@ -317,7 +317,23 @@ button:disabled { cursor: default; opacity: .45; }
   max-width: none;
   height: auto;
 }
-.viewer-scroll img.fit { width: 100% !important; max-width: 100%; }
+.viewer-stage {
+  position: relative;
+  margin: 0 auto;
+  line-height: 0;
+}
+.viewer-stage[hidden] { display: none; }
+.viewer-stage img { margin: 0; }
+.viewer-highlights { position: absolute; inset: 0; pointer-events: none; }
+.viewer-highlight {
+  position: absolute;
+  box-sizing: border-box;
+  background: rgba(255, 199, 62, .30);
+  border: 2px solid rgba(176, 105, 16, .78);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .45), 0 0 10px rgba(255, 190, 50, .35);
+}
+.viewer-scroll img.fit { width: 100%; max-width: 100%; }
 .msk-viewer { flex: 0 0 auto; border-bottom: 1px solid var(--rule); background: #f6f2ea; }
 .msk-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; padding: .38rem .8rem; font-size: .74rem; }
 .msk-controls input[type="number"] { width: 4.2rem; border: 1px solid var(--rule); border-radius: 3px; padding: .15rem .3rem; background: #fff; }
