@@ -47,6 +47,7 @@ from imitatio.api.openai_responses import (  # noqa: E402
     OpenAIResponsesProvider,
     resolve_api_key,
 )
+from imitatio.core.books import book_slug, normalize_book  # noqa: E402
 from imitatio.core.config import load_models_config  # noqa: E402
 from imitatio.core.hashing import sha256_text  # noqa: E402
 from imitatio.core.pricing import get_model_pricing  # noqa: E402
@@ -58,7 +59,7 @@ from imitatio.ocr.prompting import (  # noqa: E402
     split_frontmatter,
 )
 
-from audit_puv_page_boundaries import audit  # noqa: E402
+from audit_puv_page_boundaries import audit, audit_filename  # noqa: E402
 from extract_puv_variants_experiment import (  # noqa: E402
     _analyze_output,
     _chapter_context,
@@ -73,6 +74,10 @@ UNIT_PROMPT = ROOT / "prompts" / "extraction" / "puyol-variant-unit-v3.md"
 UNIT_SCHEMA = ROOT / "schemas" / "puv-variant-unit.schema.json"
 AUDIT_PATH = ROOT / "manifests" / "audits" / "puv-book1-page-boundaries.json"
 DEFAULT_RUN_ID = "puv-boundary-corrections-20261229-01"
+
+
+def audit_path_for_book(book: int = 1) -> Path:
+    return ROOT / "manifests" / "audits" / audit_filename(book)
 
 
 def _make_call(
@@ -125,9 +130,13 @@ def _load_segments(path: Path) -> dict[str, Any]:
 
 
 def build_boundary_units(
-    root: Path, ocr_run: str
+    root: Path,
+    ocr_run: str,
+    *,
+    book: int = 1,
+    run_dirs: list[str] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    audit_data = audit(root, ocr_run)
+    audit_data = audit(root, ocr_run, book=book, run_dirs=run_dirs)
     units: list[dict[str, Any]] = []
     for boundary in audit_data["boundaries"]:
         if boundary.get("decision") != "reprocess":
@@ -235,17 +244,36 @@ def main() -> None:
     parser.add_argument("--authorized-by", default=None)
     parser.add_argument("--max-tokens", type=int, default=None)
     parser.add_argument("--max-usd", type=float, default=None)
-    parser.add_argument("--run-id", default=DEFAULT_RUN_ID)
+    parser.add_argument("--book", type=int, default=1, help="Libro 1-4 (por defecto 1).")
+    parser.add_argument("--run-id", default=None)
     parser.add_argument("--ocr-run", default="20261228-book1-ocr-v1-01")
+    parser.add_argument("--audit-path", default=None)
+    parser.add_argument("--run-dir", action="append", default=None)
     parser.add_argument("--unit-prompt", default=str(UNIT_PROMPT.relative_to(ROOT)).replace("\\", "/"))
     parser.add_argument("--max-output-tokens", type=int, default=5000)
     parser.add_argument("--concurrency", type=int, default=1)
     parser.add_argument("--write-audit", action="store_true", help="Regenera el informe de auditoría.")
     args = parser.parse_args()
+    book = normalize_book(args.book)
+    if args.run_id is None:
+        args.run_id = (
+            DEFAULT_RUN_ID
+            if book == 1
+            else f"puv-{book_slug(book)}-boundary-corrections"
+        )
+    audit_path = (
+        Path(args.audit_path)
+        if args.audit_path
+        else audit_path_for_book(book)
+    )
+    if not audit_path.is_absolute():
+        audit_path = ROOT / audit_path
 
-    units, audit_data = build_boundary_units(ROOT, args.ocr_run)
+    units, audit_data = build_boundary_units(
+        ROOT, args.ocr_run, book=book, run_dirs=args.run_dir
+    )
     if args.write_audit:
-        _json_write(AUDIT_PATH, audit_data)
+        _json_write(audit_path, audit_data)
 
     unit_prompt_path = ROOT / args.unit_prompt
     meta_unit, prompt_unit = split_frontmatter(unit_prompt_path.read_text(encoding="utf-8"))
@@ -379,6 +407,7 @@ def main() -> None:
         manifest = {
             "kind": "puv_page_boundary_corrections",
             "approach": "boundary_two_pass_overlay",
+            "book": book,
             "run_id": args.run_id,
             "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "finished_at": None,
@@ -400,7 +429,7 @@ def main() -> None:
             },
             "schemas": {"variants": UNIT_SCHEMA.relative_to(ROOT).as_posix()},
             "ocr_run": args.ocr_run,
-            "audit": AUDIT_PATH.relative_to(ROOT).as_posix(),
+            "audit": audit_path.relative_to(ROOT).as_posix(),
             "boundary_units_file": "boundary_units.json",
             "max_output_tokens": args.max_output_tokens,
             "concurrency": args.concurrency,
@@ -415,10 +444,10 @@ def main() -> None:
             "errors": [],
             "analysis": {},
         }
-        _json_write(run_dir / "boundary_units.json", {"kind": "puv_boundary_units", "ocr_run": args.ocr_run, "audit": AUDIT_PATH.relative_to(ROOT).as_posix(), "units": units})
+        _json_write(run_dir / "boundary_units.json", {"kind": "puv_boundary_units", "ocr_run": args.ocr_run, "audit": audit_path.relative_to(ROOT).as_posix(), "units": units})
     _json_write(run_dir / "manifest.json", manifest)
     if not (run_dir / "boundary_units.json").is_file():
-        _json_write(run_dir / "boundary_units.json", {"kind": "puv_boundary_units", "ocr_run": args.ocr_run, "audit": AUDIT_PATH.relative_to(ROOT).as_posix(), "units": units})
+        _json_write(run_dir / "boundary_units.json", {"kind": "puv_boundary_units", "ocr_run": args.ocr_run, "audit": audit_path.relative_to(ROOT).as_posix(), "units": units})
 
     spent_tokens = int(manifest["usage"].get("total_tokens", 0))
     spent_cost = float(manifest["usage"].get("cost_usd", 0.0))

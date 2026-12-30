@@ -30,6 +30,10 @@ Libros II–IV **antes** de lanzar cualquier OCR con API.
   de fronteras por libro), `ocr/estimate.py` y `ocr/runner.py` (`scope`
   `book1`..`book4`), y los scripts de fragmentos, alineación fina, conversión
   PUV y exportación TEI con `--book` (por defecto 1 para no alterar el Libro I).
+- **Auditoría y reproceso de fronteras PUV:** `audit_puv_page_boundaries.py` y
+  `reprocess_puv_page_boundaries.py` aceptan `--book`, descubren los runs de
+  segmentos del libro y usan el mapa PUV filtrado por libro; los criterios
+  manuales de Q-30 del Libro I solo se aplican al Libro I.
 - **Mapas de página II–IV (sin API).** Nuevo
   `scripts/build_books_page_maps.py`: conserva las entradas del Libro I y añade
   HIR, PUA y PUV de los Libros II–IV desde la capa de texto de los PDFs

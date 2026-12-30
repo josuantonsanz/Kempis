@@ -20,6 +20,10 @@ versiones publicadas.
   `extraction/variants.py`, `ocr/estimate.py` (`scope` `book1`..`book4`),
   `ocr/runner.py` y los scripts de fragmentos, alineación fina, conversión PUV
   y TEI con `--book` (por defecto 1). El Libro I conserva su comportamiento.
+- **Auditoría/reproceso PUV por libro.** `audit_puv_page_boundaries.py` y
+  `reprocess_puv_page_boundaries.py` aceptan `--book`, descubren los runs de
+  segmentos del libro y filtran el mapa PUV; los criterios manuales Q-30 del
+  Libro I solo se aplican al Libro I.
 - **Mapas de página de los Libros II–IV.** Nuevo
   `scripts/build_books_page_maps.py`, que conserva el Libro I y añade HIR
   (282 páginas en II–IV), PUA (320) y PUV (514 páginas de rango, 296

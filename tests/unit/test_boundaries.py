@@ -162,3 +162,34 @@ def test_audit_sorts_by_printed_page_and_records_scan_order_anomaly(tmp_path):
     assert report["boundaries"][0]["decision"] == "unresolved_missing_scan_pages"
     assert report["boundaries"][0]["flags"] == ["printed_page_gap"]
     assert report["boundaries"][1]["decision"] == "not_split"
+
+
+def test_audit_page_map_filters_by_book_and_names_report(tmp_path):
+    import json
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    scripts = str(root / "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    from audit_puv_page_boundaries import audit_filename, page_map
+
+    page_map_path = tmp_path / "manifests" / "page-maps" / "PUV.json"
+    page_map_path.parent.mkdir(parents=True)
+    page_map_path.write_text(
+        json.dumps(
+            {
+                "pages": [
+                    {"pdf_page": 278, "printed_page": "130", "page_type": "apparatus", "book": 1},
+                    {"pdf_page": 359, "printed_page": "182", "page_type": "apparatus", "book": 2},
+                    {"pdf_page": 360, "printed_page": "183", "page_type": "apparatus", "book": 2, "is_duplicate": True},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert [p["pdf_page"] for p in page_map(tmp_path, 1)] == [278]
+    assert [p["pdf_page"] for p in page_map(tmp_path, 2)] == [359]
+    assert audit_filename(1) == "puv-book1-page-boundaries.json"
+    assert audit_filename(2) == "puv-book-02-page-boundaries.json"

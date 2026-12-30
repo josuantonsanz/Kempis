@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from imitatio.core.books import book_slug, normalize_book  # noqa: E402
 from imitatio.extraction.boundaries import (  # noqa: E402
     BoundaryClassification,
     classify_page_boundary,
@@ -78,19 +79,27 @@ def _printed_page_int(page: dict[str, Any]) -> int | None:
     return int(match.group(0)) if match else None
 
 
-def page_map(root: Path) -> list[dict[str, Any]]:
-    """Devuelve las páginas primarias en orden lógico de lectura.
+def audit_filename(book: int = 1) -> str:
+    if normalize_book(book) == 1:
+        return "puv-book1-page-boundaries.json"
+    return f"puv-{book_slug(book)}-page-boundaries.json"
+
+
+def page_map(root: Path, book: int = 1) -> list[dict[str, Any]]:
+    """Devuelve las páginas primarias del libro en orden lógico de lectura.
 
     El escaneo de PUV tiene al menos una anomalía de orden: el PDF 279
     (impreso 133) precede al PDF 280 (impreso 132). Las fronteras deben
     auditarse en orden de página impresa, no en orden de PDF.
     """
-
+    book = normalize_book(book)
     data = json.loads((root / "manifests" / "page-maps" / "PUV.json").read_text(encoding="utf-8"))
     pages = [
         p
         for p in data["pages"]
-        if p.get("page_type") == "apparatus" and not p.get("is_duplicate")
+        if p.get("page_type") == "apparatus"
+        and not p.get("is_duplicate")
+        and (p.get("book") == book or (book == 1 and p.get("book") is None))
     ]
     pages.sort(
         key=lambda p: (
@@ -102,9 +111,24 @@ def page_map(root: Path) -> list[dict[str, Any]]:
     return pages
 
 
-def index_segment_files(root: Path) -> dict[int, tuple[str, Path]]:
+def _segment_run_dirs(root: Path, book: int = 1) -> list[str]:
+    if normalize_book(book) == 1:
+        return list(RUN_DIRS)
+    base = root / "data" / "ocr-experiments"
+    if not base.is_dir():
+        return []
+    return sorted(
+        directory.name
+        for directory in base.iterdir()
+        if directory.is_dir() and (directory / "segments").is_dir()
+    )
+
+
+def index_segment_files(
+    root: Path, *, book: int = 1, run_dirs: list[str] | None = None
+) -> dict[int, tuple[str, Path]]:
     found: dict[int, tuple[str, Path]] = {}
-    for run_id in RUN_DIRS:
+    for run_id in (run_dirs if run_dirs is not None else _segment_run_dirs(root, book)):
         seg_dir = root / "data" / "ocr-experiments" / run_id / "segments"
         if not seg_dir.is_dir():
             continue
@@ -174,9 +198,17 @@ def _apply_manual_override(
     )
 
 
-def audit(root: Path, ocr_run: str) -> dict[str, Any]:
-    pages = page_map(root)
-    index = index_segment_files(root)
+def audit(
+    root: Path,
+    ocr_run: str,
+    *,
+    book: int = 1,
+    run_dirs: list[str] | None = None,
+) -> dict[str, Any]:
+    book = normalize_book(book)
+    pages = page_map(root, book)
+    index = index_segment_files(root, book=book, run_dirs=run_dirs)
+    overrides = MANUAL_OVERRIDES if book == 1 else {}
     missing = [int(p["pdf_page"]) for p in pages if int(p["pdf_page"]) not in index]
     boundaries: list[dict[str, Any]] = []
     for left, right in zip(pages, pages[1:]):
@@ -225,8 +257,11 @@ def audit(root: Path, ocr_run: str) -> dict[str, Any]:
         ltext = str(lseg.get("raw_text") or "").strip()
         rtext = str(rseg.get("raw_text") or "").strip()
         classification = classify_page_boundary(lseg, rseg, left, right)
-        classification = _apply_manual_override((left_pdf, right_pdf), classification)
-        override = MANUAL_OVERRIDES.get((left_pdf, right_pdf)) or {}
+        if overrides:
+            classification = _apply_manual_override(
+                (left_pdf, right_pdf), classification
+            )
+        override = overrides.get((left_pdf, right_pdf)) or {}
         extra_left_segment_ids = list(override.get("extra_left_segment_ids") or [])
         left_chunk = str(left_data.get("chunk_id") or left_path.stem)
         right_chunk = str(right_data.get("chunk_id") or right_path.stem)
@@ -307,7 +342,7 @@ def audit(root: Path, ocr_run: str) -> dict[str, Any]:
     summary = {
         "kind": "puv_page_boundary_audit",
         "source_id": "PUV",
-        "book": 1,
+        "book": book,
         "status": "machine_audit_needs_review",
         "human_reviewed": False,
         "primary_pages": len(pages),
@@ -340,13 +375,22 @@ def audit(root: Path, ocr_run: str) -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--book", type=int, default=1, help="Libro 1-4 (por defecto 1).")
     parser.add_argument("--ocr-run", default="20261228-book1-ocr-v1-01")
     parser.add_argument(
         "--output",
-        default="manifests/audits/puv-book1-page-boundaries.json",
+        default=None,
     )
+    parser.add_argument("--run-dir", action="append", default=None)
     args = parser.parse_args()
-    summary = audit(ROOT, args.ocr_run)
+    if args.output is None:
+        args.output = f"manifests/audits/{audit_filename(args.book)}"
+    summary = audit(
+        ROOT,
+        args.ocr_run,
+        book=args.book,
+        run_dirs=args.run_dir,
+    )
     out = ROOT / args.output
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
