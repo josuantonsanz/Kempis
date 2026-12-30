@@ -26,7 +26,7 @@ from imitatio.alignment.apparatus import (
     split_pua_fragment_text,
 )
 from imitatio.extraction.variants import load_converted_variants
-from imitatio.review.locate import locate_in_page
+from imitatio.review.locate import locate_in_page, merge_highlight_boxes
 from imitatio.review.library import (
     _image_rel,
     _load_artifacts,
@@ -183,6 +183,9 @@ def _attach_page_highlights(
                 target,
                 hint_fraction=hint,
             )
+            if highlights and source_id in {"PUA", "PUV"}:
+                # En Puyol y variantes basta un rectángulo aproximado del área.
+                highlights = merge_highlight_boxes(highlights)
             if highlights:
                 link["highlights"] = highlights
 

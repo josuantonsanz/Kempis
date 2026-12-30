@@ -4,6 +4,15 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Resaltado por área aproximada en Puyol y variantes
+
+- En Puyol (PUA) y en las variantes (PUV), las cajas localizadas se unen en un
+  único rectángulo envolvente del área aproximada (`merge_highlight_boxes`);
+  HIR conserva las cajas por línea. El estilo del resaltado es más sutil:
+  fondo tenue, borde fino de 1 px y sin halo.
+- Prueba nueva de unión de cajas en `tests/unit/test_locate.py`.
+  `uv run pytest -o addopts="" -q`: **210 passed**.
+
 ## [Sin versión de paquete] - 2026-12-30 - Resaltado y desplazamiento al PDF en la mesa de trabajo
 
 - Nuevo módulo `src/imitatio/review/locate.py`: localiza fragmentos HIR/PUA y

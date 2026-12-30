@@ -328,10 +328,9 @@ button:disabled { cursor: default; opacity: .45; }
 .viewer-highlight {
   position: absolute;
   box-sizing: border-box;
-  background: rgba(255, 199, 62, .30);
-  border: 2px solid rgba(176, 105, 16, .78);
-  border-radius: 2px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .45), 0 0 10px rgba(255, 190, 50, .35);
+  background: rgba(255, 199, 62, .16);
+  border: 1px solid rgba(176, 105, 16, .45);
+  border-radius: 3px;
 }
 .viewer-scroll img.fit { width: 100%; max-width: 100%; }
 .msk-viewer { flex: 0 0 auto; border-bottom: 1px solid var(--rule); background: #f6f2ea; }

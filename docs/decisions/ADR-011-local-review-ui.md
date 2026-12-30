@@ -64,9 +64,12 @@ variantes PUV editables junto a su PDF.
   (`src/imitatio/review/locate.py`, PyMuPDF) comparando tokens normalizados
   solo para localización. La respuesta añade cajas normalizadas
   (`highlights`) a cada `page_link`; la interfaz las superpone a la imagen de
-  la página y desplaza el visor hasta la primera caja. La localización es
-  auxiliar: si no hay capa de texto o la coincidencia no es suficiente, se
-  muestra la página completa como antes, sin inventar coordenadas. En las
+  la página y desplaza el visor hasta la primera caja. En Puyol (PUA) y en las
+  variantes (PUV) las cajas se unen en un único rectángulo envolvente del área
+  aproximada, con un estilo discreto; HIR conserva las cajas por línea. La
+  localización es auxiliar: si no hay capa de texto o la coincidencia no es
+  suficiente, se muestra la página completa como antes, sin inventar
+  coordenadas. En las
   variantes se usa el intervalo OCR del localizador (`char_start`/`char_end`)
   y en los fragmentos su texto original, con un indicio vertical para
   desambiguar coincidencias breves.

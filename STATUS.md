@@ -30,7 +30,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 209 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 210 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -159,7 +159,8 @@
   apartados anteriores son de la capa previa a EDR-008). Al seleccionar un
   fragmento HIR/PUA o una variante, el visor localiza la zona en la capa de
   texto con coordenadas de los PDFs (PyMuPDF), la resalta y se desplaza hasta
-  ella; si no hay coincidencia suficiente, muestra la página completa.
+  ella; en Puyol y variantes usa un único rectángulo envolvente discreto y, si
+  no hay coincidencia suficiente, muestra la página completa.
 - **Página web experimental del Libro I (2026-12-29):**
   `publication/web/experimentos/libro-i.html` (generada por
   `scripts/build_book1_web.py` con `src/imitatio/publication/book1_page.py`)

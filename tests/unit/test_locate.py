@@ -4,7 +4,7 @@ import json
 import pymupdf
 import yaml
 
-from imitatio.review.locate import locate_in_page, match_tokens
+from imitatio.review.locate import locate_in_page, match_tokens, merge_highlight_boxes
 
 
 def _write_config(root: Path, pdf_path: Path) -> None:
@@ -64,6 +64,17 @@ def test_locate_in_page_returns_normalized_boxes_and_uses_hint(tmp_path):
     assert upper and upper[0]["y"] < 0.2
     # Texto ausente: no se inventan cajas.
     assert locate_in_page(tmp_path, "TST", 1, "no existe esta frase") == []
+
+
+def test_merge_highlight_boxes_returns_single_enclosing_area():
+    boxes = [
+        {"x": 0.1, "y": 0.2, "w": 0.3, "h": 0.02},
+        {"x": 0.25, "y": 0.25, "w": 0.5, "h": 0.03},
+        {"x": 0.05, "y": 0.31, "w": 0.2, "h": 0.02},
+    ]
+    area = merge_highlight_boxes(boxes)
+    assert area == [{"x": 0.05, "y": 0.2, "w": 0.7, "h": 0.13}]
+    assert merge_highlight_boxes([]) == []
 
 
 def test_locate_in_page_handles_pdf_without_text_layer(tmp_path):

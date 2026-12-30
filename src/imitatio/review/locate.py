@@ -182,6 +182,24 @@ def _rects_from_indices(
     return merged
 
 
+def merge_highlight_boxes(boxes: list[dict[str, float]]) -> list[dict[str, float]]:
+    """Une varias cajas en un único rectángulo envolvente (área aproximada)."""
+    if not boxes:
+        return []
+    x0 = min(float(box["x"]) for box in boxes)
+    y0 = min(float(box["y"]) for box in boxes)
+    x1 = max(float(box["x"]) + float(box["w"]) for box in boxes)
+    y1 = max(float(box["y"]) + float(box["h"]) for box in boxes)
+    return [
+        {
+            "x": round(max(0.0, x0), 5),
+            "y": round(max(0.0, y0), 5),
+            "w": round(max(0.0, x1 - x0), 5),
+            "h": round(max(0.0, y1 - y0), 5),
+        }
+    ]
+
+
 def _pick_by_hint(
     page_tokens: tuple[dict[str, Any], ...],
     occurrences: list[list[int]],
