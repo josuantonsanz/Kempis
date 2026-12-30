@@ -23,7 +23,13 @@ variantes PUV editables junto a su PDF.
 - **Mesa de trabajo de dos paneles (2026-12-30):**
   - izquierda: selector de capítulo, pestañas **Hirsche**, **Puyol ·
     Aronensis**, **Variantes PUV** y **Notas**; lista de tarjetas con texto
-    editable, rol, estado de edición, orden y restauración;
+    editable, rol, estado de edición, orden y restauración. **Hirsche** se
+    agrupa por sección (cabecera no editable) y, dentro de cada sección, por
+    fragmentos finos de la alineación HIR↔PUA (ADR-015), con identificador
+    `HIR:<fine_id>`; si no existe alineación fina se conserva la sección como
+    fragmento único. **Puyol · Aronensis** muestra los fragmentos PUA con su
+    sección y versículo, y **Variantes PUV** agrupa por título/versículo de
+    Puyol;
   - derecha: visor de la página del PDF elegido con pestañas de página si el
     fragmento ocupa varias, zoom, arrastre para desplazar y botón **MSK** para
     contrastar con el facsímil del manuscrito (zoom y navegación por PDF y por
@@ -65,8 +71,10 @@ variantes PUV editables junto a su PDF.
   solo para localización. La respuesta añade cajas normalizadas
   (`highlights`) a cada `page_link`; la interfaz las superpone a la imagen de
   la página y desplaza el visor hasta la primera caja. En Puyol (PUA) y en las
-  variantes (PUV) las cajas se unen en un único rectángulo envolvente del área
-  aproximada, con un estilo discreto; HIR conserva las cajas por línea. La
+  variantes (PUV) y en cada fragmento fino de HIR las cajas se unen en un único
+  rectángulo envolvente del área aproximada; en el fallback de sección HIR sin
+  alineación fina se agrupan por bloques aproximados de párrafo según el hueco
+  vertical entre líneas. Todo con un estilo discreto. La
   localización es auxiliar: si no hay capa de texto o la coincidencia no es
   suficiente, se muestra la página completa como antes, sin inventar
   coordenadas. En las

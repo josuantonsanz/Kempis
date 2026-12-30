@@ -745,3 +745,77 @@ def test_workbench_attaches_pdf_highlights_to_page_links(tmp_path):
     second_highlights = second["page_links"][0].get("highlights") or []
     assert len(second_highlights) >= 1
     assert second_highlights[0]["y"] > highlights[0]["y"]
+
+def test_workbench_splits_hir_by_section_and_fine_fragment(tmp_path):
+    _make_workbench_project(tmp_path)
+    fine_dir = tmp_path / "data" / "structured" / "book-01" / "fine"
+    _write_json(
+        fine_dir / "chapter-001.json",
+        {
+            "chapter": 1,
+            "sections": [
+                {
+                    "passage_id": "IC-B01-C001-U001",
+                    "section_marker": None,
+                    "hir_text": "I. Qui sequitur me non ambulat in tenebris.",
+                    "hir_pages": [58],
+                    "unit": 1,
+                    "rows": [
+                        {
+                            "fine_id": "IC-B01-C001-U001-F001",
+                            "passage_id": "IC-B01-C001-U001",
+                            "row_number": 1,
+                            "hir_text": "I. Qui sequitur me ",
+                            "hir_pages": [58],
+                            "empty_hir": False,
+                            "pua": {"seq": 1, "verse": 1},
+                        },
+                        {
+                            "fine_id": "IC-B01-C001-U001-F002",
+                            "passage_id": "IC-B01-C001-U001",
+                            "row_number": 2,
+                            "hir_text": "non ambulat in tenebris.",
+                            "hir_pages": [58],
+                            "empty_hir": False,
+                            "pua": {"seq": 2, "verse": 2},
+                        },
+                    ],
+                }
+            ],
+        },
+    )
+    chapter = build_workbench_chapter(tmp_path, 1)
+    assert chapter is not None
+    assert chapter["counts"]["hir_fragments"] == 2
+    fragments = chapter["hir_fragments"]
+    assert [fragment["id"] for fragment in fragments] == [
+        "HIR:IC-B01-C001-U001-F001",
+        "HIR:IC-B01-C001-U001-F002",
+    ]
+    assert all(fragment["kind"] == "hir_fragment" for fragment in fragments)
+    assert fragments[0]["row_number"] == 1
+    assert fragments[0]["section_marker"] == "I"
+    assert fragments[0]["section_id"] == "HIR:IC-B01-C001-U001"
+    assert fragments[0]["text"] == "I. Qui sequitur me "
+    assert fragments[1]["text"] == "non ambulat in tenebris."
+    assert "".join(fragment["text"] for fragment in fragments) == (
+        "I. Qui sequitur me non ambulat in tenebris."
+    )
+    assert chapter["hir_sections"] == [
+        {
+            "id": "HIR:IC-B01-C001-U001",
+            "passage_id": "IC-B01-C001-U001",
+            "section_marker": "I",
+            "label": "Sección I",
+            "unit": 1,
+            "pages": [58],
+            "page_links": [
+                {"pdf_page": 58, "image_url": "/media/page/HIR/58"}
+            ],
+            "fragment_ids": [
+                "HIR:IC-B01-C001-U001-F001",
+                "HIR:IC-B01-C001-U001-F002",
+            ],
+            "text": "I. Qui sequitur me non ambulat in tenebris.",
+        }
+    ]

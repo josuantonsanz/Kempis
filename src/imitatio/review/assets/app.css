@@ -215,6 +215,20 @@ button:disabled { cursor: default; opacity: .45; }
 .verse-row { display: inline-flex; align-items: center; gap: .28rem; font-size: .72rem; color: var(--muted); }
 .verse-input { width: 3.4rem; border: 1px solid var(--rule); border-radius: 3px; padding: .15rem .25rem; background: #fff; font-size: .72rem; }
 .verse-inferred-badge { border-color: #c5b18f; color: #6f5529; background: #f8f1e4; }
+.hir-section-group { margin-bottom: 1.1rem; }
+.hir-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .4rem;
+  padding: .18rem .1rem .28rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: .45rem;
+}
+.hir-section-title { font-family: var(--serif); font-weight: 600; font-size: .95rem; color: var(--ink); }
+.hir-section-meta { font-family: var(--mono); font-size: .65rem; color: var(--faint); }
+.hir-section-cards { display: flex; flex-direction: column; }
 .variant-verse-group { margin-bottom: 1rem; border-top: 1px solid var(--rule); padding-top: .55rem; }
 .variant-verse-group:first-child { border-top: 0; padding-top: 0; }
 .verse-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem; margin-bottom: .25rem; }

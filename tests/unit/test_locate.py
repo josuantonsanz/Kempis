@@ -4,7 +4,12 @@ import json
 import pymupdf
 import yaml
 
-from imitatio.review.locate import locate_in_page, match_tokens, merge_highlight_boxes
+from imitatio.review.locate import (
+    locate_in_page,
+    match_tokens,
+    merge_highlight_boxes,
+    merge_paragraph_boxes,
+)
 
 
 def _write_config(root: Path, pdf_path: Path) -> None:
@@ -75,6 +80,20 @@ def test_merge_highlight_boxes_returns_single_enclosing_area():
     area = merge_highlight_boxes(boxes)
     assert area == [{"x": 0.05, "y": 0.2, "w": 0.7, "h": 0.13}]
     assert merge_highlight_boxes([]) == []
+
+
+def test_merge_paragraph_boxes_groups_lines_by_vertical_gap():
+    boxes = [
+        {"x": 0.10, "y": 0.100, "w": 0.60, "h": 0.020},
+        {"x": 0.50, "y": 0.102, "w": 0.20, "h": 0.020},
+        {"x": 0.12, "y": 0.125, "w": 0.55, "h": 0.020},
+        {"x": 0.10, "y": 0.185, "w": 0.58, "h": 0.020},
+    ]
+    blocks = merge_paragraph_boxes(boxes)
+    assert len(blocks) == 2
+    assert blocks[0] == {"x": 0.1, "y": 0.1, "w": 0.6, "h": 0.045}
+    assert blocks[1] == {"x": 0.1, "y": 0.185, "w": 0.58, "h": 0.02}
+    assert merge_paragraph_boxes([]) == []
 
 
 def test_locate_in_page_handles_pdf_without_text_layer(tmp_path):

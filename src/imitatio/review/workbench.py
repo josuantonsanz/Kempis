@@ -16,6 +16,7 @@ import copy
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
 import threading
 from typing import Any
 from uuid import uuid4
@@ -26,7 +27,11 @@ from imitatio.alignment.apparatus import (
     split_pua_fragment_text,
 )
 from imitatio.extraction.variants import load_converted_variants
-from imitatio.review.locate import locate_in_page, merge_highlight_boxes
+from imitatio.review.locate import (
+    locate_in_page,
+    merge_highlight_boxes,
+    merge_paragraph_boxes,
+)
 from imitatio.review.library import (
     _image_rel,
     _load_artifacts,
@@ -183,11 +188,66 @@ def _attach_page_highlights(
                 target,
                 hint_fraction=hint,
             )
-            if highlights and source_id in {"PUA", "PUV"}:
-                # En Puyol y variantes basta un rectángulo aproximado del área.
+            if highlights and (
+                source_id in {"PUA", "PUV"}
+                or (source_id == "HIR" and item.get("kind") == "hir_fragment")
+            ):
+                # En Puyol, variantes y fragmentos finos de HIR basta un
+                # rectángulo aproximado del área.
                 highlights = merge_highlight_boxes(highlights)
+            elif highlights and source_id == "HIR":
+                # Fallback de sección HIR sin alineación fina: bloques de párrafo.
+                highlights = merge_paragraph_boxes(highlights)
             if highlights:
                 link["highlights"] = highlights
+
+
+def _load_fine_sections(root: Path, chapter: int) -> list[dict[str, Any]] | None:
+    path = (
+        Path(root)
+        / "data"
+        / "structured"
+        / "book-01"
+        / "fine"
+        / f"chapter-{int(chapter):03d}.json"
+    )
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    sections = data.get("sections")
+    if isinstance(sections, list) and sections:
+        return [item for item in sections if isinstance(item, dict)]
+    return None
+
+
+def _extract_section_marker(text: str | None) -> str | None:
+    match = re.match(r"^\s*(?:\(?\d+\)?\s*)?([IVXLC]+)\b", str(text or ""))
+    return match.group(1) if match else None
+
+
+def _fine_row_pages(
+    row_text: str,
+    section_pages: list[int],
+    artifacts: dict[tuple[str, int], dict[str, Any]],
+) -> list[int]:
+    lines = [
+        line.strip()
+        for line in str(row_text or "").splitlines()
+        if len(line.strip()) >= 8
+    ]
+    if not lines:
+        return list(section_pages)
+    matched: list[int] = []
+    for page_number in section_pages:
+        page_text = _artifact_reading_text(artifacts, "HIR", int(page_number))
+        if not page_text:
+            continue
+        if any(line in page_text or line[:30] in page_text for line in lines):
+            matched.append(int(page_number))
+    return matched or list(section_pages)
 
 
 def _read_events(root: Path) -> list[dict[str, Any]]:
@@ -244,29 +304,50 @@ def _base_chapter(
             record
         )
 
+    artifacts = _load_artifacts(root, resolve_runs(root, run_ids))
+    fine_sections = _load_fine_sections(root, chapter)
     hir_fragments: list[dict[str, Any]] = []
+    hir_sections: list[dict[str, Any]] = []
     pua_fragments: list[dict[str, Any]] = []
     pua_page_numbers: list[int] = []
     for match in legacy.get("matches") or []:
         passage_id = str(match.get("passage_id"))
         hir_pages = [int(p) for p in (match.get("hir_pages") or [])]
-        hir_fragments.append(
-            {
-                "id": f"HIR:{passage_id}",
-                "target_type": "fragment",
-                "source_id": "HIR",
-                "kind": "hir_section",
-                "passage_id": passage_id,
-                "section_marker": match.get("section_marker"),
-                "text": match.get("hir_text") or "",
-                "original_text": match.get("hir_text") or "",
-                "role": "main_text",
-                "original_role": "main_text",
-                "review_status": "needs_review",
-                "pages": hir_pages,
-                "page_links": _page_links(root, "HIR", hir_pages),
-            }
-        )
+        if not fine_sections:
+            section_id = f"HIR:{passage_id}"
+            marker = match.get("section_marker") or _extract_section_marker(
+                match.get("hir_text")
+            )
+            hir_fragments.append(
+                {
+                    "id": section_id,
+                    "target_type": "fragment",
+                    "source_id": "HIR",
+                    "kind": "hir_section",
+                    "passage_id": passage_id,
+                    "section_marker": marker,
+                    "text": match.get("hir_text") or "",
+                    "original_text": match.get("hir_text") or "",
+                    "role": "main_text",
+                    "original_role": "main_text",
+                    "review_status": "needs_review",
+                    "pages": hir_pages,
+                    "page_links": _page_links(root, "HIR", hir_pages),
+                }
+            )
+            hir_sections.append(
+                {
+                    "id": section_id,
+                    "passage_id": passage_id,
+                    "section_marker": marker,
+                    "label": f"Sección {marker}" if marker else f"Sección {match.get('unit') or ''}".strip(),
+                    "unit": match.get("unit"),
+                    "pages": hir_pages,
+                    "page_links": _page_links(root, "HIR", hir_pages),
+                    "fragment_ids": [section_id],
+                    "text": match.get("hir_text") or "",
+                }
+            )
         for pua in match.get("pua_fragments") or []:
             seq = int(pua.get("seq") or 0)
             pages = [int(p) for p in (pua.get("pages") or [])]
@@ -309,6 +390,81 @@ def _base_chapter(
                     "page_links": _page_links(root, "PUA", pages),
                 }
             )
+    if fine_sections:
+        matches_by_pid = {
+            str(match.get("passage_id")): match
+            for match in legacy.get("matches") or []
+        }
+        for section in fine_sections:
+            passage_id = str(section.get("passage_id") or "")
+            match = matches_by_pid.get(passage_id) or {}
+            marker = (
+                section.get("section_marker")
+                or match.get("section_marker")
+                or _extract_section_marker(section.get("hir_text"))
+            )
+            section_pages = [
+                int(page)
+                for page in (
+                    section.get("hir_pages")
+                    or match.get("hir_pages")
+                    or []
+                )
+            ]
+            section_id = f"HIR:{passage_id}"
+            fragment_ids: list[str] = []
+            for row in section.get("rows") or []:
+                if not isinstance(row, dict):
+                    continue
+                row_number = int(row.get("row_number") or 0)
+                fine_id = str(
+                    row.get("fine_id")
+                    or f"{passage_id}-F{row_number:03d}"
+                )
+                row_text = str(row.get("hir_text") or "")
+                pages = _fine_row_pages(row_text, section_pages, artifacts)
+                fragment_id = f"HIR:{fine_id}"
+                hir_fragments.append(
+                    {
+                        "id": fragment_id,
+                        "target_type": "fragment",
+                        "source_id": "HIR",
+                        "kind": "hir_fragment",
+                        "passage_id": passage_id,
+                        "fine_id": fine_id,
+                        "row_number": row_number,
+                        "section_id": section_id,
+                        "section_marker": marker,
+                        "text": row_text,
+                        "original_text": row_text,
+                        "role": "main_text",
+                        "original_role": "main_text",
+                        "review_status": "needs_review",
+                        "empty_hir": bool(row.get("empty_hir")),
+                        "pages": pages,
+                        "page_links": _page_links(root, "HIR", pages),
+                    }
+                )
+                fragment_ids.append(fragment_id)
+            hir_sections.append(
+                {
+                    "id": section_id,
+                    "passage_id": passage_id,
+                    "section_marker": marker,
+                    "label": (
+                        f"Sección {marker}"
+                        if marker
+                        else f"Sección {section.get('unit') or match.get('unit') or ''}".strip()
+                    ),
+                    "unit": section.get("unit") or match.get("unit"),
+                    "pages": section_pages,
+                    "page_links": _page_links(root, "HIR", section_pages),
+                    "fragment_ids": fragment_ids,
+                    "text": section.get("hir_text")
+                    or match.get("hir_text")
+                    or "",
+                }
+            )
     hir_fragments.sort(key=lambda item: item["id"])
     pua_fragments.sort(key=lambda item: item["seq"])
 
@@ -334,7 +490,6 @@ def _base_chapter(
         )
 
     # Notas marginales/a pie de PUA de las páginas usadas por el capítulo.
-    artifacts = _load_artifacts(root, resolve_runs(root, run_ids))
     for page_number in sorted(pua_page_numbers):
         entry = artifacts.get(("PUA", int(page_number)))
         if entry is None:
@@ -403,6 +558,14 @@ def _base_chapter(
 
     variants = _base_variants(root, prefix)
     _attach_page_highlights(root, hir_fragments + pua_fragments + variants, artifacts)
+    for item in hir_fragments:
+        if item.get("kind") != "hir_fragment":
+            continue
+        links = item.get("page_links") or []
+        matched = [link for link in links if link.get("highlights")]
+        if matched:
+            item["page_links"] = matched
+            item["pages"] = [int(link["pdf_page"]) for link in matched]
     msk_info = get_msk_info(root)
     msk_chapter = next(
         (
@@ -421,6 +584,7 @@ def _base_chapter(
         "status": legacy.get("status") or "machine_prepared_pending_review",
         "human_reviewed": False,
         "hir_fragments": hir_fragments,
+        "hir_sections": hir_sections,
         "pua_fragments": pua_fragments,
         "puyol_verses": puyol_verses,
         "notes": notes,

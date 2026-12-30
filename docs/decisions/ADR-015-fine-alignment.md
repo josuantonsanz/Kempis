@@ -45,7 +45,9 @@ los bloques mayores.
 - Todo es `machine_prepared_pending_review`, `human_reviewed: false`.
 - `scripts/build_book1_fine_alignment.py` es reproducible sin API ni coste;
   `scripts/build_book1_web.py` y `publication/web/experimentos/libro-i.html`
-  muestran la jerarquía sección → filas finas.
+  muestran la jerarquía sección → filas finas, y la mesa de trabajo local
+  (ADR-011) muestra también Hirsche agrupado por sección y fragmento fino,
+  con cada fila como tarjeta editable e identificador `HIR:<fine_id>`.
 
 ## Consecuencias
 - La comparativa web y la extracción de variantes pueden referirse a la vez a

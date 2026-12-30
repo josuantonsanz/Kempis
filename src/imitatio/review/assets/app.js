@@ -190,6 +190,10 @@
       return "PUA · v. " + puaVerseText(item) + (item.verse_inferred ? " (inferido)" : "") +
         " · fragmento " + item.seq + (item.section_marker ? " · sección " + item.section_marker : "");
     }
+    if (item.kind === "hir_fragment") {
+      return "HIR · sección " + (item.section_marker || "—") +
+        " · fragmento " + item.row_number;
+    }
     return "HIR · " + item.passage_id + (item.section_marker ? " · sección " + item.section_marker : "");
   }
 
@@ -200,6 +204,7 @@
       if (item.printed_page) { bits.push("PUV p. impresa " + item.printed_page); }
       if (item.pdf_page) { bits.push("PDF " + item.pdf_page); }
     } else {
+      if (item.kind === "hir_fragment" && item.passage_id) { bits.push(item.passage_id); }
       if (item.pages && item.pages.length) { bits.push("PDF " + item.pages.join(", ")); }
       if (item.target_type === "note" && item.anchor) { bits.push("junto a: " + item.anchor); }
       if (item.target_type === "note" && item.passage_id) { bits.push(item.passage_id); }
@@ -275,8 +280,12 @@
     var title = chapter.hir_title || chapter.pua_title || "";
     el("chapter-title").textContent = "Cap. " + chapter.chapter + (title ? " · " + title : "");
     var counts = chapter.counts || {};
+    var hirSummary = (counts.hir_fragments || 0) + " fragmentos HIR";
+    if ((chapter.hir_sections || []).length) {
+      hirSummary += " (" + chapter.hir_sections.length + " secciones)";
+    }
     el("chapter-meta").textContent =
-      (counts.hir_fragments || 0) + " secciones HIR · " +
+      hirSummary + " · " +
       (counts.pua_fragments || 0) + " fragmentos PUA · " +
       (counts.notes || 0) + " notas · " +
       (counts.variants || 0) + " variantes PUV · " +
@@ -307,6 +316,8 @@
     }
     if (state.mode === "variants") {
       renderVariantGroups(container);
+    } else if (state.mode === "hir" && (state.chapter.hir_sections || []).length) {
+      renderHirSections(container);
     } else {
       items.forEach(function (item) {
         container.appendChild(
@@ -316,6 +327,37 @@
     }
     container.querySelectorAll("textarea").forEach(function (textarea) {
       autoGrow(textarea, true);
+    });
+  }
+
+  function renderHirSections(container) {
+    (state.chapter.hir_sections || []).forEach(function (section) {
+      var group = textNode("section", "hir-section-group");
+      var head = textNode("div", "hir-section-head");
+      head.appendChild(textNode(
+        "div",
+        "hir-section-title",
+        section.label || ("Sección " + (section.section_marker || "—"))
+      ));
+      var metaBits = [];
+      if (section.passage_id) { metaBits.push(section.passage_id); }
+      metaBits.push((section.fragment_ids || []).length + " fragmento(s)");
+      if (section.pages && section.pages.length) {
+        metaBits.push("PDF " + section.pages.join(", "));
+      }
+      head.appendChild(textNode("div", "hir-section-meta", metaBits.join(" · ")));
+      group.appendChild(head);
+      var cards = textNode("div", "hir-section-cards");
+      (section.fragment_ids || []).forEach(function (fragmentId) {
+        var item = findItemById(fragmentId);
+        if (!item) { return; }
+        cards.appendChild(buildFragmentCard(item));
+      });
+      if (!cards.children.length) {
+        cards.appendChild(textNode("p", "empty-verse", "Sin fragmentos en esta sección."));
+      }
+      group.appendChild(cards);
+      container.appendChild(group);
     });
   }
 

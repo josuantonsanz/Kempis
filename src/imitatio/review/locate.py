@@ -182,22 +182,69 @@ def _rects_from_indices(
     return merged
 
 
-def merge_highlight_boxes(boxes: list[dict[str, float]]) -> list[dict[str, float]]:
-    """Une varias cajas en un único rectángulo envolvente (área aproximada)."""
-    if not boxes:
-        return []
+def _union_boxes(boxes: list[dict[str, float]]) -> dict[str, float]:
     x0 = min(float(box["x"]) for box in boxes)
     y0 = min(float(box["y"]) for box in boxes)
     x1 = max(float(box["x"]) + float(box["w"]) for box in boxes)
     y1 = max(float(box["y"]) + float(box["h"]) for box in boxes)
-    return [
-        {
-            "x": round(max(0.0, x0), 5),
-            "y": round(max(0.0, y0), 5),
-            "w": round(max(0.0, x1 - x0), 5),
-            "h": round(max(0.0, y1 - y0), 5),
-        }
-    ]
+    return {
+        "x": round(max(0.0, x0), 5),
+        "y": round(max(0.0, y0), 5),
+        "w": round(max(0.0, x1 - x0), 5),
+        "h": round(max(0.0, y1 - y0), 5),
+    }
+
+
+def merge_highlight_boxes(boxes: list[dict[str, float]]) -> list[dict[str, float]]:
+    """Une varias cajas en un único rectángulo envolvente (área aproximada)."""
+    if not boxes:
+        return []
+    return [_union_boxes(boxes)]
+
+
+def merge_paragraph_boxes(boxes: list[dict[str, float]]) -> list[dict[str, float]]:
+    """Agrupa cajas de línea en bloques aproximados de párrafo.
+
+    Primero une cajas que comparten línea base y después separa bloques según
+    el hueco vertical entre líneas (un hueco mayor que el interlineado normal
+    inicia un párrafo nuevo). Es una aproximación para un resaltado discreto,
+    no una segmentación editorial.
+    """
+    if not boxes:
+        return []
+    ordered = sorted(boxes, key=lambda box: (float(box["y"]), float(box["x"])))
+    lines: list[dict[str, float]] = []
+    for box in ordered:
+        if lines:
+            last = lines[-1]
+            overlap = min(
+                float(last["y"]) + float(last["h"]),
+                float(box["y"]) + float(box["h"]),
+            ) - max(float(last["y"]), float(box["y"]))
+            min_height = min(float(last["h"]), float(box["h"]))
+            if min_height > 0 and overlap >= min_height * 0.5:
+                lines[-1] = _union_boxes([last, box])
+                continue
+        lines.append(dict(box))
+    lines.sort(key=lambda box: float(box["y"]))
+    heights = sorted(float(box["h"]) for box in lines)
+    median_height = heights[len(heights) // 2] if heights else 0.02
+    gap_threshold = max(0.016, median_height * 0.9)
+    paragraphs: list[dict[str, float]] = []
+    current: list[dict[str, float]] = [lines[0]]
+    for box in lines[1:]:
+        previous = current[-1]
+        gap = float(box["y"]) - (
+            float(previous["y"]) + float(previous["h"])
+        )
+        if gap > gap_threshold:
+            paragraphs.append(_union_boxes(current))
+            current = [box]
+        else:
+            current.append(box)
+    if current:
+        paragraphs.append(_union_boxes(current))
+    return paragraphs
 
 
 def _pick_by_hint(

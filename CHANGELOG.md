@@ -4,6 +4,22 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Hirsche por sección y fragmento fino + resaltado discreto
+
+- La mesa de trabajo divide Hirsche según la alineación fina HIR↔PUA (ADR-015):
+  cabecera no editable por **sección** (`IC-B01-CNNN-UUU`) y, debajo, tarjetas
+  editables por **fragmento fino** (`HIR:<fine_id>`), con su propia página,
+  rol, orden y restauración. Si no hay alineación fina se mantiene la sección
+  como fragmento único. La concatenación de los fragmentos reproduce
+  exactamente el texto de la sección.
+- El resaltado del visor usa ahora el fragmento fino de HIR: un único
+  rectángulo discreto por fragmento y página (mismo criterio que Puyol y
+  variantes). Para secciones sin alineación fina se conserva la agrupación
+  aproximada por bloques de párrafo (`merge_paragraph_boxes`); si no hay
+  coincidencia de texto se muestra la página completa.
+- Pruebas nuevas en `tests/unit/test_review_workbench.py` y
+  `tests/unit/test_locate.py`. `uv run pytest -o addopts="" -q`: **212 passed**.
+
 ## [Sin versión de paquete] - 2026-12-30 - Resaltado por área aproximada en Puyol y variantes
 
 - En Puyol (PUA) y en las variantes (PUV), las cajas localizadas se unen en un
