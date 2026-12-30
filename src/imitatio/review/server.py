@@ -28,6 +28,7 @@ from imitatio.review.library import (
 )
 from imitatio.review.workbench import (
     build_workbench_chapter,
+    list_witness_catalog,
     list_workbench_events,
     record_workbench_event,
 )
@@ -119,6 +120,9 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
                     self._send_json(404, {"error": "Capítulo sin fragmentos estructurados"})
                 return
             self._send_text(404, "Capítulo inválido")
+            return
+        if path == "/api/workbench/book1/witnesses":
+            self._send_json(200, {"witnesses": list_witness_catalog(self.project_root)})
             return
         if path == "/api/workbench/book1/events":
             query = parse_qs(urlparse(self.path).query)

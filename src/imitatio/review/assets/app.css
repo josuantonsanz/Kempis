@@ -200,6 +200,13 @@ button:disabled { cursor: default; opacity: .45; }
 .variant-card .variant-field .attr { text-transform: none; letter-spacing: 0; color: var(--faint); font-family: var(--mono); font-size: .66rem; margin-left: .3rem; }
 .reading-tools { display: flex; align-items: center; gap: .4rem; margin-top: .2rem; flex-wrap: wrap; }
 .variant-notes { margin: .35rem 0 0; color: var(--muted); font-size: .7rem; }
+.witness-box { display: flex; flex-wrap: wrap; align-items: center; gap: .28rem; margin-top: .32rem; font-size: .69rem; color: var(--muted); }
+.witness-label { font-size: .67rem; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); }
+.witness-chips { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .2rem; }
+.witness-chip { display: inline-flex; align-items: center; gap: .16rem; border: 1px solid var(--rule); border-radius: 999px; padding: .04rem .22rem .04rem .42rem; background: #faf8f2; font-family: var(--mono); font-size: .66rem; color: #49443a; }
+.witness-remove { border: 0; background: transparent; color: #8f6a58; padding: 0 .12rem; line-height: 1; font-size: .8rem; }
+.witness-remove:hover { color: #8a2f1c; }
+.witness-add { border: 1px solid var(--rule); border-radius: 3px; background: #fff; padding: .12rem .25rem; font-size: .68rem; color: var(--muted); max-width: 15rem; }
 .variant-comment { margin: .3rem 0 0; font-size: .74rem; color: #504a41; background: #faf7f1; border-left: 2px solid var(--rule); padding: .25rem .45rem; }
 .empty-list { color: var(--muted); font-size: .85rem; padding: 1rem 0; }
 

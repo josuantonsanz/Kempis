@@ -1,4 +1,5 @@
 import json
+import shutil
 import threading
 from pathlib import Path
 from urllib.error import HTTPError
@@ -10,8 +11,11 @@ from imitatio.review.server import make_server
 from imitatio.review.workbench import (
     build_workbench_chapter,
     events_path,
+    list_witness_catalog,
     record_workbench_event,
 )
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _write_json(path: Path, data) -> None:
@@ -28,6 +32,8 @@ def _write_jsonl(path: Path, rows) -> None:
 
 
 def _make_workbench_project(root: Path) -> None:
+    (root / "config").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ROOT / "config" / "witnesses.yaml", root / "config" / "witnesses.yaml")
     base = root / "data" / "structured" / "book-01"
     _write_json(
         base / "chapters" / "chapter-001.json",
@@ -377,6 +383,70 @@ def test_workbench_events_apply_and_restore_without_touching_originals(tmp_path)
             raise AssertionError("Evento inválido aceptado: " + repr(payload))
 
 
+def test_workbench_witnesses_catalog_and_editing(tmp_path):
+    _make_workbench_project(tmp_path)
+    catalog = list_witness_catalog(tmp_path)
+    assert len(catalog) >= 60
+    assert any(item["witness_id"] == "W-ADV" and item["siglum"] == "c1" for item in catalog)
+    chapter = build_workbench_chapter(tmp_path, 1)
+    reading = chapter["variants"][0]["readings"][0]
+    assert reading["witness_ids_explicit"] == ["W-ARON"]
+    assert reading["original_witness_ids_explicit"] == ["W-ARON"]
+    assert reading["attribution_labels"] == ["a1"]
+
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "variant",
+            "target_id": "VAR-PUV-TEST-1",
+            "action": "set_witnesses",
+            "field": "reading:RD-T-1",
+            "value": ["W-ADV", "W-CAV"],
+        },
+    )
+    edited = build_workbench_chapter(tmp_path, 1)
+    reading = edited["variants"][0]["readings"][0]
+    assert reading["witness_ids_explicit"] == ["W-ADV", "W-CAV"]
+    assert reading["attribution_labels"] == ["c1", "b2"]
+    assert reading["original_witness_ids_explicit"] == ["W-ARON"]
+    assert reading["edited"] is True
+    assert "witnesses:RD-T-1" in edited["variants"][0]["edited_fields"]
+
+    for bad_value in (["W-NOEXISTE"], ["W-ADV", "W-ADV"]):
+        try:
+            record_workbench_event(
+                tmp_path,
+                {
+                    "chapter": 1,
+                    "target_type": "variant",
+                    "target_id": "VAR-PUV-TEST-1",
+                    "action": "set_witnesses",
+                    "field": "reading:RD-T-1",
+                    "value": bad_value,
+                },
+            )
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Testigos inválidos aceptados: " + repr(bad_value))
+
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "variant",
+            "target_id": "VAR-PUV-TEST-1",
+            "action": "restore",
+        },
+    )
+    restored = build_workbench_chapter(tmp_path, 1)
+    reading = restored["variants"][0]["readings"][0]
+    assert reading["witness_ids_explicit"] == ["W-ARON"]
+    assert reading["attribution_labels"] == ["a1"]
+    assert reading["edited"] is False
+
+
 def test_workbench_http_endpoints(tmp_path):
     _make_workbench_project(tmp_path)
     server = make_server(tmp_path, port=0, run_ids=[])
@@ -384,6 +454,9 @@ def test_workbench_http_endpoints(tmp_path):
     thread.start()
     base = f"http://127.0.0.1:{server.server_address[1]}"
     try:
+        with urlopen(base + "/api/workbench/book1/witnesses") as response:
+            catalog = json.loads(response.read().decode("utf-8"))
+        assert any(item["witness_id"] == "W-ADV" for item in catalog["witnesses"])
         with urlopen(base + "/api/workbench/book1/chapters/1") as response:
             chapter = json.loads(response.read().decode("utf-8"))
         assert chapter["counts"]["variants"] == 1

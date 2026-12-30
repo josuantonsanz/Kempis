@@ -4,6 +4,23 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Mesa de trabajo: testigos de variantes y página al editar
+
+- Al enfocar o editar cualquier campo de una variante PUV se carga su página
+  PUV correspondiente en el visor derecho (zoom y arrastre).
+- Edición de **testigos explícitos por lectura**: cada testigo aparece como
+  etiqueta con botón × y selector «+ testigo…» con el catálogo de 67 testigos
+  de Puyol; las expresiones colectivas se muestran aparte sin expandir. Nuevo
+  evento local `set_witnesses` y endpoint `GET /api/workbench/book1/witnesses`;
+  las atestaciones originales no se modifican y el cambio se restaura con
+  «Restaurar».
+- Ayuda de la mesa de trabajo: borrar números de línea o sección en el texto
+  editable es seguro (solo afecta a la capa local; no cambia identificadores,
+  concordancia ni originales).
+- Pruebas nuevas en `tests/unit/test_review_workbench.py` para catálogo de
+  testigos, `set_witnesses`, validación de testigos desconocidos/duplicados y
+  restauración. `uv run pytest -o addopts="" -q`: **197 passed**.
+
 ## [Sin versión de paquete] - 2026-12-30 - Mesa de trabajo local editable (ADR-011)
 
 - Reorganización de la interfaz local `imitatio review serve` en dos paneles:

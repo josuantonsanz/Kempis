@@ -40,6 +40,8 @@
     mskInfo: null,
     mskPage: 31,
     drag: null,
+    witnesses: [],
+    witnessById: {},
   };
 
   function el(id) { return document.getElementById(id); }
@@ -180,6 +182,24 @@
 
   function addBadge(container, className, text) {
     container.appendChild(textNode("span", "badge " + (className || ""), text));
+  }
+
+  function witnessInfo(witnessId) {
+    return state.witnessById[witnessId] || { siglum: witnessId, name: "", editorial_name: "" };
+  }
+
+  function witnessDisplay(witnessId) {
+    var info = witnessInfo(witnessId);
+    return info.siglum || witnessId;
+  }
+
+  function witnessTitle(witnessId) {
+    var info = witnessInfo(witnessId);
+    var bits = [witnessId];
+    if (info.siglum) { bits.unshift("sigla " + info.siglum); }
+    if (info.editorial_name) { bits.push(info.editorial_name); }
+    if (info.name) { bits.push(info.name); }
+    return bits.join(" · ");
   }
 
   function setMode(mode) {
@@ -324,6 +344,7 @@
       if (ev.target && ["TEXTAREA", "BUTTON", "SELECT", "INPUT", "A"].indexOf(ev.target.tagName) >= 0) { return; }
       selectItem(item.id);
     });
+    card.addEventListener("focusin", function () { selectItem(item.id); });
     return card;
   }
 
@@ -335,7 +356,7 @@
     textarea.rows = 1;
     textarea.spellcheck = false;
     textarea.setAttribute("aria-label", "Texto de " + itemLabel(item));
-    textarea.addEventListener("focus", function () { selectItem(item.id, { silent: true }); });
+    textarea.addEventListener("focus", function () { selectItem(item.id); });
     textarea.addEventListener("input", function () { autoGrow(textarea); });
     var saved = textNode("span", "saved-state", item.edited ? "editado" : "");
     textarea.addEventListener("change", function () {
@@ -380,7 +401,7 @@
     baseArea.rows = 1;
     baseArea.spellcheck = false;
     baseArea.setAttribute("aria-label", "Lema de " + item.variant_id);
-    baseArea.addEventListener("focus", function () { selectItem(item.id, { silent: true }); });
+    baseArea.addEventListener("focus", function () { selectItem(item.id); });
     baseArea.addEventListener("input", function () { autoGrow(baseArea); });
     var baseSaved = textNode("span", "saved-state", item.edited_fields && item.edited_fields.indexOf("base_text") >= 0 ? "editado" : "");
     baseArea.addEventListener("change", function () {
@@ -418,7 +439,7 @@
         area.placeholder = "(omisión / sin texto)";
       }
       area.setAttribute("aria-label", "Lectura " + reading.reading_id + " de " + item.variant_id);
-      area.addEventListener("focus", function () { selectItem(item.id, { silent: true }); });
+      area.addEventListener("focus", function () { selectItem(item.id); });
       area.addEventListener("input", function () { autoGrow(area); });
       var saved = textNode("span", "saved-state", reading.edited ? "editado" : "");
       area.addEventListener("change", function () {
@@ -428,6 +449,57 @@
       var tools = textNode("div", "reading-tools");
       tools.appendChild(saved);
       field.appendChild(tools);
+
+      var witnessBox = textNode("div", "witness-box");
+      witnessBox.appendChild(textNode("span", "witness-label", "Testigos: "));
+      var witnessIds = reading.witness_ids_explicit || [];
+      var chips = textNode("span", "witness-chips");
+      witnessIds.forEach(function (witnessId) {
+        var chip = textNode("span", "witness-chip");
+        chip.title = witnessTitle(witnessId);
+        chip.appendChild(document.createTextNode(witnessDisplay(witnessId)));
+        var remove = textNode("button", "witness-remove", "×");
+        remove.type = "button";
+        remove.title = "Quitar " + witnessDisplay(witnessId);
+        remove.setAttribute(
+          "aria-label",
+          "Quitar testigo " + witnessDisplay(witnessId) + " de la lectura " + reading.reading_id
+        );
+        remove.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          saveWitnesses(item, reading, witnessIds.filter(function (id) { return id !== witnessId; }));
+        });
+        chip.appendChild(remove);
+        chips.appendChild(chip);
+      });
+      if (!witnessIds.length) {
+        chips.appendChild(textNode("span", "hint", "sin testigos explícitos"));
+      }
+      witnessBox.appendChild(chips);
+      var addSelect = document.createElement("select");
+      addSelect.className = "witness-add";
+      addSelect.setAttribute("aria-label", "Añadir testigo a la lectura " + reading.reading_id);
+      var placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "+ testigo…";
+      addSelect.appendChild(placeholder);
+      state.witnesses.forEach(function (witness) {
+        if (!witness.witness_id || witnessIds.indexOf(witness.witness_id) >= 0) { return; }
+        var option = document.createElement("option");
+        option.value = witness.witness_id;
+        option.textContent = (witness.siglum ? witness.siglum + " · " : "") +
+          (witness.name || witness.editorial_name || witness.witness_id);
+        addSelect.appendChild(option);
+      });
+      addSelect.addEventListener("change", function () {
+        if (!addSelect.value) { return; }
+        saveWitnesses(item, reading, witnessIds.concat([addSelect.value]));
+      });
+      witnessBox.appendChild(addSelect);
+      (reading.collective_expressions || []).forEach(function (expression) {
+        witnessBox.appendChild(textNode("span", "badge", "colectiva: " + expression));
+      });
+      field.appendChild(witnessBox);
       block.appendChild(field);
     });
     card.appendChild(block);
@@ -564,6 +636,17 @@
       savedNode.textContent = "error de guardado";
       savedNode.className = "saved-state err";
     });
+  }
+
+  function saveWitnesses(item, reading, witnessIds) {
+    postEvent({
+      chapter: state.chapterNumber,
+      target_type: "variant",
+      target_id: item.id,
+      action: "set_witnesses",
+      field: "reading:" + reading.reading_id,
+      value: witnessIds,
+    }, { reload: true, selectId: item.id }).catch(function () {});
   }
 
   function saveReviewStatus(item, status) {
@@ -980,9 +1063,16 @@
       api("/api/msk").catch(function (err) {
         return { available: false, note: "MSK no disponible: " + err.message };
       }),
+      api("/api/workbench/book1/witnesses").catch(function () {
+        return { witnesses: [] };
+      }),
     ]).then(function (results) {
       state.chapters = results[0].chapters || [];
       state.mskInfo = results[1];
+      state.witnesses = results[2].witnesses || [];
+      state.witnesses.forEach(function (witness) {
+        if (witness.witness_id) { state.witnessById[witness.witness_id] = witness; }
+      });
       populateChapterSelect();
       initMskControls();
       if (!state.chapters.length) {

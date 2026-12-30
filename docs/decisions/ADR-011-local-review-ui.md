@@ -42,16 +42,23 @@ variantes PUV editables junto a su PDF.
 - **Variantes PUV.** Se listan las variantes activas del capítulo (con la
   superposición Q-30 ya aplicada) con lema y lecturas editables, etiquetas de
   atribución literales, comentarios y estado de revisión. Su página PUV se
-  muestra a la derecha con el mismo visor y zoom.
+  muestra a la derecha con el mismo visor y zoom; al enfocar cualquier campo de
+  una variante se carga su página PUV correspondiente. Los **testigos
+  explícitos de cada lectura** se editan como etiquetas (quitar con × o añadir
+  del catálogo de Puyol); las expresiones colectivas se muestran aparte y no se
+  expanden. Cada cambio de testigos se registra como evento local y no modifica
+  las atestaciones originales.
 - **Notas.** Se incluyen el aparato crítico HIR separado y las notas marginales
   y a pie de PUA de las páginas del capítulo, con texto editable, rol y orden.
 - **API local nueva:**
   - `GET /api/workbench/book1/chapters/<n>`: capítulo efectivo con fragmentos
     HIR/PUA, notas, variantes, enlaces de imagen y metadatos de edición;
   - `POST /api/workbench/book1/events`: valida y añade un evento a la capa
-    local (texto, rol, campo de variante, estado de revisión, orden o
-    restauración);
+    local (texto, rol, campo de variante, testigos, estado de revisión, orden
+    o restauración);
   - `GET /api/workbench/book1/events?chapter=<n>`: historial de eventos;
+  - `GET /api/workbench/book1/witnesses`: catálogo de testigos de Puyol para
+    los selectores de la interfaz;
   - se conservan los endpoints de lectura anteriores (`/api/pages`,
     `/api/page/...`, `/api/book1/chapters...`, `/api/msk`, `/media/...`).
 - **Sin revisión humana automática.** Ningún evento cambia por sí solo el

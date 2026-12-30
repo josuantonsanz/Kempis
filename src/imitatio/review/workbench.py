@@ -38,6 +38,7 @@ ALLOWED_ACTIONS = (
     "set_text",
     "set_role",
     "set_field",
+    "set_witnesses",
     "set_review_status",
     "reorder",
     "restore",
@@ -277,6 +278,46 @@ def _base_chapter(
     }
 
 
+def list_witness_catalog(root: Path) -> list[dict[str, Any]]:
+    """Catálogo local de testigos de Puyol para los selectores de la interfaz."""
+    path = Path(root) / "config" / "witnesses.yaml"
+    if not path.is_file():
+        return []
+    try:
+        import yaml
+
+        config = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except Exception:
+        return []
+    out: list[dict[str, Any]] = []
+    for witness in config.get("witnesses") or []:
+        if not isinstance(witness, dict):
+            continue
+        sigla = witness.get("puyol_sigla") or []
+        siglum = witness.get("puyol_siglum") or (sigla[0] if sigla else None)
+        out.append(
+            {
+                "witness_id": str(witness.get("witness_id") or ""),
+                "siglum": str(siglum) if siglum else None,
+                "sigla": [str(item) for item in sigla],
+                "name": witness.get("abbreviated_name"),
+                "editorial_name": witness.get("editorial_name"),
+                "status": witness.get("status"),
+            }
+        )
+    out.sort(key=lambda item: (str(item.get("siglum") or ""), str(item.get("witness_id") or "")))
+    return out
+
+
+def _witness_labels(root: Path) -> dict[str, str]:
+    labels: dict[str, str] = {}
+    for item in list_witness_catalog(root):
+        wid = item.get("witness_id")
+        if wid:
+            labels[wid] = str(item.get("siglum") or wid)
+    return labels
+
+
 def _base_variants(root: Path, prefix: str) -> list[dict[str, Any]]:
     bundle = load_converted_variants(Path(root) / "data" / "variants" / "book-01")
     commentaries = bundle.get("commentaries") or {}
@@ -311,8 +352,10 @@ def _base_variants(root: Path, prefix: str) -> list[dict[str, Any]]:
                     "original_text": text,
                     "is_base_reading": bool(reading.get("is_base_reading")),
                     "witness_ids_explicit": list(reading.get("witness_ids_explicit") or []),
+                    "original_witness_ids_explicit": list(reading.get("witness_ids_explicit") or []),
                     "collective_expressions": list(reading.get("collective_expressions") or []),
                     "attribution_labels": labels_by_reading.get(str(reading_id), []),
+                    "original_attribution_labels": labels_by_reading.get(str(reading_id), []),
                 }
             )
         commentary_items = []
@@ -363,11 +406,17 @@ def _chapter_events(events: list[dict[str, Any]], chapter: int) -> list[dict[str
     return [event for event in events if int(event.get("chapter") or 0) == int(chapter)]
 
 
-def _apply_events(base: dict[str, Any], events: list[dict[str, Any]]) -> dict[str, Any]:
+def _apply_events(
+    base: dict[str, Any],
+    events: list[dict[str, Any]],
+    witness_labels: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    witness_labels = witness_labels or {}
     text_overrides: dict[str, str] = {}
     role_overrides: dict[str, str] = {}
     status_overrides: dict[str, str] = {}
     field_overrides: dict[str, dict[str, str]] = {}
+    witness_overrides: dict[str, dict[str, list[str]]] = {}
     orders: dict[str, list[str]] = {}
 
     for event in events:
@@ -384,6 +433,12 @@ def _apply_events(base: dict[str, Any], events: list[dict[str, Any]]) -> dict[st
             field = str(event.get("field") or "")
             if target_type == "variant" and field:
                 field_overrides.setdefault(target_id, {})[field] = str(event.get("value") or "")
+        elif action == "set_witnesses":
+            field = str(event.get("field") or "")
+            value = event.get("value")
+            if target_type == "variant" and field.startswith("reading:") and isinstance(value, list):
+                reading_id = field[len("reading:") :]
+                witness_overrides.setdefault(target_id, {})[reading_id] = [str(item) for item in value]
         elif action == "reorder":
             value = event.get("value")
             if isinstance(value, list):
@@ -393,6 +448,7 @@ def _apply_events(base: dict[str, Any], events: list[dict[str, Any]]) -> dict[st
             role_overrides.pop(target_id, None)
             status_overrides.pop(target_id, None)
             field_overrides.pop(target_id, None)
+            witness_overrides.pop(target_id, None)
 
     result = copy.deepcopy(base)
 
@@ -440,16 +496,25 @@ def _apply_events(base: dict[str, Any], events: list[dict[str, Any]]) -> dict[st
     for item in result.get("variants") or []:
         target_id = str(item.get("variant_id"))
         overrides = field_overrides.get(target_id, {})
+        witness_for_variant = witness_overrides.get(target_id, {})
         edited_fields: list[str] = []
         if "base_text" in overrides:
             item["base_text"] = overrides["base_text"]
             edited_fields.append("base_text")
         for reading in item.get("readings") or []:
-            field = f"reading:{reading.get('reading_id')}"
+            reading_id = str(reading.get("reading_id"))
+            field = f"reading:{reading_id}"
             if field in overrides:
                 reading["text"] = overrides[field]
                 edited_fields.append(field)
-            reading["edited"] = field in overrides
+            if reading_id in witness_for_variant:
+                witness_ids = list(witness_for_variant[reading_id])
+                reading["witness_ids_explicit"] = witness_ids
+                reading["attribution_labels"] = [
+                    witness_labels.get(witness_id, witness_id) for witness_id in witness_ids
+                ]
+                edited_fields.append(f"witnesses:{reading_id}")
+            reading["edited"] = field in overrides or reading_id in witness_for_variant
         review_status = status_overrides.get(target_id, item.get("original_review_status", "needs_review"))
         if target_id in status_overrides and review_status != item.get("original_review_status", "needs_review"):
             edited_fields.append("review_status")
@@ -480,7 +545,7 @@ def build_workbench_chapter(
     if base is None:
         return None
     events = _chapter_events(_read_events(root), int(chapter))
-    chapter_data = _apply_events(base, events)
+    chapter_data = _apply_events(base, events, _witness_labels(root))
     chapter_data["editing"] = {
         "working_layer": True,
         "originals_untouched": True,
@@ -519,7 +584,7 @@ def _ids_for_group(base: dict[str, Any], group_id: str) -> list[str]:
     return []
 
 
-def _validate_event(base: dict[str, Any], event: dict[str, Any]) -> None:
+def _validate_event(base: dict[str, Any], event: dict[str, Any], root: Path) -> None:
     action = str(event.get("action") or "")
     target_type = str(event.get("target_type") or "")
     target_id = str(event.get("target_id") or "")
@@ -584,6 +649,29 @@ def _validate_event(base: dict[str, Any], event: dict[str, Any]) -> None:
         if not isinstance(event.get("value"), str):
             raise ValueError("set_field requiere texto")
         return
+    if action == "set_witnesses":
+        if target_type != "variant":
+            raise ValueError("set_witnesses solo se aplica a variantes")
+        field = str(event.get("field") or "")
+        variant = next(
+            item for item in base.get("variants") or [] if str(item["variant_id"]) == target_id
+        )
+        allowed_fields = {
+            f"reading:{reading.get('reading_id')}" for reading in variant.get("readings") or []
+        }
+        if field not in allowed_fields:
+            raise ValueError("Lectura de variante no permitida")
+        value = event.get("value")
+        if not isinstance(value, list):
+            raise ValueError("set_witnesses requiere una lista de testigos")
+        witness_ids = [str(item) for item in value]
+        if len(witness_ids) != len(set(witness_ids)):
+            raise ValueError("La lista de testigos contiene duplicados")
+        valid_ids = {item["witness_id"] for item in list_witness_catalog(root) if item.get("witness_id")}
+        unknown = [item for item in witness_ids if item not in valid_ids]
+        if unknown:
+            raise ValueError("Testigo(s) fuera del catálogo: " + ", ".join(unknown))
+        return
     if action == "set_review_status":
         if str(event.get("value") or "") not in REVIEW_STATUSES:
             raise ValueError("Estado de revisión no permitido")
@@ -627,7 +715,7 @@ def record_workbench_event(root: Path, payload: dict[str, Any]) -> dict[str, Any
         event["value"] = payload.get("value")
     if payload.get("note"):
         event["note"] = str(payload.get("note"))[:500]
-    _validate_event(base, event)
+    _validate_event(base, event, root)
     with _EVENT_LOCK:
         path = events_path(root)
         path.parent.mkdir(parents=True, exist_ok=True)
