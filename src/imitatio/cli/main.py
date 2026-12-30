@@ -554,6 +554,18 @@ def cmd_ocr_run(
         max=8,
         help="Páginas simultáneas (1 = secuencial; máximo 8; la clave API es compartida).",
     ),
+    page_retries: int | None = typer.Option(
+        None,
+        "--page-retries",
+        min=0,
+        help="Rondas adicionales de reintento para páginas fallidas (por defecto, config/models.yaml).",
+    ),
+    retry_pause_seconds: float | None = typer.Option(
+        None,
+        "--retry-pause-seconds",
+        min=0.0,
+        help="Pausa en segundos entre rondas de reintento (por defecto, config/models.yaml).",
+    ),
     dpi: int = typer.Option(300, "--dpi", min=72, max=1200, help="Resolución de las imágenes."),
     real: bool = typer.Option(
         False,
@@ -589,6 +601,8 @@ def cmd_ocr_run(
         text_only=text_only,
         scope=scope,
         concurrency=concurrency,
+        page_retries=page_retries,
+        retry_pause_seconds=retry_pause_seconds,
         real=real,
         simulated=simulated,
         run_id=run_id,

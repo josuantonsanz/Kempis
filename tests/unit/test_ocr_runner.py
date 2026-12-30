@@ -9,7 +9,7 @@ import pytest
 import yaml
 from PIL import Image
 
-from imitatio.api.base import ProviderResponse, VisionProvider, VisionRequest
+from imitatio.api.base import ProviderError, ProviderResponse, VisionProvider, VisionRequest
 from imitatio.core.hashing import sha256_file
 from imitatio.core.pricing import PricingError, get_model_pricing
 from imitatio.ocr.runner import (
@@ -307,7 +307,7 @@ def test_concurrent_run_processes_pages_and_respects_limit(tmp_path):
     assert not manifest["errors"]
 
 
-def test_concurrent_run_stops_scheduling_on_failure(tmp_path):
+def test_concurrent_run_continues_after_page_failures(tmp_path):
     root = make_project(tmp_path, pages=4)
     provider = ConcurrentFakeProvider(delay=0.02, fail=True)
     manifest = run_ocr(
@@ -319,6 +319,40 @@ def test_concurrent_run_stops_scheduling_on_failure(tmp_path):
         max_tokens=100000,
         max_usd=1.0,
         concurrency=2,
+        page_retries=0,
+        retry_pause_seconds=0,
+        max_consecutive_page_errors=10,
+        now=NOW,
+    )
+    assert manifest["status"] == "completed_with_errors"
+    assert manifest["summary"]["failed"] == 4
+    assert manifest["summary"]["not_processed"] == 0
+    assert provider.calls == 4
+    statuses = [p["status"] for p in manifest["pages"]]
+    assert statuses.count("incomplete") == 4
+    entries = [
+        json.loads(line)
+        for line in (root / "logs" / "api_usage.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert len(entries) == 4
+
+
+def test_consecutive_page_errors_stop_run_without_processing_rest(tmp_path):
+    root = make_project(tmp_path, pages=4)
+    provider = ConcurrentFakeProvider(delay=0.01, fail=True)
+    manifest = run_ocr(
+        root,
+        real=True,
+        provider=provider,
+        run_id="consecutive-fail-001",
+        authorized_by="responsable de prueba",
+        max_tokens=100000,
+        max_usd=1.0,
+        concurrency=1,
+        page_retries=0,
+        retry_pause_seconds=0,
+        max_consecutive_page_errors=2,
         now=NOW,
     )
     assert manifest["status"] == "stopped_on_error"
@@ -328,12 +362,66 @@ def test_concurrent_run_stops_scheduling_on_failure(tmp_path):
     statuses = [p["status"] for p in manifest["pages"]]
     assert statuses.count("incomplete") == 2
     assert statuses.count("not_processed") == 2
-    entries = [
-        json.loads(line)
-        for line in (root / "logs" / "api_usage.jsonl").read_text(encoding="utf-8").splitlines()
-        if line.strip()
-    ]
-    assert len(entries) == 2
+
+
+class FlakyVisionProvider(VisionProvider):
+    name = "fake-flaky"
+
+    def __init__(self, *, fail_calls: int):
+        self.fail_calls = fail_calls
+        self.calls = 0
+        self.requests: list[VisionRequest] = []
+
+    def transcribe_vision(self, request: VisionRequest) -> ProviderResponse:
+        self.calls += 1
+        self.requests.append(request)
+        if self.calls <= self.fail_calls:
+            raise ProviderError("Error de red: Remote end closed connection without response", attempts=4)
+        output = sample_model_output()
+        return ProviderResponse(
+            provider="fake-flaky",
+            requested_model=request.model,
+            response_model=request.model,
+            response_id=f"fake-{self.calls}",
+            status="completed",
+            output_text=json.dumps(output, ensure_ascii=False),
+            input_tokens=1000,
+            output_tokens=200,
+            cached_tokens=0,
+            raw={"id": f"fake-{self.calls}", "status": "completed", "model": request.model},
+            attempts=1,
+            elapsed_ms=5,
+        )
+
+
+def test_failed_pages_are_retried_after_pause(tmp_path, monkeypatch):
+    root = make_project(tmp_path, pages=2)
+    sleeps: list[float] = []
+    monkeypatch.setattr("imitatio.ocr.runner.time.sleep", sleeps.append)
+    provider = FlakyVisionProvider(fail_calls=2)
+    manifest = run_ocr(
+        root,
+        real=True,
+        provider=provider,
+        run_id="retry-pause-001",
+        authorized_by="responsable de prueba",
+        max_tokens=100000,
+        max_usd=1.0,
+        concurrency=1,
+        page_retries=1,
+        retry_pause_seconds=12.5,
+        now=NOW,
+    )
+    assert manifest["status"] == "completed"
+    assert manifest["summary"]["completed"] == 2
+    assert manifest["summary"]["failed"] == 0
+    assert manifest["summary"]["not_processed"] == 0
+    assert provider.calls == 4
+    assert sleeps == [12.5]
+    assert manifest["retry_policy"]["page_retries"] == 1
+    assert [p["attempt_round"] for p in manifest["pages"]] == [2, 2]
+    errors_dir = root / "data" / "ocr-runs" / "retry-pause-001" / "errors"
+    assert not list(errors_dir.glob("*.json"))
 
 
 def test_concurrency_validation_and_cli_dry_run(tmp_path):
@@ -572,9 +660,10 @@ def test_invalid_model_output_stops_run_and_does_not_cache(tmp_path):
         authorized_by="owner",
         max_tokens=20000,
         max_usd=0.5,
+        page_retries=0,
         now=NOW,
     )
-    assert manifest["status"] == "stopped_on_error"
+    assert manifest["status"] == "completed_with_errors"
     assert manifest["summary"]["failed"] == 1
     assert manifest["pages"][0]["status"] == "response_schema_failed"
     assert provider.calls == 1
@@ -595,9 +684,10 @@ def test_incomplete_response_records_usage_and_stops(tmp_path):
         authorized_by="owner",
         max_tokens=20000,
         max_usd=0.5,
+        page_retries=0,
         now=NOW,
     )
-    assert manifest["status"] == "stopped_on_error"
+    assert manifest["status"] == "completed_with_errors"
     assert manifest["pages"][0]["status"] == "incomplete"
     assert manifest["usage"]["total_tokens"] == 1200
     assert manifest["usage"]["cost_usd"] == pytest.approx(0.0044)

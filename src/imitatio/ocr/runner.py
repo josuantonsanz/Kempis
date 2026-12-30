@@ -16,6 +16,7 @@ import copy
 import json
 import re
 import secrets
+import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timezone
 from pathlib import Path
@@ -654,6 +655,9 @@ def execute_plan(
     max_tokens: int | None = None,
     max_usd: float | None = None,
     concurrency: int = 1,
+    page_retries: int | None = None,
+    retry_pause_seconds: float | None = None,
+    max_consecutive_page_errors: int | None = None,
     now: datetime | None = None,
 ) -> dict[str, Any]:
     """Ejecuta (o simula) un plan ya construido y devuelve el manifiesto del run."""
@@ -664,6 +668,27 @@ def execute_plan(
         raise OcrRunError("--concurrency debe ser un entero positivo")
     if concurrency > 8:
         raise OcrRunError("--concurrency máximo: 8 (la clave API es compartida, Q-07)")
+    execution_policy = load_models_config(root).get("execution_policy") or {}
+    if page_retries is None:
+        page_retries = int(execution_policy.get("page_retries", 2))
+    if retry_pause_seconds is None:
+        retry_pause_seconds = float(
+            execution_policy.get("page_retry_pause_seconds", 30.0)
+        )
+    if max_consecutive_page_errors is None:
+        max_consecutive_page_errors = int(
+            execution_policy.get("max_consecutive_page_errors", 3)
+        )
+    if not isinstance(page_retries, int) or page_retries < 0:
+        raise OcrRunError("--page-retries debe ser un entero >= 0")
+    if float(retry_pause_seconds) < 0:
+        raise OcrRunError("--retry-pause-seconds debe ser >= 0")
+    if (
+        not isinstance(max_consecutive_page_errors, int)
+        or max_consecutive_page_errors < 1
+    ):
+        raise OcrRunError("max_consecutive_page_errors debe ser un entero >= 1")
+    retry_pause_seconds = float(retry_pause_seconds)
     instant = now or _utc_now()
     created_at = _iso(instant)
     run_id = _validate_run_id(run_id or _default_run_id(instant))
@@ -733,6 +758,11 @@ def execute_plan(
             "max_usd": max_usd if mode == "real" else None,
         },
         "concurrency": concurrency,
+        "retry_policy": {
+            "page_retries": page_retries,
+            "retry_pause_seconds": retry_pause_seconds,
+            "max_consecutive_page_errors": max_consecutive_page_errors,
+        },
         "model": plan["model"],
         "pilot": plan["pilot"],
         "selection": plan["selection"],
@@ -1036,6 +1066,7 @@ def execute_plan(
             Path("data") / "ocr-runs" / run_id / "pages" / f"{stem}.json"
         ).as_posix()
         _atomic_write_json(run_dir / "pages" / f"{stem}.json", transcription)
+        (run_dir / "errors" / f"{stem}.json").unlink(missing_ok=True)
         page_record["artifact"] = artifact_rel
         page_record["warnings"] = warnings
         if cache_hit:
@@ -1071,9 +1102,46 @@ def execute_plan(
             "actual_cost": actual_cost,
         }
 
+    def _refresh_summary() -> None:
+        statuses = [p.get("status") for p in manifest["pages"]]
+        planned = len(plan["pages"])
+        failed_statuses = {
+            s
+            for s in statuses
+            if s not in {"completed", "needs_review", "cached", "not_processed"}
+        }
+        manifest["summary"] = {
+            "planned": planned,
+            "completed": statuses.count("completed"),
+            "cached": statuses.count("cached"),
+            "needs_review": statuses.count("needs_review"),
+            "failed": sum(1 for s in statuses if s in failed_statuses),
+            "not_processed": statuses.count("not_processed")
+            + max(planned - len(manifest["pages"]), 0),
+        }
+        manifest["errors"] = sorted(
+            (
+                {
+                    "source_id": p["source_id"],
+                    "pdf_page": p["pdf_page"],
+                    "error": p.get("error") or "error desconocido",
+                }
+                for p in manifest["pages"]
+                if p.get("status") in failed_statuses
+            ),
+            key=lambda e: (e.get("source_id", ""), e.get("pdf_page", 0)),
+        )
+
     def _append_record(record: dict[str, Any]) -> None:
-        manifest["pages"].append(record)
+        key = (record["source_id"], record["pdf_page"])
+        for index, existing in enumerate(manifest["pages"]):
+            if (existing.get("source_id"), existing.get("pdf_page")) == key:
+                manifest["pages"][index] = record
+                break
+        else:
+            manifest["pages"].append(record)
         manifest["pages"].sort(key=lambda p: (p["source_id"], p["pdf_page"]))
+        _refresh_summary()
         _update_manifest()
 
     def _mark_budget_exhausted(page: dict[str, Any], message: str) -> None:
@@ -1081,118 +1149,131 @@ def execute_plan(
         record = _base_page_record(page, False)
         record["status"] = "budget_exhausted"
         record["error"] = message
-        manifest["summary"]["failed"] += 1
-        manifest["errors"].append(
-            {"source_id": page["source_id"], "pdf_page": page["pdf_page"], "error": message}
-        )
         _append_record(record)
         stopped = True
 
-    queue = list(enumerate(plan["pages"]))
-    futures: dict[Any, dict[str, Any]] = {}
-    reserved_tokens = 0
-    reserved_cost = 0.0
+    all_pages = list(plan["pages"])
+    retry_pages: list[dict[str, Any]] = []
+    round_index = 0
+    while not stopped:
+        round_pages = all_pages if round_index == 0 else retry_pages
+        if not round_pages:
+            break
+        queue = list(enumerate(round_pages))
+        futures: dict[Any, dict[str, Any]] = {}
+        reserved_tokens = 0
+        reserved_cost = 0.0
+        round_failed: list[dict[str, Any]] = []
+        consecutive_errors = 0
 
-    def _submit_next(executor: Any) -> None:
-        nonlocal reserved_tokens, reserved_cost
-        while queue and not stopped and len(futures) < concurrency:
-            idx, page = queue.pop(0)
-            reserve_tokens = 0
-            reserve_cost = 0.0
-            will_call = mode == "real" and (not page["cache_hit"])
-            if will_call and pricing is not None:
-                worst_total = page["total_token_cap"]
-                worst_cost = pricing.estimate_cost(
-                    input_tokens=page["input_tokens"],
-                    output_tokens=page["output_token_cap"],
-                )
-                if spent_tokens + reserved_tokens + worst_total > (max_tokens or 0) + 1e-9:
-                    _mark_budget_exhausted(page, "Límite de tokens del run alcanzado")
-                    break
-                if spent_cost + reserved_cost + worst_cost > (max_usd or 0.0) + 1e-9:
-                    _mark_budget_exhausted(page, "Límite de USD del run alcanzado")
-                    break
-                try:
-                    check_quota(
-                        root,
-                        reserved_tokens + worst_total,
-                        provider=provider_name,
-                        now=now,
+        def _submit_next(executor: Any) -> None:
+            nonlocal reserved_tokens, reserved_cost
+            while queue and not stopped and len(futures) < concurrency:
+                idx, page = queue.pop(0)
+                reserve_tokens = 0
+                reserve_cost = 0.0
+                will_call = mode == "real" and (not page["cache_hit"])
+                if will_call and pricing is not None:
+                    worst_total = page["total_token_cap"]
+                    worst_cost = pricing.estimate_cost(
+                        input_tokens=page["input_tokens"],
+                        output_tokens=page["output_token_cap"],
                     )
-                except QuotaExceeded as exc:
-                    _mark_budget_exhausted(page, str(exc))
-                    break
-                reserve_tokens = worst_total
-                reserve_cost = worst_cost
-                reserved_tokens += reserve_tokens
-                reserved_cost += reserve_cost
-            future = executor.submit(_process_page, page, mode == "real")
-            futures[future] = {
-                "index": idx,
-                "page": page,
-                "reserve_tokens": reserve_tokens,
-                "reserve_cost": reserve_cost,
-            }
-
-    def _collect(done: set[Any]) -> None:
-        nonlocal stopped, spent_tokens, spent_cost, reserved_tokens, reserved_cost
-        for future in done:
-            info = futures.pop(future)
-            page = info["page"]
-            reserved_tokens -= info["reserve_tokens"]
-            reserved_cost -= info["reserve_cost"]
-            try:
-                outcome = future.result()
-            except OcrRunError as exc:
-                record = _base_page_record(page, False)
-                record["status"] = "run_error"
-                record["error"] = str(exc)
-                outcome = {
-                    "record": record,
-                    "failed": True,
-                    "actual_tokens": 0,
-                    "actual_cost": 0.0,
+                    if spent_tokens + reserved_tokens + worst_total > (max_tokens or 0) + 1e-9:
+                        _mark_budget_exhausted(page, "Límite de tokens del run alcanzado")
+                        break
+                    if spent_cost + reserved_cost + worst_cost > (max_usd or 0.0) + 1e-9:
+                        _mark_budget_exhausted(page, "Límite de USD del run alcanzado")
+                        break
+                    try:
+                        check_quota(
+                            root,
+                            reserved_tokens + worst_total,
+                            provider=provider_name,
+                            now=now,
+                        )
+                    except QuotaExceeded as exc:
+                        _mark_budget_exhausted(page, str(exc))
+                        break
+                    reserve_tokens = worst_total
+                    reserve_cost = worst_cost
+                    reserved_tokens += reserve_tokens
+                    reserved_cost += reserve_cost
+                future = executor.submit(_process_page, page, mode == "real")
+                futures[future] = {
+                    "index": idx,
+                    "page": page,
+                    "reserve_tokens": reserve_tokens,
+                    "reserve_cost": reserve_cost,
                 }
-            record = outcome["record"]
-            status = record.get("status")
-            if mode == "real":
-                if outcome["actual_tokens"]:
-                    spent_tokens += outcome["actual_tokens"]
-                    manifest["usage"]["input_tokens"] += record["usage"]["input_tokens"]
-                    manifest["usage"]["output_tokens"] += record["usage"]["output_tokens"]
-                    manifest["usage"]["cached_tokens"] += record["usage"]["cached_tokens"]
-                    manifest["usage"]["total_tokens"] += outcome["actual_tokens"]
-                spent_cost += outcome["actual_cost"]
-                manifest["usage"]["cost_usd"] = round(spent_cost, 6)
-            if outcome["failed"]:
-                manifest["summary"]["failed"] += 1
-                manifest["errors"].append(
-                    {
-                        "source_id": page["source_id"],
-                        "pdf_page": page["pdf_page"],
-                        "error": record.get("error") or "error desconocido",
+
+        def _collect(done: set[Any]) -> None:
+            nonlocal stopped, spent_tokens, spent_cost, reserved_tokens, reserved_cost
+            nonlocal consecutive_errors
+            for future in done:
+                info = futures.pop(future)
+                page = info["page"]
+                reserved_tokens -= info["reserve_tokens"]
+                reserved_cost -= info["reserve_cost"]
+                try:
+                    outcome = future.result()
+                except OcrRunError as exc:
+                    record = _base_page_record(page, False)
+                    record["status"] = "run_error"
+                    record["error"] = str(exc)
+                    outcome = {
+                        "record": record,
+                        "failed": True,
+                        "actual_tokens": 0,
+                        "actual_cost": 0.0,
                     }
-                )
-                stopped = True
-            elif status == "cached":
-                manifest["summary"]["cached"] += 1
-            elif status == "needs_review":
-                manifest["summary"]["needs_review"] += 1
-            elif status == "completed":
-                manifest["summary"]["completed"] += 1
-            _append_record(record)
+                record = outcome["record"]
+                record["attempt_round"] = round_index + 1
+                if mode == "real":
+                    if outcome["actual_tokens"]:
+                        spent_tokens += outcome["actual_tokens"]
+                        manifest["usage"]["input_tokens"] += record["usage"]["input_tokens"]
+                        manifest["usage"]["output_tokens"] += record["usage"]["output_tokens"]
+                        manifest["usage"]["cached_tokens"] += record["usage"]["cached_tokens"]
+                        manifest["usage"]["total_tokens"] += outcome["actual_tokens"]
+                    spent_cost += outcome["actual_cost"]
+                    manifest["usage"]["cost_usd"] = round(spent_cost, 6)
+                if outcome["failed"]:
+                    round_failed.append(page)
+                    consecutive_errors += 1
+                    if (
+                        max_consecutive_page_errors
+                        and consecutive_errors >= max_consecutive_page_errors
+                    ):
+                        stopped = True
+                else:
+                    consecutive_errors = 0
+                _append_record(record)
 
-    executor = ThreadPoolExecutor(max_workers=concurrency, thread_name_prefix="imitatio-ocr")
-    try:
-        _submit_next(executor)
-        while futures:
-            done, _ = wait(list(futures.keys()), return_when=FIRST_COMPLETED)
-            _collect(done)
+        executor = ThreadPoolExecutor(
+            max_workers=concurrency, thread_name_prefix="imitatio-ocr"
+        )
+        try:
             _submit_next(executor)
-    finally:
-        executor.shutdown(wait=True)
+            while futures:
+                done, _ = wait(list(futures.keys()), return_when=FIRST_COMPLETED)
+                _collect(done)
+                _submit_next(executor)
+        finally:
+            executor.shutdown(wait=True)
 
-    for _idx, page in queue:
+        retry_pages = round_failed
+        if stopped or not retry_pages or round_index >= page_retries:
+            break
+        if retry_pause_seconds > 0:
+            time.sleep(retry_pause_seconds)
+        round_index += 1
+
+    recorded = {(p["source_id"], p["pdf_page"]) for p in manifest["pages"]}
+    for page in all_pages:
+        key = (page["source_id"], page["pdf_page"])
+        if key in recorded:
+            continue
         manifest["pages"].append(
             {
                 "source_id": page["source_id"],
@@ -1202,13 +1283,15 @@ def execute_plan(
                 "cache_hit": False,
             }
         )
-    manifest["summary"]["not_processed"] = sum(
-        1 for p in manifest["pages"] if p.get("status") == "not_processed"
-    )
-    manifest["status"] = "stopped_on_error" if stopped else "completed"
-    manifest["finished_at"] = _iso(now or _utc_now())
     manifest["pages"].sort(key=lambda p: (p["source_id"], p["pdf_page"]))
-    manifest["errors"].sort(key=lambda e: (e.get("source_id", ""), e.get("pdf_page", 0)))
+    _refresh_summary()
+    if stopped:
+        manifest["status"] = "stopped_on_error"
+    elif manifest["summary"]["failed"] or manifest["summary"]["not_processed"]:
+        manifest["status"] = "completed_with_errors"
+    else:
+        manifest["status"] = "completed"
+    manifest["finished_at"] = _iso(now or _utc_now())
     _update_manifest()
     return manifest
 
@@ -1222,6 +1305,9 @@ def run_ocr(
     text_only: bool = False,
     scope: str = "pilot",
     concurrency: int = 1,
+    page_retries: int | None = None,
+    retry_pause_seconds: float | None = None,
+    max_consecutive_page_errors: int | None = None,
     real: bool = False,
     simulated: bool = False,
     provider: VisionProvider | None = None,
@@ -1260,6 +1346,9 @@ def run_ocr(
         max_tokens=max_tokens,
         max_usd=max_usd,
         concurrency=concurrency,
+        page_retries=page_retries,
+        retry_pause_seconds=retry_pause_seconds,
+        max_consecutive_page_errors=max_consecutive_page_errors,
         now=now,
     )
     return manifest

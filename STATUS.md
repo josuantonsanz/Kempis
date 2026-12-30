@@ -207,6 +207,15 @@
   1..N están representados y todo queda `machine_prepared_pending_review`.
   La mesa de trabajo local y la portada pública siguen centradas en el Libro I
   hasta que existan datos OCR de los demás libros. No se ha llamado a la API.
+- **OCR del Libro II y robustez del runner (2026-12-30):** renderizadas en
+  local las páginas de HIR/PUA/PUV del Libro II (41/50/62 primarias) y
+  lanzado el OCR con límites autorizados (`--max-tokens 3400000 --max-usd
+  25.50`). Los primeros runs reales se vieron interrumpidos por cortes de red
+  del proveedor (`Remote end closed connection without response`); el runner
+  se reforzó para continuar tras fallos de página, reintentar las páginas
+  fallidas en rondas con pausa (`page_retries: 2`, 30 s) y detenerse solo ante
+  un cortacircuitos de fallos consecutivos o agotamiento de límites. Suite:
+  **225 passed**. El Libro II queda en curso; sin revisión humana.
 - **Lector público minimalista en GitHub Pages (ADR-016, 2026-12-30):** la
   portada de `publication/web/` se rehace como lector único del Libro I, con
   estilo sobrio de humanidades: columna central de lectura (≈ 1/3 de pantalla),

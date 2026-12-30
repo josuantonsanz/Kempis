@@ -4,6 +4,22 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Reintentos OCR con pausa y continuación tras fallos de página
+
+- `src/imitatio/ocr/runner.py`: los errores de página ya no detienen el run
+  completo. Las páginas fallidas se reintentan en rondas adicionales tras una
+  pausa configurable; las que se recuperan sustituyen su registro de fallo y se
+  limpia el error temporal. Un cortacircuitos detiene el run tras
+  `max_consecutive_page_errors` fallos consecutivos para no insistir durante
+  una caída de red. Nuevos campos de manifiesto `retry_policy` y
+  `attempt_round` por página; estados finales `completed`,
+  `completed_with_errors` o `stopped_on_error` (límites/cortacircuitos).
+- Nuevas opciones CLI `ocr run --page-retries` y `--retry-pause-seconds`, con
+  valores por defecto en `config/models.yaml` (`page_retries: 2`,
+  `page_retry_pause_seconds: 30.0`, `max_consecutive_page_errors: 3`).
+- Pruebas actualizadas y nuevas en `tests/unit/test_ocr_runner.py` para
+  continuación tras fallos, reintento con pausa y cortacircuitos.
+
 ## [Sin versión de paquete] - 2026-12-30 - Hirsche como versión por defecto en el lector público
 
 - La portada pública abre por defecto la versión **Hirsche** (el selector

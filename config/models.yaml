@@ -103,6 +103,13 @@ execution_policy:
   retry_backoff: exponential
   retry_backoff_base_seconds: 2.0
   request_timeout_seconds: 300
+  # Reintento a nivel de página/ronda tras errores de proveedor o de validación.
+  # Tras cada ronda se espera `page_retry_pause_seconds` antes de reintentar
+  # solo las páginas fallidas. Si se acumulan `max_consecutive_page_errors`
+  # fallos seguidos (p. ej. caída de red), el run se detiene para no insistir.
+  page_retries: 2
+  page_retry_pause_seconds: 30.0
+  max_consecutive_page_errors: 3
   api_base_url: https://api.openai.com/v1/responses
   cache:
     enabled: true
