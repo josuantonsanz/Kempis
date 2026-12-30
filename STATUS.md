@@ -240,6 +240,16 @@
   variantes PUV todavía; texto HIR/PUA visible). El servidor local se relanzó en
   `0.0.0.0:8765` tras los cambios. Suite completa: **229 passed** (`test_web.py`
   regenerado con Libro II y pruebas multi-libro nuevas).
+- **Validación cruzada del Libro II (2026-12-30, sin API):** informe
+  `manifests/audits/book-02-hir-pua-puv-cross-audit.json`: **387 casos** (PUV
+  activo 262: 59 ambos lados, 107 solo HIR, 96 solo PUA; pendientes candidatos
+  4; comentarios 3; no reportadas 108; mecánicas 10), todo pendiente de
+  revisión humana.
+- **OCR del Libro IV interrumpido por orden del responsable (2026-12-30):**
+  páginas renderizadas en local y plan por fuentes preparado; run
+  `20261230-book4-ocr-hir-01` detenido tras 2 páginas (19 519 tokens /
+  $0.109108). Cupo diario: **5 972 731 consumidos**, **4 027 269 restantes**.
+  PUA y PUV no iniciados.
 - **PUV del Libro II completada (2026-12-30):** 62 páginas primarias en 3
   lotes de dos pasadas (`puv-book2-variants-20261230-b1/b2/b3`; 20/20/22
   páginas; 0 errores de esquema) y corrección de 22 fronteras

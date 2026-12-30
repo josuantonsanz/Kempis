@@ -39,6 +39,7 @@ from imitatio.alignment.segments import (
     _pua_leading_markers,
     normalize_comparison,
 )
+from imitatio.core.books import chapter_count, book_slug, normalize_book
 from imitatio.extraction.variants import load_converted_variants
 
 MARKER = "\u27e8marca\u27e9"
@@ -555,13 +556,17 @@ def _surface_near(hir_tokens: list[str], pua_tokens: list[str]) -> bool:
     return SequenceMatcher(None, left, right).ratio() >= 0.75
 
 
-def _page_chapters(root: Path) -> dict[int, list[int]]:
+def _page_chapters(root: Path, book: int = 1) -> dict[int, list[int]]:
+    resolved = normalize_book(book)
+    max_chapter = chapter_count(resolved)
     page_map_path = root / "manifests" / "page-maps" / "PUV.json"
     if not page_map_path.is_file():
         raise SystemExit(f"No existe el mapa de páginas PUV: {page_map_path}")
     page_map = json.loads(page_map_path.read_text(encoding="utf-8"))
     mapping: dict[int, list[int]] = {}
     for entry in page_map.get("pages") or []:
+        if resolved != 1 and entry.get("book") not in (None, resolved):
+            continue
         try:
             pdf_page = int(entry["pdf_page"])
         except (KeyError, TypeError, ValueError):
@@ -569,18 +574,19 @@ def _page_chapters(root: Path) -> dict[int, list[int]]:
         chapters = [
             int(chapter)
             for chapter in (entry.get("chapters") or [])
-            if 1 <= int(chapter) <= 25
+            if 1 <= int(chapter) <= max_chapter
         ]
         mapping[pdf_page] = chapters
     return mapping
 
 
-def _fine_chapter_paths(root: Path) -> list[Path]:
-    fine_dir = root / "data" / "structured" / "book-01" / "fine"
+def _fine_chapter_paths(root: Path, book: int = 1) -> list[Path]:
+    slug = book_slug(book)
+    fine_dir = root / "data" / "structured" / slug / "fine"
     if not fine_dir.is_dir():
         raise SystemExit(
-            "No existe la alineación fina del Libro I. Ejecuta primero: "
-            "uv run python scripts/build_book1_fine_alignment.py"
+            f"No existe la alineación fina de {slug}. Ejecuta primero: "
+            f"uv run python scripts/build_book1_fine_alignment.py --book {book}"
         )
     paths = sorted(fine_dir.glob("chapter-*.json"))
     if not paths:
@@ -588,13 +594,15 @@ def _fine_chapter_paths(root: Path) -> list[Path]:
     return paths
 
 
-def build_book1_cross_audit(root: Path) -> dict[str, Any]:
-    """Construye el informe de auditoría cruzada HIR↔PUA↔PUV del Libro I."""
+def build_cross_audit(root: Path, *, book: int = 1) -> dict[str, Any]:
+    """Construye el informe de auditoría cruzada HIR↔PUA↔PUV de un libro."""
     root = Path(root)
-    chapter_paths = _fine_chapter_paths(root)
-    page_chapters = _page_chapters(root)
+    book = normalize_book(book)
+    slug = book_slug(book)
+    chapter_paths = _fine_chapter_paths(root, book)
+    page_chapters = _page_chapters(root, book)
 
-    variants_dir = root / "data" / "variants" / "book-01"
+    variants_dir = root / "data" / "variants" / slug
     bundle = load_converted_variants(variants_dir)
     variant_runs = sorted(
         path.name
@@ -895,7 +903,7 @@ def build_book1_cross_audit(root: Path) -> dict[str, Any]:
         }
 
     for index, case in enumerate(all_cases, 1):
-        case["case_id"] = f"XVAL-B01-{index:04d}"
+        case["case_id"] = f"XVAL-B{book:02d}-{index:04d}"
         case["chapter"] = int(case["chapter"])
 
     total_cases = len(all_cases)
@@ -945,7 +953,7 @@ def build_book1_cross_audit(root: Path) -> dict[str, Any]:
 
     report: dict[str, Any] = {
         "kind": "cross_audit_hir_pua_puv",
-        "book": 1,
+        "book": book,
         "status": "machine_audit_needs_review",
         "human_reviewed": False,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -960,11 +968,11 @@ def build_book1_cross_audit(root: Path) -> dict[str, Any]:
             ),
         },
         "inputs": {
-            "fine_alignment_dir": "data/structured/book-01/fine",
-            "hir_fragments_dir": "data/structured/book-01/fragments/HIR",
-            "pua_fragments_dir": "data/structured/book-01/fragments/PUA",
+            "fine_alignment_dir": f"data/structured/{slug}/fine",
+            "hir_fragments_dir": f"data/structured/{slug}/fragments/HIR",
+            "pua_fragments_dir": f"data/structured/{slug}/fragments/PUA",
             "puv_page_map": "manifests/page-maps/PUV.json",
-            "puv_variants_dir": "data/variants/book-01",
+            "puv_variants_dir": f"data/variants/{slug}",
             "puv_runs_loaded": variant_runs,
             "sections": section_total,
             "rows": row_total,
@@ -1045,3 +1053,8 @@ def build_book1_cross_audit(root: Path) -> dict[str, Any]:
         "cases": all_cases,
     }
     return report
+
+
+def build_book1_cross_audit(root: Path) -> dict[str, Any]:
+    """Compatibilidad: auditoría cruzada del Libro I."""
+    return build_cross_audit(root, book=1)

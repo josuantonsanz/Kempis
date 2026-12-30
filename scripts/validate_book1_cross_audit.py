@@ -17,20 +17,25 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from imitatio.validation.cross_audit import build_book1_cross_audit  # noqa: E402
+from imitatio.validation.cross_audit import build_cross_audit  # noqa: E402
 
 DEFAULT_OUTPUT = "manifests/audits/book-01-hir-pua-puv-cross-audit.json"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--book", type=int, default=1, help="Libro 1-4 (por defecto 1).")
     parser.add_argument(
         "--output",
-        default=DEFAULT_OUTPUT,
-        help=f"Ruta de salida relativa a la raíz (por defecto: {DEFAULT_OUTPUT}).",
+        default=None,
+        help=f"Ruta de salida relativa a la raíz (por defecto: {DEFAULT_OUTPUT} para el Libro I).",
     )
     args = parser.parse_args()
-    report = build_book1_cross_audit(ROOT)
+    if args.output is None:
+        args.output = (
+            f"manifests/audits/book-{args.book:02d}-hir-pua-puv-cross-audit.json"
+        )
+    report = build_cross_audit(ROOT, book=args.book)
     output = Path(args.output)
     if not output.is_absolute():
         output = ROOT / output

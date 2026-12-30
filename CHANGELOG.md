@@ -4,6 +4,21 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Validación cruzada del Libro II (sin API); OCR del Libro IV detenido
+
+- `validation/cross_audit.py` y `validate_book1_cross_audit.py` admiten
+  `--book` (el Libro I conserva `build_book1_cross_audit`). Informe del Libro II
+  en `manifests/audits/book-02-hir-pua-puv-cross-audit.json`: **387 casos**;
+  PUV activo 262 (ambos lados 59, solo HIR 107, solo PUA 96), candidatos en
+  pendientes 4, menciones en comentarios 3, no reportadas 108 y mecánicas 10
+  (`ocr_join_split`). Todo `needs_review`, sin revisión humana.
+- Se renderizaron localmente las páginas del Libro IV y se preparó su OCR por
+  fuentes (HIR 64, PUA 72, PUV 47; techos 1 236 402 / 1 940 688 / 922 969
+  tokens). El responsable ordenó detener el gasto de tokens cuando el run
+  `20261230-book4-ocr-hir-01` llevaba 2 páginas y 19 519 tokens / $0.109108;
+  quedó interrumpido, sin iniciar PUA ni PUV. Cupo diario consumido:
+  **5 972 731 tokens**, restantes **4 027 269**.
+
 ## [Sin versión de paquete] - 2026-12-30 - Extracción PUV completa del Libro II y lector con aparato
 
 - **Extracción PUV del Libro II (API, 3 lotes + corrección de fronteras):**
