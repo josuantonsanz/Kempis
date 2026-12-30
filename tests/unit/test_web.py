@@ -134,6 +134,7 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
     assert 'id="apparatus-popover"' in html
     assert 'data-version="PUA"' in html
     assert 'data-version="HIR"' in html
+    assert 'class="version-button is-active" data-version="HIR"' in html
     assert "experimentos/" not in html
     assert "Todavía no hay texto transcrito" not in html
     assert '<script src="site.js" defer></script>' in html

@@ -4,6 +4,13 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Hirsche como versión por defecto en el lector público
+
+- La portada pública abre por defecto la versión **Hirsche** (el selector
+  mantiene Puyol disponible y el hash `#cap-N/pua` sigue permitiendo enlazar
+  Puyol). Actualizados `assets/site.js`, `assets/index.html` y el sitio
+  regenerado en `publication/web/`; prueba actualizada en `test_web.py`.
+
 ## [Sin versión de paquete] - 2026-12-30 - Pipeline multi-libro y mapas de página de los Libros II–IV (sin API)
 
 - **Generalización multi-libro (ADR-017).** Nuevo catálogo

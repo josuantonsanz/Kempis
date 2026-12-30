@@ -7,7 +7,7 @@
   var state = {
     data: null,
     status: null,
-    version: "PUA",
+    version: "HIR",
     chapter: 1,
     popoverTimer: null,
     popoverAnchor: null,
