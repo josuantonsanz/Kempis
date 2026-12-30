@@ -48,6 +48,7 @@ def _convert_one(run_id: str, args: argparse.Namespace, output, context) -> dict
             ocr_run=args.ocr_run,
             mapping_threshold=args.mapping_threshold,
             apparatus_context=context,
+            book=args.book,
         )
     return convert_experiment_run(
         ROOT,
@@ -56,20 +57,24 @@ def _convert_one(run_id: str, args: argparse.Namespace, output, context) -> dict
         ocr_run=args.ocr_run,
         mapping_threshold=args.mapping_threshold,
         apparatus_context=context,
+        book=args.book,
     )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--book", type=int, default=1, help="Libro 1-4 (por defecto 1).")
     parser.add_argument("--run-id", default="puv-variants-2pass-20261229-03")
-    parser.add_argument("--all", action="store_true", help="Reconvierte todos los runs convertidos del Libro I")
+    parser.add_argument("--all", action="store_true", help="Reconvierte todos los runs convertidos del libro")
     parser.add_argument("--ocr-run", default="20261228-book1-ocr-v1-01")
     parser.add_argument("--output", default=None)
     parser.add_argument("--mapping-threshold", type=float, default=0.55)
     args = parser.parse_args()
     if args.all:
-        run_ids = discover_run_ids(ROOT)
-        context = resolve_puv_apparatus(ROOT, run_ids, ocr_run=args.ocr_run)
+        run_ids = discover_run_ids(ROOT, book=args.book)
+        context = resolve_puv_apparatus(
+            ROOT, run_ids, ocr_run=args.ocr_run, book=args.book
+        )
         for run_id in run_ids:
             summary = _convert_one(run_id, args, None, context)
             counts = summary["counts"]
@@ -80,8 +85,10 @@ def main() -> None:
             )
         return
     output = Path(args.output) if args.output else None
-    run_ids = discover_run_ids(ROOT, include=args.run_id)
-    context = resolve_puv_apparatus(ROOT, run_ids, ocr_run=args.ocr_run)
+    run_ids = discover_run_ids(ROOT, include=args.run_id, book=args.book)
+    context = resolve_puv_apparatus(
+        ROOT, run_ids, ocr_run=args.ocr_run, book=args.book
+    )
     summary = _convert_one(args.run_id, args, output, context)
     counts = summary["counts"]
     print(

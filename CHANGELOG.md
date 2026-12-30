@@ -4,6 +4,29 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Pipeline multi-libro y mapas de página de los Libros II–IV (sin API)
+
+- **Generalización multi-libro (ADR-017).** Nuevo catálogo
+  `src/imitatio/core/books.py` (Libros I–IV: capítulos 25/12/59/18, slugs
+  `book-01`..`book-04`, prefijos `IC-B01`..`IC-B04`). Se generalizaron
+  `alignment/segments.py`, `alignment/apparatus.py`,
+  `extraction/variants.py`, `ocr/estimate.py` (`scope` `book1`..`book4`),
+  `ocr/runner.py` y los scripts de fragmentos, alineación fina, conversión PUV
+  y TEI con `--book` (por defecto 1). El Libro I conserva su comportamiento.
+- **Mapas de página de los Libros II–IV.** Nuevo
+  `scripts/build_books_page_maps.py`, que conserva el Libro I y añade HIR
+  (282 páginas en II–IV), PUA (320) y PUV (514 páginas de rango, 296
+  primarias y duplicados detectados) a `config/page-maps.yaml` y
+  `manifests/page-maps/*.json`. Todos los capítulos 1..N de cada libro están
+  presentes en los tres mapas; estado `machine_prepared_pending_review`,
+  `human_reviewed: false`, con notas de revisión. No se hizo ninguna llamada a
+  la API.
+- **Hirsche en el lector público.** La versión de Hirsche respeta los cortes
+  de línea originales del texto; cada línea se muestra como bloque y, si no
+  cabe, la continuación se indenta con sangría francesa (móvil y escritorio).
+  Pruebas nuevas en `tests/unit/test_books.py` y actualizadas en
+  `tests/unit/test_web.py`; `uv run pytest -o addopts="" -q`: **222 passed**.
+
 ## [Sin versión de paquete] - 2026-12-30 - Nueva portada pública: lector minimalista Puyol / Hirsche en GitHub Pages
 
 - **Portada rehecha (ADR-016).** `publication/web/index.html` deja de ser la

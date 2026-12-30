@@ -22,6 +22,13 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from imitatio.core.books import (  # noqa: E402
+    book_chapters,
+    book_label,
+    book_slug,
+    int_to_roman,
+    normalize_book,
+)
 from imitatio.ingest.page_maps import load_page_map  # noqa: E402
 from imitatio.publication.tei import (  # noqa: E402
     build_chapter_document,
@@ -31,15 +38,10 @@ from imitatio.publication.tei import (  # noqa: E402
 )
 
 SOURCES = ["HIR", "PUA", "PUV"]
-ROMAN = {
-    1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII",
-    8: "VIII", 9: "IX", 10: "X", 11: "XI", 12: "XII", 13: "XIII",
-    14: "XIV", 15: "XV", 16: "XVI", 17: "XVII", 18: "XVIII", 19: "XIX",
-    20: "XX", 21: "XXI", 22: "XXII", 23: "XXIII", 24: "XXIV", 25: "XXV",
-}
+ROMAN = {number: int_to_roman(number) for number in range(1, 61)}
 SOURCE_TITLES = {
     "HIR": "Hirsche, Thomae Kempensis De imitatione Christi libri quatuor (editio altera, Berolini, 1891)",
-    "PUA": "Puyol, De imitatione Christi liber primus (editio Aronensis, Parisiis, 1886)",
+    "PUA": "Puyol, De imitatione Christi libri quatuor (editio Aronensis, Parisiis, 1886)",
     "PUV": "Puyol, Variantes du livre De imitatione Christi (Parisiis, 1898)",
 }
 EDITORS = {"HIR": "Karl Hirsche", "PUA": "Pierre Édouard Puyol", "PUV": "Pierre Édouard Puyol"}
@@ -98,19 +100,27 @@ def _facs(source_id: str, pdf_page: int) -> str:
     return rel.as_posix()
 
 
-def export(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str, Any]:
+def export(
+    root: Path,
+    run_id: str,
+    output_dir: Path | None = None,
+    *,
+    book: int = 1,
+) -> dict[str, Any]:
     root = Path(root)
+    book = normalize_book(book)
+    max_chapters = max(book_chapters(book))
     pages = _load_pages(root, run_id)
-    out_root = output_dir or (root / "exports" / "book-01" / "tei")
+    out_root = output_dir or (root / "exports" / book_slug(book) / "tei")
     if not out_root.is_absolute():
         out_root = root / out_root
     out_root = out_root.resolve()
-    summary: dict[str, Any] = {"run_id": run_id, "output_dir": str(out_root), "sources": {}}
+    summary: dict[str, Any] = {"run_id": run_id, "book": book, "output_dir": str(out_root), "sources": {}}
     for source_id in SOURCES:
         map_data = load_page_map(root, source_id)
         by_page = {p["pdf_page"]: p for p in map_data["pages"]}
-        chapters: dict[int, list[dict[str, Any]]] = {n: [] for n in range(1, 26)}
-        notes: dict[int, list[dict[str, Any]]] = {n: [] for n in range(1, 26)}
+        chapters: dict[int, list[dict[str, Any]]] = {n: [] for n in book_chapters(book)}
+        notes: dict[int, list[dict[str, Any]]] = {n: [] for n in book_chapters(book)}
         for page in sorted(
             (p for p in pages if p["source_id"] == source_id),
             key=lambda p: p["pdf_page"],
@@ -118,13 +128,19 @@ def export(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str,
             mapped = by_page.get(page["pdf_page"])
             if not mapped:
                 continue
-            chs = [int(c) for c in mapped.get("chapters", []) if 1 <= int(c) <= 25]
+            if mapped.get("book") not in (None, book):
+                continue
+            chs = [
+                int(c)
+                for c in mapped.get("chapters", [])
+                if 1 <= int(c) <= max_chapters
+            ]
             text = page["text"]
             if not chs:
                 # Aparato del título del libro (p. ej. PUV 156-157, pp. 68-69):
                 # se conserva al inicio del capítulo 1, marcado como preliminar.
                 if (
-                    mapped.get("book") == 1
+                    mapped.get("book") == book
                     and mapped.get("page_type") in {"text", "apparatus"}
                     and not mapped.get("is_duplicate")
                     and text.strip()
@@ -184,7 +200,7 @@ def export(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str,
                 )
         source_out = out_root / source_id
         written = []
-        for ch in range(1, 26):
+        for ch in book_chapters(book):
             if not chapters[ch]:
                 continue
             chapter_roman = ROMAN[ch]
@@ -193,13 +209,13 @@ def export(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str,
                 source_title=SOURCE_TITLES[source_id],
                 editor=EDITORS[source_id],
                 file_id=map_data.get("file_id"),
-                book=1,
+                book=book,
                 chapter=ch,
                 chapter_number=f"Cap. {chapter_roman}",
                 chapter_title=None,
                 chapter_subtitle=None,
                 argumentum=None,
-                book_title="Liber primus",
+                book_title=book_label(book),
                 book_subtitle=None,
                 pages=chapters[ch],
                 notes=notes[ch],
@@ -230,11 +246,12 @@ def export(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--book", type=int, default=1, help="Libro 1-4 (por defecto 1).")
     parser.add_argument("--run-id", default="20261228-book1-ocr-v1-01")
     parser.add_argument("--output", default=None)
     args = parser.parse_args()
     output = Path(args.output) if args.output else None
-    export(ROOT, args.run_id, output)
+    export(ROOT, args.run_id, output, book=args.book)
 
 
 if __name__ == "__main__":

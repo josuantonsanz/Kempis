@@ -35,6 +35,7 @@ from imitatio.core.hashing import sha256_file, sha256_text
 from imitatio.core.pricing import ModelPricing, PricingError, get_model_pricing
 from imitatio.core.quota import QuotaExceeded, check_quota, quota_status, record_usage
 from imitatio.ingest.page_maps import load_page_map
+from imitatio.core.books import parse_ocr_scope
 from imitatio.ocr.estimate import estimate_pilot
 from imitatio.ocr.prompting import (
     USER_INSTRUCTION,
@@ -249,8 +250,10 @@ def build_plan(
 ) -> dict[str, Any]:
     """Construye el plan de ejecución sin llamar a la API ni escribir archivos."""
     root = Path(root)
-    if scope not in {"pilot", "book1"}:
-        raise OcrRunError(f"Ámbito OCR desconocido: {scope!r}")
+    try:
+        parse_ocr_scope(scope)
+    except ValueError as exc:
+        raise OcrRunError(str(exc)) from exc
     if sample_per_source is not None and sample_per_source < 1:
         raise OcrRunError("--sample debe ser un entero positivo")
     if text_only and previous_run is None:

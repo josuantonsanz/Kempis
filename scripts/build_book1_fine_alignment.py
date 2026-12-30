@@ -27,6 +27,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from imitatio.alignment.fine import align_section_to_verses  # noqa: E402
+from imitatio.core.books import book_chapters, book_slug, normalize_book  # noqa: E402
 
 
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -39,13 +40,16 @@ def _read_jsonl(path: Path) -> list[dict[str, Any]]:
     ]
 
 
-def build(root: Path, output_dir: Path | None = None) -> dict[str, Any]:
+def build(
+    root: Path, output_dir: Path | None = None, *, book: int = 1
+) -> dict[str, Any]:
     root = Path(root)
-    base = root / "data" / "structured" / "book-01"
+    book = normalize_book(book)
+    base = root / "data" / "structured" / book_slug(book)
     if not (base / "concordance").is_dir():
         raise SystemExit(
-            "No existen los fragmentos del Libro I. Ejecuta primero: "
-            "uv run python scripts/build_book1_fragments.py"
+            f"No existen los fragmentos del Libro {book}. Ejecuta primero: "
+            f"uv run python scripts/build_book1_fragments.py --book {book}"
         )
     out_root = output_dir or (base / "fine")
     if not out_root.is_absolute():
@@ -76,7 +80,7 @@ def build(root: Path, output_dir: Path | None = None) -> dict[str, Any]:
     }
     similarity_values: list[float] = []
 
-    for chapter in range(1, 26):
+    for chapter in book_chapters(book):
         meta_path = base / "chapters" / f"chapter-{chapter:03d}.json"
         conc_path = base / "concordance" / f"chapter-{chapter:03d}.json"
         if not meta_path.is_file() or not conc_path.is_file():
@@ -187,7 +191,7 @@ def build(root: Path, output_dir: Path | None = None) -> dict[str, Any]:
         "warnings": summary["warnings"],
         "notes": summary["notes"],
     }
-    manifest_out = root / "manifests" / "fragments" / "book-01-fine.json"
+    manifest_out = root / "manifests" / "fragments" / f"{book_slug(book)}-fine.json"
     manifest_out.parent.mkdir(parents=True, exist_ok=True)
     manifest_out.write_text(
         json.dumps(versioned, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -203,7 +207,12 @@ def build(root: Path, output_dir: Path | None = None) -> dict[str, Any]:
 
 
 def main() -> None:
-    build(ROOT)
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--book", type=int, default=1, help="Libro 1-4 (por defecto 1).")
+    args = parser.parse_args()
+    build(ROOT, book=args.book)
 
 
 if __name__ == "__main__":

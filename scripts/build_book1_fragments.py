@@ -44,6 +44,12 @@ from imitatio.alignment.segments import (  # noqa: E402
     passage_id,
     pua_fragment_to_record,
 )
+from imitatio.core.books import (  # noqa: E402
+    book_chapters,
+    book_prefix,
+    book_slug,
+    normalize_book,
+)
 from imitatio.ingest.page_maps import load_page_map  # noqa: E402
 
 ROMAN_LIST = {
@@ -111,18 +117,25 @@ def _source_pages(
     chapter: int,
     artifacts: dict[tuple[str, int], dict[str, Any]],
     source_id: str,
+    *,
+    book: int = 1,
+    max_chapters: int = 25,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """Devuelve páginas de texto de un capítulo (con cortes en páginas mixtas)."""
     pages: list[dict[str, Any]] = []
     warnings: list[str] = []
     for entry in map_data["pages"]:
-        if entry.get("book") != 1:
+        if entry.get("book") != book:
             continue
         if entry.get("page_type") not in {"text", "apparatus"}:
             continue
         if entry.get("is_duplicate"):
             continue
-        chapters = [int(c) for c in entry.get("chapters") or [] if 1 <= int(c) <= 25]
+        chapters = [
+            int(c)
+            for c in entry.get("chapters") or []
+            if 1 <= int(c) <= max_chapters
+        ]
         if chapter not in chapters:
             continue
         pdf_page = int(entry["pdf_page"])
@@ -155,12 +168,20 @@ def _source_pages(
     return pages, warnings
 
 
-def build(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str, Any]:
+def build(
+    root: Path,
+    run_id: str,
+    output_dir: Path | None = None,
+    *,
+    book: int = 1,
+) -> dict[str, Any]:
     root = Path(root)
+    book = normalize_book(book)
+    max_chapters = max(book_chapters(book))
     artifacts = _load_artifacts(root, run_id)
     schema = json.loads((root / "schemas" / "passage.schema.json").read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
-    out_root = output_dir or (root / "data" / "structured" / "book-01")
+    out_root = output_dir or (root / "data" / "structured" / book_slug(book))
     if not out_root.is_absolute():
         out_root = root / out_root
     out_root = out_root.resolve()
@@ -173,6 +194,7 @@ def build(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str, 
     pua_map = load_page_map(root, "PUA")
     summary: dict[str, Any] = {
         "run_id": run_id,
+        "book": book,
         "status": "machine_prepared_pending_review",
         "human_reviewed": False,
         "output_dir": str(out_root),
@@ -184,11 +206,15 @@ def build(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str, 
     # pueden contener la cola del capítulo anterior antes de `Cap. X.`.
     hir_pages_all: list[dict[str, Any]] = []
     for entry in hir_map["pages"]:
-        if entry.get("book") != 1 or entry.get("page_type") not in {"text", "apparatus"}:
+        if entry.get("book") != book or entry.get("page_type") not in {"text", "apparatus"}:
             continue
         if entry.get("is_duplicate"):
             continue
-        chapters = [int(c) for c in entry.get("chapters") or [] if 1 <= int(c) <= 25]
+        chapters = [
+            int(c)
+            for c in entry.get("chapters") or []
+            if 1 <= int(c) <= max_chapters
+        ]
         if not chapters:
             continue
         pdf_page = int(entry["pdf_page"])
@@ -202,10 +228,17 @@ def build(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str, 
                 "mapped_chapter": chapters[0],
             }
         )
-    hir_books = parse_hir_book(hir_pages_all)
+    hir_books = parse_hir_book(hir_pages_all, max_chapters=max_chapters)
 
-    for chapter in range(1, 26):
-        pua_pages, w2 = _source_pages(pua_map, chapter, artifacts, "PUA")
+    for chapter in book_chapters(book):
+        pua_pages, w2 = _source_pages(
+            pua_map,
+            chapter,
+            artifacts,
+            "PUA",
+            book=book,
+            max_chapters=max_chapters,
+        )
         summary["warnings"].extend(w2)
         hir_parsed = hir_books[chapter]
         pua_parsed = parse_pua_chapter(chapter, pua_pages)
@@ -224,7 +257,7 @@ def build(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str, 
             art = first_artifact_by_page.get(first_page) if first_page else None
             rec = hir_fragment_to_passage(
                 fragment,
-                book=1,
+                book=book,
                 chapter=chapter,
                 file_id=file_id_hir,
                 transcription_id=(art or {}).get("transcription_id"),
@@ -232,14 +265,14 @@ def build(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str, 
             errors = list(validator.iter_errors(rec))
             if errors:
                 raise SystemExit(
-                    f"Pasaje inválido IC-B01-C{chapter:03d}-U{fragment.seq:03d}: "
+                    f"Pasaje inválido {book_prefix(book)}-C{chapter:03d}-U{fragment.seq:03d}: "
                     f"{errors[0].message}"
                 )
             hir_records.append(rec)
 
         pua_alignment: dict[int, str] = {}
         for match in alignment["matches"]:
-            pid = passage_id(1, chapter, match["hir_index"] + 1)
+            pid = passage_id(book, chapter, match["hir_index"] + 1)
             for pj in match["pua_indices"]:
                 pua_alignment[pj] = pid
         pua_records = [
@@ -248,6 +281,7 @@ def build(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str, 
                 chapter=chapter,
                 file_id=file_id_pua,
                 aligned_passage_id=pua_alignment.get(idx),
+                book=book,
             )
             for idx, fragment in enumerate(pua_parsed.fragments)
         ]
@@ -270,7 +304,7 @@ def build(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str, 
             "pua_fragments": len(pua_parsed.fragments),
             "matches": [
                 {
-                    "passage_id": passage_id(1, chapter, m["hir_index"] + 1),
+                    "passage_id": passage_id(book, chapter, m["hir_index"] + 1),
                     "hir_fragment_seq": m["hir_index"] + 1,
                     "hir_pages": hir_parsed.fragments[m["hir_index"]].pages,
                     "pua_fragment_seqs": [idx + 1 for idx in m["pua_indices"]],
@@ -332,6 +366,7 @@ def build(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str, 
     )
     versioned = {
         "run_id": run_id,
+        "book": book,
         "generated_at": summary["generated_at"],
         "status": summary["status"],
         "human_reviewed": False,
@@ -339,11 +374,11 @@ def build(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str, 
         "chapters": summary["chapters"],
         "warnings": summary["warnings"],
         "notes": [
-            "Los fragmentos y textos completos quedan en data/structured/book-01/ (ignorado por Git).",
+            f"Los fragmentos y textos completos quedan en data/structured/{book_slug(book)}/ (ignorado por Git).",
             "Segmentación y alineación automáticas; pendientes de revisión humana.",
         ],
     }
-    manifest_out = root / "manifests" / "fragments" / "book-01.json"
+    manifest_out = root / "manifests" / "fragments" / f"{book_slug(book)}.json"
     manifest_out.parent.mkdir(parents=True, exist_ok=True)
     manifest_out.write_text(
         json.dumps(versioned, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -364,11 +399,12 @@ def build(root: Path, run_id: str, output_dir: Path | None = None) -> dict[str, 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--book", type=int, default=1, help="Libro 1-4 (por defecto 1).")
     parser.add_argument("--run-id", default="20261228-book1-ocr-v1-01")
     parser.add_argument("--output", default=None)
     args = parser.parse_args()
     output = Path(args.output) if args.output else None
-    build(ROOT, args.run_id, output)
+    build(ROOT, args.run_id, output, book=args.book)
 
 
 if __name__ == "__main__":

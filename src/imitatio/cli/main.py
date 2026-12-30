@@ -540,7 +540,7 @@ def cmd_ocr_run(
     scope: str = typer.Option(
         "pilot",
         "--scope",
-        help="Ámbito de páginas: pilot (43 páginas del piloto) o book1 (Libro I completo).",
+        help="Ámbito de páginas: pilot (43 páginas del piloto) o book1..book4 (libro completo).",
     ),
     text_only: bool = typer.Option(
         False,

@@ -28,16 +28,15 @@ import re
 import unicodedata
 from typing import Any
 
-ROMAN_VALUES = {
-    "I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7,
-    "VIII": 8, "IX": 9, "X": 10, "XI": 11, "XII": 12, "XIII": 13,
-    "XIV": 14, "XV": 15, "XVI": 16, "XVII": 17, "XVIII": 18, "XIX": 19,
-    "XX": 20, "XXI": 21, "XXII": 22, "XXIII": 23, "XXIV": 24, "XXV": 25,
-}
+from imitatio.core.books import int_to_roman
+
+ROMAN_VALUES = {int_to_roman(number): number for number in range(1, 61)}
 ROMAN_MARKER = re.compile(r"^(?:\d{1,3}\s+)?([IVXLC]+)\.\s+(\S.*)$")
+_ROMAN_ALT = "|".join(
+    sorted(ROMAN_VALUES, key=len, reverse=True)
+)
 PUA_ROMAN = re.compile(
-    r"^((?:XXIV|XXIII|XXII|XXI|XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I))"
-    r"(?:[.,]\s*|\s+)"
+    r"^((?:" + _ROMAN_ALT + r"))(?:[.,]\s*|\s+)"
 )
 SUPERSCRIPT_TO_ASCII = str.maketrans({
     "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5",
@@ -47,9 +46,12 @@ SUPERSCRIPT_TO_ASCII = str.maketrans({
 SUPERSCRIPT_CHARS = "⁰¹²³⁴⁵⁶⁷⁸⁹\u00b9\u00b2\u00b3"
 SUPERSCRIPT_RE = re.compile(rf"^([{re.escape(SUPERSCRIPT_CHARS)}]+)\s*")
 ARABIC_VERSE_RE = re.compile(r"^(\d{1,3})(?:[.,]\s*|\s+)")
-RUNNING_HIR = re.compile(r"^Lib\.?\s*I\.?\s*Cap\.?\s*[0-9IVXLC]+\.?$", re.I)
+RUNNING_HIR = re.compile(
+    r"^Lib\.?\s*(?:I|II|III|IV|[1-4])\.?\s*Cap\.?\s*[0-9IVXLC]+\.?$", re.I
+)
 RUNNING_PUA = re.compile(
-    r"^(?:LIBER\s+PRIMUS\b.*|Caput\.?\s+[ivxlcIVXLC0-9]+\b.*|"
+    r"^(?:LIBER\s+(?:PRIMUS|SECUNDUS|TERTIUS|QUARTUS|I|II|III|IV)\b.*|"
+    r"Caput\.?\s+[ivxlcIVXLC0-9]+\b.*|"
     r"\d{1,3}\s+(?:DE\s+)?(?:IMITATIONE|INITIATIONE)\s+CHRISTI\.?)$"
 )
 RUNNING_PUA_HEADER = re.compile(
@@ -121,15 +123,16 @@ def _clean_hir_page(text: str) -> list[str]:
     return lines
 
 
-def _hir_heading_chapter(line: str) -> int | None:
+def _hir_heading_chapter(line: str, max_chapter: int = 25) -> int | None:
     match = HIR_CHAPTER_HEADING.match(line.strip())
     if not match:
         return None
     token = match.group(1).upper()
     if token.isdigit():
         value = int(token)
-        return value if 1 <= value <= 25 else None
-    return ROMAN_VALUES.get(token)
+        return value if 1 <= value <= max_chapter else None
+    value = ROMAN_VALUES.get(token)
+    return value if value is not None and 1 <= value <= max_chapter else None
 
 
 def _is_title_line(line: str) -> bool:
@@ -172,18 +175,22 @@ def _split_lines_body_apparatus(lines: list[str]) -> tuple[list[str], list[str]]
     return lines[:cut], lines[cut:]
 
 
-def parse_hir_book(pages: list[dict[str, Any]]) -> dict[int, ChapterParse]:
-    """Procesa todas las páginas HIR del Libro I y devuelve capítulos 1..25.
+def parse_hir_book(
+    pages: list[dict[str, Any]],
+    *,
+    max_chapters: int = 25,
+) -> dict[int, ChapterParse]:
+    """Procesa las páginas HIR de un libro y devuelve capítulos 1..max_chapters.
 
     Cada página debe incluir `pdf_page`, `text` y `mapped_chapter` (capítulo
     asignado en el mapa de página, usado como respaldo si el OCR del
     encabezado no es fiable). Las páginas de apertura pueden contener cola del
     capítulo anterior y aparato del capítulo anterior antes de su título.
     """
-    titles: dict[int, list[str]] = {ch: [] for ch in range(1, 26)}
-    body_lines: dict[int, list[tuple[int, str]]] = {ch: [] for ch in range(1, 26)}
-    apparatus: dict[int, list[dict[str, Any]]] = {ch: [] for ch in range(1, 26)}
-    notes: dict[int, list[str]] = {ch: [] for ch in range(1, 26)}
+    titles: dict[int, list[str]] = {ch: [] for ch in range(1, max_chapters + 1)}
+    body_lines: dict[int, list[tuple[int, str]]] = {ch: [] for ch in range(1, max_chapters + 1)}
+    apparatus: dict[int, list[dict[str, Any]]] = {ch: [] for ch in range(1, max_chapters + 1)}
+    notes: dict[int, list[str]] = {ch: [] for ch in range(1, max_chapters + 1)}
     current_chapter = 1
 
     def add_apparatus(ch: int, pdf_page: int, block: list[str]) -> None:
@@ -239,7 +246,11 @@ def parse_hir_book(pages: list[dict[str, Any]]) -> dict[int, ChapterParse]:
             add_current_blocks(ch, pdf_page, lines)
             continue
 
-        heading_ch = _hir_heading_chapter(lines[heading_idx]) or mapped_chapter or current_chapter
+        heading_ch = (
+            _hir_heading_chapter(lines[heading_idx], max_chapters)
+            or mapped_chapter
+            or current_chapter
+        )
         current_chapter = heading_ch
         before = lines[:heading_idx]
         after = lines[heading_idx + 1:]
@@ -279,7 +290,7 @@ def parse_hir_book(pages: list[dict[str, Any]]) -> dict[int, ChapterParse]:
         add_current_blocks(heading_ch, pdf_page, after)
 
     result: dict[int, ChapterParse] = {}
-    for ch in range(1, 26):
+    for ch in range(1, max_chapters + 1):
         fragments: list[Fragment] = []
         current_lines: list[str] = []
         current_pages: list[int] = []
@@ -331,6 +342,7 @@ def parse_hir_chapter(
     pages: list[dict[str, Any]],
     *,
     chapter_roman: str | None = None,
+    max_chapters: int = 25,
 ) -> ChapterParse:
     """Compatibilidad: procesa páginas ya atribuidas a un solo capítulo."""
     enriched = []
@@ -338,7 +350,7 @@ def parse_hir_chapter(
         item = dict(page)
         item.setdefault("mapped_chapter", chapter)
         enriched.append(item)
-    return parse_hir_book(enriched)[chapter]
+    return parse_hir_book(enriched, max_chapters=max_chapters)[chapter]
 
 
 def _pua_leading_markers(line: str) -> tuple[str | None, int | None, int]:
@@ -632,12 +644,13 @@ def pua_fragment_to_record(
     chapter: int,
     file_id: str,
     aligned_passage_id: str | None,
+    book: int = 1,
 ) -> dict[str, Any]:
     return {
         "record_type": "pua_fragment",
         "source_id": "PUA",
         "file_id": file_id,
-        "book": 1,
+        "book": book,
         "chapter": chapter,
         "seq": fragment.seq,
         "verse": fragment.verse,

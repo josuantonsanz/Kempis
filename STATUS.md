@@ -196,6 +196,17 @@
   en el popover abre su página PUV en el visor. El Libro I queda en 1 066
   entradas de aparato: 830 ancladas (25 de título) y 236 sin anclar por lema no
   localizado, vacío o referencia ausente, sin inventar números.
+- **Pipeline multi-libro y mapas II–IV (ADR-017, 2026-12-30, sin API):**
+  `src/imitatio/core/books.py` centraliza los cuatro libros (25/12/59/18
+  capítulos); segmentación, aparato PUV, conversión de variantes, estimación y
+  runner OCR (`scope` `book1`..`book4`) y scripts de fragmentos, alineación
+  fina, conversión y TEI aceptan `--book`. `scripts/build_books_page_maps.py`
+  añadió los Libros II–IV a `config/page-maps.yaml` y
+  `manifests/page-maps/*.json`: HIR 282 páginas (II–IV), PUA 320 y PUV 514 de
+  rango con 296 primarias y duplicados PUV detectados; todos los capítulos
+  1..N están representados y todo queda `machine_prepared_pending_review`.
+  La mesa de trabajo local y la portada pública siguen centradas en el Libro I
+  hasta que existan datos OCR de los demás libros. No se ha llamado a la API.
 - **Lector público minimalista en GitHub Pages (ADR-016, 2026-12-30):** la
   portada de `publication/web/` se rehace como lector único del Libro I, con
   estilo sobrio de humanidades: columna central de lectura (≈ 1/3 de pantalla),

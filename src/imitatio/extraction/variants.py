@@ -35,6 +35,13 @@ from imitatio.alignment.apparatus import (
     discover_run_ids,
     resolve_puv_apparatus,
 )
+from imitatio.core.books import (
+    book_chapters,
+    book_slug,
+    chapter_count,
+    normalize_book,
+    roman_to_int,
+)
 from imitatio.alignment.segments import normalize_comparison
 
 _PUNCT_RE = re.compile(r"[^a-z0-9 ]+")
@@ -552,14 +559,21 @@ def reading_count_label(readings: list[dict[str, Any]]) -> int:
     return len(readings)
 
 
-def _load_conversion_context(root: Path, ocr_run: str) -> dict[str, Any]:
+def _load_conversion_context(
+    root: Path, ocr_run: str, *, book: int = 1
+) -> dict[str, Any]:
     """Carga catálogo, mapas de página, OCR y candidatos HIR/PUA compartidos."""
     root = Path(root)
+    book = normalize_book(book)
     witness_index = load_witness_index(root)
     page_map = json.loads(
         (root / "manifests" / "page-maps" / "PUV.json").read_text(encoding="utf-8")
     )
-    pages_by_num = {int(p["pdf_page"]): p for p in page_map.get("pages") or []}
+    pages_by_num = {
+        int(p["pdf_page"]): p
+        for p in page_map.get("pages") or []
+        if p.get("book") in (None, book)
+    }
     file_id = page_map.get("file_id") or "PUV-F001"
 
     ocr_manifest = json.loads(
@@ -579,12 +593,12 @@ def _load_conversion_context(root: Path, ocr_run: str) -> dict[str, Any]:
         }
 
     hir_by_chapter: dict[int, list[dict[str, Any]]] = {}
-    for chapter in range(1, 26):
+    for chapter in book_chapters(book):
         path = (
             root
             / "data"
             / "structured"
-            / "book-01"
+            / book_slug(book)
             / "fragments"
             / "HIR"
             / f"chapter-{chapter:03d}.jsonl"
@@ -602,14 +616,14 @@ def _load_conversion_context(root: Path, ocr_run: str) -> dict[str, Any]:
         ]
 
     verse_passages_by_chapter: dict[int, dict[int, set[str]]] = {}
-    for chapter in range(1, 26):
-        index = build_pua_verse_index(root, chapter)
+    for chapter in book_chapters(book):
+        index = build_pua_verse_index(root, chapter, book=book)
         verse_map = {
             int(verse): set(passages)
             for verse, passages in index["verse_to_passages"].items()
         }
         if not verse_map:
-            fine_dir = root / "data" / "structured" / "book-01" / "fine"
+            fine_dir = root / "data" / "structured" / book_slug(book) / "fine"
             path = fine_dir / f"chapter-{chapter:03d}.json"
             if path.is_file():
                 fine = json.loads(path.read_text(encoding="utf-8"))
@@ -640,19 +654,21 @@ def convert_experiment_run(
     ocr_run: str = "20261228-book1-ocr-v1-01",
     mapping_threshold: float = 0.55,
     apparatus_context: dict[str, dict[str, Any]] | None = None,
+    book: int = 1,
 ) -> dict[str, Any]:
     """Convierte un run experimental de dos pasadas a los esquemas definitivos."""
     root = Path(root)
+    book = normalize_book(book)
     exp_dir = root / "data" / "ocr-experiments" / run_id
     if not (exp_dir / "variants").is_dir():
         raise SystemExit(f"No hay salida de pasada 2 en {exp_dir / 'variants'}")
-    out_root = output_dir or (root / "data" / "variants" / "book-01" / run_id)
+    out_root = output_dir or (root / "data" / "variants" / book_slug(book) / run_id)
     if not out_root.is_absolute():
         out_root = root / out_root
     out_root = out_root.resolve()
     out_root.mkdir(parents=True, exist_ok=True)
 
-    ctx = _load_conversion_context(root, ocr_run)
+    ctx = _load_conversion_context(root, ocr_run, book=book)
     witness_index = ctx["witness_index"]
     pages_by_num = ctx["pages_by_num"]
     file_id = ctx["file_id"]
@@ -662,8 +678,9 @@ def convert_experiment_run(
     if apparatus_context is None:
         apparatus_context = resolve_puv_apparatus(
             root,
-            discover_run_ids(root, include=run_id),
+            discover_run_ids(root, include=run_id, book=book),
             ocr_run=ocr_run,
+            book=book,
         )
 
     manifest = json.loads((exp_dir / "manifest.json").read_text(encoding="utf-8"))
@@ -713,14 +730,20 @@ def convert_experiment_run(
             )
             continue
         page_entry = pages_by_num.get(int(page_num), {})
-        chapters = [int(c) for c in (page_entry.get("chapters") or []) if 1 <= int(c) <= 25]
+        max_chapters = chapter_count(book)
+        chapters = [
+            int(c)
+            for c in (page_entry.get("chapters") or [])
+            if 1 <= int(c) <= max_chapters
+        ]
         if not chapters:
-            # Páginas de título (156-157) no tienen capítulo; usar contexto
-            # del marcador si es explícito.
+            # Páginas de título sin capítulo; usar contexto del marcador si es explícito.
             marker = str(output.get("chapter_marker") or "")
-            roman = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5}
-            if marker.upper().replace("CAPUT", "").strip(" .") in roman:
-                chapters = [roman[marker.upper().replace("CAPUT", "").strip(" .")]]
+            parsed_marker = roman_to_int(
+                marker.upper().replace("CAPUT", "").strip(" .")
+            )
+            if parsed_marker and 1 <= parsed_marker <= max_chapters:
+                chapters = [parsed_marker]
             else:
                 chapters = []
         candidates: list[dict[str, Any]] = []
@@ -863,6 +886,7 @@ def _boundary_chapters(
     left_page: dict[str, Any],
     right_page: dict[str, Any],
     output: dict[str, Any],
+    max_chapters: int = 25,
 ) -> list[int]:
     chapters: set[int] = set()
     for entry in (left_page, right_page):
@@ -871,14 +895,13 @@ def _boundary_chapters(
                 value = int(chapter)
             except (TypeError, ValueError):
                 continue
-            if 1 <= value <= 25:
+            if 1 <= value <= max_chapters:
                 chapters.add(value)
     if not chapters:
         marker = str(output.get("chapter_marker") or "")
-        roman = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5}
-        key = marker.upper().replace("CAPUT", "").strip(" .")
-        if key in roman:
-            chapters.add(roman[key])
+        parsed = roman_to_int(marker.upper().replace("CAPUT", "").strip(" ."))
+        if parsed and 1 <= parsed <= max_chapters:
+            chapters.add(parsed)
     return sorted(chapters)
 
 
@@ -910,6 +933,7 @@ def convert_boundary_run(
     ocr_run: str = "20261228-book1-ocr-v1-01",
     mapping_threshold: float = 0.55,
     apparatus_context: dict[str, dict[str, Any]] | None = None,
+    book: int = 1,
 ) -> dict[str, Any]:
     """Convierte un run Q-30 de corrección de fronteras de página de PUV.
 
@@ -919,19 +943,21 @@ def convert_boundary_run(
     pendientes explícitos y no sustituyen a las entradas originales.
     """
     root = Path(root)
+    book = normalize_book(book)
+    max_chapters = chapter_count(book)
     exp_dir = root / "data" / "ocr-experiments" / run_id
     units_path = exp_dir / "boundary_units.json"
     if not units_path.is_file():
         raise SystemExit(f"No hay unidades de frontera en {units_path}")
     if not (exp_dir / "variants").is_dir():
         raise SystemExit(f"No hay salida de pasada 2 en {exp_dir / 'variants'}")
-    out_root = output_dir or (root / "data" / "variants" / "book-01" / run_id)
+    out_root = output_dir or (root / "data" / "variants" / book_slug(book) / run_id)
     if not out_root.is_absolute():
         out_root = root / out_root
     out_root = out_root.resolve()
     out_root.mkdir(parents=True, exist_ok=True)
 
-    ctx = _load_conversion_context(root, ocr_run)
+    ctx = _load_conversion_context(root, ocr_run, book=book)
     witness_index = ctx["witness_index"]
     pages_by_num = ctx["pages_by_num"]
     file_id = ctx["file_id"]
@@ -941,8 +967,9 @@ def convert_boundary_run(
     if apparatus_context is None:
         apparatus_context = resolve_puv_apparatus(
             root,
-            discover_run_ids(root, include=run_id),
+            discover_run_ids(root, include=run_id, book=book),
             ocr_run=ocr_run,
+            book=book,
         )
 
     manifest = json.loads((exp_dir / "manifest.json").read_text(encoding="utf-8"))
@@ -980,7 +1007,10 @@ def convert_boundary_run(
         left_page = pages_by_num.get(left_pdf, {})
         right_page = pages_by_num.get(right_pdf, {})
         chapters = _boundary_chapters(
-            left_page=left_page, right_page=right_page, output=output
+            left_page=left_page,
+            right_page=right_page,
+            output=output,
+            max_chapters=max_chapters,
         )
         candidates: list[dict[str, Any]] = []
         for ch in chapters:
@@ -1072,7 +1102,12 @@ def convert_boundary_run(
     # Fronteras no resueltas: se conservan como pendientes explícitos y no se
     # sustituye ninguna entrada original.
     audit_rel = str(
-        manifest.get("audit") or "manifests/audits/puv-book1-page-boundaries.json"
+        manifest.get("audit")
+        or (
+            "manifests/audits/puv-book1-page-boundaries.json"
+            if book == 1
+            else f"manifests/audits/puv-{book_slug(book)}-page-boundaries.json"
+        )
     )
     audit_path = root / audit_rel
     unresolved_boundaries: list[dict[str, Any]] = []

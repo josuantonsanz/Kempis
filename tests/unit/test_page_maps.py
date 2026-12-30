@@ -250,7 +250,8 @@ def test_build_page_map_validates_structure_and_duplicates(tmp_path, mutate, mes
 def test_committed_pilot_page_maps_are_consistent_with_registry():
     registry = load_registry(ROOT)
     expected_pilot = {"HIR": 10, "PUA": 11, "PUV": 22}
-    expected_duplicates = {"HIR": 0, "PUA": 0, "PUV": 30}
+    # Incluye los duplicados del Libro I y los detectados en los Libros II–IV.
+    expected_duplicates = {"HIR": 0, "PUA": 0, "PUV": 248}
     for source_id, pilot_count in expected_pilot.items():
         payload = load_page_map(ROOT, source_id)
         source = registry.get(source_id)
@@ -258,6 +259,7 @@ def test_committed_pilot_page_maps_are_consistent_with_registry():
         assert payload["source_sha256"] == source.file.sha256
         assert payload["source_page_count"] == source.file.page_count
         assert payload["scope"]["complete"] is False
+        assert payload["scope"]["books"] == [1, 2, 3, 4]
         assert payload["identification"]["status"] == "machine_prepared_pending_review"
         assert payload["identification"]["human_reviewed"] is False
         assert payload["summary"]["pilot_transcription_pages"] == pilot_count

@@ -73,17 +73,20 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
         data = chapter_one["versions"][version]
         assert data["sections"]
         assert data["marks"] > 0
-        text = " ".join(
-            paragraph["text"]
-            for section in data["sections"]
-            for paragraph in section["paragraphs"]
-        )
+        texts: list[str] = []
+        has_marks = False
+        for section in data["sections"]:
+            for paragraph in section["paragraphs"]:
+                if paragraph.get("lines"):
+                    for line in paragraph["lines"]:
+                        texts.append(line["text"])
+                        has_marks = has_marks or bool(line.get("marks"))
+                else:
+                    texts.append(paragraph["text"])
+                    has_marks = has_marks or bool(paragraph.get("marks"))
+        text = " ".join(texts)
         assert "⟨marca⟩" not in text
-        assert any(
-            paragraph["marks"]
-            for section in data["sections"]
-            for paragraph in section["paragraphs"]
-        )
+        assert has_marks
     assert chapter_one["titles"]["PUA"] == (
         "De imitatione Christi, et contemptu omnium vanitatum mundi."
     )
@@ -95,9 +98,11 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
     assert chapter_one["versions"]["PUA"]["sections"][0]["paragraphs"][0]["text"].startswith(
         "Ut sequitur"
     )
-    assert chapter_one["versions"]["HIR"]["sections"][0]["paragraphs"][0]["text"].startswith(
-        "Qui sequitur"
+    hir_first_paragraph = chapter_one["versions"]["HIR"]["sections"][0]["paragraphs"][0]
+    assert hir_first_paragraph["lines"][0]["text"] == (
+        "Qui sequitur me non ambulat in tenebris:"
     )
+    assert hir_first_paragraph["lines"][1]["text"] == "dicit Dominus."
     assert reader["entries"]["PUA"]
     assert reader["entries"]["HIR"]
 
@@ -107,6 +112,7 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
     assert "variant-mark" in css
     assert "apparatus-popover" in css
     assert "max-width: 44rem" in css
+    assert ".hir-paragraph .text-line" in css
     assert "@media (max-width: 920px)" in css
     assert "fonts.googleapis" not in css
     assert "linear-gradient" not in css

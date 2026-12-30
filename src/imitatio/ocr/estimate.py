@@ -29,6 +29,7 @@ from typing import Any
 
 from PIL import Image
 
+from imitatio.core.books import book_chapters, book_label, parse_ocr_scope
 from imitatio.core.config import ConfigError, load_models_config
 from imitatio.core.hashing import sha256_file
 from imitatio.ingest.page_maps import load_page_map
@@ -115,11 +116,13 @@ def estimate_pilot(
     """Estima tokens del OCR a partir de mapas e imágenes reales.
 
     `scope="pilot"` usa las páginas marcadas `in_pilot_scope` en el resumen;
-    `scope="book1"` usa las páginas del Libro I (book=1, tipo text/apparatus,
-    sin duplicados) del mapa de página.
+    `scope="book1"`..`scope="book4"` usan las páginas de ese libro (tipo
+    text/apparatus, sin duplicados) del mapa de página.
     """
-    if scope not in {"pilot", "book1"}:
-        raise EstimationError(f"Ámbito OCR desconocido: {scope!r}")
+    try:
+        selected_book = parse_ocr_scope(scope)
+    except ValueError as exc:
+        raise EstimationError(str(exc)) from exc
     root = Path(root)
     ocr_config = load_ocr_config(root)
     models_config = load_models_config(root)
@@ -174,7 +177,7 @@ def estimate_pilot(
             selected_pages = [
                 p["pdf_page"]
                 for p in page_map["pages"]
-                if p.get("book") == 1
+                if p.get("book") == selected_book
                 and p.get("page_type") in {"text", "apparatus"}
                 and not p.get("is_duplicate")
             ]
@@ -253,10 +256,18 @@ def estimate_pilot(
             "las tarifas oficiales vigentes."
         ),
         "pilot": {
-            "scope": pilot.get("scope") if scope == "pilot" else "Libro I completo",
+            "scope": (
+                pilot.get("scope")
+                if scope == "pilot"
+                else f"{book_label(selected_book or 1)} completo"
+            ),
             "scope_key": scope,
-            "books": pilot.get("books"),
-            "chapters": pilot.get("chapters") if scope == "pilot" else list(range(1, 26)),
+            "books": pilot.get("books") if scope == "pilot" else [selected_book],
+            "chapters": (
+                pilot.get("chapters")
+                if scope == "pilot"
+                else book_chapters(selected_book or 1)
+            ),
             "sources": pilot_sources,
         },
         "model": {

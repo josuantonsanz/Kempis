@@ -210,6 +210,21 @@
     }
   }
 
+  function renderParagraph(paragraph) {
+    var container = node("p");
+    if (paragraph.lines && paragraph.lines.length) {
+      container.className = "hir-paragraph";
+      paragraph.lines.forEach(function (line) {
+        var lineEl = node("span", "text-line");
+        renderMarkedText(line, lineEl);
+        container.appendChild(lineEl);
+      });
+      return container;
+    }
+    renderMarkedText(paragraph, container);
+    return container;
+  }
+
   function renderColophon() {
     var footer = node("footer", "colophon");
     var note = (state.data.meta && state.data.meta.note) || "";
@@ -273,9 +288,7 @@
       block.appendChild(node("h2", "edition-section-title", section.label || "Sección"));
       var body = node("div", "section-text");
       (section.paragraphs || []).forEach(function (paragraph) {
-        var p = node("p");
-        renderMarkedText(paragraph, p);
-        body.appendChild(p);
+        body.appendChild(renderParagraph(paragraph));
       });
       block.appendChild(body);
       reader.appendChild(block);

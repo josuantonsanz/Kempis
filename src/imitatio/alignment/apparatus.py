@@ -38,6 +38,12 @@ from imitatio.alignment.segments import (
     SUPERSCRIPT_TO_ASCII,
     normalize_comparison,
 )
+from imitatio.core.books import (
+    book_chapters,
+    book_slug,
+    chapter_count,
+    normalize_book,
+)
 
 ROMAN_VALUES = {
     "I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7,
@@ -200,8 +206,9 @@ def build_pua_verse_index(
     """Índice de versículos PUA de un capítulo con su pasaje HIR alineado."""
     root = Path(root)
     number = int(chapter)
+    book = normalize_book(book)
     prefix_value = prefix or chapter_prefix(book, number)
-    base = root / "data" / "structured" / "book-01"
+    base = root / "data" / "structured" / book_slug(book)
     rows = _read_jsonl(base / "fragments" / "PUA" / f"chapter-{number:03d}.jsonl")
     chunks = build_puyol_verse_chunks(rows)
     for chunk in chunks:
@@ -238,18 +245,29 @@ def build_pua_verse_index(
     }
 
 
-def _first_hir_passages(root: Path) -> dict[int, str]:
-    base = Path(root) / "data" / "structured" / "book-01" / "fragments" / "HIR"
+def _first_hir_passages(root: Path, book: int = 1) -> dict[int, str]:
+    book = normalize_book(book)
+    base = (
+        Path(root)
+        / "data"
+        / "structured"
+        / book_slug(book)
+        / "fragments"
+        / "HIR"
+    )
     out: dict[int, str] = {}
-    for chapter in range(1, 26):
+    for chapter in book_chapters(book):
         rows = _read_jsonl(base / f"chapter-{chapter:03d}.jsonl")
         if rows and rows[0].get("passage_id"):
             out[chapter] = str(rows[0]["passage_id"])
     return out
 
 
-def discover_run_ids(root: Path, include: str | None = None) -> list[str]:
-    base = Path(root) / "data" / "variants" / "book-01"
+def discover_run_ids(
+    root: Path, include: str | None = None, *, book: int = 1
+) -> list[str]:
+    book = normalize_book(book)
+    base = Path(root) / "data" / "variants" / book_slug(book)
     run_ids: set[str] = set()
     if base.is_dir():
         for directory in base.iterdir():
@@ -287,12 +305,16 @@ def _load_ocr_pages(root: Path, ocr_run: str) -> dict[int, str]:
 
 
 def _chapter_for_position(
-    page_entry: dict[str, Any], text: str, char_pos: int | None
+    page_entry: dict[str, Any],
+    text: str,
+    char_pos: int | None,
+    *,
+    max_chapters: int = 25,
 ) -> int | None:
     chapters = [
         int(chapter)
         for chapter in (page_entry.get("chapters") or [])
-        if str(chapter).isdigit() and 1 <= int(chapter) <= 25
+        if str(chapter).isdigit() and 1 <= int(chapter) <= max_chapters
     ]
     headings: list[tuple[int, int]] = []
     for match in CAP_RE.finditer(text):
@@ -375,22 +397,30 @@ def resolve_puv_apparatus(
     run_ids: list[str],
     *,
     ocr_run: str = "20261228-book1-ocr-v1-01",
+    book: int = 1,
 ) -> dict[str, dict[str, Any]]:
     """Resuelve capítulo, título/versículo, orden y pasaje de cada entrada PUV."""
     root = Path(root)
+    book = normalize_book(book)
+    max_chapters = chapter_count(book)
     pages_path = root / "manifests" / "page-maps" / "PUV.json"
     if not pages_path.is_file():
         return {}
     page_map = json.loads(pages_path.read_text(encoding="utf-8"))
     pages_by_num = {
-        int(page["pdf_page"]): page for page in page_map.get("pages") or []
+        int(page["pdf_page"]): page
+        for page in page_map.get("pages") or []
+        if page.get("book") in (None, book)
     }
     ocr_pages = _load_ocr_pages(root, ocr_run)
-    pua_indexes = {ch: build_pua_verse_index(root, ch) for ch in range(1, 26)}
+    pua_indexes = {
+        ch: build_pua_verse_index(root, ch, book=book)
+        for ch in book_chapters(book)
+    }
     titles_by_ch = {
         ch: str(index.get("title") or "") for ch, index in pua_indexes.items()
     }
-    hir_first = _first_hir_passages(root)
+    hir_first = _first_hir_passages(root, book)
 
     boundary_meta: dict[str, dict[str, Any]] = {}
     superseded: set[str] = set()
@@ -410,7 +440,7 @@ def resolve_puv_apparatus(
                     boundary_meta[call_id] = unit
                 for component in unit.get("component_call_ids") or []:
                     superseded.add(str(component))
-        manifest_path = root / "data" / "variants" / "book-01" / run_id / "manifest.json"
+        manifest_path = root / "data" / "variants" / book_slug(book) / run_id / "manifest.json"
         if manifest_path.is_file():
             try:
                 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -467,7 +497,9 @@ def resolve_puv_apparatus(
                         found = page_text.find(first_line)
                 if found >= 0:
                     char_pos = found
-            chapter = _chapter_for_position(page_entry, page_text, char_pos)
+            chapter = _chapter_for_position(
+                page_entry, page_text, char_pos, max_chapters=max_chapters
+            )
             entries.append(
                 {
                     "call_id": call_id,

@@ -64,6 +64,24 @@ def _public_text(text: str | None) -> str:
     return " ".join(value.split())
 
 
+def _public_hir_lines(text: str | None) -> list[str]:
+    """Conserva los cortes de línea originales del texto de Hirsche.
+
+    Solo se recortan espacios en los extremos de cada línea y se elimina el
+    marcador OCR ``⟨marca⟩``; no se unen líneas ni se recompone el texto.
+    """
+    lines: list[str] = []
+    for raw_line in str(text or "").splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        line = re.sub(r"\s*⟨marca⟩\s*", " ", line)
+        line = " ".join(line.split())
+        if line:
+            lines.append(line)
+    return lines
+
+
 _PROPER_TITLE_WORDS = {
     "christi": "Christi",
     "jesu": "Jesu",
@@ -279,18 +297,27 @@ def _build_hir_version(
         section_fragments = fragments_by_section.get(key) or []
         paragraphs: list[dict[str, Any]] = []
         for fragment in section_fragments:
-            text = _public_text(fragment.get("text"))
-            if text:
-                paragraphs.append({"text": text, "marks": []})
+            lines = _public_hir_lines(fragment.get("text"))
+            if lines:
+                paragraphs.append(
+                    {
+                        "lines": [
+                            {"text": line, "marks": []} for line in lines
+                        ]
+                    }
+                )
         if not paragraphs:
             continue
 
         tokens: list[dict[str, Any]] = []
         token_paragraph: list[int] = []
+        token_line: list[int] = []
         for paragraph_index, paragraph in enumerate(paragraphs):
-            for token in _normalized_tokens_with_spans(paragraph["text"]):
-                tokens.append(token)
-                token_paragraph.append(paragraph_index)
+            for line_index, line in enumerate(paragraph["lines"]):
+                for token in _normalized_tokens_with_spans(line["text"]):
+                    tokens.append(token)
+                    token_paragraph.append(paragraph_index)
+                    token_line.append(line_index)
 
         for variant in variants_by_passage.get(passage_id, []):
             lemma = normalize_comparison(variant.get("base_text") or "")
@@ -300,25 +327,28 @@ def _build_hir_version(
             if len(occurrences) != 1:
                 continue
             start_index = occurrences[0]
-            spans: dict[int, list[int]] = {}
+            spans: dict[tuple[int, int], list[int]] = {}
             for offset in range(len(lemma)):
                 token = tokens[start_index + offset]
-                paragraph_index = token_paragraph[start_index + offset]
-                if paragraph_index not in spans:
-                    spans[paragraph_index] = [int(token["start"]), int(token["end"])]
+                key_line = (
+                    token_paragraph[start_index + offset],
+                    token_line[start_index + offset],
+                )
+                if key_line not in spans:
+                    spans[key_line] = [int(token["start"]), int(token["end"])]
                 else:
-                    spans[paragraph_index][0] = min(
-                        spans[paragraph_index][0], int(token["start"])
+                    spans[key_line][0] = min(
+                        spans[key_line][0], int(token["start"])
                     )
-                    spans[paragraph_index][1] = max(
-                        spans[paragraph_index][1], int(token["end"])
+                    spans[key_line][1] = max(
+                        spans[key_line][1], int(token["end"])
                     )
             variant_id = str(variant.get("variant_id") or "")
             if not variant_id:
                 continue
-            for paragraph_index, (char_start, char_end) in spans.items():
+            for (paragraph_index, line_index), (char_start, char_end) in spans.items():
                 if char_end > char_start:
-                    paragraphs[paragraph_index]["marks"].append(
+                    paragraphs[paragraph_index]["lines"][line_index]["marks"].append(
                         {
                             "start": char_start,
                             "end": char_end,
@@ -328,8 +358,9 @@ def _build_hir_version(
             used_ids.add(variant_id)
 
         for paragraph in paragraphs:
-            paragraph["marks"] = _merge_marks(paragraph.get("marks") or [])
-            mark_count += len(paragraph["marks"])
+            for line in paragraph["lines"]:
+                line["marks"] = _merge_marks(line.get("marks") or [])
+                mark_count += len(line["marks"])
         sections.append(
             {
                 "label": meta.get("label") or f"Sección {index}",
