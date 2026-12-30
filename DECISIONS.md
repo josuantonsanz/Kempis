@@ -25,6 +25,7 @@ No se borran las decisiones obsoletas: se marcan como superadas.
 | [ADR-013](docs/decisions/ADR-013-tei-subset.md) | Subconjunto TEI mínimo para las transcripciones del Libro I (títulos, argumento, marcas rítmicas, líneas, páginas, notas, incertidumbre, aparato) | Aceptada; esquema, validador y exportador iniciales implementados | 2026-12-28 |
 | [ADR-014](docs/decisions/ADR-014-fragment-segmentation.md) | Segmentación provisional en fragmentos (`IC-B01-CNNN-UUU` HIR) y concordancia automática HIR↔PUA | Aceptada como propuesta mecánica provisional, pendiente de revisión humana | 2026-12-29 |
 | [ADR-015](docs/decisions/ADR-015-fine-alignment.md) | Alineación fina HIR↔PUA: sección HIR como división principal y filas finas por división PUA, sin alterar el texto de HIR | Aceptada como propuesta mecánica provisional, pendiente de revisión humana | 2026-12-29 |
+| [ADR-016](docs/decisions/ADR-016-public-reader-site.md) | Lector público minimalista del Libro I en GitHub Pages: Puyol/Hirsche, índice de capítulos, texto central, Info con testigos y aparato en popover sin enlaces a PDF | Aceptada (decisión del responsable) | 2026-12-30 |
 
 ## Edición
 

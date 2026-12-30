@@ -4,6 +4,30 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Nueva portada pública: lector minimalista Puyol / Hirsche en GitHub Pages
+
+- **Portada rehecha (ADR-016).** `publication/web/index.html` deja de ser la
+  página de estado y pasa a ser un lector minimalista de humanidades con solo:
+  selector de versión **Puyol · Aronensis / Hirsche**, índice lateral de los
+  25 capítulos, texto limpio en una columna central (≈ 1 tercio de pantalla),
+  botón **Info** a la derecha (versiones, fuentes, testigos con descripciones
+  breves y licencia) y aparato crítico en popover sobre las palabras o
+  expresiones subrayadas. El popover es solo texto: no hay clic ni enlace para
+  abrir PDFs. La carpeta `experimentos/` no se toca.
+- **Datos públicos del lector.** Nuevo `src/imitatio/publication/reader.py` que
+  construye `publication/web/data/reader.json` (25 capítulos por secciones,
+  párrafos, marcas de variantes, aparato compacto con Kempensis primero en
+  Puyol y Aronensis primero en Hirsche, y los 67 testigos). Como los derivados
+  de `data/` están ignorados por Git, el JSON se versiona y `imitatio web
+  build` lo regenera cuando hay datos locales o conserva el versionado en CI.
+  Para Hirsche se usa el texto limpio de los fragmentos finos por sección y se
+  retira el marcador OCR `⟨marca⟩` del texto público.
+- **CSS/JS nuevos.** `styles.css` y `site.js` propios, sin fuentes ni recursos
+  externos, con rejilla de tres columnas en escritorio, índice horizontal en
+  pantallas estrechas, popover fijo recolocado dentro de la ventana y panel Info
+  con filtro de testigos. Pruebas actualizadas en `tests/unit/test_web.py`.
+  `uv run pytest -o addopts="" -q`: **219 passed**.
+
 ## [Sin versión de paquete] - 2026-12-30 - Edición de Puyol por secciones de corrido, sin paginación
 
 - **Capítulo → secciones, de corrido (EDR-009 revisado).** La pestaña pasa a

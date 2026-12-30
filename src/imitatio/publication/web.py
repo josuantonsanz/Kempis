@@ -27,6 +27,7 @@ from urllib.parse import quote
 from imitatio.core.config import load_config, load_project_config, load_yaml
 from imitatio.ingest.registry import load_registry, verify_source
 from imitatio.models.source import Rights, SourcesRegistry
+from imitatio.publication.reader import build_reader_data
 
 ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 
@@ -376,172 +377,34 @@ reservado como facsímil de control visual cuando exista la interfaz de trabajo.
 
 
 def render_index_html(status: dict[str, Any], web_cfg: dict[str, Any]) -> str:
-    site = status["site"]
-    project = status["project"]
-    stats = status["stats"]
-    editorial = status["editorial"]
-    repo_url = site.get("repository_url") or ""
-    repo_branch = site.get("repository_branch") or "main"
-    license_content = site.get("license", {}).get("content", "CC-BY-4.0")
-    license_code = site.get("license", {}).get("code", "MIT")
-    experiments = (site.get("experiments_dir") or "experimentos").strip("/")
-    experiments_href = f"{experiments}/"
+    """Devuelve la página del lector público (plantilla estática propia)."""
+    template = ASSETS_DIR / "index.html"
+    return template.read_text(encoding="utf-8")
 
-    verified_note = (
-        f"{_fmt_int(stats['sources_verified'])} de {_fmt_int(stats['sources_registered'])} verificadas por SHA-256 y páginas."
-        if stats["sources_verified"] != stats["sources_registered"]
-        else f"{_fmt_int(stats['sources_registered'])} verificadas por SHA-256 y páginas."
-    )
-    rights_note = (
-        "Derechos autorizados en todos los ámbitos."
-        if stats["rights_all_allowed"]
-        else "Hay fuentes con derechos pendientes."
-    )
-    pages_note = f"{_fmt_int(stats['pages_active'])} en fuentes activas; {_fmt_int(stats['pages_registered'])} en total."
-    witnesses_note = (
-        f"{_fmt_int(stats['witnesses_pending_verification'])} pendientes de verificación."
-    )
-    pilot_note = (
-        f"{_e(status['pilot'].get('scope'))} · fuentes "
-        f"{', '.join(_e(s) for s in status['pilot'].get('sources', []))}."
-    )
-    base = editorial.get("base_text") or "HIR"
-    base_copy = editorial.get("base_text_copy") or "Hirsche, 1891"
-    spec_version = _e(project.get("spec_version"))
-    version = _e(project.get("version"))
-    repo_link = (
-        f'<a href="{_e(repo_url)}">Repositorio en GitHub</a>' if repo_url else ""
-    )
-    manifest_note = ""
-    if status.get("manifests_generated_at"):
-        manifest_note = (
-            f'<p class="fine">Instantánea de manifiestos: '
-            f'<time datetime="{_e(status["manifests_generated_at"])}">'
-            f'{_e(status["manifests_generated_at"])}</time>.</p>'
-        )
 
-    return f"""<!doctype html>
-<html lang="es" class="no-js">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IMITATIO — {_e(project.get('work'))}</title>
-<meta name="description" content="Estado público del proyecto de edición filológica digital de De Imitatione Christi: fuentes, avance y edición.">
-<meta name="color-scheme" content="light">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<a class="skip-link" href="#contenido">Saltar al contenido</a>
-<header class="masthead">
-  <p class="wordmark" aria-label="IMITATIO">IMITATIO</p>
-  <div class="masthead-info">
-    <p class="tagline">Edición filológica digital de <cite>De Imitatione Christi</cite></p>
-    <p class="lede">Estado público del proyecto: fuentes registradas, alcance del piloto y avance de la edición. El texto se publicará aquí cuando existan transcripciones revisadas.</p>
-    <p class="meta-line"><span>Texto base: {_e(base_copy)}</span><span>Especificación v{spec_version}</span><span>Paquete {version}</span></p>
-  </div>
-</header>
-<nav class="main-nav" aria-label="Secciones">
-  <a class="brand" href="#contenido">IMITATIO</a>
-  <button class="navbar-toggle js-only" type="button" aria-expanded="false" aria-controls="menu-principal">
-    <span class="sr-only">Mostrar u ocultar navegación</span>
-    <span class="icon-bar"></span>
-    <span class="icon-bar"></span>
-    <span class="icon-bar"></span>
-  </button>
-  <ul id="menu-principal">
-    <li><a href="#estado">Estado</a></li>
-    <li><a href="#fuentes">Fuentes</a></li>
-    <li><a href="#edicion">Edición</a></li>
-    <li><a href="{_e(experiments_href)}">Experimentos</a></li>
-    <li><a href="{_e(repo_url) if repo_url else '#'}">Repositorio</a></li>
-  </ul>
-</nav>
-<main id="contenido">
-  <section id="estado" aria-labelledby="estado-t">
-    <h2 id="estado-t">Estado del proyecto</h2>
-    <dl class="stats">
-      <div class="stat">
-        <dt>Fuentes registradas</dt>
-        <dd><span class="stat-num">{_fmt_int(stats['sources_registered'])}</span><span class="stat-note">{verified_note} {rights_note}</span></dd>
-      </div>
-      <div class="stat">
-        <dt>Páginas en fuentes</dt>
-        <dd><span class="stat-num">{_fmt_int(stats['pages_registered'])}</span><span class="stat-note">{pages_note}</span></dd>
-      </div>
-      <div class="stat">
-        <dt>Testimonios catalogados</dt>
-        <dd><span class="stat-num">{_fmt_int(stats['witnesses_total'])}</span><span class="stat-note">{witnesses_note}</span></dd>
-      </div>
-      <div class="stat stat--zero">
-        <dt>Páginas transcritas</dt>
-        <dd><span class="stat-num">{_fmt_int(stats['transcription_pages'])}</span><span class="stat-note">Muestra inicial del piloto procesada mecánicamente; texto pendiente de revisión humana. {pilot_note}</span></dd>
-      </div>
-      <div class="stat stat--zero">
-        <dt>Pasajes estructurados</dt>
-        <dd><span class="stat-num">{_fmt_int(stats['edition_passages'])}</span><span class="stat-note">Sin texto editorial publicado.</span></dd>
-      </div>
-      <div class="stat">
-        <dt>Fuentes en uso</dt>
-        <dd><span class="stat-num">{_fmt_int(stats['sources_active'])}</span><span class="stat-note">{_fmt_int(stats['sources_not_used_for_now'])} registradas sin usar por ahora (De Advocatis).</span></dd>
-      </div>
-    </dl>
-    {manifest_note}
-  </section>
-
-  <section id="fuentes" aria-labelledby="fuentes-t">
-    <h2 id="fuentes-t">Fuentes</h2>
-    <p class="section-intro">Fuentes registradas en <code>config/sources.yaml</code> con sus hechos de archivo verificados. Los datos bibliográficos se observaron en portada y siguen pendientes de verificación con catálogos.</p>
-    <div class="source-tools js-only" role="group" aria-label="Filtros de fuentes">
-      <label for="source-filter">Filtrar fuentes</label>
-      <input type="search" id="source-filter" placeholder="ID, editor, título…" autocomplete="off">
-      <div class="btn-group" role="group" aria-label="Filtrar por uso">
-        <button type="button" class="btn is-active" data-filter="all" aria-pressed="true">Todas</button>
-        <button type="button" class="btn" data-filter="active" aria-pressed="false">En uso</button>
-        <button type="button" class="btn" data-filter="not_used_for_now" aria-pressed="false">Sin usar</button>
-      </div>
-      <span id="source-count" aria-live="polite">{len(status['sources'])} de {len(status['sources'])} fuentes</span>
-    </div>
-    <div class="table-wrap" role="region" aria-label="Tabla de fuentes registradas" tabindex="0">
-      <table class="sources-table" id="sources-table">
-        <thead>
-          <tr>
-            <th scope="col">ID</th>
-            <th scope="col">Edición</th>
-            <th scope="col" class="num">Año</th>
-            <th scope="col" class="num">Páginas</th>
-            <th scope="col">Uso</th>
-          </tr>
-        </thead>
-        <tbody>
-{_render_sources(status)}
-          <tr id="sources-empty" hidden><td colspan="5">Ninguna fuente coincide con el filtro.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    {_render_unavailable(status)}
-  </section>
-
-  <section id="edicion" aria-labelledby="edicion-t">
-    <h2 id="edicion-t">Edición</h2>
-    <div class="edition-state">
-{_render_edition(status, web_cfg)}
-    </div>
-    <div class="lab-callout">
-      <h3>Experimentos</h3>
-      <p>Pruebas de interfaz y de anotación que no forman parte de la edición.</p>
-      <p><a class="button-link" href="{_e(experiments_href)}">Abrir experimentos</a></p>
-    </div>
-  </section>
-</main>
-<footer class="site-footer">
-  <p><strong>IMITATIO</strong> · <cite>De Imitatione Christi</cite> · {repo_link}</p>
-  <p>Contenido y edición: <a href="{_e(repo_url)}/blob/{_e(repo_branch)}/LICENSE">{_e(license_content)}</a>. Código: <a href="{_e(repo_url)}/blob/{_e(repo_branch)}/LICENSE-MIT.txt">{_e(license_code)}</a>.</p>
-  {manifest_note}
-</footer>
-<script src="site.js" defer></script>
-</body>
-</html>
-"""
+def _empty_reader_data() -> dict[str, Any]:
+    return {
+        "meta": {
+            "work": "De Imitatione Christi",
+            "book": 1,
+            "status": "machine_prepared_pending_review",
+            "human_reviewed": False,
+            "note": "Sin datos locales del Libro I en este entorno.",
+        },
+        "versions": {
+            "PUA": {"label": "Puyol · Aronensis", "short": "Puyol"},
+            "HIR": {"label": "Hirsche", "short": "Hirsche"},
+        },
+        "stats": {
+            "chapters": 0,
+            "total_variants": 0,
+            "PUA": {"entries": 0},
+            "HIR": {"entries": 0},
+        },
+        "witnesses": [],
+        "chapters": [],
+        "entries": {"PUA": {}, "HIR": {}},
+    }
 
 
 def render_site(
@@ -584,6 +447,30 @@ def render_site(
         json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     written.append("data/status.json")
+
+    reader_path = data_dir / "reader.json"
+    reader_data = build_reader_data(root)
+    if reader_data is None:
+        # En CI no están los derivados ignorados de data/; se conserva el
+        # reader.json versionado en publication/web/data/reader.json.
+        if not reader_path.is_file():
+            reader_path.write_text(
+                json.dumps(
+                    _empty_reader_data(),
+                    ensure_ascii=False,
+                    separators=(",", ":"),
+                ) + "\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+        written.append("data/reader.json")
+    else:
+        reader_path.write_text(
+            json.dumps(reader_data, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        written.append("data/reader.json")
 
     nojekyll = out / ".nojekyll"
     nojekyll.write_text("", encoding="utf-8", newline="\n")

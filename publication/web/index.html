@@ -1,151 +1,50 @@
 <!doctype html>
-<html lang="es" class="no-js">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IMITATIO — De Imitatione Christi</title>
-<meta name="description" content="Estado público del proyecto de edición filológica digital de De Imitatione Christi: fuentes, avance y edición.">
+<title>IMITATIO · De Imitatione Christi</title>
+<meta name="description" content="Lector del Libro I de De Imitatione Christi: texto limpio de Puyol o Hirsche con aparato crítico en popover.">
 <meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip-link" href="#contenido">Saltar al contenido</a>
-<header class="masthead">
-  <p class="wordmark" aria-label="IMITATIO">IMITATIO</p>
-  <div class="masthead-info">
-    <p class="tagline">Edición filológica digital de <cite>De Imitatione Christi</cite></p>
-    <p class="lede">Estado público del proyecto: fuentes registradas, alcance del piloto y avance de la edición. El texto se publicará aquí cuando existan transcripciones revisadas.</p>
-    <p class="meta-line"><span>Texto base: HIR editio altera, correcta et aucta (Berolini, Carl Habel, 1891). Confirmada por el responsable (2026-12-28, Q-21): es el ejemplar bueno.</span><span>Especificación v1.0.2</span><span>Paquete 0.1.0</span></p>
+<a class="skip-link" href="#reader">Saltar al texto</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#" id="brand-link" aria-label="IMITATIO, inicio">IMITATIO</a>
+    <div class="version-switch" role="group" aria-label="Versión del texto">
+      <button type="button" class="version-button is-active" data-version="PUA" aria-pressed="true">Puyol</button>
+      <button type="button" class="version-button" data-version="HIR" aria-pressed="false">Hirsche</button>
+    </div>
+    <button type="button" id="info-toggle" class="info-toggle" aria-expanded="false" aria-controls="info-panel">Info</button>
   </div>
 </header>
-<nav class="main-nav" aria-label="Secciones">
-  <a class="brand" href="#contenido">IMITATIO</a>
-  <button class="navbar-toggle js-only" type="button" aria-expanded="false" aria-controls="menu-principal">
-    <span class="sr-only">Mostrar u ocultar navegación</span>
-    <span class="icon-bar"></span>
-    <span class="icon-bar"></span>
-    <span class="icon-bar"></span>
-  </button>
-  <ul id="menu-principal">
-    <li><a href="#estado">Estado</a></li>
-    <li><a href="#fuentes">Fuentes</a></li>
-    <li><a href="#edicion">Edición</a></li>
-    <li><a href="experimentos/">Experimentos</a></li>
-    <li><a href="https://github.com/josuantonsanz/Kempis">Repositorio</a></li>
-  </ul>
-</nav>
-<main id="contenido">
-  <section id="estado" aria-labelledby="estado-t">
-    <h2 id="estado-t">Estado del proyecto</h2>
-    <dl class="stats">
-      <div class="stat">
-        <dt>Fuentes registradas</dt>
-        <dd><span class="stat-num">8</span><span class="stat-note">8 verificadas por SHA-256 y páginas. Derechos autorizados en todos los ámbitos.</span></dd>
-      </div>
-      <div class="stat">
-        <dt>Páginas en fuentes</dt>
-        <dd><span class="stat-num">3.659</span><span class="stat-note">2.988 en fuentes activas; 3.659 en total.</span></dd>
-      </div>
-      <div class="stat">
-        <dt>Testimonios catalogados</dt>
-        <dd><span class="stat-num">67</span><span class="stat-note">67 pendientes de verificación.</span></dd>
-      </div>
-      <div class="stat stat--zero">
-        <dt>Páginas transcritas</dt>
-        <dd><span class="stat-num">0</span><span class="stat-note">Muestra inicial del piloto procesada mecánicamente; texto pendiente de revisión humana. Libro I, capítulos 1-3 · fuentes HIR, PUA, PUV.</span></dd>
-      </div>
-      <div class="stat stat--zero">
-        <dt>Pasajes estructurados</dt>
-        <dd><span class="stat-num">0</span><span class="stat-note">Sin texto editorial publicado.</span></dd>
-      </div>
-      <div class="stat">
-        <dt>Fuentes en uso</dt>
-        <dd><span class="stat-num">6</span><span class="stat-note">2 registradas sin usar por ahora (De Advocatis).</span></dd>
-      </div>
-    </dl>
-    <p class="fine">Instantánea de manifiestos: <time datetime="2026-12-28T21:57:59+00:00">2026-12-28T21:57:59+00:00</time>.</p>
-  </section>
 
-  <section id="fuentes" aria-labelledby="fuentes-t">
-    <h2 id="fuentes-t">Fuentes</h2>
-    <p class="section-intro">Fuentes registradas en <code>config/sources.yaml</code> con sus hechos de archivo verificados. Los datos bibliográficos se observaron en portada y siguen pendientes de verificación con catálogos.</p>
-    <div class="source-tools js-only" role="group" aria-label="Filtros de fuentes">
-      <label for="source-filter">Filtrar fuentes</label>
-      <input type="search" id="source-filter" placeholder="ID, editor, título…" autocomplete="off">
-      <div class="btn-group" role="group" aria-label="Filtrar por uso">
-        <button type="button" class="btn is-active" data-filter="all" aria-pressed="true">Todas</button>
-        <button type="button" class="btn" data-filter="active" aria-pressed="false">En uso</button>
-        <button type="button" class="btn" data-filter="not_used_for_now" aria-pressed="false">Sin usar</button>
-      </div>
-      <span id="source-count" aria-live="polite">8 de 8 fuentes</span>
-    </div>
-    <div class="table-wrap" role="region" aria-label="Tabla de fuentes registradas" tabindex="0">
-      <table class="sources-table" id="sources-table">
-        <thead>
-          <tr>
-            <th scope="col">ID</th>
-            <th scope="col">Edición</th>
-            <th scope="col" class="num">Año</th>
-            <th scope="col" class="num">Páginas</th>
-            <th scope="col">Uso</th>
-          </tr>
-        </thead>
-        <tbody>
-<tr data-usage="active"><th scope="row" class="src-id"><a href="https://github.com/josuantonsanz/Kempis/tree/main/corpus/editions/HIR" aria-label="Abrir la ficha de HIR en el repositorio">HIR</a></th><td><strong>Karl Hirsche</strong><br><span class="src-title">Thomae Kempensis De imitatione Christi libri quatuor</span><br><span class="src-edition">Editio altera, correcta et aucta</span></td><td class="num">1891</td><td class="num">431</td><td><span class="status status--base">Texto base</span></td></tr>
-<tr data-usage="active"><th scope="row" class="src-id"><a href="https://github.com/josuantonsanz/Kempis/tree/main/corpus/editions/PUA" aria-label="Abrir la ficha de PUA en el repositorio">PUA</a></th><td><strong>Pierre Édouard Puyol</strong><br><span class="src-title">De imitatione Christi libri quatuor novis curis edidit et ad fidem codicis aronensis recognovit</span></td><td class="num">1886</td><td class="num">584</td><td><span class="status status--active">Texto continuo del Aronensis</span></td></tr>
-<tr data-usage="active"><th scope="row" class="src-id"><a href="https://github.com/josuantonsanz/Kempis/tree/main/corpus/apparatus/PUV" aria-label="Abrir la ficha de PUV en el repositorio">PUV</a></th><td><strong>Pierre Édouard Puyol</strong><br><span class="src-title">Variantes du livre De imitatione Christi</span></td><td class="num">1898</td><td class="num">884</td><td><span class="status status--active">Aparato de variantes</span></td></tr>
-<tr data-usage="active"><th scope="row" class="src-id"><a href="https://github.com/josuantonsanz/Kempis/tree/main/corpus/manuscripts/MSK" aria-label="Abrir la ficha de MSK en el repositorio">MSK</a></th><td><strong>Thomas à Kempis</strong><br><span class="src-title">The Imitation of Christ: being the autograph manuscript of Thomas à Kempis, De imitatione Christi, reproduced in facsimile from the original preserved in the Royal Library at Brussels</span></td><td class="num">1885</td><td class="num">270</td><td><span class="status status--active">Facsímil de control visual</span></td></tr>
-<tr data-usage="not_used_for_now"><th scope="row" class="src-id">ADG</th><td><strong>G. De Gregory</strong><br><span class="src-title">De imitatione Christi et contemptu mundi omniumque ejus vanitatum libri IV. Codex De-Advocatis saeculi XIII</span><br><span class="src-edition">Editio secunda, cum notis et variis lectionibus</span></td><td class="num">1833</td><td class="num">312</td><td><span class="status status--idle">Sin usar por ahora</span></td></tr>
-<tr data-usage="not_used_for_now"><th scope="row" class="src-id">ADP</th><td><strong>Thomas à Kempis (atribuido)</strong><br><span class="src-title">De imitatione Christi et contemptu mundi omniumque ejus vanitatum libri IV. Codex De-Advocatis saeculi XIII</span></td><td class="num">1851</td><td class="num">359</td><td><span class="status status--idle">Sin usar por ahora</span></td></tr>
-<tr data-usage="active"><th scope="row" class="src-id"><a href="https://github.com/josuantonsanz/Kempis/tree/main/corpus/editions/POH" aria-label="Abrir la ficha de POH en el repositorio">POH</a></th><td><strong>Michael Joseph Pohl</strong><br><span class="src-title">Thomae Hemerken a Kempis Opera omnia, volumen alterum: De imitatione Christi cum novem tractatulis</span><br><span class="src-edition">Opera omnia vol. II</span></td><td class="num">1904</td><td class="num">544</td><td><span class="status status--active">Contraste crítico</span></td></tr>
-<tr data-usage="active"><th scope="row" class="src-id"><a href="https://github.com/josuantonsanz/Kempis/tree/main/corpus/editions/ROS" aria-label="Abrir la ficha de ROS en el repositorio">ROS</a></th><td><strong>Heribertus Rosweydus / Ioannes Bollandus (según portada y prefacio; verificar)</strong><br><span class="src-title">Thomae a Kempis, canonici regularis, ordinis S. Augustini, De imitatione Christi libri quatuor, recensiti ad fidem autographi anni MCCCCXLI, cum vita ejusdem Thomae per Heribertum Rosweydum</span></td><td class="num">1658</td><td class="num">275</td><td><span class="status status--active">Contraste histórico</span></td></tr>
-          <tr id="sources-empty" hidden><td colspan="5">Ninguna fuente coincide con el filtro.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">Mencionadas en la especificación y sin archivo en el intake: <strong>LUP, DEL, MSA, MSV, ADV</strong>. <code>ADV</code> queda reservado y sin asignar.</p>
-  </section>
+<div class="columns">
+  <aside class="toc" aria-label="Índice de capítulos">
+    <p class="toc-heading">Libro I</p>
+    <nav id="toc-list" class="toc-list"></nav>
+  </aside>
 
-  <section id="edicion" aria-labelledby="edicion-t">
-    <h2 id="edicion-t">Edición</h2>
-    <div class="edition-state">
+  <main id="reader" class="reader" tabindex="-1" aria-live="polite">
+    <p class="loading" id="reader-loading">Cargando…</p>
+  </main>
 
-<p class="lede">Todavía no hay texto transcrito.</p>
-<p>El piloto cubre el <strong>Libro I, capítulos 1-3</strong> sobre las fuentes
-impresas HIR, PUA, PUV. Se han procesado mecánicamente las 43 páginas del
-piloto (10 HIR, 11 PUA, 22 PUV) con el adaptador de OCR; los artefactos son
-mecánicos y están pendientes de revisión humana, por lo que todavía no se
-publica texto de la edición. El texto sin corregir puede verse en la página
-experimental <a href="experimentos/muestra-ocr-piloto.html">muestra OCR del
-piloto</a>, marcada como no perteneciente a la edición. No se muestra texto de
-relleno ni lecturas inventadas.</p>
-<ul class="edition-plan">
-<li>Texto latino de HIR con división rítmica conservada</li>
-<li>Puntuación moderna etiquetada por función (EDR-002)</li>
-<li>Aparato de variantes de PUV y texto continuo de PUA</li>
-<li>Traducción castellana</li>
-<li>Facsímil de control de MSK solo cuando exista la interfaz de trabajo</li>
-</ul>
-<p class="note">El Libro I completo (278 páginas de OCR mecánico de HIR, PUA y
-PUV, sin revisión humana) puede verse como borrador en la
-<a href="experimentos/libro-i.html">lectura experimental a dos columnas
-(HIR y PUA)</a>; no forma parte de la edición publicada.</p>
-<p class="note">El manuscrito MSK no se transcribe ni se colaciona ahora; queda
-reservado como facsímil de control visual cuando exista la interfaz de trabajo.</p>
+  <div class="right-rail" aria-hidden="true"></div>
+</div>
 
-    </div>
-    <div class="lab-callout">
-      <h3>Experimentos</h3>
-      <p>Pruebas de interfaz y de anotación que no forman parte de la edición.</p>
-      <p><a class="button-link" href="experimentos/">Abrir experimentos</a></p>
-    </div>
-  </section>
-</main>
-<footer class="site-footer">
-  <p><strong>IMITATIO</strong> · <cite>De Imitatione Christi</cite> · <a href="https://github.com/josuantonsanz/Kempis">Repositorio en GitHub</a></p>
-  <p>Contenido y edición: <a href="https://github.com/josuantonsanz/Kempis/blob/main/LICENSE">CC-BY-4.0</a>. Código: <a href="https://github.com/josuantonsanz/Kempis/blob/main/LICENSE-MIT.txt">MIT</a>.</p>
-  <p class="fine">Instantánea de manifiestos: <time datetime="2026-12-28T21:57:59+00:00">2026-12-28T21:57:59+00:00</time>.</p>
-</footer>
+<div id="info-backdrop" class="info-backdrop" hidden></div>
+<aside id="info-panel" class="info-panel" hidden aria-label="Información de la edición">
+  <div class="info-head">
+    <h2>Información</h2>
+    <button type="button" id="info-close" class="info-close" aria-label="Cerrar información">×</button>
+  </div>
+  <div id="info-content" class="info-content"></div>
+</aside>
+
+<div id="apparatus-popover" class="apparatus-popover" role="dialog" aria-label="Aparato crítico" hidden></div>
 <script src="site.js" defer></script>
 </body>
 </html>

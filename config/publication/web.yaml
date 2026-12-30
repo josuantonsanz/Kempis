@@ -4,7 +4,7 @@
 # kempis.glosasdeguardia.es. Sin Node.js ni dependencias externas.
 
 id: web
-label: Sitio público de estado y edición
+label: Lector público del Libro I (Puyol / Hirsche)
 base_text: HIR
 languages: [es, la]
 

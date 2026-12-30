@@ -196,6 +196,20 @@
   en el popover abre su página PUV en el visor. El Libro I queda en 1 066
   entradas de aparato: 830 ancladas (25 de título) y 236 sin anclar por lema no
   localizado, vacío o referencia ausente, sin inventar números.
+- **Lector público minimalista en GitHub Pages (ADR-016, 2026-12-30):** la
+  portada de `publication/web/` se rehace como lector único del Libro I, con
+  estilo sobrio de humanidades: columna central de lectura (≈ 1/3 de pantalla),
+  índice de capítulos a la izquierda, selector **Puyol · Aronensis / Hirsche**,
+  botón **Info** a la derecha (versiones, fuentes, 67 testigos con descripciones
+  breves y licencia) y aparato crítico en popover al pasar el cursor sobre las
+  palabras o expresiones con variantes. El texto se muestra por capítulos y
+  secciones de corrido; las variantes sin anclaje literal no se subrayan y el
+  popover no enlaza ni abre PDFs. `src/imitatio/publication/reader.py` genera
+  `publication/web/data/reader.json` (25 capítulos, 805 variantes ancladas en
+  Puyol y 672 en Hirsche; JSON versionado porque los derivados de `data/` están
+  ignorados y CI conserva el JSON existente). Se mantienen intactos
+  `publication/web/experimentos/`, `CNAME`, `.nojekyll` y `data/status.json`.
+  Pruebas actualizadas en `tests/unit/test_web.py`.
 - **Página web experimental del Libro I (2026-12-29):**
   `publication/web/experimentos/libro-i.html` (generada por
   `scripts/build_book1_web.py` con `src/imitatio/publication/book1_page.py`)

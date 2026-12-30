@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMITATIO · De Imitatione Christi</title>
+<meta name="description" content="Lector del Libro I de De Imitatione Christi: texto limpio de Puyol o Hirsche con aparato crítico en popover.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#reader">Saltar al texto</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#" id="brand-link" aria-label="IMITATIO, inicio">IMITATIO</a>
+    <div class="version-switch" role="group" aria-label="Versión del texto">
+      <button type="button" class="version-button is-active" data-version="PUA" aria-pressed="true">Puyol</button>
+      <button type="button" class="version-button" data-version="HIR" aria-pressed="false">Hirsche</button>
+    </div>
+    <button type="button" id="info-toggle" class="info-toggle" aria-expanded="false" aria-controls="info-panel">Info</button>
+  </div>
+</header>
+
+<div class="columns">
+  <aside class="toc" aria-label="Índice de capítulos">
+    <p class="toc-heading">Libro I</p>
+    <nav id="toc-list" class="toc-list"></nav>
+  </aside>
+
+  <main id="reader" class="reader" tabindex="-1" aria-live="polite">
+    <p class="loading" id="reader-loading">Cargando…</p>
+  </main>
+
+  <div class="right-rail" aria-hidden="true"></div>
+</div>
+
+<div id="info-backdrop" class="info-backdrop" hidden></div>
+<aside id="info-panel" class="info-panel" hidden aria-label="Información de la edición">
+  <div class="info-head">
+    <h2>Información</h2>
+    <button type="button" id="info-close" class="info-close" aria-label="Cerrar información">×</button>
+  </div>
+  <div id="info-content" class="info-content"></div>
+</aside>
+
+<div id="apparatus-popover" class="apparatus-popover" role="dialog" aria-label="Aparato crítico" hidden></div>
+<script src="site.js" defer></script>
+</body>
+</html>

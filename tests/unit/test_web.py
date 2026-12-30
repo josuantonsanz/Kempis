@@ -20,6 +20,7 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
         "styles.css",
         "site.js",
         "data/status.json",
+        "data/reader.json",
         "CNAME",
         ".nojekyll",
     } <= written
@@ -57,34 +58,72 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
     assert hir["intake_path"] == "PDFs/Hirsche - Kempensis.pdf"
     assert hir["repository_dir"].endswith("/corpus/editions/HIR")
 
+    reader = json.loads((out / "data" / "reader.json").read_text(encoding="utf-8"))
+    assert reader["meta"]["human_reviewed"] is False
+    assert reader["meta"]["status"] == "machine_prepared_pending_review"
+    assert reader["stats"]["chapters"] == 25
+    assert reader["stats"]["total_variants"] == 1066
+    assert reader["stats"]["PUA"]["entries"] > 0
+    assert reader["stats"]["HIR"]["entries"] > 0
+    assert len(reader["witnesses"]) == 67
+    assert len(reader["chapters"]) == 25
+    chapter_one = reader["chapters"][0]
+    assert chapter_one["chapter"] == 1
+    for version in ("PUA", "HIR"):
+        data = chapter_one["versions"][version]
+        assert data["sections"]
+        assert data["marks"] > 0
+        text = " ".join(
+            paragraph["text"]
+            for section in data["sections"]
+            for paragraph in section["paragraphs"]
+        )
+        assert "⟨marca⟩" not in text
+        assert any(
+            paragraph["marks"]
+            for section in data["sections"]
+            for paragraph in section["paragraphs"]
+        )
+    assert chapter_one["versions"]["PUA"]["sections"][0]["paragraphs"][0]["text"].startswith(
+        "Ut sequitur"
+    )
+    assert chapter_one["versions"]["HIR"]["sections"][0]["paragraphs"][0]["text"].startswith(
+        "Qui sequitur"
+    )
+    assert reader["entries"]["PUA"]
+    assert reader["entries"]["HIR"]
+
     css = (out / "styles.css").read_text(encoding="utf-8")
-    assert "#0088cc" in css
-    assert "Helvetica Neue" in css
-    assert "linear-gradient" in css
-    assert "@media (max-width: 767px)" in css
+    assert "--paper:" in css
+    assert "width: min(430px" in css or "min(430px" in css
+    assert "variant-mark" in css
+    assert "apparatus-popover" in css
+    assert "max-width: 34rem" in css
+    assert "@media (max-width: 920px)" in css
     assert "fonts.googleapis" not in css
-    assert "Archivo Black" not in css
+    assert "linear-gradient" not in css
 
     js = (out / "site.js").read_text(encoding="utf-8")
-    assert "source-filter" in js
-    assert "IntersectionObserver" in js
+    assert "reader.json" in js
+    assert "version-button" in js
+    assert "apparatus-popover" in js
+    assert "info-panel" in js
+    assert "witness-filter" in js
 
     html = (out / "index.html").read_text(encoding="utf-8")
     assert 'lang="es"' in html
     assert "IMITATIO" in html
-    assert "Todavía no hay texto transcrito" in html
-    assert "43 páginas" in html
-    assert "pendientes de revisión humana" in html
-    assert "experimentos/muestra-ocr-piloto.html" in html
-    assert "experimentos/libro-i.html" in html
-    for source_id in ("HIR", "PUA", "PUV", "MSK", "ADG", "ADP", "POH", "ROS"):
-        assert source_id in html
-    assert 'href="experimentos/"' in html
+    assert 'id="toc-list"' in html
+    assert 'id="reader"' in html
+    assert 'id="info-toggle"' in html
+    assert 'id="info-panel"' in html
+    assert 'id="apparatus-popover"' in html
+    assert 'data-version="PUA"' in html
+    assert 'data-version="HIR"' in html
+    assert "experimentos/" not in html
+    assert "Todavía no hay texto transcrito" not in html
     assert '<script src="site.js" defer></script>' in html
-    assert 'id="source-filter"' in html
-    assert 'data-usage="active"' in html
     assert "https://fonts." not in html and "cdn." not in html
-    assert "3.659" in html
 
 
 def test_render_site_is_idempotent_and_preserves_experiments(tmp_path):
@@ -96,10 +135,12 @@ def test_render_site_is_idempotent_and_preserves_experiments(tmp_path):
     first = (out / "index.html").read_text(encoding="utf-8")
     first_status = (out / "data" / "status.json").read_text(encoding="utf-8")
     first_js = (out / "site.js").read_text(encoding="utf-8")
+    first_reader = (out / "data" / "reader.json").read_text(encoding="utf-8")
     render_site(ROOT, output_dir=out)
     assert (out / "index.html").read_text(encoding="utf-8") == first
     assert (out / "data" / "status.json").read_text(encoding="utf-8") == first_status
     assert (out / "site.js").read_text(encoding="utf-8") == first_js
+    assert (out / "data" / "reader.json").read_text(encoding="utf-8") == first_reader
     assert experiment.is_file(), "web build no debe borrar los experimentos del responsable"
 
 
@@ -194,11 +235,14 @@ def test_render_site_escapes_untrusted_metadata(tmp_path):
     render_site(root, output_dir=out)
     html = (out / "index.html").read_text(encoding="utf-8")
     assert "<script>alert" not in html
-    assert "&lt;script&gt;alert" in html
     assert "<b>falso</b>" not in html
+    assert 'id="reader"' in html
     status = json.loads((out / "data" / "status.json").read_text(encoding="utf-8"))
     assert status["stats"]["sources_registered"] == 1
     assert status["edition"]["available"] is False
+    reader = json.loads((out / "data" / "reader.json").read_text(encoding="utf-8"))
+    assert reader["chapters"] == []
+    assert reader["stats"]["chapters"] == 0
 
 
 def test_cli_web_build(tmp_path):
@@ -210,6 +254,7 @@ def test_cli_web_build(tmp_path):
     assert "Sitio generado" in result.output
     assert "edición disponible: no" in result.output
     assert (out / "index.html").is_file()
+    assert (out / "data" / "reader.json").is_file()
 
 
 def test_collect_status_uses_real_counts():

@@ -371,6 +371,8 @@ def _base_chapter(
     root: Path,
     chapter: int,
     run_ids: list[str] | None = None,
+    *,
+    include_highlights: bool = True,
 ) -> dict[str, Any] | None:
     """Construye el capítulo base (sin eventos) a partir de los datos actuales."""
     root = Path(root)
@@ -674,7 +676,10 @@ def _base_chapter(
             )
 
     variants = _base_variants(root, prefix)
-    _attach_page_highlights(root, hir_fragments + pua_fragments + variants, artifacts)
+    if include_highlights:
+        _attach_page_highlights(
+            root, hir_fragments + pua_fragments + variants, artifacts
+        )
     for item in hir_fragments:
         if item.get("kind") != "hir_fragment":
             continue
@@ -1389,10 +1394,14 @@ def build_workbench_chapter(
     root: Path,
     chapter: int,
     run_ids: list[str] | None = None,
+    *,
+    include_highlights: bool = True,
 ) -> dict[str, Any] | None:
     """Devuelve el capítulo con el estado efectivo de la capa de trabajo local."""
     root = Path(root)
-    base = _base_chapter(root, chapter, run_ids)
+    base = _base_chapter(
+        root, chapter, run_ids, include_highlights=include_highlights
+    )
     if base is None:
         return None
     events = _chapter_events(_read_events(root), int(chapter))
