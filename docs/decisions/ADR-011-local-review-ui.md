@@ -84,7 +84,9 @@ variantes PUV editables junto a su PDF.
   coordenadas. En las
   variantes se usa el intervalo OCR del localizador (`char_start`/`char_end`)
   y en los fragmentos su texto original, con un indicio vertical para
-  desambiguar coincidencias breves.
+  desambiguar coincidencias breves. En la comparación de tokens se normalizan
+  `ſ` y `f` (s alta de la capa de texto del PDF) a `s` de forma simétrica,
+  solo para localizar.
 - **Notas.** Se incluyen el aparato crítico HIR separado y las notas marginales
   y a pie de PUA de las páginas del capítulo, con texto editable, rol y orden.
 - **API local nueva:**

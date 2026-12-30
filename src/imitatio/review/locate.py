@@ -68,8 +68,14 @@ def match_tokens(text: str | None) -> list[str]:
     """Tokens normalizados solo para comparar texto OCR con la capa del PDF."""
     value = str(text or "")
     value = value.replace("⟨marca⟩", " ")
+    # En la capa de texto de los PDFs la s alta aparece como ſ (U+017F) y a
+    # veces como f (p. ej. «fequitur», «ftudium»). Se normalizan ambas formas,
+    # en mayúscula y minúscula, a s solo para localizar la zona; esto también
+    # es simétrico para las f auténticas y no altera ningún texto visible.
     value = (
         value.replace("ſ", "s")
+        .replace("f", "s")
+        .replace("F", "S")
         .replace("æ", "ae")
         .replace("Æ", "Ae")
         .replace("œ", "oe")

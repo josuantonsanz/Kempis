@@ -48,6 +48,11 @@ def test_match_tokens_normalizes_long_s_and_ligatures():
         "me",
         "aeternum",
     ]
+    assert match_tokens("fequitur ftudium fanctum") == [
+        "sequitur",
+        "studium",
+        "sanctum",
+    ]
     assert match_tokens("stabisᶜ") == ["stabis"]
 
 

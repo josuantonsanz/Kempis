@@ -4,6 +4,18 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Mejor localización del resaltado con s alta/f
+
+- `src/imitatio/review/locate.py`: la normalización de tokens para localizar
+  en la capa de texto del PDF trata `ſ` (U+017F) y `f` (forma en que la capa
+  de texto de HIR representa a veces la s alta: `fequitur`, `ftudium`,
+  `noftrum`…) como `s`, de forma simétrica también en mayúscula. Solo afecta a
+  la comparación de localización; no modifica el texto visible ni los datos.
+  Mejora la cobertura de coincidencias (p. ej. HIR C001-U001-F003 pasa de
+  0,70 a 1,00 de tokens emparejados).
+- Prueba actualizada en `tests/unit/test_locate.py`.
+  `uv run pytest -o addopts="" -q`: **213 passed**.
+
 ## [Sin versión de paquete] - 2026-12-30 - HIR editable sin números de línea ni marcas de sección
 
 - En la mesa de trabajo, la copia editable de Hirsche se limpia automáticamente
