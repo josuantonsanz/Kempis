@@ -4,6 +4,39 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Edición paginada de Puyol con aparato crítico tradicional
+
+- **Nueva vista «Edición paginada» (EDR-009).** Dentro de `imitatio review
+  serve`, pestaña nueva que muestra de momento **Puyol · Aronensis** (selector
+  con Hirsche indicado como próximamente). Recompone el texto efectivo de la
+  capa local en páginas y líneas de ancho fijo, con **números de línea nuevos y
+  correlativos** siguiendo el texto (no los impresos originales), y debajo de
+  cada página el aparato crítico PUV en formato tradicional
+  (`N. lema] lectura testigos; om. testigos | comentario`). Las entradas de
+  título usan `Título.`; las lecturas base iguales al lema muestran solo sus
+  testigos; las omisiones se escriben `om.`; las colectivas se conservan
+  literales y la falta de testigos se marca `[sin testigo]` sin inventar siglas.
+- **Testigo preferente en Puyol.** Cuando Kempensis (`W-KEMP`, sigla `s2`)
+  consta entre los testigos explícitos de una lectura, se coloca en primer
+  lugar; si no consta, no se añade. La regla análoga para Hirsche (`W-ARON`,
+  `a1`) queda para la fase siguiente.
+- **Anclaje trazable y bloque sin anclar.** Cada variante se ancla al número de
+  línea donde aparece su lema en el versículo paginado; si el lema no se
+  localiza literalmente, es ambiguo, está vacío o falta la referencia, la
+  entrada pasa a «Aparato sin anclar / revisar» con su motivo, sin número de
+  línea inventado. En el Libro I: 1 066 entradas, 830 ancladas (25 de título) y
+  236 sin anclar.
+- **Nuevo módulo y API.** `src/imitatio/review/edition.py`; endpoint
+  `GET /api/workbench/book1/edition/<capítulo>?source=PUA`; la vista recalcula
+  el estado efectivo con los eventos locales (texto, lema, lecturas y
+  testigos), es de solo lectura y no toca originales. Al pulsar una entrada del
+  aparato se abre su página PUV en el visor derecho. Estilos de impresión
+  añadidos en `app.css`.
+- **Pruebas nuevas** en `tests/unit/test_review_workbench.py` (paginación,
+  formato del aparato, testigo preferente, omisión, colectivas, bloque sin
+  anclar, recálculo con ediciones locales y endpoint HTTP).
+  `uv run pytest -o addopts="" -q`: **219 passed**.
+
 ## [Sin versión de paquete] - 2026-12-30 - PUA limpio y resaltado fiable en PUA; limpieza de eventos antiguos
 
 - **PUA editable limpio.** `_clean_pua_editable_text` quita en la mesa de

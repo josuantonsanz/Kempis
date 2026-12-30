@@ -874,3 +874,402 @@ def test_workbench_cleans_dirty_overlay_text_for_hir_and_pua(tmp_path):
     pua = chapter["pua_fragments"][0]
     assert pua["text"] == "Ut sequitur\nHæc sunt verba."
     assert pua["edited"] is True
+
+def _configure_edition_variants(root: Path) -> None:
+    run_dir = root / "data" / "variants" / "book-01" / "run-test"
+    _write_jsonl(
+        run_dir / "variants.jsonl",
+        [
+            {
+                "variant_id": "VAR-PUV-TEST-TITLE",
+                "passage_id": "IC-B01-C001-U001",
+                "source_id": "PUV",
+                "apparatus_locator": {
+                    "source_id": "PUV",
+                    "pdf_page": 158,
+                    "printed_page": "70",
+                    "entry_number": "Titre)",
+                    "transcription_id": "T1",
+                    "char_start": 0,
+                    "char_end": 10,
+                },
+                "base_reading": {"text": "DE IMITATIONE CHRISTI", "edition": "HIR"},
+                "categories": ["LEX"],
+                "readings": [
+                    {
+                        "reading_id": "RD-TT-1",
+                        "text": "De imitatione",
+                        "attestation_ids": [],
+                        "witness_ids_explicit": ["W-ARON"],
+                    }
+                ],
+                "commentary_ids": [],
+                "apparatus_reference": {
+                    "chapter": 1,
+                    "kind": "title",
+                    "verse": None,
+                    "inferred": False,
+                    "resolution": "marcador_titre",
+                    "order": 0,
+                },
+                "review_status": "needs_review",
+            },
+            {
+                "variant_id": "VAR-PUV-TEST-A",
+                "passage_id": "IC-B01-C001-U001",
+                "source_id": "PUV",
+                "apparatus_locator": {
+                    "source_id": "PUV",
+                    "pdf_page": 158,
+                    "printed_page": "70",
+                    "entry_number": "1)",
+                    "transcription_id": "T1",
+                    "char_start": 0,
+                    "char_end": 10,
+                },
+                "base_reading": {"text": "Ut sequitur", "edition": "HIR"},
+                "categories": ["LEX"],
+                "readings": [
+                    {
+                        "reading_id": "RD-A-1",
+                        "text": "Ut sequitur",
+                        "is_base_reading": True,
+                        "witness_ids_explicit": ["W-ARON", "W-KEMP"],
+                    },
+                    {
+                        "reading_id": "RD-A-2",
+                        "text": "Sequitur",
+                        "witness_ids_explicit": ["W-KEMP", "W-RAVEN"],
+                        "collective_expressions": ["ceteri codices"],
+                    },
+                    {
+                        "reading_id": "RD-A-3",
+                        "text": None,
+                        "witness_ids_explicit": ["W-ARON"],
+                    },
+                ],
+                "commentary_ids": [],
+                "apparatus_reference": {
+                    "chapter": 1,
+                    "kind": "verse",
+                    "verse": 1,
+                    "inferred": False,
+                    "resolution": "marcador_numerico",
+                    "order": 1,
+                },
+                "review_status": "needs_review",
+            },
+            {
+                "variant_id": "VAR-PUV-TEST-B",
+                "passage_id": "IC-B01-C001-U001",
+                "source_id": "PUV",
+                "apparatus_locator": {
+                    "source_id": "PUV",
+                    "pdf_page": 158,
+                    "printed_page": "70",
+                    "entry_number": "—",
+                    "transcription_id": "T1",
+                    "char_start": 0,
+                    "char_end": 10,
+                },
+                "base_reading": {"text": "Hæc sunt verba", "edition": "HIR"},
+                "categories": ["TRP"],
+                "readings": [
+                    {
+                        "reading_id": "RD-B-1",
+                        "text": "Hæc verba sunt",
+                        "witness_ids_explicit": ["W-PARIS2"],
+                    }
+                ],
+                "commentary_ids": ["COM-TEST-1"],
+                "apparatus_reference": {
+                    "chapter": 1,
+                    "kind": "verse",
+                    "verse": 2,
+                    "inferred": False,
+                    "resolution": "guion_continuacion",
+                    "order": 2,
+                },
+                "review_status": "needs_review",
+            },
+            {
+                "variant_id": "VAR-PUV-TEST-C",
+                "passage_id": "IC-B01-C001-U001",
+                "source_id": "PUV",
+                "apparatus_locator": {
+                    "source_id": "PUV",
+                    "pdf_page": 158,
+                    "printed_page": "70",
+                    "entry_number": "—",
+                    "transcription_id": "T1",
+                    "char_start": 0,
+                    "char_end": 10,
+                },
+                "base_reading": {"text": "lema inexistente", "edition": "HIR"},
+                "categories": ["UNC"],
+                "readings": [
+                    {
+                        "reading_id": "RD-C-1",
+                        "text": "otra lectura",
+                        "witness_ids_explicit": [],
+                    }
+                ],
+                "commentary_ids": [],
+                "apparatus_reference": {
+                    "chapter": 1,
+                    "kind": "verse",
+                    "verse": 1,
+                    "inferred": True,
+                    "resolution": "guion_continuacion",
+                    "order": 3,
+                },
+                "review_status": "needs_review",
+            },
+            {
+                "variant_id": "VAR-PUV-TEST-E",
+                "passage_id": "IC-B01-C001-U001",
+                "source_id": "PUV",
+                "apparatus_locator": {
+                    "source_id": "PUV",
+                    "pdf_page": 158,
+                    "printed_page": "70",
+                    "entry_number": "—",
+                    "transcription_id": "T1",
+                    "char_start": 0,
+                    "char_end": 10,
+                },
+                "base_reading": {"text": "", "edition": "HIR"},
+                "categories": ["ADD"],
+                "readings": [
+                    {
+                        "reading_id": "RD-E-1",
+                        "text": "additio",
+                        "witness_ids_explicit": ["W-KEMP"],
+                    }
+                ],
+                "commentary_ids": [],
+                "apparatus_reference": {
+                    "chapter": 1,
+                    "kind": "verse",
+                    "verse": 2,
+                    "inferred": True,
+                    "resolution": "sin_marcador_en_aparato",
+                    "order": 4,
+                },
+                "review_status": "needs_review",
+            },
+        ],
+    )
+    _write_jsonl(
+        run_dir / "commentaries.jsonl",
+        [
+            {
+                "commentary_id": "COM-TEST-1",
+                "kind": "philological_note",
+                "text": "Nota de prueba\nsegunda línea",
+            }
+        ],
+    )
+
+
+def test_edition_puyol_paginates_and_builds_traditional_apparatus(tmp_path):
+    from imitatio.review.edition import build_edition
+
+    _make_workbench_project(tmp_path)
+    _configure_edition_variants(tmp_path)
+    edition = build_edition(tmp_path, 1, source="PUA")
+    assert edition is not None
+    assert edition["source"] == "PUA"
+    assert edition["source_label"] == "Puyol · Aronensis"
+    assert edition["human_reviewed"] is False
+    assert edition["preferred_witness"]["witness_id"] == "W-KEMP"
+    assert edition["preferred_witness"]["siglum"] == "s2"
+    assert edition["title"] == "DE IMITATIONE CHRISTI."
+
+    lines = [line for page in edition["pages"] for line in page["lines"]]
+    assert lines
+    assert [line["line_number"] for line in lines] == list(range(1, len(lines) + 1))
+    assert " ".join(line["text"] for line in lines).startswith(
+        "Ut sequitur me non ambulat in tenebris."
+    )
+    assert all(len(line["text"]) <= edition["line_width"] for line in lines)
+    assert lines[0]["verse"] == 1
+    assert sum(1 for line in lines if line["verse_start"]) == 2
+
+    entries = [
+        entry for page in edition["pages"] for entry in page["apparatus"]
+    ]
+    by_id = {entry["variant_id"]: entry for entry in entries}
+    title = by_id["VAR-PUV-TEST-TITLE"]
+    assert title["anchor_status"] == "title"
+    assert title["label"] == "Título."
+    assert title["line_number"] is None
+    assert title["text"].startswith("Título. DE IMITATIONE CHRISTI]")
+    assert any(
+        entry["variant_id"] == "VAR-PUV-TEST-TITLE"
+        for entry in edition["pages"][0]["apparatus"]
+    )
+
+    variant_a = by_id["VAR-PUV-TEST-A"]
+    assert variant_a["line_number"] == 1
+    assert variant_a["label"] == "1."
+    assert variant_a["lemma"] == "Ut sequitur"
+    assert variant_a["readings_text"] == (
+        "s2, a1; Sequitur s2, a2, ceteri codices; om. a1"
+    )
+    assert "s2" in variant_a["readings_text"]
+    assert variant_a["readings"][0]["witness_labels"] == ["s2", "a1"]
+
+    variant_b = by_id["VAR-PUV-TEST-B"]
+    assert variant_b["line_number"] == 2
+    assert variant_b["text"].endswith(" | Nota de prueba segunda línea")
+    assert variant_b["readings"][0]["witness_labels"]
+    assert "s2" not in variant_b["readings"][0]["witness_labels"]
+    assert variant_b["readings"][0]["preferred_witness_present"] is False
+
+    unanchored = {entry["variant_id"]: entry for entry in edition["unanchored"]}
+    assert set(unanchored) == {"VAR-PUV-TEST-C", "VAR-PUV-TEST-E"}
+    assert unanchored["VAR-PUV-TEST-C"]["anchor_status"] == "lema_no_localizado"
+    assert unanchored["VAR-PUV-TEST-C"]["line_number"] is None
+    assert unanchored["VAR-PUV-TEST-E"]["anchor_status"] == "lema_vacio"
+    assert "(sin lema)]" in unanchored["VAR-PUV-TEST-E"]["text"]
+
+    for page in edition["pages"]:
+        for entry in page["apparatus"]:
+            for reading in entry["readings"]:
+                if reading["preferred_witness_present"]:
+                    assert reading["witness_labels"][0] == "s2"
+
+
+def test_edition_puyol_reflow_pages_and_respects_limits(tmp_path):
+    from imitatio.review.edition import build_edition
+
+    _make_workbench_project(tmp_path)
+    _configure_edition_variants(tmp_path)
+    edition = build_edition(
+        tmp_path, 1, source="PUA", line_width=20, lines_per_page=2
+    )
+    assert edition is not None
+    lines = [line for page in edition["pages"] for line in page["lines"]]
+    assert [line["line_number"] for line in lines] == list(range(1, len(lines) + 1))
+    assert all(len(line["text"]) <= 20 for line in lines)
+    assert len(edition["pages"]) > 1
+    for page in edition["pages"]:
+        assert 1 <= len(page["lines"]) <= 2
+        assert page["line_start"] == page["lines"][0]["line_number"]
+        assert page["line_end"] == page["lines"][-1]["line_number"]
+        for entry in page["apparatus"]:
+            if entry["anchor_status"] != "title":
+                assert page["line_start"] <= entry["line_number"] <= page["line_end"]
+    assert sum(len(page["apparatus"]) for page in edition["pages"]) + len(
+        edition["unanchored"]
+    ) == edition["summary"]["apparatus_entries"]
+
+
+def test_edition_puyol_recalculates_with_local_edits(tmp_path):
+    from imitatio.review.edition import build_edition
+
+    _make_workbench_project(tmp_path)
+    _configure_edition_variants(tmp_path)
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "fragment",
+            "target_id": "PUA:IC-B01-C001-S001",
+            "action": "set_text",
+            "value": "Ut sequitur me non ambulat in tenebris.\nNova verba.",
+        },
+    )
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "variant",
+            "target_id": "VAR-PUV-TEST-A",
+            "action": "set_field",
+            "field": "reading:RD-A-2",
+            "value": "Sequitur (editado)",
+        },
+    )
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "variant",
+            "target_id": "VAR-PUV-TEST-A",
+            "action": "set_witnesses",
+            "field": "reading:RD-A-2",
+            "value": ["W-ARON"],
+        },
+    )
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "variant",
+            "target_id": "VAR-PUV-TEST-A",
+            "action": "set_witnesses",
+            "field": "reading:RD-A-3",
+            "value": ["W-ARON", "W-KEMP"],
+        },
+    )
+    edition = build_edition(tmp_path, 1, source="PUA")
+    assert edition is not None
+    text = " ".join(
+        line["text"] for page in edition["pages"] for line in page["lines"]
+    )
+    assert "Nova verba." in text
+    entry = next(
+        item
+        for page in edition["pages"]
+        for item in page["apparatus"]
+        if item["variant_id"] == "VAR-PUV-TEST-A"
+    )
+    assert "Sequitur (editado) a1" in entry["readings_text"]
+    assert "om. s2, a1" in entry["readings_text"]
+    assert entry["edited"] is True
+    assert "reading:RD-A-2" in entry["edited_fields"] or entry["edited_fields"]
+
+
+def test_workbench_edition_http_endpoint(tmp_path):
+    from urllib.error import HTTPError
+
+    _make_workbench_project(tmp_path)
+    _configure_edition_variants(tmp_path)
+    server = make_server(tmp_path, port=0, run_ids=[])
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        with urlopen(base + "/api/workbench/book1/edition/1?source=PUA") as response:
+            data = json.loads(response.read().decode("utf-8"))
+        assert response.status == 200
+        assert data["source_label"] == "Puyol · Aronensis"
+        assert data["summary"]["apparatus_entries"] == 5
+        with urlopen(base + "/api/workbench/book1/chapters/1") as response:
+            chapter = json.loads(response.read().decode("utf-8"))
+        assert chapter["counts"]["variants"] == 5
+        try:
+            urlopen(base + "/api/workbench/book1/edition/1?source=HIR")
+        except HTTPError as exc:
+            assert exc.code == 400
+        else:
+            raise AssertionError("HIR debe estar aún no disponible")
+        try:
+            urlopen(base + "/api/workbench/book1/edition/999?source=PUA")
+        except HTTPError as exc:
+            assert exc.code == 404
+        else:
+            raise AssertionError("Capítulo inexistente debe dar 404")
+        with urlopen(base + "/") as response:
+            html = response.read().decode("utf-8")
+        assert 'data-mode="edition"' in html
+        with urlopen(base + "/assets/app.js") as response:
+            script = response.read().decode("utf-8")
+        assert "renderEdition" in script
+        assert "/api/workbench/book1/edition/" in script
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)

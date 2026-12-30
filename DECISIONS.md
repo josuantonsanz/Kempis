@@ -38,6 +38,7 @@ No se borran las decisiones obsoletas: se marcan como superadas.
 | [EDR-006](docs/decisions/EDR-006-puv-page-boundaries.md) | Unidades de PUV partidas entre páginas (Q-30): auditoría por página impresa, reproceso con ambas páginas y superposición trazable sin modificar originales | Mitigación técnica aplicada (Libro I; revisión humana pendiente) | 2026-12-29 |
 | [EDR-007](docs/decisions/EDR-007-cross-audit-hir-pua-puv.md) | Auditoría cruzada HIR ↔ PUA + variantes PUV (Libro I): comparación normalizada por capítulo y clasificación trazable de diferencias sin corregir lecturas | Auditoría mecánica aplicada (Libro I; hipótesis parcial, revisión humana pendiente) | 2026-12-29 |
 | [EDR-008](docs/decisions/EDR-008-puv-verse-alignment.md) | Referencia del aparato PUV a capítulos/títulos/versículos de Puyol, orden de imprenta y agrupación en la mesa de trabajo | Aceptada como criterio mecánico (Libro I; revisión humana pendiente) | 2026-12-30 |
+| [EDR-009](docs/decisions/EDR-009-paginated-edition-apparatus.md) | Edición paginada y aparato crítico tradicional (Puyol, primera entrega): paginación rehecha, números de línea nuevos, testigo Kempensis primero cuando consta, bloque sin anclar | Aceptada como criterio mecánico y borrador de solo lectura (revisión humana pendiente) | 2026-12-30 |
 
 ## Decisiones operativas registradas fuera de ADR/EDR
 

@@ -33,6 +33,7 @@
         <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="pua">Puyol · Aronensis <span class="tab-count" id="count-pua"></span></button>
         <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="variants">Variantes PUV <span class="tab-count" id="count-variants"></span></button>
         <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="notes">Notas <span class="tab-count" id="count-notes"></span></button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="edition">Edición paginada</button>
       </div>
       <div class="list-controls">
         <label class="check"><input id="only-main" type="checkbox"> Mostrar solo texto principal</label>
@@ -56,6 +57,7 @@
           <li>Puedes borrar números de línea o de sección dentro del texto editable: el cambio queda solo en la capa local y no altera los identificadores, la concordancia ni el original.</li>
           <li>En <strong>Hirsche</strong> los textos se muestran agrupados por sección y, dentro de cada sección, por fragmentos finos alineados con Puyol; cada fragmento es editable, reordenable y se resalta por separado en el PDF.</li>
           <li><strong>Dividir aquí</strong> parte el fragmento en la posición del cursor en dos fragmentos (el segundo aparece justo debajo, con su propio rol editable). «Restaurar» en cualquiera de las dos partes deshace la división y recupera el fragmento original.</li>
+          <li><strong>Edición paginada</strong> (de momento Puyol · Aronensis) reconstruye el texto efectivo en páginas y líneas numeradas de nuevo siguiendo el texto, con el aparato crítico PUV debajo de cada página en formato tradicional (<code>N. lema] lectura testigos; om. testigos | comentario</code>). Los números de línea son nuevos, no los impresos originales. En Puyol se muestra primero el testigo Kempensis (<code>s2</code>) cuando consta en la lectura; las variantes cuyo lema no se puede anclar con seguridad se separan en «Sin anclar / revisar». Es un borrador derivado de solo lectura: se recalcula con tus ediciones locales y no modifica originales. Pulsa una entrada del aparato para abrir su página PUV en el visor.</li>
           <li>El botón <strong>MSK</strong> abre el facsímil del manuscrito en el visor derecho, con zoom y navegación por página. El zoom y el arrastre funcionan en las imágenes de página y en MSK. El resaltado de la zona localizada es orientativo y se apoya en la capa de texto del PDF.</li>
         </ul>
       </details>

@@ -30,7 +30,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 215 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 219 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -174,6 +174,20 @@
   archivos fuente no se modifican. La localización PUA usa líneas visuales de
   la columna central con similitud de caracteres, porque la capa de texto de
   su PDF es un OCR antiguo ruidoso.
+- **Edición paginada con aparato crítico (EDR-009, 2026-12-30):** nueva
+  pestaña **Edición paginada** en la mesa de trabajo local, de momento con
+  **Puyol · Aronensis** (Hirsche reservado para la fase siguiente). Recompone el
+  texto efectivo en páginas y líneas numeradas de nuevo siguiendo el texto y
+  muestra debajo de cada página el aparato PUV tradicional
+  (`N. lema] lectura testigos; om. testigos | comentario`). En Puyol,
+  Kempensis (`s2`) aparece primero cuando consta en la lectura; las lecturas
+  base iguales al lema muestran solo sus testigos y las colectivas se conservan
+  literales. Las variantes sin anclaje literal seguro van a «Aparato sin anclar
+  / revisar». Vista derivada de solo lectura, recalculada con la capa local;
+  endpoint `GET /api/workbench/book1/edition/<capítulo>?source=PUA`; pulsar una
+  entrada abre su página PUV en el visor. El Libro I queda en 1 066 entradas de
+  aparato: 830 ancladas (25 de título) y 236 sin anclar por lema no localizado,
+  vacío o referencia ausente, sin inventar números.
 - **Página web experimental del Libro I (2026-12-29):**
   `publication/web/experimentos/libro-i.html` (generada por
   `scripts/build_book1_web.py` con `src/imitatio/publication/book1_page.py`)

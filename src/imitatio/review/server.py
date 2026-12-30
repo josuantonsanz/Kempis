@@ -26,6 +26,7 @@ from imitatio.review.library import (
     render_msk_page_png,
     resolve_runs,
 )
+from imitatio.review.edition import build_edition
 from imitatio.review.workbench import (
     build_workbench_chapter,
     list_witness_catalog,
@@ -136,6 +137,28 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
             self._send_json(
                 200, {"events": list_workbench_events(self.project_root, chapter_filter)}
             )
+            return
+        if path.startswith("/api/workbench/book1/edition/"):
+            raw = path[len("/api/workbench/book1/edition/") :].strip("/")
+            if raw.isdigit():
+                query = parse_qs(urlparse(self.path).query)
+                source = (query.get("source") or ["PUA"])[0]
+                try:
+                    edition = build_edition(
+                        self.project_root,
+                        int(raw),
+                        source=source,
+                        run_ids=self.run_ids,
+                    )
+                except ValueError as exc:
+                    self._send_json(400, {"error": str(exc)})
+                    return
+                if edition is not None:
+                    self._send_json(200, edition)
+                else:
+                    self._send_json(404, {"error": "Capítulo sin fragmentos estructurados"})
+                return
+            self._send_text(404, "Capítulo inválido")
             return
         if path.startswith("/api/workbench/book1/chapters/"):
             raw = path[len("/api/workbench/book1/chapters/") :].strip("/")

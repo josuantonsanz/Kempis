@@ -43,6 +43,13 @@
     drag: null,
     witnesses: [],
     witnessById: {},
+    edition: {
+      source: "PUA",
+      data: null,
+      chapter: null,
+      loading: false,
+      error: null,
+    },
   };
 
   function el(id) { return document.getElementById(id); }
@@ -115,6 +122,7 @@
     if (mode === "pua") { return chapter.pua_fragments || []; }
     if (mode === "notes") { return chapter.notes || []; }
     if (mode === "variants") { return chapter.variants || []; }
+    if (mode === "edition") { return []; }
     return [];
   }
 
@@ -241,8 +249,19 @@
       button.classList.toggle("active", active);
       button.setAttribute("aria-selected", String(active));
     });
+    var workbench = document.querySelector(".workbench");
+    if (workbench) { workbench.classList.toggle("edition-mode", mode === "edition"); }
+    var onlyMainLabel = el("only-main") ? el("only-main").parentElement : null;
+    if (onlyMainLabel) { onlyMainLabel.style.visibility = mode === "edition" ? "hidden" : ""; }
     state.selectedId = null;
     state.viewer.itemId = null;
+    renderChapterHeader();
+    if (mode === "edition") {
+      renderList();
+      clearViewer("Pulsa una entrada del aparato crítico para abrir su página PUV.");
+      loadEdition(true);
+      return;
+    }
     renderList();
     var items = visibleItems();
     if (items.length) {
@@ -297,13 +316,19 @@
     el("mode-hint").textContent =
       state.mode === "variants"
         ? "Agrupadas por versículo de Puyol (texto no editable); edita lema y lecturas"
-        : "Edita el texto; clic para ver la página";
+        : state.mode === "edition"
+          ? "Puyol · Aronensis · texto paginado y aparato crítico derivados (borrador)"
+          : "Edita el texto; clic para ver la página";
     updateLayerStatus();
   }
 
   function renderList() {
     var container = el("item-list");
     container.textContent = "";
+    if (state.mode === "edition") {
+      renderEdition(container);
+      return;
+    }
     var items = visibleItems();
     if (!items.length) {
       var message = state.mode === "variants"
@@ -415,6 +440,240 @@
       section.appendChild(cards);
       container.appendChild(section);
     });
+  }
+
+  function loadEdition(force) {
+    var chapterNumber = state.chapterNumber;
+    if (!chapterNumber) { return Promise.resolve(null); }
+    if (
+      !force &&
+      state.edition.data &&
+      state.edition.chapter === chapterNumber
+    ) {
+      return Promise.resolve(state.edition.data);
+    }
+    state.edition.loading = true;
+    state.edition.error = null;
+    state.edition.chapter = chapterNumber;
+    state.edition.data = null;
+    if (state.mode === "edition") { renderList(); }
+    var url = "/api/workbench/book1/edition/" +
+      encodeURIComponent(chapterNumber) +
+      "?source=" + encodeURIComponent(state.edition.source);
+    return api(url)
+      .then(function (data) {
+        if (state.chapterNumber !== chapterNumber) { return data; }
+        state.edition.data = data;
+        state.edition.loading = false;
+        state.edition.chapter = chapterNumber;
+        if (state.mode === "edition") { renderList(); }
+        return data;
+      })
+      .catch(function (err) {
+        if (state.chapterNumber !== chapterNumber) { return null; }
+        state.edition.loading = false;
+        state.edition.error = err.message;
+        state.edition.data = null;
+        if (state.mode === "edition") {
+          renderList();
+          setSaveStatus("Error al cargar la edición paginada: " + err.message, "err");
+        }
+        return null;
+      });
+  }
+
+  function openEditionVariant(variantId, node) {
+    var item = findItemById(variantId);
+    if (!item) { return; }
+    document.querySelectorAll(".edition-apparatus-entry.active").forEach(function (entry) {
+      entry.classList.remove("active");
+    });
+    if (node) { node.classList.add("active"); }
+    state.selectedId = variantId;
+    state.viewer.itemId = null;
+    showViewerForItem(item);
+  }
+
+  function buildEditionEntry(entry) {
+    var li = document.createElement("div");
+    var isAnchored = entry.anchor_status === "exact" || entry.anchor_status === "title";
+    li.className = "edition-apparatus-entry" + (isAnchored ? "" : " approx");
+    li.dataset.variantId = entry.variant_id || "";
+    li.tabIndex = 0;
+    li.setAttribute("role", "button");
+    li.title = entry.anchor_note || "Ver variante y página PUV";
+    li.appendChild(textNode("span", "apparatus-label", entry.label || "s. l."));
+    li.appendChild(document.createTextNode(" "));
+    li.appendChild(textNode(
+      "span",
+      "apparatus-lemma",
+      (entry.lemma || "(sin lema)") + "]"
+    ));
+    li.appendChild(document.createTextNode(" "));
+    li.appendChild(textNode("span", "apparatus-readings", entry.readings_text || ""));
+    if (entry.commentary) {
+      li.appendChild(textNode("span", "apparatus-sep", " | "));
+      li.appendChild(textNode("span", "apparatus-commentary", entry.commentary));
+    }
+    if (!isAnchored) {
+      li.appendChild(textNode("span", "apparatus-flag", " *"));
+    }
+    function open(ev) {
+      ev.stopPropagation();
+      openEditionVariant(entry.variant_id, li);
+    }
+    li.addEventListener("click", open);
+    li.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        open(ev);
+      }
+    });
+    return li;
+  }
+
+  function renderEdition(container) {
+    if (!state.chapter) { return; }
+    var edition = state.edition;
+    var toolbar = textNode("div", "edition-toolbar");
+    var sourceLabel = document.createElement("label");
+    sourceLabel.appendChild(document.createTextNode("Fuente "));
+    var sourceSelect = document.createElement("select");
+    sourceSelect.id = "edition-source";
+    sourceSelect.setAttribute("aria-label", "Fuente de la edición paginada");
+    var puyolOption = document.createElement("option");
+    puyolOption.value = "PUA";
+    puyolOption.textContent = "Puyol · Aronensis";
+    var hirscheOption = document.createElement("option");
+    hirscheOption.value = "HIR";
+    hirscheOption.textContent = "Hirsche (próximamente)";
+    hirscheOption.disabled = true;
+    sourceSelect.appendChild(puyolOption);
+    sourceSelect.appendChild(hirscheOption);
+    sourceSelect.value = edition.source || "PUA";
+    sourceSelect.addEventListener("change", function () {
+      edition.source = sourceSelect.value;
+      loadEdition(true);
+    });
+    sourceLabel.appendChild(sourceSelect);
+    toolbar.appendChild(sourceLabel);
+    toolbar.appendChild(textNode(
+      "span",
+      "hint",
+      "Borrador derivado de la capa local; los originales no se modifican"
+    ));
+    container.appendChild(toolbar);
+
+    if (edition.loading && !edition.data) {
+      container.appendChild(textNode("p", "empty-list", "Cargando edición paginada…"));
+      return;
+    }
+    if (edition.error) {
+      container.appendChild(textNode(
+        "p",
+        "empty-list",
+        "No se pudo cargar la edición paginada: " + edition.error
+      ));
+      return;
+    }
+    if (!edition.data || edition.chapter !== state.chapterNumber) {
+      container.appendChild(textNode("p", "empty-list", "Cargando edición paginada…"));
+      return;
+    }
+    var data = edition.data;
+    var summary = data.source_label + " · " +
+      ((data.summary && data.summary.pages) || 0) + " página(s) · " +
+      ((data.summary && data.summary.lines) || 0) + " líneas · " +
+      ((data.summary && data.summary.anchored) || 0) + " entrada(s) anclada(s) · " +
+      ((data.summary && data.summary.unanchored) || 0) + " sin anclar";
+    var preferred = data.preferred_witness || {};
+    if (preferred.siglum) {
+      summary += " · Primero " + preferred.siglum +
+        (preferred.editorial_name ? " (" + preferred.editorial_name + ")" : "") +
+        " cuando consta";
+    }
+    container.appendChild(textNode("p", "edition-summary", summary));
+
+    if (!data.pages || !data.pages.length) {
+      container.appendChild(textNode(
+        "p",
+        "empty-list",
+        "No hay texto Puyol suficiente para paginar este capítulo."
+      ));
+      return;
+    }
+
+    data.pages.forEach(function (page) {
+      var pageEl = document.createElement("article");
+      pageEl.className = "edition-page";
+      var head = textNode("header", "edition-page-head");
+      head.appendChild(textNode("h2", null, "Página " + page.page));
+      head.appendChild(textNode(
+        "span",
+        "edition-page-range",
+        "líneas " + page.line_start + "–" + page.line_end
+      ));
+      pageEl.appendChild(head);
+
+      var textBox = textNode("div", "edition-text");
+      (page.lines || []).forEach(function (line) {
+        var row = textNode(
+          "div",
+          "edition-line" + (line.verse_start ? " verse-start" : "")
+        );
+        row.dataset.line = String(line.line_number);
+        row.appendChild(textNode("span", "edition-line-no", String(line.line_number)));
+        row.appendChild(textNode("span", "edition-line-text", line.text));
+        if (line.verse_start) {
+          row.title = "v. " + line.verse + (line.verse_inferred ? " (número inferido)" : "");
+        }
+        textBox.appendChild(row);
+      });
+      pageEl.appendChild(textBox);
+
+      var apparatus = textNode("section", "edition-apparatus");
+      var appHead = textNode("div", "edition-apparatus-head");
+      appHead.appendChild(textNode("strong", null, "Aparato crítico PUV"));
+      appHead.appendChild(textNode(
+        "span",
+        "hint",
+        " " + (page.apparatus || []).length + " entrada(s)"
+      ));
+      apparatus.appendChild(appHead);
+      if (!(page.apparatus || []).length) {
+        apparatus.appendChild(textNode(
+          "p",
+          "edition-empty-apparatus",
+          "Sin variantes ancladas en esta página."
+        ));
+      } else {
+        (page.apparatus || []).forEach(function (entry) {
+          apparatus.appendChild(buildEditionEntry(entry));
+        });
+      }
+      pageEl.appendChild(apparatus);
+      container.appendChild(pageEl);
+    });
+
+    if (data.unanchored && data.unanchored.length) {
+      var unanchored = textNode("section", "edition-unanchored");
+      var unHead = textNode("div", "edition-apparatus-head");
+      unHead.appendChild(textNode(
+        "strong",
+        null,
+        "Aparato sin anclar / revisar (" + data.unanchored.length + ")"
+      ));
+      unanchored.appendChild(unHead);
+      unanchored.appendChild(textNode(
+        "p",
+        "hint",
+        "El lema no se localiza literalmente en el versículo paginado o falta la referencia; no se asigna número de línea por aproximación."
+      ));
+      data.unanchored.forEach(function (entry) {
+        unanchored.appendChild(buildEditionEntry(entry));
+      });
+      container.appendChild(unanchored);
+    }
   }
 
   function buildCardHeader(item) {
@@ -1220,6 +1479,18 @@
       .then(function (chapter) {
         state.chapter = chapter;
         state.chapterNumber = chapter.chapter;
+        state.edition.data = null;
+        state.edition.chapter = null;
+        if (state.mode === "edition") {
+          if (chapter.msk_start_page) { state.mskPage = chapter.msk_start_page; }
+          state.selectedId = null;
+          state.viewer.itemId = null;
+          renderChapterHeader();
+          renderList();
+          clearViewer("Pulsa una entrada del aparato crítico para abrir su página PUV.");
+          loadEdition(true);
+          return chapter;
+        }
         var keepId = options.selectId !== undefined ? options.selectId : state.selectedId;
         if (options.keepViewer) {
           // Conservar la vista y el visor; solo se refresca la lista/estado.
@@ -1276,12 +1547,15 @@
       select.appendChild(option);
     });
     select.addEventListener("change", function () {
-      state.mode = "hir";
-      document.querySelectorAll(".mode-tab").forEach(function (button) {
-        var active = button.dataset.mode === "hir";
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-selected", String(active));
-      });
+      var keepEdition = state.mode === "edition";
+      if (!keepEdition) {
+        state.mode = "hir";
+        document.querySelectorAll(".mode-tab").forEach(function (button) {
+          var active = button.dataset.mode === "hir";
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-selected", String(active));
+        });
+      }
       loadChapter(Number(select.value), { selectId: null });
     });
   }
