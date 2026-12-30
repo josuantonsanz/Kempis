@@ -4,6 +4,16 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Mesa de trabajo: scroll estable al escribir y visor reiniciado
+
+- Corregido el salto al escribir en un fragmento/nota: `autoGrow` ya no
+  colapsa temporalmente la altura del textarea en cada pulsación ni deja su
+  `scrollTop` desplazado; la línea del cursor permanece en su sitio y la lista
+  no se mueve.
+- Al cambiar de fragmento, de página PDF o de página MSK, el visor reinicia su
+  desplazamiento arriba (`scrollTop`/`scrollLeft` a 0) en lugar de conservar el
+  scroll de la página anterior.
+
 ## [Sin versión de paquete] - 2026-12-30 - Mesa de trabajo: dividir fragmentos
 
 - Nuevo botón **Dividir aquí** en cada fragmento/nota de la mesa de trabajo:

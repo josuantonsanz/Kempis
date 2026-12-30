@@ -71,10 +71,23 @@
     return node;
   }
 
-  function autoGrow(textarea) {
+  function autoGrow(textarea, allowShrink) {
     if (!textarea) { return; }
-    textarea.style.height = "auto";
-    textarea.style.height = Math.max(textarea.scrollHeight, 34) + "px";
+    if (allowShrink) {
+      textarea.style.height = "auto";
+      textarea.style.height = Math.max(textarea.scrollHeight, 34) + "px";
+      textarea.scrollTop = 0;
+      return;
+    }
+    // Mientras se escribe, no colapsar la altura: un colapso provisional
+    // hace que el navegador ajuste el scroll interno de la lista y deje la
+    // línea del cursor abajo del todo.
+    var current = textarea.getBoundingClientRect().height;
+    var needed = textarea.scrollHeight;
+    if (needed > current + 1) {
+      textarea.style.height = Math.ceil(needed) + "px";
+    }
+    textarea.scrollTop = 0;
   }
 
   function setSaveStatus(text, kind) {
@@ -283,7 +296,9 @@
         item.target_type === "variant" ? buildVariantCard(item) : buildFragmentCard(item)
       );
     });
-    container.querySelectorAll("textarea").forEach(autoGrow);
+    container.querySelectorAll("textarea").forEach(function (textarea) {
+      autoGrow(textarea, true);
+    });
   }
 
   function buildCardHeader(item) {
@@ -358,7 +373,7 @@
     textarea.spellcheck = false;
     textarea.setAttribute("aria-label", "Texto de " + itemLabel(item));
     textarea.addEventListener("focus", function () { selectItem(item.id); });
-    textarea.addEventListener("input", function () { autoGrow(textarea); });
+    textarea.addEventListener("input", function () { autoGrow(textarea, false); });
     var saved = textNode("span", "saved-state", item.edited ? "editado" : "");
     textarea.addEventListener("change", function () {
       saveText(item, textarea.value, textarea, saved);
@@ -411,7 +426,7 @@
     baseArea.spellcheck = false;
     baseArea.setAttribute("aria-label", "Lema de " + item.variant_id);
     baseArea.addEventListener("focus", function () { selectItem(item.id); });
-    baseArea.addEventListener("input", function () { autoGrow(baseArea); });
+    baseArea.addEventListener("input", function () { autoGrow(baseArea, false); });
     var baseSaved = textNode("span", "saved-state", item.edited_fields && item.edited_fields.indexOf("base_text") >= 0 ? "editado" : "");
     baseArea.addEventListener("change", function () {
       saveVariantField(item, "base_text", baseArea.value, baseArea, baseSaved);
@@ -449,7 +464,7 @@
       }
       area.setAttribute("aria-label", "Lectura " + reading.reading_id + " de " + item.variant_id);
       area.addEventListener("focus", function () { selectItem(item.id); });
-      area.addEventListener("input", function () { autoGrow(area); });
+      area.addEventListener("input", function () { autoGrow(area, false); });
       var saved = textNode("span", "saved-state", reading.edited ? "editado" : "");
       area.addEventListener("change", function () {
         saveVariantField(item, "reading:" + reading.reading_id, area.value, area, saved);
@@ -780,10 +795,19 @@
     });
   }
 
+  function resetViewerScroll() {
+    var scroll = el("viewer-scroll");
+    if (scroll) {
+      scroll.scrollTop = 0;
+      scroll.scrollLeft = 0;
+    }
+  }
+
   function loadViewerPage(index) {
     var pages = state.viewer.pages || [];
     var img = el("viewer-image");
     var missing = el("viewer-missing");
+    resetViewerScroll();
     if (!pages.length) {
       img.hidden = true;
       img.removeAttribute("src");
@@ -877,6 +901,7 @@
 
   function loadMskPage(page) {
     var info = state.mskInfo;
+    resetViewerScroll();
     if (!info || !info.available) {
       el("msk-missing").hidden = false;
       el("msk-missing").textContent = "MSK no está disponible en la interfaz.";

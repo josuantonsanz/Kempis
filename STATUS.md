@@ -145,7 +145,9 @@
   identificadores, la concordancia ni los originales. **Dividir aquí** parte un
   fragmento o nota en la posición del cursor en dos partes (la segunda con ID
   derivado `~S01` y rol propio); «Restaurar» en cualquiera de las partes deshace
-  la división y recupera el original.
+  la división y recupera el original. Corregido el salto de scroll al escribir
+  (autoGrow ya no colapsa el textarea) y reiniciado el scroll del visor al
+  cambiar de página o fragmento.
 - **Página web experimental del Libro I (2026-12-29):**
   `publication/web/experimentos/libro-i.html` (generada por
   `scripts/build_book1_web.py` con `src/imitatio/publication/book1_page.py`)
