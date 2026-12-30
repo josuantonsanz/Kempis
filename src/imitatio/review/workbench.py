@@ -26,6 +26,7 @@ from imitatio.alignment.apparatus import (
     reference_for_variant,
     split_pua_fragment_text,
 )
+from imitatio.alignment.segments import SUPERSCRIPT_CHARS
 from imitatio.extraction.variants import load_converted_variants
 from imitatio.review.locate import (
     locate_in_page,
@@ -266,6 +267,67 @@ def _clean_hir_editable_text(
     return "\n".join(cleaned).strip()
 
 
+_PUA_ROMAN_RE = re.compile(
+    r"^((?:XXIV|XXIII|XXII|XXI|XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I))"
+    r"(?=$|[.,:\s§º]|[" + re.escape(SUPERSCRIPT_CHARS) + r"]|\d)"
+)
+_PUA_SUPERSCRIPT_RE = re.compile(
+    r"^[" + re.escape(SUPERSCRIPT_CHARS) + r"]+\s*"
+)
+_PUA_ARABIC_RE = re.compile(r"^\d{1,3}(?:[.,:]\s*|\s+)")
+
+
+def _strip_pua_leading_markers(line: str) -> str:
+    value = str(line or "").lstrip()
+    for _ in range(4):
+        changed = False
+        roman = _PUA_ROMAN_RE.match(value)
+        if roman:
+            value = value[roman.end():].lstrip()
+            while value[:1] in ".,:§º":
+                value = value[1:].lstrip()
+            changed = True
+        superscript = _PUA_SUPERSCRIPT_RE.match(value)
+        if superscript:
+            value = value[superscript.end():]
+            changed = True
+        else:
+            arabic = _PUA_ARABIC_RE.match(value)
+            if arabic:
+                value = value[arabic.end():]
+                changed = True
+        while value[:1] in "§ ":
+            value = value[1:].lstrip()
+        if not changed:
+            break
+    return value.strip()
+
+
+def _clean_pua_editable_text(text: str | None) -> str:
+    """Texto PUA limpio solo para la mesa de trabajo: sin números ni secciones."""
+    cleaned: list[str] = []
+    for raw_line in str(text or "").strip().splitlines():
+        line = _strip_pua_leading_markers(raw_line)
+        if line:
+            cleaned.append(line)
+    return "\n".join(cleaned).strip()
+
+
+def _clean_editable_fragment_text(item: dict[str, Any], text: str | None) -> str:
+    kind = str(item.get("kind") or "")
+    if kind == "pua_fragment":
+        return _clean_pua_editable_text(text)
+    if kind in {"hir_fragment", "hir_section"}:
+        return _clean_hir_editable_text(
+            text,
+            section_start=(
+                kind == "hir_section" or item.get("row_number") == 1
+            ),
+            section_marker=item.get("section_marker"),
+        )
+    return str(text or "")
+
+
 def _fine_row_pages(
     row_text: str,
     section_pages: list[int],
@@ -321,14 +383,17 @@ def _base_chapter(
     puyol_verses: list[dict[str, Any]] = []
     for chunk in verse_index["verses"]:
         pages = [int(page) for page in (chunk.get("pages") or [])]
+        raw_chunk_text = str(chunk.get("text") or "")
+        clean_chunk_text = _clean_pua_editable_text(raw_chunk_text)
         puyol_verses.append(
             {
                 "verse": int(chunk["verse"]),
                 "visible_verse": chunk.get("visible_verse"),
                 "inferred": bool(chunk.get("inferred")),
                 "inferred_reason": chunk.get("inferred_reason"),
-                "text": chunk.get("text") or "",
-                "original_text": chunk.get("text") or "",
+                "text": clean_chunk_text,
+                "original_text": clean_chunk_text,
+                "raw_text": raw_chunk_text,
                 "fragment_seq": int(chunk.get("fragment_seq") or 0),
                 "fragment_id": chunk.get("fragment_id"),
                 "pages": pages,
@@ -404,6 +469,8 @@ def _base_chapter(
                 first_chunk["verse"] if first_chunk else pua.get("verse")
             )
             inferred_verse = bool(first_chunk.get("inferred")) if first_chunk else False
+            raw_pua_text = str(pua.get("text") or "")
+            clean_pua_text = _clean_pua_editable_text(raw_pua_text)
             pua_fragments.append(
                 {
                     "id": f"PUA:{prefix}-S{seq:03d}",
@@ -424,8 +491,9 @@ def _base_chapter(
                     "original_verse_effective": effective_verse,
                     "original_verse_inferred": inferred_verse,
                     "section_marker": pua.get("section_marker"),
-                    "text": pua.get("text") or "",
-                    "original_text": pua.get("text") or "",
+                    "text": clean_pua_text,
+                    "original_text": clean_pua_text,
+                    "raw_text": raw_pua_text,
                     "role": "main_text",
                     "original_role": "main_text",
                     "review_status": "needs_review",
@@ -913,7 +981,9 @@ def _apply_events(
             continue
         key, index, item = found
         if action == "set_text":
-            item["text"] = str(event.get("value") or "")
+            item["text"] = _clean_editable_fragment_text(
+                item, str(event.get("value") or "")
+            )
         elif action == "set_role":
             item["role"] = str(event.get("value") or item.get("role") or "main_text")
         elif action == "set_verse":
@@ -999,7 +1069,10 @@ def _apply_events(
             if item.get("split_from")
         }
         for item in items:
-            item["original_text"] = item.get("original_text", item.get("text", ""))
+            item["text"] = _clean_editable_fragment_text(item, item.get("text") or "")
+            item["original_text"] = _clean_editable_fragment_text(
+                item, item.get("original_text", item.get("text", ""))
+            )
             item["original_role"] = item.get(
                 "original_role",
                 "note" if item.get("target_type") == "note" else "main_text",

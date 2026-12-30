@@ -4,6 +4,29 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - PUA limpio y resaltado fiable en PUA; limpieza de eventos antiguos
+
+- **PUA editable limpio.** `_clean_pua_editable_text` quita en la mesa de
+  trabajo los números de versículo/línea y marcas romanas de sección al inicio
+  de cada línea de los fragmentos PUA (`1`, `²`, `II`, `VI²⁹`, `V21`, etc.) y
+  los espacios extremos; el texto bruto original queda en `raw_text` y los
+  archivos de `data/structured/` no se modifican. El texto de los versículos
+  de Puyol que muestra la pestaña de variantes se limpia igualmente para su
+  lectura.
+- **Eventos locales antiguos.** Al reproducir la capa local se vuelve a limpiar
+  el texto de HIR y PUA (`set_text` y pass final), de modo que eventos
+  guardados antes de esta limpieza no reintroducen números de línea o marcas
+  de sección (p. ej. el `5` que quedaba en HIR `IC-B01-C001-U001-F002`). No se
+  borra ningún evento local.
+- **Localización PUA robusta.** La capa de texto del PDF de PUA tiene OCR
+  antiguo muy ruidoso; para PUA se localizan líneas visuales de la columna
+  central y se emparejan por similitud de caracteres (con `ſ`/`f`→`s`), con
+  respaldo al emparejamiento exacto. Mejora la cobertura del recuadro en
+  fragmentos PUA (cobertura de líneas ~95 % en auditoría local).
+- Pruebas nuevas/actualizadas en `tests/unit/test_locate.py` y
+  `tests/unit/test_review_workbench.py`.
+  `uv run pytest -o addopts="" -q`: **215 passed**.
+
 ## [Sin versión de paquete] - 2026-12-30 - Mejor localización del resaltado con s alta/f
 
 - `src/imitatio/review/locate.py`: la normalización de tokens para localizar

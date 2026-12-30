@@ -101,6 +101,41 @@ def test_merge_paragraph_boxes_groups_lines_by_vertical_gap():
     assert merge_paragraph_boxes([]) == []
 
 
+def test_locate_pua_uses_fuzzy_visual_lines(tmp_path):
+    pdf_path = tmp_path / "corpus" / "editions" / "PUA" / "original" / "test.pdf"
+    doc = pymupdf.open()
+    page = doc.new_page(width=600, height=800)
+    page.insert_text((120, 120), "fequitur me non ambulat in tenebris", fontsize=14)
+    page.insert_text((120, 150), "Hoc facit verbum fanctum et iustum", fontsize=14)
+    pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    doc.save(pdf_path)
+    doc.close()
+    (tmp_path / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "config" / "sources.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "sources": [
+                    {
+                        "source_id": "PUA",
+                        "file": {"path": pdf_path.relative_to(tmp_path).as_posix()},
+                    }
+                ]
+            },
+            allow_unicode=True,
+        ),
+        encoding="utf-8",
+    )
+    boxes = locate_in_page(
+        tmp_path,
+        "PUA",
+        1,
+        "Sequitur me non ambulat in tenebris\nHoc facit verbum sanctum et iustum",
+    )
+    assert len(boxes) >= 1
+    union_bottom = max(box["y"] + box["h"] for box in boxes)
+    assert union_bottom > 0.12
+
+
 def test_locate_in_page_handles_pdf_without_text_layer(tmp_path):
     pdf_path = tmp_path / "corpus" / "TST" / "original" / "empty.pdf"
     doc = pymupdf.open()

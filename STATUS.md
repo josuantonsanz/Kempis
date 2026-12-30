@@ -30,7 +30,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 213 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 215 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -167,8 +167,13 @@
   fragmentos finos HIR↔PUA (`HIR:<fine_id>`) editables, reordenables e
   independientes para el visor; sin alineación fina se conserva la sección.
   En la copia editable de HIR se quitan automáticamente los saltos de línea
-  extremos, los números de línea y el marcador de inicio de sección; el texto
-  bruto original queda en `raw_text` y los archivos fuente no se modifican.
+  extremos, los números de línea y el marcador de inicio de sección; en PUA se
+  quitan los números de versículo/línea y las marcas romanas de sección. La
+  limpieza se reaplica al reproducir eventos locales antiguos para que no
+  reintroduzcan números; el texto bruto original queda en `raw_text` y los
+  archivos fuente no se modifican. La localización PUA usa líneas visuales de
+  la columna central con similitud de caracteres, porque la capa de texto de
+  su PDF es un OCR antiguo ruidoso.
 - **Página web experimental del Libro I (2026-12-29):**
   `publication/web/experimentos/libro-i.html` (generada por
   `scripts/build_book1_web.py` con `src/imitatio/publication/book1_page.py`)

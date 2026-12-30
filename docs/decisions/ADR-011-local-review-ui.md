@@ -29,9 +29,12 @@ variantes PUV editables junto a su PDF.
     `HIR:<fine_id>`; si no existe alineación fina se conserva la sección como
     fragmento único. La copia editable de Hirsche elimina los saltos de línea
     iniciales/finales, los números de línea de Hirsche y el marcador de inicio
-    de sección del primer fragmento; el texto limpio es `text`/`original_text`
-    y el bruto original queda en `raw_text` sin modificar los archivos fuente.
-    **Puyol · Aronensis** muestra los fragmentos PUA con su
+    de sección del primer fragmento; la de Puyol elimina los números de
+    versículo/línea y las marcas romanas de sección al inicio de línea. El
+    texto limpio es `text`/`original_text`, el bruto original queda en
+    `raw_text` sin modificar los archivos fuente y la limpieza se reaplica al
+    reproducir eventos locales antiguos. **Puyol · Aronensis** muestra los
+    fragmentos PUA con su
     sección y versículo, y **Variantes PUV** agrupa por título/versículo de
     Puyol;
   - derecha: visor de la página del PDF elegido con pestañas de página si el
@@ -86,7 +89,9 @@ variantes PUV editables junto a su PDF.
   y en los fragmentos su texto original, con un indicio vertical para
   desambiguar coincidencias breves. En la comparación de tokens se normalizan
   `ſ` y `f` (s alta de la capa de texto del PDF) a `s` de forma simétrica,
-  solo para localizar.
+  solo para localizar. Para PUA, cuya capa de texto embebida es un OCR antiguo
+  muy ruidoso, se reconstruyen líneas visuales de la columna central y se
+  emparejan por similitud de caracteres con respaldo al emparejamiento exacto.
 - **Notas.** Se incluyen el aparato crítico HIR separado y las notas marginales
   y a pie de PUA de las páginas del capítulo, con texto editable, rol y orden.
 - **API local nueva:**

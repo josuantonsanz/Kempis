@@ -224,6 +224,8 @@ def test_build_workbench_chapter_base(tmp_path):
     ]
     pua = chapter["pua_fragments"][0]
     assert pua["id"] == "PUA:IC-B01-C001-S001"
+    assert pua["text"].startswith("Ut sequitur")
+    assert pua["raw_text"].startswith("I 1 Ut sequitur")
     assert pua["page_links"] == [
         {"pdf_page": 73, "image_url": "/media/page/PUA/73"}
     ]
@@ -466,13 +468,13 @@ def test_workbench_split_fragment_and_restore(tmp_path):
     assert len(chapter["hir_fragments"]) == 2
     first, second = chapter["hir_fragments"]
     assert first["id"] == "HIR:IC-B01-C001-U001"
-    assert first["text"] == original_text[:offset]
+    assert first["text"] == original_text[:offset].strip()
     assert first["original_text"] == original_text
     assert "split" in first["edited_fields"]
     assert second["id"] == "HIR:IC-B01-C001-U001~S01"
     assert second["split_from"] == "HIR:IC-B01-C001-U001"
-    assert second["text"] == original_text[offset:]
-    assert second["original_text"] == original_text[offset:]
+    assert second["text"] == original_text[offset:].strip()
+    assert second["original_text"] == original_text[offset:].strip()
     assert second["edited"] is True
     assert "split" in second["edited_fields"]
 
@@ -662,9 +664,9 @@ def test_workbench_variant_groups_and_editable_verse(tmp_path):
     assert groups[1]["verse"] == 1
     assert groups[1]["variant_ids"] == ["VAR-PUV-TEST-1"]
     assert groups[1]["inferred"] is True
-    assert groups[1]["text"] == "I Nómnibus rebus."
+    assert groups[1]["text"] == "Nómnibus rebus."
     assert groups[2]["verse"] == 2
-    assert groups[2]["text"] == "2 Hæc sunt verba Christi."
+    assert groups[2]["text"] == "Hæc sunt verba Christi."
     assert groups[2]["variant_ids"] == []
     assert chapter["puyol_verses"][0]["inferred"] is True
     pua = chapter["pua_fragments"][0]
@@ -842,3 +844,33 @@ def test_clean_hir_editable_text_removes_section_and_line_numbers():
         section_start=True,
         section_marker="I",
     ) == "Felix quem veritas docet."
+
+def test_workbench_cleans_dirty_overlay_text_for_hir_and_pua(tmp_path):
+    _make_workbench_project(tmp_path)
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "fragment",
+            "target_id": "HIR:IC-B01-C001-U001",
+            "action": "set_text",
+            "value": "I. Qui sequitur\n5 non ambulat in tenebris.",
+        },
+    )
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "fragment",
+            "target_id": "PUA:IC-B01-C001-S001",
+            "action": "set_text",
+            "value": "I 1 Ut sequitur\n2 Hæc sunt verba.",
+        },
+    )
+    chapter = build_workbench_chapter(tmp_path, 1)
+    hir = chapter["hir_fragments"][0]
+    assert hir["text"] == "Qui sequitur\nnon ambulat in tenebris."
+    assert hir["edited"] is True
+    pua = chapter["pua_fragments"][0]
+    assert pua["text"] == "Ut sequitur\nHæc sunt verba."
+    assert pua["edited"] is True

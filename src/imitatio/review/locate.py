@@ -143,6 +143,109 @@ def _page_layout(
     return width, height, tuple(tokens)
 
 
+@lru_cache(maxsize=512)
+def _pua_visual_lines(
+    pdf_path: str, mtime_ns: int, page_number: int
+) -> tuple[tuple[str, float, float, float, float], ...]:
+    """Reconstruye líneas visuales del cuerpo PUA (columna central) por y."""
+    _, _, page_tokens = _page_layout(pdf_path, mtime_ns, page_number)
+    candidates = [
+        token
+        for token in page_tokens
+        if token["rect"][0] >= 0.145 and token["rect"][2] <= 0.885
+    ]
+    ordered = sorted(
+        candidates,
+        key=lambda token: (token["rect"][1] + token["rect"][3]) / 2,
+    )
+    groups: list[dict[str, Any]] = []
+    for token in ordered:
+        y0, y1 = token["rect"][1], token["rect"][3]
+        placed = False
+        for group in groups:
+            overlap = min(y1, group["y1"]) - max(y0, group["y0"])
+            min_height = min(y1 - y0, group["y1"] - group["y0"])
+            if min_height > 0 and overlap >= min_height * 0.4:
+                group["tokens"].append(token)
+                group["y0"] = min(group["y0"], y0)
+                group["y1"] = max(group["y1"], y1)
+                placed = True
+                break
+        if not placed:
+            groups.append({"y0": y0, "y1": y1, "tokens": [token]})
+    lines: list[tuple[str, float, float, float, float]] = []
+    for group in groups:
+        tokens = sorted(group["tokens"], key=lambda item: item["rect"][0])
+        rects = [item["rect"] for item in tokens]
+        text = "".join(item["token"] for item in tokens)
+        lines.append(
+            (
+                text,
+                min(rect[0] for rect in rects),
+                min(rect[1] for rect in rects),
+                max(rect[2] for rect in rects),
+                max(rect[3] for rect in rects),
+            )
+        )
+    lines.sort(key=lambda item: (item[2], item[1]))
+    return tuple(lines)
+
+
+@lru_cache(maxsize=1024)
+def _locate_pua_cached(
+    pdf_path: str,
+    mtime_ns: int,
+    page_number: int,
+    text: str,
+) -> tuple[dict[str, float], ...]:
+    lines = _pua_visual_lines(pdf_path, mtime_ns, page_number)
+    if not lines:
+        return ()
+    target_lines = [
+        line.strip() for line in str(text or "").splitlines() if line.strip()
+    ]
+    matched: list[tuple[float, float, float, float]] = []
+    cursor = 0
+    for target_line in target_lines:
+        target_string = "".join(match_tokens(target_line))
+        if not target_string:
+            continue
+        best_score = 0.0
+        best_start = 0
+        best_span = 1
+        for start in range(cursor, len(lines)):
+            max_span = min(5, len(lines) - start)
+            for span in range(1, max_span + 1):
+                candidate = "".join(
+                    lines[index][0] for index in range(start, start + span)
+                )
+                score = SequenceMatcher(
+                    None, target_string, candidate, autojunk=False
+                ).ratio()
+                if score > best_score:
+                    best_score = score
+                    best_start = start
+                    best_span = span
+        if best_score >= 0.55:
+            for index in range(best_start, best_start + best_span):
+                _, x0, y0, x1, y1 = lines[index]
+                matched.append((x0, y0, x1, y1))
+            cursor = best_start + best_span
+    if not matched:
+        return ()
+    boxes: list[dict[str, float]] = []
+    for x0, y0, x1, y1 in matched:
+        boxes.append(
+            {
+                "x": round(max(0.0, x0), 5),
+                "y": round(max(0.0, y0), 5),
+                "w": round(max(0.0, x1 - x0), 5),
+                "h": round(max(0.0, y1 - y0), 5),
+            }
+        )
+    return tuple(boxes)
+
+
 def _rects_from_indices(
     page_tokens: tuple[dict[str, Any], ...],
     indices: list[int],
@@ -341,6 +444,12 @@ def locate_in_page(
         mtime_ns = pdf_path.stat().st_mtime_ns
     except OSError:
         return []
+    if str(source_id).upper() == "PUA":
+        fuzzy_boxes = _locate_pua_cached(
+            str(pdf_path), mtime_ns, int(page_number), str(text or "")
+        )
+        if fuzzy_boxes:
+            return [dict(box) for box in fuzzy_boxes]
     boxes = _locate_cached(
         str(pdf_path),
         mtime_ns,
