@@ -24,6 +24,10 @@ versiones publicadas.
   nombre abreviado y nombre editorial); Kempensis (`s2`) aparece destacado y
   primero. Altura máxima con scroll propio para no invadir ni desbordar el
   visor.
+- **Resumen y vista estrecha.** El resumen indica cuántas marcas subrayadas hay
+  y avisa si el servidor no devuelve marcas (servidor antiguo sin reiniciar).
+  En pantallas estrechas la edición paginada ocupa el ancho completo y el texto
+  ya no queda comprimido por el visor.
 - **Pruebas actualizadas** en `tests/unit/test_review_workbench.py` (marcas
   exactas, lema que cruza líneas, endpoint y presencia de popover/leyenda en los
   assets). `uv run pytest -o addopts="" -q`: **219 passed**.

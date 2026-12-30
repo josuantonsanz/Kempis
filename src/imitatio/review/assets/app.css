@@ -456,6 +456,17 @@ button:disabled { cursor: default; opacity: .45; }
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
+.edition-warning {
+  margin: 0 0 .6rem;
+  padding: .4rem .55rem;
+  border: 1px solid #d9b79c;
+  border-radius: 4px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: .74rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
 .edition-page {
   max-width: 100%;
   background: #fffefb;
@@ -672,6 +683,13 @@ button:disabled { cursor: default; opacity: .45; }
 @media (max-width: 760px) {
   .workbench, .workbench.edition-mode { grid-template-columns: 1fr; height: auto; min-height: calc(100vh - 52px); }
   .text-pane { border-right: 0; border-bottom: 1px solid var(--rule); max-height: 60vh; }
+  .workbench.edition-mode .text-pane { max-height: none; height: auto; }
+  .workbench.edition-mode .item-list {
+    flex: 0 0 auto;
+    max-height: none;
+    overflow: visible;
+  }
   .viewer-pane { min-height: 55vh; height: 62vh; }
+  .workbench.edition-mode .viewer-pane { height: auto; min-height: 360px; }
   .viewer-head { flex-wrap: wrap; }
 }

@@ -265,6 +265,8 @@
     renderChapterHeader();
     if (mode === "edition") {
       renderList();
+      var editionList = el("item-list");
+      if (editionList) { editionList.scrollTop = 0; }
       clearViewer("Pasa el cursor sobre una palabra subrayada para ver su aparato; pulsa una variante para abrir su página PUV.");
       loadEdition(true);
       return;
@@ -772,9 +774,13 @@
     }
     var data = edition.data;
     edition.entryById = {};
+    var markCount = 0;
     (data.pages || []).forEach(function (page) {
       (page.apparatus || []).forEach(function (entry) {
         if (entry.variant_id) { edition.entryById[entry.variant_id] = entry; }
+      });
+      (page.lines || []).forEach(function (line) {
+        markCount += (line.marks || []).length;
       });
     });
     (data.unanchored || []).forEach(function (entry) {
@@ -784,7 +790,8 @@
       ((data.summary && data.summary.pages) || 0) + " página(s) · " +
       ((data.summary && data.summary.lines) || 0) + " líneas · " +
       ((data.summary && data.summary.anchored) || 0) + " entrada(s) anclada(s) · " +
-      ((data.summary && data.summary.unanchored) || 0) + " sin anclar";
+      ((data.summary && data.summary.unanchored) || 0) + " sin anclar · " +
+      markCount + " marca(s) subrayada(s)";
     var preferred = data.preferred_witness || {};
     if (preferred.siglum) {
       summary += " · Primero " + preferred.siglum +
@@ -792,6 +799,13 @@
         " cuando consta";
     }
     container.appendChild(textNode("p", "edition-summary", summary));
+    if (markCount === 0 && data.summary && data.summary.anchored > 0) {
+      container.appendChild(textNode(
+        "p",
+        "edition-warning",
+        "El servidor no está devolviendo las marcas inline. Reinicia el servidor local (o recarga la página) para cargar la versión actual."
+      ));
+    }
 
     if (!data.pages || !data.pages.length) {
       container.appendChild(textNode(
@@ -1725,6 +1739,8 @@
           state.viewer.itemId = null;
           renderChapterHeader();
           renderList();
+          var scrolledList = el("item-list");
+          if (scrolledList) { scrolledList.scrollTop = 0; }
           clearViewer("Pasa el cursor sobre una palabra subrayada para ver su aparato; pulsa una variante para abrir su página PUV.");
           loadEdition(true);
           return chapter;
