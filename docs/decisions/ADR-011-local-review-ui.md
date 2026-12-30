@@ -92,14 +92,16 @@ variantes PUV editables junto a su PDF.
   solo para localizar. Para PUA, cuya capa de texto embebida es un OCR antiguo
   muy ruidoso, se reconstruyen líneas visuales de la columna central y se
   emparejan por similitud de caracteres con respaldo al emparejamiento exacto.
-- **Edición paginada (EDR-009, 2026-12-30).** Nueva pestaña **Edición
-  paginada** en la mesa de trabajo: de momento muestra **Puyol · Aronensis**
-  (selector con Hirsche reservado para la fase siguiente). Recompone el texto
-  efectivo en páginas y líneas numeradas de nuevo siguiendo el texto. Las
-  palabras o expresiones con variantes se subrayan y, al pasar el cursor o
-  pulsar, un popover fijo muestra el aparato crítico PUV de ese tramo en
-  formato tradicional (`N. lema] lectura testigos; om. testigos | comentario`),
-  sin bloques de aparato debajo de las páginas ni desbordes. Las lecturas base
+- **Edición por secciones (EDR-009, 2026-12-30; revisada).** Nueva pestaña
+  **Edición por secciones** en la mesa de trabajo: de momento muestra
+  **Puyol · Aronensis** (selector con Hirsche reservado para la fase siguiente).
+  Divide cada capítulo en secciones alineadas y muestra cada sección entera y
+  de corrido, con líneas numeradas de nuevo siguiendo el texto; no hay
+  paginación por páginas. Las palabras o expresiones con variantes se subrayan
+  y, al pasar el cursor o pulsar, un popover fijo muestra el aparato crítico PUV
+  de ese tramo en formato tradicional
+  (`N. lema] lectura testigos; om. testigos | comentario`), sin bloques de
+  aparato debajo ni desbordes. Las lecturas base
   que coinciden con el lema se muestran solo con sus testigos, las colectivas
   se conservan literales y en Puyol Kempensis (`s2`) se coloca primero cuando
   consta. Las variantes sin lema localizable literalmente van a un desplegable

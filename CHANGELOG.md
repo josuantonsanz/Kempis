@@ -4,6 +4,20 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Edición de Puyol por secciones de corrido, sin paginación
+
+- **Capítulo → secciones, de corrido (EDR-009 revisado).** La pestaña pasa a
+  llamarse **Edición por secciones**. Ya no se divide el texto en páginas: cada
+  capítulo se agrupa por sus secciones alineadas HIR↔PUA (`hir_sections` /
+  `aligned_passage_id`) y cada sección se muestra entera en un único bloque
+  continuo, con sus líneas numeradas de nuevo siguiendo el texto. El endpoint
+  de edición devuelve `sections` (con `lines` y `marks`) y `entries` en lugar de
+  `pages`, y el resumen cuenta secciones. Se conservan las variantes inline con
+  popover, la leyenda de siglas con descripciones breves y el desplegable de
+  aparato sin anclar. Pruebas actualizadas en
+  `tests/unit/test_review_workbench.py`; `uv run pytest -o addopts="" -q`:
+  **219 passed**.
+
 ## [Sin versión de paquete] - 2026-12-30 - Edición paginada de Puyol: variantes inline, popover y leyenda de siglas
 
 - **Aparato inline sin desbordes (EDR-009 revisado).** La edición paginada de

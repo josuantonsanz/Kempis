@@ -1,15 +1,17 @@
-"""Edición paginada y aparato crítico tradicional derivados de la mesa local.
+"""Edición por secciones y aparato crítico tradicional derivados de la mesa local.
 
-La edición paginada es una vista **derivada de solo lectura**: toma el texto
-efectivo de la capa de trabajo (fragmentos PUA y variantes PUV con sus eventos
-locales), recompone la paginación siguiendo el texto, numera las líneas de nuevo
-y formatea debajo de cada página el aparato crítico en estilo tradicional:
+La edición es una vista **derivada de solo lectura**: toma el texto efectivo de
+la capa de trabajo (fragmentos PUA y variantes PUV con sus eventos locales),
+divide el capítulo en secciones alineadas y muestra cada sección entera y de
+corrido, con líneas numeradas de nuevo siguiendo el texto. Las variantes
+ancladas se marcan inline y su aparato se muestra en un popover en estilo
+tradicional:
 
     N. lema] lectura testigos; om. testigos | comentario
 
 No modifica originales ni inventa lecturas, testigos, lemas o anclajes. Las
-variantes cuyo lema no se puede anclar con seguridad al texto paginado se
-separan en un bloque «sin anclar / revisar» con su referencia de versículo.
+variantes cuyo lema no se puede anclar con seguridad al texto se separan en un
+bloque «sin anclar / revisar» con su referencia de versículo.
 """
 
 from __future__ import annotations
@@ -26,7 +28,6 @@ from imitatio.review.workbench import (
 )
 
 EDITION_LINE_WIDTH = 60
-EDITION_LINES_PER_PAGE = 26
 
 EDITION_SOURCES = {
     "PUA": {
@@ -180,12 +181,52 @@ def _wrap_text_spans(text: str, width: int) -> list[dict[str, Any]]:
     return spans
 
 
+def _edition_section_plan(
+    chapter_data: dict[str, Any],
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+    sections: list[dict[str, Any]] = []
+    by_passage: dict[str, dict[str, Any]] = {}
+    for index, section in enumerate(chapter_data.get("hir_sections") or [], 1):
+        passage_id = str(section.get("passage_id") or "")
+        marker = section.get("section_marker")
+        label = section.get("label") or (
+            f"Sección {marker}" if marker else f"Sección {index}"
+        )
+        info = {
+            "section_id": passage_id or f"section-{index}",
+            "passage_id": passage_id or None,
+            "label": label,
+            "section_marker": marker,
+            "pages": [int(page) for page in (section.get("pages") or [])],
+        }
+        sections.append(info)
+        if passage_id:
+            by_passage[passage_id] = info
+    return sections, by_passage
+
+
 def _edition_lines(
-    chapter_data: dict[str, Any], width: int = EDITION_LINE_WIDTH
+    chapter_data: dict[str, Any],
+    width: int,
+    sections: list[dict[str, Any]],
+    by_passage: dict[str, dict[str, Any]],
 ) -> list[dict[str, Any]]:
     lines: list[dict[str, Any]] = []
     line_number = 0
     for record in chapter_data.get("puyol_verses") or []:
+        passage_id = str(record.get("aligned_passage_id") or "")
+        section = by_passage.get(passage_id)
+        if section is None:
+            section_id = passage_id or "sin-seccion"
+            section = {
+                "section_id": section_id,
+                "passage_id": passage_id or None,
+                "label": "Sin sección asignada",
+                "section_marker": None,
+                "pages": [],
+            }
+            sections.append(section)
+            by_passage[section_id] = section
         verse_text = " ".join(_flatten_lines(record.get("text")).split())
         wrapped = _wrap_text_spans(verse_text, width)
         if not wrapped:
@@ -200,6 +241,7 @@ def _edition_lines(
                     "verse_start": index == 0,
                     "verse_inferred": bool(record.get("inferred")),
                     "fragment_id": record.get("fragment_id"),
+                    "section_id": section["section_id"],
                     "marks": [],
                 }
             )
@@ -478,7 +520,7 @@ def _build_apparatus(
             if verse_number not in verse_token_data:
                 anchor_status = "versiculo_no_localizado"
                 anchor_note = (
-                    f"El versículo Puyol {verse_number} no tiene texto paginado; "
+                    f"El versículo Puyol {verse_number} no tiene texto en la edición; "
                     "variante sin número de línea."
                 )
             elif not lemma_tokens:
@@ -526,8 +568,8 @@ def _build_apparatus(
                 else:
                     anchor_status = "lema_no_localizado"
                     anchor_note = (
-                        "El lema no se localiza literalmente en el versículo "
-                        "paginado; variante sin número de línea."
+                        "El lema no se localiza literalmente en el versículo; "
+                        "variante sin número de línea."
                     )
         else:
             anchor_status = "sin_referencia"
@@ -582,56 +624,49 @@ def _build_puyol_edition(
     witnesses: list[dict[str, Any]],
     *,
     line_width: int = EDITION_LINE_WIDTH,
-    lines_per_page: int = EDITION_LINES_PER_PAGE,
 ) -> dict[str, Any]:
     if line_width < 20:
         raise ValueError("El ancho de línea de la edición debe ser >= 20")
-    if lines_per_page < 2:
-        raise ValueError("Las líneas por página deben ser >= 2")
     catalog, known_labels = _catalog_index(witnesses)
     source_meta = EDITION_SOURCES["PUA"]
     preferred_witness = source_meta["preferred_witness"]
     preferred_info = catalog.get(preferred_witness) or {}
 
-    lines = _edition_lines(chapter_data, line_width)
+    sections_plan, by_passage = _edition_section_plan(chapter_data)
+    lines = _edition_lines(chapter_data, line_width, sections_plan, by_passage)
     entries, unanchored = _build_apparatus(
         chapter_data, lines, catalog, known_labels, preferred_witness
     )
-    pages: list[dict[str, Any]] = []
-    for page_index in range(0, len(lines), lines_per_page):
-        page_lines = lines[page_index:page_index + lines_per_page]
-        pages.append(
+    unanchored.sort(key=lambda item: item["order_index"])
+
+    section_order: list[str] = []
+    section_lines: dict[str, list[dict[str, Any]]] = {}
+    for line in lines:
+        section_id = str(line.get("section_id") or "sin-seccion")
+        if section_id not in section_lines:
+            section_order.append(section_id)
+            section_lines[section_id] = []
+        section_lines[section_id].append(line)
+    sections_by_id = {item["section_id"]: item for item in sections_plan}
+    sections: list[dict[str, Any]] = []
+    for section_id in section_order:
+        section_lines_list = section_lines[section_id]
+        if not section_lines_list:
+            continue
+        meta = sections_by_id.get(section_id) or {}
+        sections.append(
             {
-                "page": len(pages) + 1,
-                "line_start": page_lines[0]["line_number"],
-                "line_end": page_lines[-1]["line_number"],
-                "lines": page_lines,
-                "apparatus": [],
+                "section": len(sections) + 1,
+                "section_id": section_id,
+                "passage_id": meta.get("passage_id"),
+                "label": meta.get("label") or f"Sección {len(sections) + 1}",
+                "section_marker": meta.get("section_marker"),
+                "pages": meta.get("pages") or [],
+                "line_start": section_lines_list[0]["line_number"],
+                "line_end": section_lines_list[-1]["line_number"],
+                "lines": section_lines_list,
             }
         )
-    for entry in entries:
-        if not pages:
-            break
-        if entry["anchor_status"] == "title":
-            page = pages[0]
-        else:
-            line_number = int(entry["line_number"])
-            page_index = (line_number - 1) // lines_per_page
-            if page_index < 0 or page_index >= len(pages):
-                unanchored.append(entry)
-                continue
-            page = pages[page_index]
-        page["apparatus"].append(entry)
-
-    for page in pages:
-        page["apparatus"].sort(
-            key=lambda item: (
-                0 if item["anchor_status"] == "title" else 1,
-                item["line_number"] or 0,
-                item["order_index"],
-            )
-        )
-    unanchored.sort(key=lambda item: item["order_index"])
 
     editing = chapter_data.get("editing") or {}
     return {
@@ -645,13 +680,14 @@ def _build_puyol_edition(
         "human_reviewed": False,
         "editorial_note": (
             "Borrador mecánico derivado de la capa local; revisión humana "
-            "pendiente. La paginación y los números de línea son nuevos y "
+            "pendiente. El capítulo se divide en secciones y cada sección se "
+            "muestra entera y de corrido; los números de línea son nuevos y "
             "siguen el texto; los originales no se modifican."
         ),
         "line_width": line_width,
-        "lines_per_page": lines_per_page,
         "total_lines": len(lines),
-        "pages": pages,
+        "sections": sections,
+        "entries": entries,
         "unanchored": unanchored,
         "preferred_witness": {
             "witness_id": preferred_witness,
@@ -662,7 +698,7 @@ def _build_puyol_edition(
             "found_in_catalog": bool(preferred_info),
         },
         "summary": {
-            "pages": len(pages),
+            "sections": len(sections),
             "lines": len(lines),
             "apparatus_entries": len(entries) + len(unanchored),
             "anchored": len(entries),
@@ -688,9 +724,8 @@ def build_edition(
     source: str = "PUA",
     run_ids: list[str] | None = None,
     line_width: int = EDITION_LINE_WIDTH,
-    lines_per_page: int = EDITION_LINES_PER_PAGE,
 ) -> dict[str, Any] | None:
-    """Construye la edición paginada efectiva de un capítulo.
+    """Construye la edición efectiva de un capítulo por secciones.
 
     De momento solo está implementada la fuente Puyol (PUA); Hirsche (HIR) se
     reserva para la fase siguiente. Lanza ValueError si la fuente no existe o
@@ -699,7 +734,7 @@ def build_edition(
     normalized = normalize_edition_source(source)
     if normalized == "HIR":
         raise ValueError(
-            "La edición paginada de Hirsche aún no está disponible; "
+            "La edición de Hirsche aún no está disponible; "
             "esta primera entrega es la de Puyol · Aronensis."
         )
     chapter_data = build_workbench_chapter(root, chapter, run_ids)
@@ -710,5 +745,4 @@ def build_edition(
         chapter_data,
         witnesses,
         line_width=line_width,
-        lines_per_page=lines_per_page,
     )

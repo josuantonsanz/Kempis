@@ -174,14 +174,15 @@
   archivos fuente no se modifican. La localización PUA usa líneas visuales de
   la columna central con similitud de caracteres, porque la capa de texto de
   su PDF es un OCR antiguo ruidoso.
-- **Edición paginada con aparato crítico (EDR-009, 2026-12-30):** nueva
-  pestaña **Edición paginada** en la mesa de trabajo local, de momento con
-  **Puyol · Aronensis** (Hirsche reservado para la fase siguiente). Recompone el
-  texto efectivo en páginas y líneas numeradas de nuevo siguiendo el texto.
+- **Edición por secciones con aparato crítico (EDR-009, 2026-12-30):** nueva
+  pestaña **Edición por secciones** en la mesa de trabajo local, de momento con
+  **Puyol · Aronensis** (Hirsche reservado para la fase siguiente). Divide cada
+  capítulo en secciones alineadas y muestra cada sección entera y de corrido,
+  con líneas numeradas de nuevo siguiendo el texto; sin paginación por páginas.
   Las palabras o expresiones con variantes aparecen subrayadas y, al pasar el
   cursor o pulsar, un popover fijo muestra el aparato PUV tradicional
   (`N. lema] lectura testigos; om. testigos | comentario`) de ese tramo, sin
-  bloques de aparato debajo de las páginas ni desbordes horizontales. En Puyol,
+  bloques de aparato debajo del texto ni desbordes horizontales. En Puyol,
   Kempensis (`s2`) aparece primero cuando consta en la lectura; las lecturas
   base iguales al lema muestran solo sus testigos y las colectivas se conservan
   literales. Las variantes sin anclaje literal seguro van a un desplegable

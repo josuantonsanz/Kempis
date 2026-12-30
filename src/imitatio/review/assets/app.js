@@ -329,7 +329,7 @@
       state.mode === "variants"
         ? "Agrupadas por versículo de Puyol (texto no editable); edita lema y lecturas"
         : state.mode === "edition"
-          ? "Puyol · Aronensis · texto paginado y aparato crítico derivados (borrador)"
+          ? "Puyol · Aronensis · capítulo por secciones y aparato crítico derivados (borrador)"
           : "Edita el texto; clic para ver la página";
     updateLayerStatus();
   }
@@ -671,7 +671,7 @@
         state.edition.data = null;
         if (state.mode === "edition") {
           renderList();
-          setSaveStatus("Error al cargar la edición paginada: " + err.message, "err");
+          setSaveStatus("Error al cargar la edición: " + err.message, "err");
         }
         return null;
       });
@@ -735,7 +735,7 @@
     sourceLabel.appendChild(document.createTextNode("Fuente "));
     var sourceSelect = document.createElement("select");
     sourceSelect.id = "edition-source";
-    sourceSelect.setAttribute("aria-label", "Fuente de la edición paginada");
+    sourceSelect.setAttribute("aria-label", "Fuente de la edición");
     var puyolOption = document.createElement("option");
     puyolOption.value = "PUA";
     puyolOption.textContent = "Puyol · Aronensis";
@@ -755,34 +755,34 @@
     toolbar.appendChild(textNode(
       "span",
       "hint",
-      "Pasa el cursor o pulsa sobre las palabras subrayadas para ver su aparato"
+      "Capítulo por secciones, de corrido; pasa el cursor o pulsa sobre las palabras subrayadas"
     ));
     container.appendChild(toolbar);
 
     if (edition.loading && !edition.data) {
-      container.appendChild(textNode("p", "empty-list", "Cargando edición paginada…"));
+      container.appendChild(textNode("p", "empty-list", "Cargando edición…"));
       return;
     }
     if (edition.error) {
       container.appendChild(textNode(
         "p",
         "empty-list",
-        "No se pudo cargar la edición paginada: " + edition.error
+        "No se pudo cargar la edición: " + edition.error
       ));
       return;
     }
     if (!edition.data || edition.chapter !== state.chapterNumber) {
-      container.appendChild(textNode("p", "empty-list", "Cargando edición paginada…"));
+      container.appendChild(textNode("p", "empty-list", "Cargando edición…"));
       return;
     }
     var data = edition.data;
     edition.entryById = {};
     var markCount = 0;
-    (data.pages || []).forEach(function (page) {
-      (page.apparatus || []).forEach(function (entry) {
-        if (entry.variant_id) { edition.entryById[entry.variant_id] = entry; }
-      });
-      (page.lines || []).forEach(function (line) {
+    (data.entries || []).forEach(function (entry) {
+      if (entry.variant_id) { edition.entryById[entry.variant_id] = entry; }
+    });
+    (data.sections || []).forEach(function (section) {
+      (section.lines || []).forEach(function (line) {
         markCount += (line.marks || []).length;
       });
     });
@@ -790,7 +790,7 @@
       if (entry.variant_id) { edition.entryById[entry.variant_id] = entry; }
     });
     var summary = data.source_label + " · " +
-      ((data.summary && data.summary.pages) || 0) + " página(s) · " +
+      ((data.summary && data.summary.sections) || 0) + " sección(es) · " +
       ((data.summary && data.summary.lines) || 0) + " líneas · " +
       ((data.summary && data.summary.anchored) || 0) + " entrada(s) anclada(s) · " +
       ((data.summary && data.summary.unanchored) || 0) + " sin anclar · " +
@@ -810,33 +810,38 @@
       ));
     }
 
-    if (!data.pages || !data.pages.length) {
+    if (!data.sections || !data.sections.length) {
       container.appendChild(textNode(
         "p",
         "empty-list",
-        "No hay texto Puyol suficiente para paginar este capítulo."
+        "No hay texto Puyol suficiente para mostrar este capítulo."
       ));
       return;
     }
 
-    data.pages.forEach(function (page) {
-      var pageEl = document.createElement("article");
-      pageEl.className = "edition-page";
+    data.sections.forEach(function (section) {
+      var sectionEl = document.createElement("article");
+      sectionEl.className = "edition-page edition-section";
+      sectionEl.dataset.section = String(section.section || "");
       var head = textNode("header", "edition-page-head");
-      head.appendChild(textNode("h2", null, "Página " + page.page));
+      head.appendChild(textNode(
+        "h2",
+        null,
+        section.label || ("Sección " + section.section)
+      ));
       head.appendChild(textNode(
         "span",
         "edition-page-range",
-        "líneas " + page.line_start + "–" + page.line_end
+        "líneas " + section.line_start + "–" + section.line_end
       ));
-      pageEl.appendChild(head);
+      sectionEl.appendChild(head);
 
       var textBox = textNode("div", "edition-text");
-      (page.lines || []).forEach(function (line) {
+      (section.lines || []).forEach(function (line) {
         textBox.appendChild(buildEditionLine(line));
       });
-      pageEl.appendChild(textBox);
-      container.appendChild(pageEl);
+      sectionEl.appendChild(textBox);
+      container.appendChild(sectionEl);
     });
 
     if (data.unanchored && data.unanchored.length) {
@@ -850,7 +855,7 @@
       details.appendChild(textNode(
         "p",
         "hint",
-        "El lema no se localiza literalmente en el versículo paginado o falta la referencia; no se subraya ni se asigna número de línea por aproximación."
+        "El lema no se localiza literalmente en el versículo o falta la referencia; no se subraya ni se asigna número de línea por aproximación."
       ));
       var list = textNode("div", "edition-unanchored-list");
       data.unanchored.forEach(function (entry) {

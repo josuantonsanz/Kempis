@@ -1123,7 +1123,7 @@ def _configure_edition_variants(root: Path) -> None:
     )
 
 
-def test_edition_puyol_paginates_and_builds_traditional_apparatus(tmp_path):
+def test_edition_puyol_sections_and_traditional_apparatus(tmp_path):
     from imitatio.review.edition import build_edition
 
     _make_workbench_project(tmp_path)
@@ -1136,8 +1136,11 @@ def test_edition_puyol_paginates_and_builds_traditional_apparatus(tmp_path):
     assert edition["preferred_witness"]["witness_id"] == "W-KEMP"
     assert edition["preferred_witness"]["siglum"] == "s2"
     assert edition["title"] == "DE IMITATIONE CHRISTI."
+    assert edition["sections"]
+    assert edition["sections"][0]["label"] == "Sección I"
+    assert edition["sections"][0]["line_start"] == 1
 
-    lines = [line for page in edition["pages"] for line in page["lines"]]
+    lines = [line for section in edition["sections"] for line in section["lines"]]
     assert lines
     assert [line["line_number"] for line in lines] == list(range(1, len(lines) + 1))
     assert " ".join(line["text"] for line in lines).startswith(
@@ -1163,9 +1166,7 @@ def test_edition_puyol_paginates_and_builds_traditional_apparatus(tmp_path):
     )
     assert line_one["text"][mark_f["start"]:mark_f["end"]] == "me non ambulat"
 
-    entries = [
-        entry for page in edition["pages"] for entry in page["apparatus"]
-    ]
+    entries = edition["entries"]
     by_id = {entry["variant_id"]: entry for entry in entries}
     title = by_id["VAR-PUV-TEST-TITLE"]
     assert title["anchor_status"] == "title"
@@ -1173,8 +1174,7 @@ def test_edition_puyol_paginates_and_builds_traditional_apparatus(tmp_path):
     assert title["line_number"] is None
     assert title["text"].startswith("Título. DE IMITATIONE CHRISTI]")
     assert any(
-        entry["variant_id"] == "VAR-PUV-TEST-TITLE"
-        for entry in edition["pages"][0]["apparatus"]
+        entry["variant_id"] == "VAR-PUV-TEST-TITLE" for entry in entries
     )
 
     variant_a = by_id["VAR-PUV-TEST-A"]
@@ -1205,42 +1205,39 @@ def test_edition_puyol_paginates_and_builds_traditional_apparatus(tmp_path):
     assert unanchored["VAR-PUV-TEST-E"]["anchor_status"] == "lema_vacio"
     assert "(sin lema)]" in unanchored["VAR-PUV-TEST-E"]["text"]
 
-    for page in edition["pages"]:
-        for entry in page["apparatus"]:
-            for reading in entry["readings"]:
-                if reading["preferred_witness_present"]:
-                    assert reading["witness_labels"][0] == "s2"
+    for entry in edition["entries"]:
+        for reading in entry["readings"]:
+            if reading["preferred_witness_present"]:
+                assert reading["witness_labels"][0] == "s2"
 
 
-def test_edition_puyol_reflow_pages_and_respects_limits(tmp_path):
+def test_edition_puyol_sections_continuous_and_respects_width(tmp_path):
     from imitatio.review.edition import build_edition
 
     _make_workbench_project(tmp_path)
     _configure_edition_variants(tmp_path)
-    edition = build_edition(
-        tmp_path, 1, source="PUA", line_width=20, lines_per_page=2
-    )
+    edition = build_edition(tmp_path, 1, source="PUA", line_width=20)
     assert edition is not None
-    lines = [line for page in edition["pages"] for line in page["lines"]]
+    lines = [line for section in edition["sections"] for line in section["lines"]]
     assert [line["line_number"] for line in lines] == list(range(1, len(lines) + 1))
     assert all(len(line["text"]) <= 20 for line in lines)
-    assert len(edition["pages"]) > 1
-    for page in edition["pages"]:
-        assert 1 <= len(page["lines"]) <= 2
-        assert page["line_start"] == page["lines"][0]["line_number"]
-        assert page["line_end"] == page["lines"][-1]["line_number"]
-        for entry in page["apparatus"]:
-            if entry["anchor_status"] != "title":
-                assert page["line_start"] <= entry["line_number"] <= page["line_end"]
-    assert sum(len(page["apparatus"]) for page in edition["pages"]) + len(
+    # La sección entera aparece de corrido en un único bloque, sin páginas.
+    assert len(edition["sections"]) >= 1
+    for section in edition["sections"]:
+        assert section["lines"]
+        assert section["line_start"] == section["lines"][0]["line_number"]
+        assert section["line_end"] == section["lines"][-1]["line_number"]
+    assert "pages" not in edition
+    assert len(edition["entries"]) + len(
         edition["unanchored"]
     ) == edition["summary"]["apparatus_entries"]
+    assert edition["summary"]["sections"] == len(edition["sections"])
     # Un lema que cruza dos líneas deja una marca en cada línea, con el mismo
     # variant_id, y cada marca apunta al texto exacto de su línea.
     cross_marks = [
         (line, mark)
-        for page in edition["pages"]
-        for line in page["lines"]
+        for section in edition["sections"]
+        for line in section["lines"]
         for mark in line["marks"]
         if "VAR-PUV-TEST-F" in mark["variant_ids"]
     ]
@@ -1306,13 +1303,14 @@ def test_edition_puyol_recalculates_with_local_edits(tmp_path):
     edition = build_edition(tmp_path, 1, source="PUA")
     assert edition is not None
     text = " ".join(
-        line["text"] for page in edition["pages"] for line in page["lines"]
+        line["text"]
+        for section in edition["sections"]
+        for line in section["lines"]
     )
     assert "Nova verba." in text
     entry = next(
         item
-        for page in edition["pages"]
-        for item in page["apparatus"]
+        for item in edition["entries"]
         if item["variant_id"] == "VAR-PUV-TEST-A"
     )
     assert "Sequitur (editado) a1" in entry["readings_text"]
@@ -1336,6 +1334,9 @@ def test_workbench_edition_http_endpoint(tmp_path):
         assert response.status == 200
         assert data["source_label"] == "Puyol · Aronensis"
         assert data["summary"]["apparatus_entries"] == 6
+        assert data["summary"]["sections"] == len(data["sections"]) == 1
+        assert data["sections"][0]["lines"]
+        assert "pages" not in data
         with urlopen(base + "/api/workbench/book1/chapters/1") as response:
             chapter = json.loads(response.read().decode("utf-8"))
         assert chapter["counts"]["variants"] == 6
