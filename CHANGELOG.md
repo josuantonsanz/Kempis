@@ -4,6 +4,20 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - HIR editable sin números de línea ni marcas de sección
+
+- En la mesa de trabajo, la copia editable de Hirsche se limpia automáticamente
+  (`_clean_hir_editable_text`): quita espacios/saltos de línea al inicio y al
+  final de cada fragmento, números de línea de Hirsche al comienzo de línea
+  (incluidas líneas que solo contienen el número) y el marcador romano de
+  inicio de sección en el primer fragmento (`I.`, `35 II.`, `1.`, etc.).
+  El texto limpio queda como `text`/`original_text` editable y el texto bruto
+  original se conserva en `raw_text`; los archivos de `data/structured/` no se
+  modifican.
+- Pruebas actualizadas y nueva prueba de limpieza en
+  `tests/unit/test_review_workbench.py`.
+  `uv run pytest -o addopts="" -q`: **213 passed**.
+
 ## [Sin versión de paquete] - 2026-12-30 - Hirsche por sección y fragmento fino + resaltado discreto
 
 - La mesa de trabajo divide Hirsche según la alineación fina HIR↔PUA (ADR-015):

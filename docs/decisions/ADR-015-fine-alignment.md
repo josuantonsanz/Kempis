@@ -47,7 +47,10 @@ los bloques mayores.
   `scripts/build_book1_web.py` y `publication/web/experimentos/libro-i.html`
   muestran la jerarquía sección → filas finas, y la mesa de trabajo local
   (ADR-011) muestra también Hirsche agrupado por sección y fragmento fino,
-  con cada fila como tarjeta editable e identificador `HIR:<fine_id>`.
+  con cada fila como tarjeta editable e identificador `HIR:<fine_id>`. En esa
+  capa editable se ocultan los números de línea y marcas de sección y se
+  recortan los espacios extremos; la concatenación exacta con el original se
+  conserva en el campo `raw_text` y en los archivos fuente de `fine/`.
 
 ## Consecuencias
 - La comparativa web y la extracción de variantes pueden referirse a la vez a

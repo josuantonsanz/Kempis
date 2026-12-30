@@ -228,6 +228,44 @@ def _extract_section_marker(text: str | None) -> str | None:
     return match.group(1) if match else None
 
 
+def _clean_hir_editable_text(
+    text: str | None,
+    *,
+    section_start: bool = False,
+    section_marker: str | None = None,
+) -> str:
+    """Texto HIR limpio solo para la capa editable de la mesa de trabajo.
+
+    Quita espacios/saltos de línea en los extremos de cada fragmento, los
+    números de línea de Hirsche al inicio de línea (incluidas líneas que solo
+    contienen el número) y, en el primer fragmento de una sección, el marcador
+    romano de inicio de sección. Los datos originales no se modifican; el
+    texto bruto se conserva en ``raw_text``.
+    """
+    value = str(text or "").strip()
+    if not value:
+        return ""
+    lines = value.splitlines()
+    if section_start and lines:
+        # Ejemplos reales: "I. Qui...", "35 II. In quibus...", "1. Felix..."
+        lines[0] = re.sub(
+            r"^\s*(?:\d{1,3}\s+)?(?:[IVXLC]+|\d{1,2})\.\s*",
+            "",
+            lines[0],
+        )
+    cleaned: list[str] = []
+    for raw_line in lines:
+        line = raw_line.strip()
+        if not line:
+            continue
+        if re.fullmatch(r"\d{1,3}", line):
+            continue
+        line = re.sub(r"^\d{1,3}[ \t]+", "", line).strip()
+        if line:
+            cleaned.append(line)
+    return "\n".join(cleaned).strip()
+
+
 def _fine_row_pages(
     row_text: str,
     section_pages: list[int],
@@ -318,6 +356,10 @@ def _base_chapter(
             marker = match.get("section_marker") or _extract_section_marker(
                 match.get("hir_text")
             )
+            raw_text = str(match.get("hir_text") or "")
+            clean_text = _clean_hir_editable_text(
+                raw_text, section_start=True, section_marker=marker
+            )
             hir_fragments.append(
                 {
                     "id": section_id,
@@ -326,8 +368,9 @@ def _base_chapter(
                     "kind": "hir_section",
                     "passage_id": passage_id,
                     "section_marker": marker,
-                    "text": match.get("hir_text") or "",
-                    "original_text": match.get("hir_text") or "",
+                    "text": clean_text,
+                    "original_text": clean_text,
+                    "raw_text": raw_text,
                     "role": "main_text",
                     "original_role": "main_text",
                     "review_status": "needs_review",
@@ -422,6 +465,11 @@ def _base_chapter(
                     or f"{passage_id}-F{row_number:03d}"
                 )
                 row_text = str(row.get("hir_text") or "")
+                clean_text = _clean_hir_editable_text(
+                    row_text,
+                    section_start=(row_number == 1),
+                    section_marker=marker,
+                )
                 pages = _fine_row_pages(row_text, section_pages, artifacts)
                 fragment_id = f"HIR:{fine_id}"
                 hir_fragments.append(
@@ -435,8 +483,9 @@ def _base_chapter(
                         "row_number": row_number,
                         "section_id": section_id,
                         "section_marker": marker,
-                        "text": row_text,
-                        "original_text": row_text,
+                        "text": clean_text,
+                        "original_text": clean_text,
+                        "raw_text": row_text,
                         "role": "main_text",
                         "original_role": "main_text",
                         "review_status": "needs_review",

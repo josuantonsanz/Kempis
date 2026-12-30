@@ -216,7 +216,8 @@ def test_build_workbench_chapter_base(tmp_path):
     }
     hir = chapter["hir_fragments"][0]
     assert hir["id"] == "HIR:IC-B01-C001-U001"
-    assert hir["text"].startswith("I. Qui sequitur")
+    assert hir["text"].startswith("Qui sequitur")
+    assert hir["raw_text"].startswith("I. Qui sequitur")
     assert hir["role"] == "main_text"
     assert hir["page_links"] == [
         {"pdf_page": 58, "image_url": "/media/page/HIR/58"}
@@ -315,7 +316,7 @@ def test_workbench_events_apply_and_restore_without_touching_originals(tmp_path)
     assert chapter["editing"]["events_count"] == 6
     hir = chapter["hir_fragments"][0]
     assert hir["text"] == "Texto corregido."
-    assert hir["original_text"].startswith("I. Qui sequitur")
+    assert hir["original_text"].startswith("Qui sequitur")
     assert hir["role"] == "page_number"
     assert hir["is_main_text"] is False
     assert hir["edited"] is True
@@ -360,7 +361,7 @@ def test_workbench_events_apply_and_restore_without_touching_originals(tmp_path)
     )
     restored = build_workbench_chapter(tmp_path, 1)
     hir = restored["hir_fragments"][0]
-    assert hir["text"].startswith("I. Qui sequitur")
+    assert hir["text"].startswith("Qui sequitur")
     assert hir["role"] == "main_text"
     assert hir["edited"] is False
     variant = restored["variants"][0]
@@ -449,7 +450,7 @@ def test_workbench_witnesses_catalog_and_editing(tmp_path):
 
 def test_workbench_split_fragment_and_restore(tmp_path):
     _make_workbench_project(tmp_path)
-    original_text = "I. Qui sequitur me non ambulat in tenebris."
+    original_text = "Qui sequitur me non ambulat in tenebris."
     offset = 20
     record_workbench_event(
         tmp_path,
@@ -757,7 +758,7 @@ def test_workbench_splits_hir_by_section_and_fine_fragment(tmp_path):
                 {
                     "passage_id": "IC-B01-C001-U001",
                     "section_marker": None,
-                    "hir_text": "I. Qui sequitur me non ambulat in tenebris.",
+                    "hir_text": "I. Qui sequitur me \n5 non ambulat in tenebris.\n10",
                     "hir_pages": [58],
                     "unit": 1,
                     "rows": [
@@ -774,7 +775,7 @@ def test_workbench_splits_hir_by_section_and_fine_fragment(tmp_path):
                             "fine_id": "IC-B01-C001-U001-F002",
                             "passage_id": "IC-B01-C001-U001",
                             "row_number": 2,
-                            "hir_text": "non ambulat in tenebris.",
+                            "hir_text": "\n5 non ambulat in tenebris.\n10",
                             "hir_pages": [58],
                             "empty_hir": False,
                             "pua": {"seq": 2, "verse": 2},
@@ -796,10 +797,12 @@ def test_workbench_splits_hir_by_section_and_fine_fragment(tmp_path):
     assert fragments[0]["row_number"] == 1
     assert fragments[0]["section_marker"] == "I"
     assert fragments[0]["section_id"] == "HIR:IC-B01-C001-U001"
-    assert fragments[0]["text"] == "I. Qui sequitur me "
+    assert fragments[0]["text"] == "Qui sequitur me"
     assert fragments[1]["text"] == "non ambulat in tenebris."
-    assert "".join(fragment["text"] for fragment in fragments) == (
-        "I. Qui sequitur me non ambulat in tenebris."
+    assert fragments[0]["raw_text"] == "I. Qui sequitur me "
+    assert fragments[1]["raw_text"] == "\n5 non ambulat in tenebris.\n10"
+    assert "".join(fragment["raw_text"] for fragment in fragments) == (
+        "I. Qui sequitur me \n5 non ambulat in tenebris.\n10"
     )
     assert chapter["hir_sections"] == [
         {
@@ -816,6 +819,26 @@ def test_workbench_splits_hir_by_section_and_fine_fragment(tmp_path):
                 "HIR:IC-B01-C001-U001-F001",
                 "HIR:IC-B01-C001-U001-F002",
             ],
-            "text": "I. Qui sequitur me non ambulat in tenebris.",
+            "text": "I. Qui sequitur me \n5 non ambulat in tenebris.\n10",
         }
     ]
+
+
+def test_clean_hir_editable_text_removes_section_and_line_numbers():
+    from imitatio.review.workbench import _clean_hir_editable_text
+
+    cleaned = _clean_hir_editable_text(
+        "35 II. In quibus homo peccavit:\n5 in illis gravius punietur.\n10",
+        section_start=True,
+        section_marker="II",
+    )
+    assert cleaned == "In quibus homo peccavit:\nin illis gravius punietur."
+    assert _clean_hir_editable_text(
+        "\n Ut quid non prævides?\n15 dolor.",
+        section_start=False,
+    ) == "Ut quid non prævides?\ndolor."
+    assert _clean_hir_editable_text(
+        "1. Felix quem veritas docet.",
+        section_start=True,
+        section_marker="I",
+    ) == "Felix quem veritas docet."

@@ -27,7 +27,11 @@ variantes PUV editables junto a su PDF.
     agrupa por sección (cabecera no editable) y, dentro de cada sección, por
     fragmentos finos de la alineación HIR↔PUA (ADR-015), con identificador
     `HIR:<fine_id>`; si no existe alineación fina se conserva la sección como
-    fragmento único. **Puyol · Aronensis** muestra los fragmentos PUA con su
+    fragmento único. La copia editable de Hirsche elimina los saltos de línea
+    iniciales/finales, los números de línea de Hirsche y el marcador de inicio
+    de sección del primer fragmento; el texto limpio es `text`/`original_text`
+    y el bruto original queda en `raw_text` sin modificar los archivos fuente.
+    **Puyol · Aronensis** muestra los fragmentos PUA con su
     sección y versículo, y **Variantes PUV** agrupa por título/versículo de
     Puyol;
   - derecha: visor de la página del PDF elegido con pestañas de página si el
