@@ -4,6 +4,37 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Variantes PUV agrupadas por versículo de Puyol (EDR-008)
+
+- Nueva capa de referencia de aparato (`src/imitatio/alignment/apparatus.py`,
+  EDR-008): capítulo por encabezado `CAP.` y posición en página (con páginas
+  mixtas), orden por página impresa/segmento, título y versículo de Puyol por
+  marcador numérico/`—`/`Titre)` y anclaje a `passage_id`; los fragmentos PUA
+  se cortan también por marcadores pegados (`VI²⁹`, `V21`, `III¹⁰`) y los
+  números ausentes/no monótonos se marcan como inferidos. Campo opcional
+  `apparatus_reference` en `schemas/variant.schema.json` y nota de trazabilidad
+  en cada variante; los comentarios/ejemplos de traducción ya no generan
+  variantes por lecturas de omisión.
+- `scripts/convert_puv_variants.py --all` reconvierte los ocho runs del Libro I
+  sin API con el contexto global: capa vigente **1 066 variantes, 2 860
+  lecturas, 7 951 atestaciones, 388 comentarios y 11 pendientes** (antes
+  887 / 2 397 / 6 551 / 388 / 204). En el cap. 24 se recuperan la variante de
+  título (`Titre)`) y la variante `1)` `omnibus rebus respice`; el versículo 1
+  agrupa `omnibus rebus respice`, `judicem stabis` y `muneribus non placatur`
+  y `omnia mala tua scienti` pasa al versículo 2. Auditoría cruzada EDR-007
+  regenerada: 323 casos cubiertos por PUV activo, 0 candidatos pendientes,
+  210 no reportados y 20 mecánicos; hipótesis `partial_not_confirmed`.
+- Mesa de trabajo: la pestaña **Variantes PUV** muestra título y versículos de
+  Puyol (texto no editable) con las variantes de cada versículo debajo; el
+  número `v.` de los fragmentos PUA es editable (`set_verse`, con indicación
+  «inferido» si procede) y los versículos sin texto PUA se marcan como no
+  localizados. Ayuda actualizada.
+- Pruebas nuevas en `tests/unit/test_apparatus.py`,
+  `tests/unit/test_variant_conversion.py` y
+  `tests/unit/test_review_workbench.py` (grupos, número editable,
+  restauración, referencia contextual y títulos).
+  `uv run pytest -o addopts="" -q`: **205 passed**.
+
 ## [Sin versión de paquete] - 2026-12-30 - Mesa de trabajo: scroll estable al escribir y visor reiniciado
 
 - Corregido el salto al escribir en un fragmento/nota: `autoGrow` ya no

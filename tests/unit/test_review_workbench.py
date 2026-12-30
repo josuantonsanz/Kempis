@@ -585,3 +585,123 @@ def test_workbench_http_endpoints(tmp_path):
         server.shutdown()
         server.server_close()
         thread.join(timeout=2)
+
+def test_workbench_variant_groups_and_editable_verse(tmp_path):
+    _make_workbench_project(tmp_path)
+    base = tmp_path / "data" / "structured" / "book-01"
+    pua_path = base / "fragments" / "PUA" / "chapter-001.jsonl"
+    pua_rows = [
+        json.loads(line)
+        for line in pua_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    pua_rows[0]["verse"] = None
+    pua_rows[0]["text"] = "I Nómnibus rebus."
+    _write_jsonl(pua_path, pua_rows)
+
+    variants_path = (
+        tmp_path / "data" / "variants" / "book-01" / "run-test" / "variants.jsonl"
+    )
+    existing = json.loads(
+        variants_path.read_text(encoding="utf-8").splitlines()[0]
+    )
+    existing["apparatus_reference"] = {
+        "chapter": 1,
+        "kind": "verse",
+        "verse": 1,
+        "inferred": False,
+        "resolution": "marcador_numerico",
+        "order": 1,
+    }
+    title_variant = {
+        "variant_id": "VAR-PUV-TEST-TITLE",
+        "passage_id": "IC-B01-C001-U001",
+        "source_id": "PUV",
+        "apparatus_locator": {
+            "source_id": "PUV",
+            "pdf_page": 158,
+            "printed_page": "70",
+            "entry_number": "Titre)",
+            "transcription_id": "T1",
+            "char_start": 0,
+            "char_end": 8,
+        },
+        "base_reading": {"text": "De imitatione", "edition": "HIR"},
+        "categories": ["LEX"],
+        "readings": [
+            {
+                "reading_id": "RD-TT-1",
+                "text": "De imitatione",
+                "attestation_ids": [],
+                "witness_ids_explicit": [],
+            }
+        ],
+        "commentary_ids": [],
+        "cross_references": [],
+        "discrepancy_ids": [],
+        "review_status": "needs_review",
+        "apparatus_reference": {
+            "chapter": 1,
+            "kind": "title",
+            "verse": None,
+            "inferred": False,
+            "resolution": "marcador_titre",
+            "order": 0,
+        },
+        "notes": [],
+    }
+    _write_jsonl(variants_path, [existing, title_variant])
+
+    chapter = build_workbench_chapter(tmp_path, 1)
+    assert chapter is not None
+    groups = chapter["variant_groups"]
+    assert groups[0]["kind"] == "title"
+    assert groups[0]["variant_ids"] == ["VAR-PUV-TEST-TITLE"]
+    assert groups[1]["kind"] == "verse"
+    assert groups[1]["verse"] == 1
+    assert groups[1]["variant_ids"] == ["VAR-PUV-TEST-1"]
+    assert groups[1]["inferred"] is True
+    assert groups[1]["text"] == "I Nómnibus rebus."
+    assert groups[2]["verse"] == 2
+    assert groups[2]["text"] == "2 Hæc sunt verba Christi."
+    assert groups[2]["variant_ids"] == []
+    assert chapter["puyol_verses"][0]["inferred"] is True
+    pua = chapter["pua_fragments"][0]
+    assert pua["verse"] is None
+    assert pua["verse_effective"] == 1
+    assert pua["verse_inferred"] is True
+
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "fragment",
+            "target_id": "PUA:IC-B01-C001-S001",
+            "action": "set_verse",
+            "value": 1,
+        },
+    )
+    edited = build_workbench_chapter(tmp_path, 1)
+    pua = edited["pua_fragments"][0]
+    assert pua["verse"] == 1
+    assert pua["verse_effective"] == 1
+    assert pua["verse_inferred"] is False
+    assert pua["edited"] is True
+    assert "verse" in pua["edited_fields"]
+    assert edited["puyol_verses"][0]["inferred"] is False
+
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "fragment",
+            "target_id": "PUA:IC-B01-C001-S001",
+            "action": "restore",
+        },
+    )
+    restored = build_workbench_chapter(tmp_path, 1)
+    pua = restored["pua_fragments"][0]
+    assert pua["verse"] is None
+    assert pua["verse_effective"] == 1
+    assert pua["verse_inferred"] is True
+    assert pua["edited"] is False

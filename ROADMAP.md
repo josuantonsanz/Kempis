@@ -88,8 +88,9 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
    1 `separate_entries`, 68 `not_split`), run
    `puv-boundary-corrections-20261229-01` (39/39, 185 755 tokens /
    $0.510330), 79 `call_id` originales sustituidos mediante superposición
-   trazable; total vigente **887 variantes, 2 397 lecturas, 6 551
-   atestaciones, 388 comentarios y 204 pendientes**. **[ ]** revisar muestras
+   trazable; capa vigente con EDR-008 (2026-12-30): **1 066 variantes, 2 860
+   lecturas, 7 951 atestaciones, 388 comentarios y 11 pendientes** (antes de
+   EDR-008: 887 / 2 397 / 6 551 / 388 / 204). **[ ]** revisar muestras
    y revalidar `passage_id` con el texto de referencia limpio cuando esté
    disponible; falta la revisión humana de las correcciones y del aparato.
    Guía de proceso y extrapolación a los cuatro libros:

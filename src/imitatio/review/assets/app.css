@@ -212,6 +212,30 @@ button:disabled { cursor: default; opacity: .45; }
 .witness-add { border: 1px solid var(--rule); border-radius: 3px; background: #fff; padding: .12rem .25rem; font-size: .68rem; color: var(--muted); max-width: 15rem; }
 .variant-comment { margin: .3rem 0 0; font-size: .74rem; color: #504a41; background: #faf7f1; border-left: 2px solid var(--rule); padding: .25rem .45rem; }
 .empty-list { color: var(--muted); font-size: .85rem; padding: 1rem 0; }
+.verse-row { display: inline-flex; align-items: center; gap: .28rem; font-size: .72rem; color: var(--muted); }
+.verse-input { width: 3.4rem; border: 1px solid var(--rule); border-radius: 3px; padding: .15rem .25rem; background: #fff; font-size: .72rem; }
+.verse-inferred-badge { border-color: #c5b18f; color: #6f5529; background: #f8f1e4; }
+.variant-verse-group { margin-bottom: 1rem; border-top: 1px solid var(--rule); padding-top: .55rem; }
+.variant-verse-group:first-child { border-top: 0; padding-top: 0; }
+.verse-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem; margin-bottom: .25rem; }
+.verse-title { font-family: var(--serif); font-weight: 600; font-size: .95rem; color: var(--ink); }
+.verse-group-title .verse-title { font-size: .86rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.verse-source { margin-left: auto; font-size: .65rem; color: var(--faint); font-family: var(--mono); }
+.verse-text {
+  white-space: pre-wrap;
+  font-family: var(--serif);
+  font-size: .9rem;
+  line-height: 1.5;
+  color: #3d3830;
+  background: #fbf9f4;
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+  padding: .4rem .55rem;
+  margin-bottom: .45rem;
+}
+.verse-text.verse-missing { color: var(--warn); background: var(--warn-soft); font-family: var(--sans); font-size: .73rem; }
+.variant-group-cards { display: flex; flex-direction: column; }
+.empty-verse { margin: .1rem 0 .2rem; color: var(--faint); font-size: .73rem; font-style: italic; }
 
 .pane-foot {
   flex: 0 0 auto;

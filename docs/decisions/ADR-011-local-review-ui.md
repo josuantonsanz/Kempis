@@ -43,23 +43,29 @@ variantes PUV editables junto a su PDF.
   (`~S01`, etc.), el mismo visor y su propio rol editable; «Restaurar» en
   cualquiera de las dos partes deshace la división y recupera el fragmento
   original. Todo queda como evento local `split`, sin alterar los originales.
-- **Variantes PUV.** Se listan las variantes activas del capítulo (con la
-  superposición Q-30 ya aplicada) con lema y lecturas editables, etiquetas de
-  atribución literales, comentarios y estado de revisión. Su página PUV se
-  muestra a la derecha con el mismo visor y zoom; al enfocar cualquier campo de
-  una variante se carga su página PUV correspondiente. Los **testigos
-  explícitos de cada lectura** se editan como etiquetas (quitar con × o añadir
-  del catálogo de Puyol); las expresiones colectivas se muestran aparte y no se
-  expanden. Cada cambio de testigos se registra como evento local y no modifica
-  las atestaciones originales.
+- **Variantes PUV agrupadas por versículo de Puyol (EDR-008, 2026-12-30).** Se
+  listan las variantes activas del capítulo (con la superposición Q-30 ya
+  aplicada) agrupadas bajo la cabecera no editable del título del capítulo y
+  de cada versículo de Puyol, cuyo texto se muestra encima de sus variantes.
+  Cada variante conserva lema y lecturas editables, etiquetas de atribución
+  literales, comentarios y estado de revisión. Su página PUV se muestra a la
+  derecha con el mismo visor y zoom; al enfocar cualquier campo de una variante
+  se carga su página PUV correspondiente. Los **testigos explícitos de cada
+  lectura** se editan como etiquetas (quitar con × o añadir del catálogo de
+  Puyol); las expresiones colectivas se muestran aparte y no se expanden. Cada
+  cambio de testigos se registra como evento local y no modifica las
+  atestaciones originales. En la pestaña Puyol · Aronensis el número de
+  versículo (`v.`) de cada fragmento PUA se muestra como «inferido» cuando el
+  OCR no lo traía y puede confirmarse o corregirse con el evento local
+  `set_verse` (sin tocar el fragmento original).
 - **Notas.** Se incluyen el aparato crítico HIR separado y las notas marginales
   y a pie de PUA de las páginas del capítulo, con texto editable, rol y orden.
 - **API local nueva:**
   - `GET /api/workbench/book1/chapters/<n>`: capítulo efectivo con fragmentos
     HIR/PUA, notas, variantes, enlaces de imagen y metadatos de edición;
   - `POST /api/workbench/book1/events`: valida y añade un evento a la capa
-    local (texto, rol, campo de variante, testigos, estado de revisión,
-    división, orden o restauración);
+    local (texto, rol, versículo PUA, campo de variante, testigos, estado de
+    revisión, división, orden o restauración);
   - `GET /api/workbench/book1/events?chapter=<n>`: historial de eventos;
   - `GET /api/workbench/book1/witnesses`: catálogo de testigos de Puyol para
     los selectores de la interfaz;
@@ -80,7 +86,10 @@ variantes PUV editables junto a su PDF.
   coordenadas queda para cuando existan esas cajas.
 - La capa de trabajo es local y de un solo usuario; no es todavía el estado
   editorial SQLite definitivo (ADR-002) ni se publica en el sitio estático.
-- Las variantes pendientes de mapeo no se editan todavía en esta mesa.
+- Las variantes pendientes de mapeo no se editan todavía en esta mesa. La
+  agrupación por versículo tampoco edita el texto Puyol de la cabecera (solo el
+  número `v.` del fragmento PUA); los versículos sin texto OCR PUA se muestran
+  como grupos vacíos con aviso explícito.
 
 ## Consecuencias
 - Nuevo comando `uv run imitatio review serve [--port 8765] [--no-browser]

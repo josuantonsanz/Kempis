@@ -164,6 +164,19 @@
     };
   }
 
+  function puaVerseText(item) {
+    if (item.verse_range && item.verse_range.length === 2 && item.verse_range[0] !== item.verse_range[1]) {
+      return item.verse_range[0] + "–" + item.verse_range[1];
+    }
+    if (item.verse_effective !== null && item.verse_effective !== undefined) {
+      return String(item.verse_effective);
+    }
+    if (item.verse !== null && item.verse !== undefined) {
+      return String(item.verse);
+    }
+    return "—";
+  }
+
   function itemLabel(item) {
     if (item.target_type === "variant") {
       var extra = item.entry_number && item.entry_number !== "—" ? " · entrada " + item.entry_number : "";
@@ -173,7 +186,7 @@
       return item.label || item.id;
     }
     if (item.kind === "pua_fragment") {
-      return "PUA · v. " + (item.verse !== null && item.verse !== undefined ? item.verse : "—") +
+      return "PUA · v. " + puaVerseText(item) + (item.verse_inferred ? " (inferido)" : "") +
         " · fragmento " + item.seq + (item.section_marker ? " · sección " + item.section_marker : "");
     }
     return "HIR · " + item.passage_id + (item.section_marker ? " · sección " + item.section_marker : "");
@@ -273,7 +286,7 @@
     el("count-notes").textContent = "(" + (counts.notes || 0) + ")";
     el("mode-hint").textContent =
       state.mode === "variants"
-        ? "Edita lema y lecturas; clic para ver la página PUV"
+        ? "Agrupadas por versículo de Puyol (texto no editable); edita lema y lecturas"
         : "Edita el texto; clic para ver la página";
     updateLayerStatus();
   }
@@ -291,13 +304,73 @@
       container.appendChild(textNode("p", "empty-list", message));
       return;
     }
-    items.forEach(function (item) {
-      container.appendChild(
-        item.target_type === "variant" ? buildVariantCard(item) : buildFragmentCard(item)
-      );
-    });
+    if (state.mode === "variants") {
+      renderVariantGroups(container);
+    } else {
+      items.forEach(function (item) {
+        container.appendChild(
+          item.target_type === "variant" ? buildVariantCard(item) : buildFragmentCard(item)
+        );
+      });
+    }
     container.querySelectorAll("textarea").forEach(function (textarea) {
       autoGrow(textarea, true);
+    });
+  }
+
+  function renderVariantGroups(container) {
+    var groups = state.chapter.variant_groups || [];
+    if (!groups.length) {
+      visibleItems().forEach(function (item) {
+        container.appendChild(buildVariantCard(item));
+      });
+      return;
+    }
+    groups.forEach(function (group) {
+      var section = textNode("section", "variant-verse-group verse-group-" + (group.kind || "verse"));
+      var head = textNode("div", "verse-head");
+      var title = textNode("div", "verse-title", group.label || (group.verse ? "v. " + group.verse : "Versículo"));
+      head.appendChild(title);
+      if (group.inferred) {
+        var badge = textNode("span", "badge verse-inferred-badge", "número inferido");
+        if (group.inferred_reason) {
+          badge.title = group.inferred_reason;
+        }
+        head.appendChild(badge);
+      }
+      if (group.kind === "verse") {
+        head.appendChild(textNode("span", "verse-source", "Puyol · texto no editable"));
+      }
+      section.appendChild(head);
+      var textBlock = textNode("div", "verse-text", group.text || "");
+      if (!group.has_text) {
+        textBlock.className += " verse-missing";
+        textBlock.textContent = group.kind === "title"
+          ? "(sin título localizado)"
+          : "Texto de Puyol no localizado en la segmentación actual para este versículo (revisar OCR/segmentación).";
+      }
+      section.appendChild(textBlock);
+
+      var cards = textNode("div", "variant-group-cards");
+      var variantIds = group.variant_ids || [];
+      var count = 0;
+      variantIds.forEach(function (variantId) {
+        var variant = findItemById(variantId);
+        if (!variant) { return; }
+        cards.appendChild(buildVariantCard(variant));
+        count += 1;
+      });
+      if (!count) {
+        cards.appendChild(textNode(
+          "p",
+          "empty-verse",
+          group.kind === "title"
+            ? "Sin variantes de título localizadas para este capítulo."
+            : "Sin variantes PUV en este versículo."
+        ));
+      }
+      section.appendChild(cards);
+      container.appendChild(section);
     });
   }
 
@@ -381,6 +454,37 @@
     card.appendChild(textarea);
 
     var foot = textNode("div", "item-foot");
+    if (item.kind === "pua_fragment") {
+      var verseRow = textNode("label", "verse-row", "v. ");
+      var verseInput = document.createElement("input");
+      verseInput.type = "number";
+      verseInput.min = "1";
+      verseInput.max = "999";
+      verseInput.className = "verse-input";
+      if (item.verse_effective !== null && item.verse_effective !== undefined) {
+        verseInput.value = String(item.verse_effective);
+      } else {
+        verseInput.value = puaVerseText(item) === "—" ? "" : puaVerseText(item);
+      }
+      verseInput.setAttribute("aria-label", "Versículo de " + item.id);
+      var verseSaved = textNode(
+        "span",
+        "saved-state",
+        item.edited_fields && item.edited_fields.indexOf("verse") >= 0 ? "editado" : ""
+      );
+      verseInput.addEventListener("change", function () {
+        saveVerse(item, verseInput.value, verseSaved);
+      });
+      verseRow.appendChild(verseInput);
+      if (item.verse_range && item.verse_range.length === 2 && item.verse_range[0] !== item.verse_range[1]) {
+        verseRow.appendChild(textNode("span", "hint", "–" + item.verse_range[1] + " (varios)"));
+      }
+      if (item.verse_inferred) {
+        verseRow.appendChild(textNode("span", "badge verse-inferred-badge", "inferido"));
+      }
+      foot.appendChild(verseRow);
+      foot.appendChild(verseSaved);
+    }
     var roleRow = textNode("label", "role-row", "Rol ");
     var roleSelect = document.createElement("select");
     roleSelect.className = "role-select";
@@ -666,6 +770,29 @@
       action: "set_role",
       value: role,
     }, { reload: true }).catch(function () {
+      savedNode.textContent = "error de guardado";
+      savedNode.className = "saved-state err";
+    });
+  }
+
+  function saveVerse(item, rawValue, savedNode) {
+    var value = rawValue === "" ? null : parseInt(rawValue, 10);
+    if (value !== null && (!isFinite(value) || value < 1)) {
+      savedNode.textContent = "número no válido";
+      savedNode.className = "saved-state err";
+      return;
+    }
+    var current = item.verse !== null && item.verse !== undefined ? item.verse : item.verse_effective;
+    if (value === current && !item.verse_inferred) { return; }
+    savedNode.textContent = "guardando…";
+    savedNode.className = "saved-state";
+    postEvent({
+      chapter: state.chapterNumber,
+      target_type: "fragment",
+      target_id: item.id,
+      action: "set_verse",
+      value: value,
+    }, { reload: true, selectId: item.id }).catch(function () {
       savedNode.textContent = "error de guardado";
       savedNode.className = "saved-state err";
     });

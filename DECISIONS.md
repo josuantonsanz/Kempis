@@ -37,6 +37,7 @@ No se borran las decisiones obsoletas: se marcan como superadas.
 | [EDR-005](docs/decisions/EDR-005-ocr-conventions.md) | Convenciones de transcripción OCR: s alta→s, acentos, marcas de Hirsche como `⟨marca⟩`, notas de Puyol separadas y `reading_text` | Aceptada (Q-29; segunda pasada elegida en prueba A/B) | 2026-12-28 |
 | [EDR-006](docs/decisions/EDR-006-puv-page-boundaries.md) | Unidades de PUV partidas entre páginas (Q-30): auditoría por página impresa, reproceso con ambas páginas y superposición trazable sin modificar originales | Mitigación técnica aplicada (Libro I; revisión humana pendiente) | 2026-12-29 |
 | [EDR-007](docs/decisions/EDR-007-cross-audit-hir-pua-puv.md) | Auditoría cruzada HIR ↔ PUA + variantes PUV (Libro I): comparación normalizada por capítulo y clasificación trazable de diferencias sin corregir lecturas | Auditoría mecánica aplicada (Libro I; hipótesis parcial, revisión humana pendiente) | 2026-12-29 |
+| [EDR-008](docs/decisions/EDR-008-puv-verse-alignment.md) | Referencia del aparato PUV a capítulos/títulos/versículos de Puyol, orden de imprenta y agrupación en la mesa de trabajo | Aceptada como criterio mecánico (Libro I; revisión humana pendiente) | 2026-12-30 |
 
 ## Decisiones operativas registradas fuera de ADR/EDR
 

@@ -20,6 +20,11 @@ import threading
 from typing import Any
 from uuid import uuid4
 
+from imitatio.alignment.apparatus import (
+    build_pua_verse_index,
+    reference_for_variant,
+    split_pua_fragment_text,
+)
 from imitatio.extraction.variants import load_converted_variants
 from imitatio.review.library import (
     _image_rel,
@@ -37,6 +42,7 @@ ALLOWED_ROLES = ("main_text", "note", "page_number", "heading", "other", "exclud
 ALLOWED_ACTIONS = (
     "set_text",
     "set_role",
+    "set_verse",
     "set_field",
     "set_witnesses",
     "set_review_status",
@@ -109,6 +115,31 @@ def _base_chapter(
         return None
     prefix = chapter_prefix(chapter)
 
+    verse_index = build_pua_verse_index(root, chapter, prefix=prefix)
+    puyol_verses: list[dict[str, Any]] = []
+    for chunk in verse_index["verses"]:
+        pages = [int(page) for page in (chunk.get("pages") or [])]
+        puyol_verses.append(
+            {
+                "verse": int(chunk["verse"]),
+                "visible_verse": chunk.get("visible_verse"),
+                "inferred": bool(chunk.get("inferred")),
+                "inferred_reason": chunk.get("inferred_reason"),
+                "text": chunk.get("text") or "",
+                "original_text": chunk.get("text") or "",
+                "fragment_seq": int(chunk.get("fragment_seq") or 0),
+                "fragment_id": chunk.get("fragment_id"),
+                "pages": pages,
+                "page_links": _page_links(root, "PUA", pages),
+                "aligned_passage_id": chunk.get("aligned_passage_id"),
+            }
+        )
+    verse_chunks_by_fragment: dict[int, list[dict[str, Any]]] = {}
+    for record in puyol_verses:
+        verse_chunks_by_fragment.setdefault(int(record["fragment_seq"]), []).append(
+            record
+        )
+
     hir_fragments: list[dict[str, Any]] = []
     pua_fragments: list[dict[str, Any]] = []
     pua_page_numbers: list[int] = []
@@ -138,6 +169,13 @@ def _base_chapter(
             for page in pages:
                 if page not in pua_page_numbers:
                     pua_page_numbers.append(page)
+            fragment_chunks = verse_chunks_by_fragment.get(seq) or []
+            first_chunk = fragment_chunks[0] if fragment_chunks else None
+            last_chunk = fragment_chunks[-1] if fragment_chunks else None
+            effective_verse = (
+                first_chunk["verse"] if first_chunk else pua.get("verse")
+            )
+            inferred_verse = bool(first_chunk.get("inferred")) if first_chunk else False
             pua_fragments.append(
                 {
                     "id": f"PUA:{prefix}-S{seq:03d}",
@@ -147,6 +185,16 @@ def _base_chapter(
                     "passage_id": passage_id,
                     "seq": seq,
                     "verse": pua.get("verse"),
+                    "verse_effective": effective_verse,
+                    "verse_inferred": inferred_verse,
+                    "verse_range": (
+                        [first_chunk["verse"], last_chunk["verse"]]
+                        if first_chunk and last_chunk
+                        else None
+                    ),
+                    "original_verse": pua.get("verse"),
+                    "original_verse_effective": effective_verse,
+                    "original_verse_inferred": inferred_verse,
                     "section_marker": pua.get("section_marker"),
                     "text": pua.get("text") or "",
                     "original_text": pua.get("text") or "",
@@ -264,10 +312,12 @@ def _base_chapter(
         "prefix": prefix,
         "hir_title": legacy.get("hir_title"),
         "pua_title": legacy.get("pua_title"),
+        "puyol_title": legacy.get("pua_title") or legacy.get("hir_title"),
         "status": legacy.get("status") or "machine_prepared_pending_review",
         "human_reviewed": False,
         "hir_fragments": hir_fragments,
         "pua_fragments": pua_fragments,
+        "puyol_verses": puyol_verses,
         "notes": notes,
         "variants": variants,
         "msk_chapter": msk_chapter,
@@ -387,19 +437,26 @@ def _base_variants(root: Path, prefix: str) -> list[dict[str, Any]]:
                 "readings": readings,
                 "commentaries": commentary_items,
                 "notes": list(variant.get("notes") or []),
+                "apparatus_reference": variant.get("apparatus_reference"),
                 "review_status": variant.get("review_status") or "needs_review",
                 "original_review_status": variant.get("review_status") or "needs_review",
                 "pages": pages,
                 "page_links": _page_links(root, "PUV", pages),
             }
         )
-    out.sort(
-        key=lambda item: (
+
+    def _variant_sort_key(item: dict[str, Any]) -> tuple[Any, ...]:
+        reference = item.get("apparatus_reference")
+        if isinstance(reference, dict) and reference.get("order") is not None:
+            return (0, int(reference["order"]), str(item.get("variant_id") or ""))
+        return (
+            1,
             str(item.get("passage_id") or ""),
             int(item.get("pdf_page") or 0),
             str(item.get("variant_id") or ""),
         )
-    )
+
+    out.sort(key=_variant_sort_key)
     return out
 
 
@@ -541,6 +598,16 @@ def _apply_events(
             item["text"] = str(event.get("value") or "")
         elif action == "set_role":
             item["role"] = str(event.get("value") or item.get("role") or "main_text")
+        elif action == "set_verse":
+            value = event.get("value")
+            if value is None or value == "":
+                item["verse"] = item.get("original_verse")
+                item["verse_effective"] = item.get("original_verse_effective")
+                item["verse_inferred"] = bool(item.get("original_verse_inferred"))
+            else:
+                item["verse"] = int(value)
+                item["verse_effective"] = int(value)
+                item["verse_inferred"] = False
         elif action == "set_review_status":
             item["review_status"] = str(
                 event.get("value") or item.get("review_status") or "needs_review"
@@ -597,6 +664,14 @@ def _apply_events(
             root_item["review_status"] = root_item.get(
                 "original_review_status", "needs_review"
             )
+            if root_item.get("kind") == "pua_fragment":
+                root_item["verse"] = root_item.get("original_verse")
+                root_item["verse_effective"] = root_item.get(
+                    "original_verse_effective"
+                )
+                root_item["verse_inferred"] = bool(
+                    root_item.get("original_verse_inferred")
+                )
 
     for key in ("hir_fragments", "pua_fragments", "notes"):
         items = lists[key]
@@ -614,6 +689,17 @@ def _apply_events(
             item["original_review_status"] = item.get(
                 "original_review_status", "needs_review"
             )
+            is_pua = item.get("kind") == "pua_fragment"
+            if is_pua:
+                item["original_verse"] = item.get("original_verse", item.get("verse"))
+                item["original_verse_effective"] = item.get(
+                    "original_verse_effective", item.get("verse_effective", item.get("verse"))
+                )
+                item["original_verse_inferred"] = bool(
+                    item.get(
+                        "original_verse_inferred", item.get("verse_inferred", False)
+                    )
+                )
             fields: list[str] = []
             if str(item.get("text", "")) != str(item.get("original_text", "")):
                 fields.append("text")
@@ -623,6 +709,8 @@ def _apply_events(
                 item.get("original_review_status", "needs_review")
             ):
                 fields.append("review_status")
+            if is_pua and item.get("verse") != item.get("original_verse"):
+                fields.append("verse")
             if item.get("split_from") or str(item.get("id")) in parents:
                 fields.append("split")
             item["edited_fields"] = fields
@@ -674,6 +762,145 @@ def _apply_events(
     return chapter
 
 
+def _refresh_puyol_verses(
+    chapter_data: dict[str, Any],
+    base_verses: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Actualiza el texto de los versículos Puyol con las ediciones locales de PUA."""
+    pua_by_id = {
+        str(item.get("id")): item
+        for item in chapter_data.get("pua_fragments") or []
+    }
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for record in base_verses or []:
+        grouped.setdefault(str(record.get("fragment_id") or ""), []).append(
+            copy.deepcopy(record)
+        )
+    refreshed: list[dict[str, Any]] = []
+    processed: set[str] = set()
+    for record in base_verses or []:
+        fragment_id = str(record.get("fragment_id") or "")
+        if fragment_id in processed:
+            continue
+        processed.add(fragment_id)
+        group = grouped.get(fragment_id) or [copy.deepcopy(record)]
+        fragment = pua_by_id.get(fragment_id)
+        if fragment:
+            related_fragments = [
+                item
+                for item in chapter_data.get("pua_fragments") or []
+                if item.get("id") == fragment_id
+                or item.get("split_from") == fragment_id
+            ]
+            effective_text = "".join(
+                str(item.get("text") or "") for item in related_fragments
+            )
+            original_text = "".join(
+                str(item.get("original_text") or "") for item in related_fragments
+            )
+            if len(group) == 1:
+                group[0]["text"] = effective_text
+                if fragment.get("verse_inferred") is False and fragment.get("verse") is not None:
+                    if fragment.get("verse") != fragment.get("original_verse") or not fragment.get(
+                        "original_verse_inferred"
+                    ):
+                        try:
+                            edited_verse = int(fragment["verse"])
+                        except (TypeError, ValueError):
+                            edited_verse = None
+                        if edited_verse is not None:
+                            group[0]["verse"] = edited_verse
+                            group[0]["visible_verse"] = edited_verse
+                            group[0]["inferred"] = False
+                            group[0]["inferred_reason"] = None
+            elif effective_text != original_text:
+                parts = split_pua_fragment_text(effective_text)
+                if len(parts) == len(group):
+                    for item, part in zip(group, parts):
+                        item["text"] = part["text"]
+        refreshed.extend(group)
+    return refreshed
+
+
+def _attach_variant_groups(
+    chapter_data: dict[str, Any],
+    base_verses: list[dict[str, Any]],
+) -> None:
+    verses = _refresh_puyol_verses(chapter_data, base_verses)
+    by_verse: dict[int, list[dict[str, Any]]] = {}
+    for record in verses:
+        by_verse.setdefault(int(record["verse"]), []).append(record)
+
+    title_ids: list[str] = []
+    verse_ids: dict[int, list[str]] = {}
+    other_ids: list[str] = []
+    for variant in chapter_data.get("variants") or []:
+        variant_id = str(variant.get("variant_id") or variant.get("id"))
+        reference = reference_for_variant(variant)
+        if reference and reference.get("kind") == "title":
+            title_ids.append(variant_id)
+        elif reference and reference.get("kind") == "verse" and reference.get("verse") is not None:
+            verse_ids.setdefault(int(reference["verse"]), []).append(variant_id)
+        else:
+            other_ids.append(variant_id)
+
+    groups: list[dict[str, Any]] = []
+    title_text = str(chapter_data.get("puyol_title") or "")
+    groups.append(
+        {
+            "kind": "title",
+            "label": "Título del capítulo",
+            "verse": None,
+            "text": title_text,
+            "inferred": False,
+            "inferred_reason": None,
+            "visible_verse": None,
+            "fragment_id": None,
+            "has_text": bool(title_text.strip()),
+            "variant_ids": title_ids,
+        }
+    )
+    for number in sorted(set(by_verse) | set(verse_ids)):
+        records = by_verse.get(number) or []
+        texts = [str(item.get("text") or "") for item in records if str(item.get("text") or "")]
+        inferred = bool(records) and all(bool(item.get("inferred")) for item in records)
+        inferred_reason = next(
+            (item.get("inferred_reason") for item in records if item.get("inferred_reason")),
+            None,
+        )
+        groups.append(
+            {
+                "kind": "verse",
+                "label": f"v. {number}",
+                "verse": number,
+                "text": "\n".join(texts),
+                "inferred": inferred,
+                "inferred_reason": inferred_reason,
+                "visible_verse": records[0].get("visible_verse") if records else None,
+                "fragment_id": records[0].get("fragment_id") if records else None,
+                "has_text": any(text.strip() for text in texts),
+                "variant_ids": verse_ids.get(number, []),
+            }
+        )
+    if other_ids:
+        groups.append(
+            {
+                "kind": "other",
+                "label": "Sin referencia de versículo",
+                "verse": None,
+                "text": "",
+                "inferred": False,
+                "inferred_reason": "referencia_no_resuelta",
+                "visible_verse": None,
+                "fragment_id": None,
+                "has_text": False,
+                "variant_ids": other_ids,
+            }
+        )
+    chapter_data["puyol_verses"] = verses
+    chapter_data["variant_groups"] = groups
+
+
 def build_workbench_chapter(
     root: Path,
     chapter: int,
@@ -686,6 +913,7 @@ def build_workbench_chapter(
         return None
     events = _chapter_events(_read_events(root), int(chapter))
     chapter_data = _apply_events(base, events, _witness_labels(root))
+    _attach_variant_groups(chapter_data, copy.deepcopy(base.get("puyol_verses") or []))
     chapter_data["editing"] = {
         "working_layer": True,
         "originals_untouched": True,
@@ -796,6 +1024,18 @@ def _validate_event(base: dict[str, Any], event: dict[str, Any], root: Path) -> 
             raise ValueError("El punto de división debe estar dentro del texto")
         if not text[:offset].strip() or not text[offset:].strip():
             raise ValueError("Las dos partes de la división deben tener texto")
+        return
+    if action == "set_verse":
+        if target_type != "fragment":
+            raise ValueError("set_verse solo se aplica a fragmentos PUA")
+        if not target_id.startswith("PUA:"):
+            raise ValueError("El número de versículo solo se edita en fragmentos PUA")
+        value = event.get("value")
+        if value is not None:
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise ValueError("El número de versículo debe ser un entero o null")
+            if value < 1 or value > 999:
+                raise ValueError("Número de versículo fuera de rango")
         return
     if action == "set_field":
         if target_type != "variant":

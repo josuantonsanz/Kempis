@@ -3,7 +3,7 @@
   "book": 1,
   "status": "machine_audit_needs_review",
   "human_reviewed": false,
-  "generated_at": "2026-12-29T13:47:34+00:00",
+  "generated_at": "2026-12-30T09:29:33+00:00",
   "hypothesis": {
     "statement": "HIR = PUA + variantes PUV (cotejo a nivel de palabras; sin puntuación)",
     "machine_status": "partial_not_confirmed",
@@ -30,10 +30,10 @@
     "hir_tokens": 8471,
     "pua_tokens": 8441,
     "puv_active": {
-      "variants": 887,
-      "attestations": 6551,
+      "variants": 1066,
+      "attestations": 7951,
       "commentaries": 388,
-      "pending": 204,
+      "pending": 11,
       "superseded_call_ids": 79
     }
   },
@@ -127,36 +127,36 @@
     "note": "Ruido excluido solo en la comparación; los textos originales se conservan íntegros."
   },
   "case_type_counts": {
-    "puv_both_sides": 58,
-    "puv_hir_side_only": 122,
-    "puv_pua_side_only": 85,
-    "pending_puv_candidate": 57,
+    "puv_both_sides": 94,
+    "puv_hir_side_only": 127,
+    "puv_pua_side_only": 102,
+    "pending_puv_candidate": 0,
     "puv_commentary_mention": 3,
-    "unreported_variant": 211,
+    "unreported_variant": 210,
     "ocr_join_split": 17,
     "pua_duplicate_fragment": 2,
     "paratext": 1
   },
   "coverage": {
     "puv_match_levels": {
-      "exact_reading": 28,
-      "context": 216,
-      "context_one": 79
+      "exact_reading": 54,
+      "context": 233,
+      "context_one": 130
     },
     "cases_total": 556,
-    "puv_mapped_cases": 265,
-    "puv_both_sides_cases": 58,
-    "puv_hir_side_only_cases": 122,
-    "puv_pua_side_only_cases": 85,
-    "puv_hir_reading_supported_cases": 180,
-    "puv_pua_reading_supported_cases": 143,
-    "pending_puv_candidate_cases": 57,
+    "puv_mapped_cases": 323,
+    "puv_both_sides_cases": 94,
+    "puv_hir_side_only_cases": 127,
+    "puv_pua_side_only_cases": 102,
+    "puv_hir_reading_supported_cases": 221,
+    "puv_pua_reading_supported_cases": 196,
+    "pending_puv_candidate_cases": 0,
     "puv_commentary_mention_cases": 3,
-    "unreported_variant_cases": 211,
+    "unreported_variant_cases": 210,
     "mechanical_cases": 20,
     "non_mechanical_cases": 536,
-    "puv_mapped_share_of_cases": 0.4766,
-    "puv_mapped_share_of_non_mechanical_cases": 0.4944,
+    "puv_mapped_share_of_cases": 0.5809,
+    "puv_mapped_share_of_non_mechanical_cases": 0.6026,
     "surface_near_cases": 153
   },
   "chapters": {
@@ -168,10 +168,10 @@
       "pua_tokens": 269,
       "cases_total": 20,
       "by_classification": {
-        "puv_both_sides": 4,
+        "puv_both_sides": 6,
         "puv_hir_side_only": 4,
-        "puv_pua_side_only": 4,
-        "pending_puv_candidate": 3,
+        "puv_pua_side_only": 5,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 5,
         "ocr_join_split": 0,
@@ -187,10 +187,10 @@
       "pua_tokens": 266,
       "cases_total": 25,
       "by_classification": {
-        "puv_both_sides": 5,
+        "puv_both_sides": 8,
         "puv_hir_side_only": 3,
-        "puv_pua_side_only": 2,
-        "pending_puv_candidate": 4,
+        "puv_pua_side_only": 3,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 8,
         "ocr_join_split": 3,
@@ -206,10 +206,10 @@
       "pua_tokens": 522,
       "cases_total": 51,
       "by_classification": {
-        "puv_both_sides": 6,
-        "puv_hir_side_only": 15,
-        "puv_pua_side_only": 8,
-        "pending_puv_candidate": 6,
+        "puv_both_sides": 8,
+        "puv_hir_side_only": 17,
+        "puv_pua_side_only": 10,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 14,
         "ocr_join_split": 2,
@@ -225,10 +225,10 @@
       "pua_tokens": 127,
       "cases_total": 14,
       "by_classification": {
-        "puv_both_sides": 2,
+        "puv_both_sides": 3,
         "puv_hir_side_only": 4,
         "puv_pua_side_only": 3,
-        "pending_puv_candidate": 1,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 4,
         "ocr_join_split": 0,
@@ -244,10 +244,10 @@
       "pua_tokens": 131,
       "cases_total": 13,
       "by_classification": {
-        "puv_both_sides": 1,
+        "puv_both_sides": 2,
         "puv_hir_side_only": 2,
         "puv_pua_side_only": 0,
-        "pending_puv_candidate": 1,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 9,
         "ocr_join_split": 0,
@@ -263,10 +263,10 @@
       "pua_tokens": 126,
       "cases_total": 17,
       "by_classification": {
-        "puv_both_sides": 0,
+        "puv_both_sides": 1,
         "puv_hir_side_only": 9,
         "puv_pua_side_only": 4,
-        "pending_puv_candidate": 1,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 2,
         "ocr_join_split": 1,
@@ -301,10 +301,10 @@
       "pua_tokens": 111,
       "cases_total": 3,
       "by_classification": {
-        "puv_both_sides": 0,
+        "puv_both_sides": 3,
         "puv_hir_side_only": 0,
         "puv_pua_side_only": 0,
-        "pending_puv_candidate": 3,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 0,
         "ocr_join_split": 0,
@@ -320,10 +320,10 @@
       "pua_tokens": 180,
       "cases_total": 13,
       "by_classification": {
-        "puv_both_sides": 1,
+        "puv_both_sides": 2,
         "puv_hir_side_only": 5,
         "puv_pua_side_only": 3,
-        "pending_puv_candidate": 1,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 3,
         "ocr_join_split": 0,
@@ -358,10 +358,10 @@
       "pua_tokens": 341,
       "cases_total": 27,
       "by_classification": {
-        "puv_both_sides": 1,
+        "puv_both_sides": 2,
         "puv_hir_side_only": 8,
-        "puv_pua_side_only": 4,
-        "pending_puv_candidate": 4,
+        "puv_pua_side_only": 7,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 10,
         "ocr_join_split": 0,
@@ -377,12 +377,12 @@
       "pua_tokens": 158,
       "cases_total": 6,
       "by_classification": {
-        "puv_both_sides": 1,
+        "puv_both_sides": 2,
         "puv_hir_side_only": 1,
         "puv_pua_side_only": 0,
         "pending_puv_candidate": 0,
         "puv_commentary_mention": 1,
-        "unreported_variant": 3,
+        "unreported_variant": 2,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 0,
         "paratext": 0
@@ -396,10 +396,10 @@
       "pua_tokens": 531,
       "cases_total": 39,
       "by_classification": {
-        "puv_both_sides": 7,
-        "puv_hir_side_only": 6,
-        "puv_pua_side_only": 8,
-        "pending_puv_candidate": 6,
+        "puv_both_sides": 10,
+        "puv_hir_side_only": 7,
+        "puv_pua_side_only": 10,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 1,
         "unreported_variant": 11,
         "ocr_join_split": 0,
@@ -434,10 +434,10 @@
       "pua_tokens": 187,
       "cases_total": 18,
       "by_classification": {
-        "puv_both_sides": 2,
-        "puv_hir_side_only": 5,
+        "puv_both_sides": 4,
+        "puv_hir_side_only": 6,
         "puv_pua_side_only": 5,
-        "pending_puv_candidate": 3,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 2,
         "ocr_join_split": 0,
@@ -453,10 +453,10 @@
       "pua_tokens": 239,
       "cases_total": 18,
       "by_classification": {
-        "puv_both_sides": 2,
-        "puv_hir_side_only": 5,
+        "puv_both_sides": 5,
+        "puv_hir_side_only": 4,
         "puv_pua_side_only": 5,
-        "pending_puv_candidate": 2,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 4,
         "ocr_join_split": 0,
@@ -472,10 +472,10 @@
       "pua_tokens": 154,
       "cases_total": 10,
       "by_classification": {
-        "puv_both_sides": 1,
+        "puv_both_sides": 3,
         "puv_hir_side_only": 1,
-        "puv_pua_side_only": 2,
-        "pending_puv_candidate": 3,
+        "puv_pua_side_only": 3,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 3,
         "ocr_join_split": 0,
@@ -510,10 +510,10 @@
       "pua_tokens": 512,
       "cases_total": 32,
       "by_classification": {
-        "puv_both_sides": 1,
-        "puv_hir_side_only": 10,
-        "puv_pua_side_only": 3,
-        "pending_puv_candidate": 1,
+        "puv_both_sides": 2,
+        "puv_hir_side_only": 9,
+        "puv_pua_side_only": 4,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 16,
         "ocr_join_split": 1,
@@ -529,10 +529,10 @@
       "pua_tokens": 591,
       "cases_total": 35,
       "by_classification": {
-        "puv_both_sides": 3,
+        "puv_both_sides": 6,
         "puv_hir_side_only": 3,
-        "puv_pua_side_only": 4,
-        "pending_puv_candidate": 4,
+        "puv_pua_side_only": 5,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 19,
         "ocr_join_split": 2,
@@ -548,10 +548,10 @@
       "pua_tokens": 404,
       "cases_total": 16,
       "by_classification": {
-        "puv_both_sides": 1,
+        "puv_both_sides": 2,
         "puv_hir_side_only": 1,
         "puv_pua_side_only": 2,
-        "pending_puv_candidate": 1,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 11,
         "ocr_join_split": 0,
@@ -569,8 +569,8 @@
       "by_classification": {
         "puv_both_sides": 3,
         "puv_hir_side_only": 6,
-        "puv_pua_side_only": 3,
-        "pending_puv_candidate": 3,
+        "puv_pua_side_only": 6,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 15,
         "ocr_join_split": 1,
@@ -586,10 +586,10 @@
       "pua_tokens": 632,
       "cases_total": 44,
       "by_classification": {
-        "puv_both_sides": 3,
-        "puv_hir_side_only": 9,
-        "puv_pua_side_only": 4,
-        "pending_puv_candidate": 7,
+        "puv_both_sides": 8,
+        "puv_hir_side_only": 10,
+        "puv_pua_side_only": 5,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 1,
         "unreported_variant": 20,
         "ocr_join_split": 0,
@@ -606,9 +606,9 @@
       "cases_total": 30,
       "by_classification": {
         "puv_both_sides": 2,
-        "puv_hir_side_only": 7,
-        "puv_pua_side_only": 7,
-        "pending_puv_candidate": 3,
+        "puv_hir_side_only": 9,
+        "puv_pua_side_only": 8,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 9,
         "ocr_join_split": 2,
@@ -725,18 +725,14 @@
       "pua_row_seqs": [
         2
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0158-page__S009",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0158-page-S009",
             "reading_id": null,
             "text": "si volumus",
             "match_level": "context_one",
@@ -745,9 +741,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0158-page__S009",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0158-page-S009",
+            "reading_id": "RD-PUV-P0158-page-S009-R01",
             "text": "si volumus",
             "match_level": "context_one",
             "context_matched": 1,
@@ -755,9 +751,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0158-page__S009",
-            "reading_id": "r2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0158-page-S009",
+            "reading_id": "RD-PUV-P0158-page-S009-R02",
             "text": "si volumus",
             "match_level": "context_one",
             "context_matched": 1,
@@ -766,12 +762,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -1291,16 +1291,6 @@
       "puv_matches": {
         "hir": [
           {
-            "kind": "base",
-            "ref_id": "VAR-PUV-P0160-page-S008",
-            "reading_id": null,
-            "text": "exterius",
-            "match_level": "exact_reading",
-            "context_matched": 0,
-            "left_context_matched": 0,
-            "right_context_matched": 0
-          },
-          {
             "kind": "reading",
             "ref_id": "VAR-PUV-P0160-page-S007",
             "reading_id": "RD-PUV-P0160-page-S007-R02",
@@ -1739,18 +1729,14 @@
       "pua_row_seqs": [
         15
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0162-page__S014",
-            "reading_id": "r3",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0162-page-S014",
+            "reading_id": "RD-PUV-P0162-page-S014-R03",
             "text": "parum curare",
             "match_level": "context_one",
             "context_matched": 1,
@@ -1760,8 +1746,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0162-page__S014",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0162-page-S014",
             "reading_id": null,
             "text": "modicum curare",
             "match_level": "context_one",
@@ -1770,9 +1756,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0162-page__S014",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0162-page-S014",
+            "reading_id": "RD-PUV-P0162-page-S014-R01",
             "text": "modicum curare",
             "match_level": "context_one",
             "context_matched": 1,
@@ -1781,12 +1767,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -1876,18 +1866,14 @@
       "pua_row_seqs": [
         17
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0163-page__S004",
-            "reading_id": "r4",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0163-page-S004",
+            "reading_id": "RD-PUV-P0163-page-S004-R04",
             "text": "gaudium manet",
             "match_level": "context_one",
             "context_matched": 1,
@@ -1897,8 +1883,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0163-page__S004",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0163-page-S004",
             "reading_id": null,
             "text": "gaudium est",
             "match_level": "context_one",
@@ -1907,9 +1893,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0163-page__S004",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0163-page-S004",
+            "reading_id": "RD-PUV-P0163-page-S004-R01",
             "text": "gaudium est",
             "match_level": "context_one",
             "context_matched": 1,
@@ -1918,12 +1904,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -2119,18 +2109,14 @@
       "pua_row_seqs": [
         2
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0165-page__S006",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0165-page-S006",
             "reading_id": null,
             "text": "cursum cœli considerat",
             "match_level": "context",
@@ -2139,9 +2125,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0165-page__S006",
-            "reading_id": "r2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0165-page-S006",
+            "reading_id": "RD-PUV-P0165-page-S006-R02",
             "text": "cursum cœli considerat et agnoscit",
             "match_level": "context",
             "context_matched": 2,
@@ -2149,9 +2135,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0165-page__S006",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0165-page-S006",
+            "reading_id": "RD-PUV-P0165-page-S006-R01",
             "text": "cursum cœli desiderat",
             "match_level": "context_one",
             "context_matched": 1,
@@ -2160,12 +2146,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -2888,18 +2878,14 @@
       "pua_row_seqs": [
         10
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0167-page__S003",
-            "reading_id": "r3",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0167-page-S003",
+            "reading_id": "RD-PUV-P0167-page-S003-R03",
             "text": "nisi enim sanctius vixeris",
             "match_level": "context_one",
             "context_matched": 1,
@@ -2907,9 +2893,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0167-page__S003",
-            "reading_id": "r4",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0167-page-S003",
+            "reading_id": "RD-PUV-P0167-page-S003-R04",
             "text": "sanctius vixeris",
             "match_level": "context_one",
             "context_matched": 1,
@@ -2919,8 +2905,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0167-page__S003",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0167-page-S003",
             "reading_id": null,
             "text": "sancte vixeris",
             "match_level": "context_one",
@@ -2929,9 +2915,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0167-page__S003",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0167-page-S003",
+            "reading_id": "RD-PUV-P0167-page-S003-R01",
             "text": "sancte vixeris",
             "match_level": "context_one",
             "context_matched": 1,
@@ -2940,12 +2926,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -3218,18 +3208,14 @@
       "pua_row_seqs": [
         15
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0168-page__S004",
-            "reading_id": "r3",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0168-page-S004",
+            "reading_id": "RD-PUV-P0168-page-S004-R03",
             "text": "utilissima lectio",
             "match_level": "context_one",
             "context_matched": 1,
@@ -3239,8 +3225,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0168-page__S004",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0168-page-S004",
             "reading_id": null,
             "text": "verissima lectio",
             "match_level": "context_one",
@@ -3249,9 +3235,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0168-page__S004",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0168-page-S004",
+            "reading_id": "RD-PUV-P0168-page-S004-R01",
             "text": "verissima lectio",
             "match_level": "context_one",
             "context_matched": 1,
@@ -3260,12 +3246,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -3486,18 +3476,14 @@
       "pua_row_seqs": [
         17
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0168-page__S013",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0168-page-S013",
+            "reading_id": "RD-PUV-P0168-page-S013-R01",
             "text": "non deberes",
             "match_level": "context_one",
             "context_matched": 1,
@@ -3507,8 +3493,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0168-page__S013",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0168-page-S013",
             "reading_id": null,
             "text": "non debes te",
             "match_level": "context",
@@ -3518,12 +3504,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -3782,18 +3772,14 @@
       "pua_row_seqs": [
         2
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_hir_side_only",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0169-page__S010",
-            "reading_id": "r4",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0169-page-S010",
+            "reading_id": "RD-PUV-P0169-page-S010-R04",
             "text": "modicum videt et sæpe nos fallit",
             "match_level": "context",
             "context_matched": 2,
@@ -3803,12 +3789,16 @@
         ],
         "pua": []
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado HIR se halla en el aparato PUV activo; el lado PUA no coincide (posible OCR/ortografía o lectura no registrada)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -3844,18 +3834,14 @@
       "pua_row_seqs": [
         2
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_hir_side_only",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0169-page__S010",
-            "reading_id": "r4",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0169-page-S010",
+            "reading_id": "RD-PUV-P0169-page-S010-R04",
             "text": "modicum videt et sæpe nos fallit",
             "match_level": "context",
             "context_matched": 2,
@@ -3865,12 +3851,16 @@
         ],
         "pua": []
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado HIR se halla en el aparato PUV activo; el lado PUA no coincide (posible OCR/ortografía o lectura no registrada)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -3906,18 +3896,14 @@
       "pua_row_seqs": [
         2
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_hir_side_only",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0169-page__S010",
-            "reading_id": "r4",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0169-page-S010",
+            "reading_id": "RD-PUV-P0169-page-S010-R04",
             "text": "modicum videt et sæpe nos fallit",
             "match_level": "context_one",
             "context_matched": 1,
@@ -3927,12 +3913,16 @@
         ],
         "pua": []
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado HIR se halla en el aparato PUV activo; el lado PUA no coincide (posible OCR/ortografía o lectura no registrada)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -3968,18 +3958,14 @@
       "pua_row_seqs": [
         3
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-B0169-P0170",
-            "reading_id": "r2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-B0169-P0170",
+            "reading_id": "RD-PUV-B0169-P0170-R02",
             "text": "magna cavillatio",
             "match_level": "context_one",
             "context_matched": 1,
@@ -3987,9 +3973,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0169-page__S013",
-            "reading_id": "r2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0169-page-S013",
+            "reading_id": "RD-PUV-P0169-page-S013-R02",
             "text": "magna cavillatio",
             "match_level": "context_one",
             "context_matched": 1,
@@ -3999,9 +3985,9 @@
         ],
         "pua": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-B0169-P0170",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-B0169-P0170",
+            "reading_id": "RD-PUV-B0169-P0170-R01",
             "text": "modica",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -4009,8 +3995,8 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0169-page__S013",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0169-page-S013",
             "reading_id": null,
             "text": "modica cavillatio",
             "match_level": "context_one",
@@ -4019,9 +4005,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0169-page__S013",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0169-page-S013",
+            "reading_id": "RD-PUV-P0169-page-S013-R01",
             "text": "modica cavillatio",
             "match_level": "context_one",
             "context_matched": 1,
@@ -4030,12 +4016,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -4415,6 +4405,16 @@
           }
         ],
         "pua": [
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0171-page-S011",
+            "reading_id": "RD-PUV-P0171-page-S011-R01",
+            "text": "Quanto quis magis unitus.",
+            "match_level": "context",
+            "context_matched": 3,
+            "left_context_matched": 1,
+            "right_context_matched": 2
+          },
           {
             "kind": "base",
             "ref_id": "VAR-PUV-P0171-page-S008",
@@ -4931,18 +4931,14 @@
       "pua_row_seqs": [
         21
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0193-page__S015",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0193-page-S015",
             "reading_id": null,
             "text": "quamdam imperfectionem",
             "match_level": "context_one",
@@ -4952,12 +4948,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -5009,6 +5009,16 @@
             "context_matched": 2,
             "left_context_matched": 0,
             "right_context_matched": 2
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0193-page-S015",
+            "reading_id": "RD-PUV-P0193-page-S015-R02",
+            "text": "quoddam imperfectionis habet sibi annexum",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
           }
         ]
       },
@@ -5164,10 +5174,30 @@
       "pua_row_seqs": [
         22
       ],
-      "classification": "puv_hir_side_only",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
         "hir": [
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0193-page-S018",
+            "reading_id": "RD-PUV-P0193-page-S018-R03",
+            "text": "quam ad profunda scientiæ",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0193-page-S018",
+            "reading_id": "RD-PUV-P0193-page-S018-R04",
+            "text": "profunda scientiæ",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
+          },
           {
             "kind": "reading",
             "ref_id": "VAR-PUV-P0193-page-S019",
@@ -5179,7 +5209,28 @@
             "right_context_matched": 0
           }
         ],
-        "pua": []
+        "pua": [
+          {
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0193-page-S018",
+            "reading_id": null,
+            "text": "profundæ scientiæ",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0193-page-S018",
+            "reading_id": "RD-PUV-P0193-page-S018-R01",
+            "text": "profundæ scientiæ",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
+          }
+        ]
       },
       "pending_matches": {
         "hir": [],
@@ -5190,7 +5241,7 @@
         "pua": []
       },
       "notes": [
-        "Solo el lado HIR se halla en el aparato PUV activo; el lado PUA no coincide (posible OCR/ortografía o lectura no registrada)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -6083,6 +6134,16 @@
         "hir": [],
         "pua": [
           {
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0195-page-S006",
+            "reading_id": null,
+            "text": "et in studiis",
+            "match_level": "context",
+            "context_matched": 2,
+            "left_context_matched": 1,
+            "right_context_matched": 1
+          },
+          {
             "kind": "reading",
             "ref_id": "VAR-PUV-P0195-page-S007",
             "reading_id": "RD-PUV-P0195-page-S007-R02",
@@ -6159,6 +6220,16 @@
             "kind": "base",
             "ref_id": "VAR-PUV-P0195-page-S009",
             "reading_id": null,
+            "text": "recogitent",
+            "match_level": "exact_reading",
+            "context_matched": 0,
+            "left_context_matched": 0,
+            "right_context_matched": 0
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0195-page-S010",
+            "reading_id": "RD-PUV-P0195-page-S010-R01",
             "text": "recogitent",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -6372,18 +6443,14 @@
       "pua_row_seqs": [
         30
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0196-page__S004",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0196-page-S004",
             "reading_id": null,
             "text": "et tunc",
             "match_level": "context_one",
@@ -6392,9 +6459,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0196-page__S004",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0196-page-S004",
+            "reading_id": "RD-PUV-P0196-page-S004-R01",
             "text": "et tunc",
             "match_level": "context_one",
             "context_matched": 1,
@@ -6403,12 +6470,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -7617,18 +7688,14 @@
       "pua_row_seqs": [
         8
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0200-page__S004",
-            "reading_id": "r2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0200-page-S004",
+            "reading_id": "RD-PUV-P0200-page-S004-R02",
             "text": "et pacatior",
             "match_level": "context_one",
             "context_matched": 1,
@@ -7638,8 +7705,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0200-page__S004",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0200-page-S004",
             "reading_id": null,
             "text": "ac pacatior",
             "match_level": "context_one",
@@ -7648,9 +7715,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0200-page__S004",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0200-page-S004",
+            "reading_id": "RD-PUV-P0200-page-S004-R01",
             "text": "ac pacatior",
             "match_level": "context_one",
             "context_matched": 1,
@@ -7659,12 +7726,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -7699,18 +7770,14 @@
       "pua_row_seqs": [
         2
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0200-page__S011",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0200-page-S011",
+            "reading_id": "RD-PUV-P0200-page-S011-R01",
             "text": "eo spiritu",
             "match_level": "context_one",
             "context_matched": 1,
@@ -7720,8 +7787,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0200-page__S011",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0200-page-S011",
             "reading_id": null,
             "text": "ex spiritu",
             "match_level": "context_one",
@@ -7731,12 +7798,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -9011,6 +9082,16 @@
         "hir": [
           {
             "kind": "reading",
+            "ref_id": "VAR-PUV-P0203-page-S008",
+            "reading_id": "RD-PUV-P0203-page-S008-R02",
+            "text": "difficulter",
+            "match_level": "exact_reading",
+            "context_matched": 0,
+            "left_context_matched": 0,
+            "right_context_matched": 0
+          },
+          {
+            "kind": "reading",
             "ref_id": "VAR-PUV-P0203-page-S009",
             "reading_id": "RD-PUV-P0203-page-S009-R03",
             "text": "potest difficulter se",
@@ -9179,18 +9260,14 @@
       "pua_row_seqs": [
         5
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0203-page__S014",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0203-page-S014",
+            "reading_id": "RD-PUV-P0203-page-S014-R01",
             "text": "indignatur.",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -9200,8 +9277,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0203-page__S014",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0203-page-S014",
             "reading_id": null,
             "text": "dedignatur",
             "match_level": "exact_reading",
@@ -9211,12 +9288,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -10151,18 +10232,14 @@
       "pua_row_seqs": [
         3
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0206-page__S017",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0206-page-S017",
+            "reading_id": "RD-PUV-P0206-page-S017-R01",
             "text": "blandire",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -10172,8 +10249,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0206-page__S017",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0206-page-S017",
             "reading_id": null,
             "text": "blandiri",
             "match_level": "exact_reading",
@@ -10183,12 +10260,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -10223,18 +10304,14 @@
       "pua_row_seqs": [
         3
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0206-page__S018",
-            "reading_id": "variant_1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0206-page-S018",
+            "reading_id": "RD-PUV-P0206-page-S018-R02",
             "text": "magnatis",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -10244,8 +10321,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0206-page__S018",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0206-page-S018",
             "reading_id": null,
             "text": "magnatibus",
             "match_level": "exact_reading",
@@ -10254,9 +10331,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0206-page__S018",
-            "reading_id": "base",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0206-page-S018",
+            "reading_id": "RD-PUV-P0206-page-S018-R01",
             "text": "magnatibus",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -10265,12 +10342,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -10305,18 +10386,14 @@
       "pua_row_seqs": [
         9
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0207-page__S010",
-            "reading_id": "r5",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0207-page-S010",
+            "reading_id": "RD-PUV-P0207-page-S010-R05",
             "text": "ex conjunctione nostra",
             "match_level": "context",
             "context_matched": 2,
@@ -10324,9 +10401,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0207-page__S010",
-            "reading_id": "r4",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0207-page-S010",
+            "reading_id": "RD-PUV-P0207-page-S010-R04",
             "text": "ex conjunctione cara",
             "match_level": "context_one",
             "context_matched": 1,
@@ -10336,8 +10413,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0207-page__S010",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0207-page-S010",
             "reading_id": null,
             "text": "ex convictione nostra",
             "match_level": "context",
@@ -10346,9 +10423,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0207-page__S010",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0207-page-S010",
+            "reading_id": "RD-PUV-P0207-page-S010-R01",
             "text": "ex convictione nostra",
             "match_level": "context",
             "context_matched": 2,
@@ -10357,12 +10434,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -11001,6 +11082,16 @@
             "context_matched": 1,
             "left_context_matched": 1,
             "right_context_matched": 0
+          },
+          {
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0209-page-S014",
+            "reading_id": null,
+            "text": "enim contingere",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
           }
         ]
       },
@@ -11109,18 +11200,14 @@
       "pua_row_seqs": [
         12
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0210-page__S002",
-            "reading_id": "r2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0210-page-S002",
+            "reading_id": "RD-PUV-P0210-page-S002-R02",
             "text": "et pertinaciæ",
             "match_level": "context_one",
             "context_matched": 1,
@@ -11128,9 +11215,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0210-page__S003",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0210-page-S003",
+            "reading_id": "RD-PUV-P0210-page-S003-R01",
             "text": "et pertinaciæ",
             "match_level": "context_one",
             "context_matched": 1,
@@ -11140,8 +11227,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0210-page__S002",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0210-page-S002",
             "reading_id": null,
             "text": "aut pertinaciæ",
             "match_level": "context_one",
@@ -11150,9 +11237,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0210-page__S002",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0210-page-S002",
+            "reading_id": "RD-PUV-P0210-page-S002-R01",
             "text": "aut pertinaciæ",
             "match_level": "context_one",
             "context_matched": 1,
@@ -11161,12 +11248,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -11777,18 +11868,14 @@
       "pua_row_seqs": [
         6
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0212-page__S011",
-            "reading_id": "r2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0212-page-S011",
+            "reading_id": "RD-PUV-P0212-page-S011-R02",
             "text": "nobis ipsis",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -11798,8 +11885,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0212-page__S011",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0212-page-S011",
             "reading_id": null,
             "text": "nobismetipsis",
             "match_level": "exact_reading",
@@ -11808,9 +11895,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0212-page__S011",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0212-page-S011",
+            "reading_id": "RD-PUV-P0212-page-S011-R01",
             "text": "nobismetipsis",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -11819,12 +11906,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -12464,18 +12555,14 @@
       "pua_row_seqs": [
         12
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0213-page__S015",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0213-page-S015",
             "reading_id": null,
             "text": "extirparemus",
             "match_level": "exact_reading",
@@ -12485,12 +12572,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -12591,18 +12682,14 @@
       "pua_row_seqs": [
         13
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0213-page__S020",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0213-page-S020",
             "reading_id": null,
             "text": "fuisse inveniamus",
             "match_level": "context_one",
@@ -12612,12 +12699,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -12990,18 +13081,14 @@
       "pua_row_seqs": [
         15
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0214-page__S010",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0214-page-S010",
             "reading_id": null,
             "text": "sed gravius",
             "match_level": "context_one",
@@ -13011,12 +13098,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -13301,11 +13392,43 @@
       "pua_row_seqs": [
         6
       ],
-      "classification": "unreported_variant",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
+        "hir": [
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0217-page-S008",
+            "reading_id": "RD-PUV-P0217-page-S008-R07",
+            "text": "aut malis",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
+          }
+        ],
+        "pua": [
+          {
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0217-page-S008",
+            "reading_id": null,
+            "text": "et a malis",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0217-page-S008",
+            "reading_id": "RD-PUV-P0217-page-S008-R01",
+            "text": "et a malis",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
+          }
+        ]
       },
       "pending_matches": {
         "hir": [],
@@ -13316,7 +13439,7 @@
         "pua": []
       },
       "notes": [
-        "Diferencia no hallada en variantes PUV activas ni pendientes del capítulo; posible variante no reportada, ortografía o error OCR."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -13405,6 +13528,16 @@
             "context_matched": 1,
             "left_context_matched": 1,
             "right_context_matched": 0
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0217-page-S014",
+            "reading_id": "RD-PUV-P0217-page-S014-R02",
+            "text": "tunc etiam",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 1,
+            "right_context_matched": 0
           }
         ],
         "pua": [
@@ -13413,6 +13546,26 @@
             "ref_id": "VAR-PUV-P0217-page-S012",
             "reading_id": "RD-PUV-P0217-page-S012-R01",
             "text": "tunc enim",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 1,
+            "right_context_matched": 0
+          },
+          {
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0217-page-S014",
+            "reading_id": null,
+            "text": "Tunc enim",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 1,
+            "right_context_matched": 0
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0217-page-S014",
+            "reading_id": "RD-PUV-P0217-page-S014-R01",
+            "text": "Tunc enim",
             "match_level": "context_one",
             "context_matched": 1,
             "left_context_matched": 1,
@@ -13861,6 +14014,16 @@
         "hir": [],
         "pua": [
           {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0219-page-S006",
+            "reading_id": "RD-PUV-P0219-page-S006-R02",
+            "text": "bene",
+            "match_level": "exact_reading",
+            "context_matched": 0,
+            "left_context_matched": 0,
+            "right_context_matched": 0
+          },
+          {
             "kind": "base",
             "ref_id": "VAR-PUV-P0219-page-S005",
             "reading_id": null,
@@ -13869,6 +14032,26 @@
             "context_matched": 3,
             "left_context_matched": 2,
             "right_context_matched": 1
+          },
+          {
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0219-page-S006",
+            "reading_id": null,
+            "text": "Et qui bene (pro, valde, vel, satis) tentationes sustinere nequiverunt, etc.",
+            "match_level": "context",
+            "context_matched": 2,
+            "left_context_matched": 2,
+            "right_context_matched": 0
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0219-page-S006",
+            "reading_id": "RD-PUV-P0219-page-S006-R01",
+            "text": "Et qui bene (pro, valde, vel, satis) tentationes sustinere nequiverunt, etc.",
+            "match_level": "context",
+            "context_matched": 2,
+            "left_context_matched": 2,
+            "right_context_matched": 0
           }
         ]
       },
@@ -14246,18 +14429,14 @@
       "pua_row_seqs": [
         13
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0230-page__S018",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0230-page-S018",
             "reading_id": null,
             "text": "accedent",
             "match_level": "exact_reading",
@@ -14266,9 +14445,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0230-page__S018",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0230-page-S018",
+            "reading_id": "RD-PUV-P0230-page-S018-R01",
             "text": "accedent",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -14277,12 +14456,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -14318,39 +14501,25 @@
       "pua_row_seqs": [
         15
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0231-page__S005",
-            "reading_id": "R2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0231-page-S005",
+            "reading_id": "RD-PUV-P0231-page-S005-R02",
             "text": "in tentatione",
             "match_level": "context_one",
             "context_matched": 1,
             "left_context_matched": 1,
             "right_context_matched": 0
-          },
-          {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0235-page__S005",
-            "reading_id": null,
-            "text": "tentatione et tribulatione",
-            "match_level": "context_one",
-            "context_matched": 1,
-            "left_context_matched": 0,
-            "right_context_matched": 1
           }
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0231-page__S005",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0231-page-S005",
             "reading_id": null,
             "text": "in tentationibus",
             "match_level": "context_one",
@@ -14359,9 +14528,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0231-page__S005",
-            "reading_id": "R1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0231-page-S005",
+            "reading_id": "RD-PUV-P0231-page-S005-R01",
             "text": "in tentationibus",
             "match_level": "context_one",
             "context_matched": 1,
@@ -14370,12 +14539,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -15091,18 +15264,14 @@
       "pua_row_seqs": [
         26
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0234-page__S006",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0234-page-S006",
+            "reading_id": "RD-PUV-P0234-page-S006-R01",
             "text": "leniter",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -15112,8 +15281,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0234-page__S006",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0234-page-S006",
             "reading_id": null,
             "text": "leviter",
             "match_level": "exact_reading",
@@ -15123,12 +15292,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -15165,18 +15338,14 @@
       "pua_row_seqs": [
         26
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0234-page__S008",
-            "reading_id": "variant_1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0234-page-S008",
+            "reading_id": "RD-PUV-P0234-page-S008-R02",
             "text": "prudentiam sapientiam\net æquitatem qui",
             "match_level": "context",
             "context_matched": 2,
@@ -15184,9 +15353,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0234-page__S008",
-            "reading_id": "variant_2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0234-page-S008",
+            "reading_id": "RD-PUV-P0234-page-S008-R03",
             "text": "æquitatem qui",
             "match_level": "context_one",
             "context_matched": 1,
@@ -15196,8 +15365,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0234-page__S008",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0234-page-S008",
             "reading_id": null,
             "text": "æquitatem quæ",
             "match_level": "context_one",
@@ -15206,9 +15375,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0234-page__S008",
-            "reading_id": "base",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0234-page-S008",
+            "reading_id": "RD-PUV-P0234-page-S008-R01",
             "text": "æquitatem quæ",
             "match_level": "context_one",
             "context_matched": 1,
@@ -15217,12 +15386,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -15697,18 +15870,14 @@
       "pua_row_seqs": [
         28
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_hir_side_only",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0235-page__S008",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0235-page-S008",
+            "reading_id": "RD-PUV-P0235-page-S008-R01",
             "text": "consistit",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -15718,12 +15887,16 @@
         ],
         "pua": []
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado HIR se halla en el aparato PUV activo; el lado PUA no coincide (posible OCR/ortografía o lectura no registrada)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -15760,18 +15933,14 @@
       "pua_row_seqs": [
         28
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0235-page__S010",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0235-page-S010",
             "reading_id": null,
             "text": "melius patescit",
             "match_level": "context_one",
@@ -15781,12 +15950,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -16732,18 +16905,14 @@
       "pua_row_seqs": [
         3
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0238-page__S013",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0238-page-S013",
+            "reading_id": "RD-PUV-P0238-page-S013-R01",
             "text": "nihil valet, nihil prodest",
             "match_level": "context_one",
             "context_matched": 1,
@@ -16753,8 +16922,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0238-page__S013",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0238-page-S013",
             "reading_id": null,
             "text": "nil prodest",
             "match_level": "context_one",
@@ -16764,12 +16933,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -17010,6 +17183,26 @@
             "context_matched": 2,
             "left_context_matched": 1,
             "right_context_matched": 1
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0239-page-S003",
+            "reading_id": "RD-PUV-P0239-page-S003-R05",
+            "text": "opus quod facit",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0239-page-S003",
+            "reading_id": "RD-PUV-P0239-page-S003-R06",
+            "text": "opus quod facit",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
           }
         ],
         "pua": [
@@ -17133,6 +17326,26 @@
             "context_matched": 2,
             "left_context_matched": 2,
             "right_context_matched": 0
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0240-page-S001",
+            "reading_id": "RD-PUV-P0240-page-S001-R03",
+            "text": "Bona facit qui magis communicat aliis, quam suæ voluntati\nservit",
+            "match_level": "context",
+            "context_matched": 2,
+            "left_context_matched": 2,
+            "right_context_matched": 0
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0240-page-S001",
+            "reading_id": "RD-PUV-P0240-page-S001-R04",
+            "text": "magis communitati",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
           }
         ]
       },
@@ -17172,18 +17385,14 @@
       ],
       "pua_pages": [],
       "pua_row_seqs": [],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_hir_side_only",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0240-page__S001",
-            "reading_id": "r2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0240-page-S001",
+            "reading_id": "RD-PUV-P0240-page-S001-R02",
             "text": "communitati magis",
             "match_level": "context_one",
             "context_matched": 1,
@@ -17193,12 +17402,16 @@
         ],
         "pua": []
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado HIR se halla en el aparato PUV activo; el lado PUA no coincide (posible OCR/ortografía o lectura no registrada)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -17526,18 +17739,14 @@
       "pua_row_seqs": [
         10
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0241-page__S004",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0241-page-S004",
+            "reading_id": "RD-PUV-P0241-page-S004-R01",
             "text": "requiescunt",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -17547,8 +17756,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0241-page__S004",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0241-page-S004",
             "reading_id": null,
             "text": "quiescunt",
             "match_level": "exact_reading",
@@ -17558,12 +17767,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -17973,18 +18186,14 @@
       "pua_row_seqs": [
         3
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0241-page__S016",
-            "reading_id": "variant_4",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0241-page-S016",
+            "reading_id": "RD-PUV-P0241-page-S016-R05",
             "text": "subvenire\net possis",
             "match_level": "context",
             "context_matched": 2,
@@ -17992,9 +18201,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0241-page__S016",
-            "reading_id": "variant_3",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0241-page-S016",
+            "reading_id": "RD-PUV-P0241-page-S016-R04",
             "text": "subvenire et possimus",
             "match_level": "context_one",
             "context_matched": 1,
@@ -18004,8 +18213,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0241-page__S016",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0241-page-S016",
             "reading_id": null,
             "text": "subvenire ut possis",
             "match_level": "context",
@@ -18014,9 +18223,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0241-page__S016",
-            "reading_id": "base",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0241-page-S016",
+            "reading_id": "RD-PUV-P0241-page-S016-R01",
             "text": "subvenire ut possis",
             "match_level": "context",
             "context_matched": 2,
@@ -18024,9 +18233,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0241-page__S016",
-            "reading_id": "variant_1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0241-page-S016",
+            "reading_id": "RD-PUV-P0241-page-S016-R02",
             "text": "subvenire ut posses",
             "match_level": "context_one",
             "context_matched": 1,
@@ -18034,9 +18243,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0241-page__S016",
-            "reading_id": "variant_2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0241-page-S016",
+            "reading_id": "RD-PUV-P0241-page-S016-R03",
             "text": "subvenire ut possimus",
             "match_level": "context_one",
             "context_matched": 1,
@@ -18045,12 +18254,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -18621,18 +18834,14 @@
       "pua_row_seqs": [
         7
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0242-page__S007",
-            "reading_id": "var_1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0242-page-S007",
+            "reading_id": "RD-PUV-P0242-page-S007-R02",
             "text": "et tamen",
             "match_level": "context_one",
             "context_matched": 1,
@@ -18642,8 +18851,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0242-page__S007",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0242-page-S007",
             "reading_id": null,
             "text": "sed tamen",
             "match_level": "context_one",
@@ -18652,9 +18861,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0242-page__S007",
-            "reading_id": "base",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0242-page-S007",
+            "reading_id": "RD-PUV-P0242-page-S007-R01",
             "text": "sed tamen",
             "match_level": "context_one",
             "context_matched": 1,
@@ -18663,12 +18872,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -18756,10 +18969,20 @@
       "pua_row_seqs": [
         11
       ],
-      "classification": "puv_hir_side_only",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
         "hir": [
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0242-page-S017",
+            "reading_id": "RD-PUV-P0242-page-S017-R03",
+            "text": "pensamus",
+            "match_level": "exact_reading",
+            "context_matched": 0,
+            "left_context_matched": 0,
+            "right_context_matched": 0
+          },
           {
             "kind": "base",
             "ref_id": "VAR-PUV-P0242-page-S019",
@@ -18781,7 +19004,28 @@
             "right_context_matched": 0
           }
         ],
-        "pua": []
+        "pua": [
+          {
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0242-page-S017",
+            "reading_id": null,
+            "text": "amamus",
+            "match_level": "exact_reading",
+            "context_matched": 0,
+            "left_context_matched": 0,
+            "right_context_matched": 0
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0242-page-S017",
+            "reading_id": "RD-PUV-P0242-page-S017-R01",
+            "text": "amamus",
+            "match_level": "exact_reading",
+            "context_matched": 0,
+            "left_context_matched": 0,
+            "right_context_matched": 0
+          }
+        ]
       },
       "pending_matches": {
         "hir": [],
@@ -18792,7 +19036,7 @@
         "pua": []
       },
       "notes": [
-        "Solo el lado HIR se halla en el aparato PUV activo; el lado PUA no coincide (posible OCR/ortografía o lectura no registrada)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -18990,18 +19234,14 @@
       "pua_row_seqs": [
         2
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0264-page__S005",
-            "reading_id": "r2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0264-page-S005",
+            "reading_id": "RD-PUV-P0264-page-S005-R02",
             "text": "et inibi",
             "match_level": "context_one",
             "context_matched": 1,
@@ -19011,8 +19251,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0264-page__S005",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0264-page-S005",
             "reading_id": null,
             "text": "et ibi",
             "match_level": "context_one",
@@ -19021,9 +19261,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0264-page__S005",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0264-page-S005",
+            "reading_id": "RD-PUV-P0264-page-S005-R01",
             "text": "et ibi",
             "match_level": "context_one",
             "context_matched": 1,
@@ -19032,12 +19272,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -19187,18 +19431,14 @@
       "pua_row_seqs": [
         4
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0265-page__S002",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0265-page-S002",
             "reading_id": null,
             "text": "exulem et peregrinum",
             "match_level": "context_one",
@@ -19207,9 +19447,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0265-page__S002",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0265-page-S002",
+            "reading_id": "RD-PUV-P0265-page-S002-R01",
             "text": "exulem et peregrinum",
             "match_level": "context_one",
             "context_matched": 1,
@@ -19218,12 +19458,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -19311,18 +19555,14 @@
       "pua_row_seqs": [
         6
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0265-page__S005",
-            "reading_id": "r4",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0265-page-S005",
+            "reading_id": "RD-PUV-P0265-page-S005-R04",
             "text": "modicum confert",
             "match_level": "context_one",
             "context_matched": 1,
@@ -19332,9 +19572,9 @@
         ],
         "pua": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0265-page__S005",
-            "reading_id": "r3",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0265-page-S005",
+            "reading_id": "RD-PUV-P0265-page-S005-R03",
             "text": "modicum conferunt",
             "match_level": "context_one",
             "context_matched": 1,
@@ -19343,12 +19583,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -19451,6 +19695,16 @@
             "context_matched": 2,
             "left_context_matched": 0,
             "right_context_matched": 2
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0266-page-S002",
+            "reading_id": "RD-PUV-P0266-page-S002-R05",
+            "text": "non ad otiandum",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
           }
         ],
         "pua": []
@@ -22487,6 +22741,26 @@
         "hir": [
           {
             "kind": "reading",
+            "ref_id": "VAR-PUV-P0285-page-S008",
+            "reading_id": "RD-PUV-P0285-page-S008-R05",
+            "text": "mane videlicet aut vespere",
+            "match_level": "context",
+            "context_matched": 3,
+            "left_context_matched": 2,
+            "right_context_matched": 1
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0285-page-S008",
+            "reading_id": "RD-PUV-P0285-page-S008-R03",
+            "text": "mane aut vespere",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
+          },
+          {
+            "kind": "reading",
             "ref_id": "VAR-PUV-P0285-page-S010",
             "reading_id": "RD-PUV-P0285-page-S010-R01",
             "text": "Mane\naut vespere",
@@ -22509,9 +22783,29 @@
         "pua": [
           {
             "kind": "base",
-            "ref_id": "VAR-PUV-P0285-page-S010",
+            "ref_id": "VAR-PUV-P0285-page-S008",
             "reading_id": null,
-            "text": "Mane et vespere",
+            "text": "et vespere",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0285-page-S008",
+            "reading_id": "RD-PUV-P0285-page-S008-R01",
+            "text": "et vespere",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 0,
+            "right_context_matched": 1
+          },
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0285-page-S008",
+            "reading_id": "RD-PUV-P0285-page-S008-R02",
+            "text": "mane et vespere",
             "match_level": "context_one",
             "context_matched": 1,
             "left_context_matched": 0,
@@ -22519,9 +22813,9 @@
           },
           {
             "kind": "base",
-            "ref_id": "VAR-PUV-P0286-page-S002",
+            "ref_id": "VAR-PUV-P0285-page-S010",
             "reading_id": null,
-            "text": "mane et vespere, cum, bis in die",
+            "text": "Mane et vespere",
             "match_level": "context_one",
             "context_matched": 1,
             "left_context_matched": 0,
@@ -22575,10 +22869,20 @@
       "pua_row_seqs": [
         13
       ],
-      "classification": "puv_hir_side_only",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
         "hir": [
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0286-page-S005",
+            "reading_id": "RD-PUV-P0286-page-S005-R01",
+            "text": "in his",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 1,
+            "right_context_matched": 0
+          },
           {
             "kind": "reading",
             "ref_id": "VAR-PUV-P0286-page-S006",
@@ -22600,7 +22904,18 @@
             "right_context_matched": 0
           }
         ],
-        "pua": []
+        "pua": [
+          {
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0286-page-S005",
+            "reading_id": null,
+            "text": "in iis",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 1,
+            "right_context_matched": 0
+          }
+        ]
       },
       "pending_matches": {
         "hir": [],
@@ -22611,7 +22926,7 @@
         "pua": []
       },
       "notes": [
-        "Solo el lado HIR se halla en el aparato PUV activo; el lado PUA no coincide (posible OCR/ortografía o lectura no registrada)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -23040,19 +23355,15 @@
       "pua_row_seqs": [
         21
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0288-page__S003",
-            "reading_id": "variant_3",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0288-page-S003",
+            "reading_id": "RD-PUV-P0288-page-S003-R04",
             "text": "alia feriatis",
             "match_level": "context_one",
             "context_matched": 1,
@@ -23061,12 +23372,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -23457,18 +23772,14 @@
       "pua_row_seqs": [
         5
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0289-page__S013",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0289-page-S013",
+            "reading_id": "RD-PUV-P0289-page-S013-R01",
             "text": "servire",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -23478,8 +23789,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0289-page__S013",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0289-page-S013",
             "reading_id": null,
             "text": "vivere",
             "match_level": "exact_reading",
@@ -23489,12 +23800,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -24556,18 +24871,14 @@
       "pua_row_seqs": [
         26
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0292-page__S015",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0292-page-S015",
             "reading_id": null,
             "text": "seculari tumultu",
             "match_level": "context_one",
@@ -24577,12 +24888,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -24618,18 +24933,14 @@
       "pua_row_seqs": [
         27
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0292-page__S019",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0292-page-S019",
+            "reading_id": "RD-PUV-P0292-page-S019-R01",
             "text": "approximabit illi",
             "match_level": "context_one",
             "context_matched": 1,
@@ -24639,8 +24950,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0292-page__S019",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0292-page-S019",
             "reading_id": null,
             "text": "appropinquabit illi",
             "match_level": "context_one",
@@ -24650,12 +24961,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -24851,18 +25166,14 @@
       "pua_row_seqs": [
         30
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0293-page__S008",
-            "reading_id": "r6",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0293-page-S008",
+            "reading_id": "RD-PUV-P0293-page-S008-R06",
             "text": "reportas",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -24872,8 +25183,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0293-page__S008",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0293-page-S008",
             "reading_id": null,
             "text": "importas",
             "match_level": "exact_reading",
@@ -24883,12 +25194,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -25921,18 +26236,14 @@
       "pua_row_seqs": [
         13
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0296-page__S009",
-            "reading_id": "r2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0296-page-S009",
+            "reading_id": "RD-PUV-P0296-page-S009-R02",
             "text": "sicut deceret",
             "match_level": "context_one",
             "context_matched": 1,
@@ -25942,8 +26253,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0296-page__S009",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0296-page-S009",
             "reading_id": null,
             "text": "sicut decet",
             "match_level": "context_one",
@@ -25952,9 +26263,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0296-page__S009",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0296-page-S009",
+            "reading_id": "RD-PUV-P0296-page-S009-R01",
             "text": "sicut decet",
             "match_level": "context_one",
             "context_matched": 1,
@@ -25963,12 +26274,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -26522,18 +26837,14 @@
       "pua_row_seqs": [
         8
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0308-page__S011",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0308-page-S011",
             "reading_id": null,
             "text": "quia nunquam",
             "match_level": "context_one",
@@ -26542,9 +26853,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0308-page__S011",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0308-page-S011",
+            "reading_id": "RD-PUV-P0308-page-S011-R01",
             "text": "et quia nunquam",
             "match_level": "context_one",
             "context_matched": 1,
@@ -26553,12 +26864,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -27035,19 +27350,15 @@
       "pua_row_seqs": [
         15
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0310-page__S003",
-            "reading_id": "r4",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0310-page-S003",
+            "reading_id": "RD-PUV-P0310-page-S003-R04",
             "text": "jacent ut nil",
             "match_level": "context",
             "context_matched": 2,
@@ -27056,12 +27367,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -27662,18 +27977,14 @@
       "pua_row_seqs": [
         27
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0312-page__S011",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0312-page-S011",
             "reading_id": null,
             "text": "Dei expectare misericordiam",
             "match_level": "context",
@@ -27682,9 +27993,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0312-page__S011",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0312-page-S011",
+            "reading_id": "RD-PUV-P0312-page-S011-R01",
             "text": "Dei expectare misericordiam",
             "match_level": "context",
             "context_matched": 2,
@@ -27693,12 +28004,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -28315,17 +28630,13 @@
       "pua_row_seqs": [
         1
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_hir_side_only",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0314-page__S001",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0314-page-S001",
             "reading_id": null,
             "text": "valde cito erit tecum (de te, interp. G. Varad.) hic factum; seu, hoc factum",
             "match_level": "context",
@@ -28334,9 +28645,9 @@
             "right_context_matched": 2
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0314-page__S001",
-            "reading_id": "r2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0314-page-S001",
+            "reading_id": "RD-PUV-P0314-page-S001-R02",
             "text": "valde cito erit tecum (de te,\ninterp. G. Varad.) hic factum; seu, hoc factum",
             "match_level": "context",
             "context_matched": 2,
@@ -28346,12 +28657,16 @@
         ],
         "pua": []
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado HIR se halla en el aparato PUV activo; el lado PUA no coincide (posible OCR/ortografía o lectura no registrada)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -28388,17 +28703,13 @@
       "pua_row_seqs": [
         1
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0314-page__S001",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0314-page-S001",
             "reading_id": null,
             "text": "valde cito erit tecum (de te, interp. G. Varad.) hic factum; seu, hoc factum",
             "match_level": "context_one",
@@ -28407,9 +28718,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0314-page__S001",
-            "reading_id": "r2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0314-page-S001",
+            "reading_id": "RD-PUV-P0314-page-S001-R02",
             "text": "valde cito erit tecum (de te,\ninterp. G. Varad.) hic factum; seu, hoc factum",
             "match_level": "context_one",
             "context_matched": 1,
@@ -28419,8 +28730,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0314-page__S001",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0314-page-S001",
             "reading_id": null,
             "text": "valde cito erit tecum (de te, interp. G. Varad.) hic factum; seu, hoc factum",
             "match_level": "context_one",
@@ -28429,9 +28740,9 @@
             "right_context_matched": 1
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0314-page__S001",
-            "reading_id": "r2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0314-page-S001",
+            "reading_id": "RD-PUV-P0314-page-S001-R02",
             "text": "valde cito erit tecum (de te,\ninterp. G. Varad.) hic factum; seu, hoc factum",
             "match_level": "context_one",
             "context_matched": 1,
@@ -28440,12 +28751,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -29322,18 +29637,14 @@
       "pua_row_seqs": [
         23
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0327-page__S010",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0327-page-S010",
+            "reading_id": "RD-PUV-P0327-page-S010-R01",
             "text": "meliorantur",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -29343,8 +29654,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0327-page__S010",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0327-page-S010",
             "reading_id": null,
             "text": "emendantur",
             "match_level": "exact_reading",
@@ -29354,12 +29665,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -29447,6 +29762,16 @@
             "ref_id": "VAR-PUV-P0328-page-S003",
             "reading_id": "RD-PUV-P0328-page-S003-R01",
             "text": "nec in futuris",
+            "match_level": "context",
+            "context_matched": 2,
+            "left_context_matched": 2,
+            "right_context_matched": 0
+          },
+          {
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0328-page-S005",
+            "reading_id": null,
+            "text": "proximos, qui tibi succurrere non poterunt in illa tremenda\nhora mortis tuæ, nec in futuris",
             "match_level": "context",
             "context_matched": 2,
             "left_context_matched": 2,
@@ -30182,18 +30507,14 @@
       "pua_row_seqs": [
         28
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0329-page__S009",
-            "reading_id": "r4",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0329-page-S009",
+            "reading_id": "RD-PUV-P0329-page-S009-R04",
             "text": "te poteris",
             "match_level": "context_one",
             "context_matched": 1,
@@ -30203,8 +30524,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0329-page__S009",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0329-page-S009",
             "reading_id": null,
             "text": "te potes",
             "match_level": "context_one",
@@ -30213,9 +30534,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0329-page__S009",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0329-page-S009",
+            "reading_id": "RD-PUV-P0329-page-S009-R01",
             "text": "te potes",
             "match_level": "context_one",
             "context_matched": 1,
@@ -30224,12 +30545,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -30376,18 +30701,14 @@
       "pua_row_seqs": [
         32
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0330-page__S008",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0330-page-S008",
             "reading_id": null,
             "text": "ut tunc valeas certam habere confidentiam",
             "match_level": "context",
@@ -30396,9 +30717,9 @@
             "right_context_matched": 2
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0330-page__S008",
-            "reading_id": "r3",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0330-page-S008",
+            "reading_id": "RD-PUV-P0330-page-S008-R03",
             "text": "ut tunc valeas habere certam confidentiam",
             "match_level": "context",
             "context_matched": 2,
@@ -30406,9 +30727,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0330-page__S008",
-            "reading_id": "r7",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0330-page-S008",
+            "reading_id": "RD-PUV-P0330-page-S008-R07",
             "text": "ut tunc valeas habere\næternam confidentiam",
             "match_level": "context",
             "context_matched": 2,
@@ -30417,12 +30738,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -30450,55 +30775,14 @@
       ],
       "pua_pages": [],
       "pua_row_seqs": [],
-      "classification": "pending_puv_candidate",
+      "classification": "unreported_variant",
       "flags": [],
       "puv_matches": {
         "hir": [],
         "pua": []
       },
       "pending_matches": {
-        "hir": [
-          {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0330-page__S008",
-            "reading_id": "r5",
-            "text": "ut tunc certam valeas habere confidentiam",
-            "match_level": "context",
-            "context_matched": 4,
-            "left_context_matched": 2,
-            "right_context_matched": 2
-          },
-          {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0330-page__S008",
-            "reading_id": "r2",
-            "text": "ut tunc certam valeas habere",
-            "match_level": "context",
-            "context_matched": 3,
-            "left_context_matched": 2,
-            "right_context_matched": 1
-          },
-          {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0330-page__S008",
-            "reading_id": "r3",
-            "text": "ut tunc valeas habere certam confidentiam",
-            "match_level": "context_one",
-            "context_matched": 1,
-            "left_context_matched": 0,
-            "right_context_matched": 1
-          },
-          {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0330-page__S008",
-            "reading_id": "r7",
-            "text": "ut tunc valeas habere\næternam confidentiam",
-            "match_level": "context_one",
-            "context_matched": 1,
-            "left_context_matched": 0,
-            "right_context_matched": 1
-          }
-        ],
+        "hir": [],
         "pua": []
       },
       "commentary_matches": {
@@ -30506,7 +30790,7 @@
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Diferencia no hallada en variantes PUV activas ni pendientes del capítulo; posible variante no reportada, ortografía o error OCR."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -30813,18 +31097,14 @@
       "pua_row_seqs": [
         37
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0331-page__S002",
-            "reading_id": "r5",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0331-page-S002",
+            "reading_id": "RD-PUV-P0331-page-S002-R05",
             "text": "sequetur",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -30834,8 +31114,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0331-page__S002",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0331-page-S002",
             "reading_id": null,
             "text": "sequatur",
             "match_level": "exact_reading",
@@ -30844,9 +31124,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0331-page__S002",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0331-page-S002",
+            "reading_id": "RD-PUV-P0331-page-S002-R01",
             "text": "sequatur",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -30855,12 +31135,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -30896,11 +31180,33 @@
       "pua_row_seqs": [
         38
       ],
-      "classification": "unreported_variant",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
+        "hir": [
+          {
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0331-page-S003",
+            "reading_id": "RD-PUV-P0331-page-S003-R01",
+            "text": "tempus habes",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 1,
+            "right_context_matched": 0
+          }
+        ],
+        "pua": [
+          {
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0331-page-S003",
+            "reading_id": null,
+            "text": "tempus est",
+            "match_level": "context_one",
+            "context_matched": 1,
+            "left_context_matched": 1,
+            "right_context_matched": 0
+          }
+        ]
       },
       "pending_matches": {
         "hir": [],
@@ -30911,7 +31217,7 @@
         "pua": []
       },
       "notes": [
-        "Diferencia no hallada en variantes PUV activas ni pendientes del capítulo; posible variante no reportada, ortografía o error OCR."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -31326,17 +31632,13 @@
       "pua_row_seqs": [
         2
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_hir_side_only",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-B0331-P0344",
+            "kind": "base",
+            "ref_id": "VAR-PUV-B0331-P0344",
             "reading_id": null,
             "text": "judicabit. O quantus pudor, quum ante talem judicem denudabuntur abominationes tuæ, et voluptates carnalitatis tuæ.\nO quanta confusio, quando multipliciter et graviter accusaberis,\nnec invenies quid respondeas. O quantus luctus et dolor, quando\ndamnaberis in æternum cruciandus, nec videbis, qui te eruere\npossit. Quid tunc miser facies? Ad quem confugies? Quis\nauxilium præstabit? Nihil aliud invenies nisi pudorem et damnum. Ubi te occultabis præ pudore maximo? Ubi te salvabis a\ntantis pœnis? Nullus locus salui patebit. Sed dabis pœnas scelerum tuorum. O miserrime,",
             "match_level": "context_one",
@@ -31345,9 +31647,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-B0331-P0344",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-B0331-P0344",
+            "reading_id": "RD-PUV-B0331-P0344-R01",
             "text": "judicabit. O quantus pudor, quum ante talem judicem denudabuntur abominationes tuæ, et voluptates carnalitatis tuæ.\nO quanta confusio, quando multipliciter et graviter accusaberis,\nnec invenies quid respondeas. O quantus luctus et dolor, quando\ndamnaberis in æternum cruciandus, nec videbis, qui te eruere\npossit. Quid tunc miser facies? Ad quem confugies? Quis\nauxilium præstabit? Nihil aliud invenies nisi pudorem et damnum. Ubi te occultabis præ pudore maximo? Ubi te salvabis a\ntantis pœnis? Nullus locus salui patebit. Sed dabis pœnas scelerum tuorum. O miserrime,",
             "match_level": "context_one",
             "context_matched": 1,
@@ -31357,12 +31659,16 @@
         ],
         "pua": []
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado HIR se halla en el aparato PUV activo; el lado PUA no coincide (posible OCR/ortografía o lectura no registrada)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -32875,18 +33181,14 @@
       ],
       "pua_pages": [],
       "pua_row_seqs": [],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_hir_side_only",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0350-page__S007",
-            "reading_id": "r6",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0350-page-S007",
+            "reading_id": "RD-PUV-P0350-page-S007-R06",
             "text": "si\njam mori in instanti",
             "match_level": "context",
             "context_matched": 4,
@@ -32896,12 +33198,16 @@
         ],
         "pua": []
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado HIR se halla en el aparato PUV activo; el lado PUA no coincide (posible OCR/ortografía o lectura no registrada)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -32929,18 +33235,14 @@
       "pua_row_seqs": [
         37
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0350-page__S007",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0350-page-S007",
             "reading_id": null,
             "text": "si jam in instanti mori",
             "match_level": "context",
@@ -32949,9 +33251,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0350-page__S007",
-            "reading_id": "r3",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0350-page-S007",
+            "reading_id": "RD-PUV-P0350-page-S007-R03",
             "text": "si te in instanti mori",
             "match_level": "context",
             "context_matched": 2,
@@ -32959,9 +33261,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0350-page__S007",
-            "reading_id": "r5",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0350-page-S007",
+            "reading_id": "RD-PUV-P0350-page-S007-R05",
             "text": "si tamen in instanti mori",
             "match_level": "context",
             "context_matched": 2,
@@ -32969,9 +33271,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0350-page__S007",
-            "reading_id": "r2",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0350-page-S007",
+            "reading_id": "RD-PUV-P0350-page-S007-R02",
             "text": "si jam instanti mori",
             "match_level": "context_one",
             "context_matched": 1,
@@ -32980,12 +33282,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,

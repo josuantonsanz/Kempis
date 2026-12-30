@@ -10,9 +10,11 @@
 ## Contexto
 El Libro I dispone de OCR mecánico de HIR y PUA, segmentación provisional en
 secciones/fragmentos (ADR-014), alineación fina (ADR-015) y aparato PUV
-convertido con superposición Q-30 (EDR-006): 887 variantes, 2 397 lecturas,
-6 551 atestaciones, 388 comentarios y 204 pendientes. Antes de pasar a los
-Libros II–IV hace falta comprobar mecánicamente la hipótesis «HIR = PUA +
+convertido con superposición Q-30 (EDR-006). La referencia contextual de
+aparato (EDR-008, 2026-12-30) añade capítulo/título/versículo y orden de
+imprenta a las variantes; con esa capa vigente hay 1 066 variantes, 2 860
+lecturas, 7 951 atestaciones, 388 comentarios y 11 pendientes. Antes de pasar a
+los Libros II-IV hace falta comprobar mecánicamente la hipótesis «HIR = PUA +
 variantes PUV» a nivel de palabras, sin corregir lecturas ni declarar revisión
 humana.
 
@@ -74,23 +76,25 @@ filas PUA:
   `scripts/validate_book1_cross_audit.py` (sin API ni coste). Pruebas:
   `tests/unit/test_cross_audit.py`.
 
-## Resultado del Libro I (2026-12-29)
-- **556 casos** en 25 capítulos y 64 secciones: **265** cubiertos por variantes
-  PUV activas (**58** ambos lados, **122** solo HIR, **85** solo PUA), **57**
-  candidatos en pendientes, **3** menciones en comentarios, **211** no
+## Resultado del Libro I (2026-12-30; capa PUV con EDR-008)
+- **556 casos** en 25 capítulos y 64 secciones: **323** cubiertos por variantes
+  PUV activas (**94** ambos lados, **127** solo HIR, **102** solo PUA), **0**
+  candidatos en pendientes, **3** menciones en comentarios, **210** no
   reportadas (**153** con `surface_near`), **20** mecánicas (**17**
   `ocr_join_split`, **2** `pua_duplicate_fragment`, **1** `paratext`).
-- **Lectura HIR respaldada por PUV activo:** 180 casos (58 + 122). **Lectura PUA
-  respaldada:** 143 casos (58 + 85). Niveles de coincidencia de los lados
-  emparejados: 28 `exact_reading`, 216 `context`, 79 `context_one`.
+- **Lectura HIR respaldada por PUV activo:** 221 casos (94 + 127). **Lectura PUA
+  respaldada:** 196 casos (94 + 102). Niveles de coincidencia de los lados
+  emparejados: 54 `exact_reading`, 233 `context`, 130 `context_one`.
 - Ruido excluido solo para comparación: 1 marcador romano en HIR (`II..` no
   segmentado en C013-U001), 36 marcadores romanos en PUA, 34 letras de nota OCR
   sueltas en PUA, 1 encabezado corrido PUA (`LIBER PRIMVS. II Caput III`).
 - **Resultado de la hipótesis:** `partial_not_confirmed`. La auditoría no
   confirma «HIR = PUA + variantes PUV» de forma completa: hay diferencias
-  cubiertas por PUV, otras solo por un lado, 57 candidatos que dependen de
-  pendientes sin mapear y 211 diferencias no halladas en PUV. Ninguna de las
-  categorías se corrige automáticamente.
+  cubiertas por PUV, otras solo por un lado y 210 diferencias no halladas en
+  PUV. Ninguna de las categorías se corrige automáticamente; la capa activa ya
+  no tiene candidatos pendientes. El informe anterior del 2026-12-29
+  (887/204) queda superado por la reconversión mecánica EDR-008 sin llamadas de
+  API.
 - Hallazgos que requieren revisión humana: errores/duplicados OCR de PUA y HIR,
   variantes ortográficas de HIR no reportadas en PUV, omisiones/adiciones no
   cubiertas, entradas PUV pendientes con coincidencia textual y posibles
@@ -99,8 +103,8 @@ filas PUA:
 ## Consecuencias
 - La validación cruzada es reproducible y reutilizable para los Libros II–IV
   cuando existan sus mapas, OCR, segmentación y variantes PUV.
-- Los 556 casos quedan para revisión humana; los 57 candidatos pendientes y los
-  211 casos no reportados no se elevan a cobertura ni a lectura confirmada.
+- Los 556 casos quedan para revisión humana; los 210 casos no reportados no se
+  elevan a cobertura ni a lectura confirmada.
 - Las decisiones de corrección o de reasignación de `passage_id` siguen siendo
   editoriales y requieren registro propio; no se derivan de esta auditoría.
 - Los resultados se registran en `STATUS.md`, `ROADMAP.md`, `CHANGELOG.md`,

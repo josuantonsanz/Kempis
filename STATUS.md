@@ -16,7 +16,7 @@
 - Estructura de directorios creada (96 carpetas; contenido vacío con `.gitkeep`
   donde procede).
 - Documentación operativa: `AGENTS.md`, `README.md`, `ROADMAP.md`,
-  `STATUS.md`, `CHANGELOG.md`, `DECISIONS.md` (+ 15 ADR y 6 EDR en
+  `STATUS.md`, `CHANGELOG.md`, `DECISIONS.md` (+ 15 ADR y 7 EDR en
   `docs/decisions/`), `OPEN_QUESTIONS.md` (30 cuestiones: 14 resueltas;
   Q-30 mitigada en lo técnico con revisión humana pendiente; auditoría cruzada
   del Libro I aplicada mecánicamente, EDR-007),
@@ -30,7 +30,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 198 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 205 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -147,7 +147,16 @@
   derivado `~S01` y rol propio); «Restaurar» en cualquiera de las partes deshace
   la división y recupera el original. Corregido el salto de scroll al escribir
   (autoGrow ya no colapsa el textarea) y reiniciado el scroll del visor al
-  cambiar de página o fragmento.
+  cambiar de página o fragmento. **Variantes agrupadas por versículo de Puyol
+  (EDR-008, 2026-12-30):** la pestaña «Variantes PUV» muestra el título del
+  capítulo y cada versículo Puyol como cabecera no editable con sus variantes
+  debajo; el número `v.` de los fragmentos PUA es editable (`set_verse`) y se
+  marca como «inferido» si el OCR no lo traía. La referencia contextual
+  `apparatus_reference` (capítulo, título/versículo, orden) recupera la
+  variante de título y la variante `1)` del cap. 24 y reconvierte la capa del
+  Libro I sin API: **1 066 variantes, 2 860 lecturas, 7 951 atestaciones, 388
+  comentarios y 11 pendientes** (cifra vigente; los recuentos 887/204 de los
+  apartados anteriores son de la capa previa a EDR-008).
 - **Página web experimental del Libro I (2026-12-29):**
   `publication/web/experimentos/libro-i.html` (generada por
   `scripts/build_book1_web.py` con `src/imitatio/publication/book1_page.py`)
@@ -243,21 +252,24 @@
   `load_converted_variants` omite las entradas originales sustituidas. Los
   artefactos originales quedan intactos. El Libro I vigente suma **887
   variantes, 2 397 lecturas, 6 551 atestaciones, 388 comentarios y 204
-  pendientes**. La validación cruzada mecánica HIR↔PUA↔PUV se realizó después
-  (siguiente punto); queda pendiente la revisión humana. Proceso y
+  pendientes** (cifras de la conversión previa a EDR-008; la capa vigente
+  2026-12-30 es 1 066 / 2 860 / 7 951 / 388 / 11). La validación cruzada
+  mecánica HIR↔PUA↔PUV se realizó después (siguiente punto); queda pendiente
+  la revisión humana. Proceso y
   extrapolación en `docs/PUV_VARIANTS_PIPELINE.md` y `OPEN_QUESTIONS.md`
   (Q-30).
 - **Validación cruzada HIR↔PUA + variantes PUV del Libro I (EDR-007,
   2026-12-29):** `src/imitatio/validation/cross_audit.py` y
   `scripts/validate_book1_cross_audit.py` (sin API ni coste) generan
-  `manifests/audits/book-01-hir-pua-puv-cross-audit.json`: **556 casos** en
-  25 capítulos y 64 secciones; **265** cubiertos por variantes PUV activas
-  (58 ambos lados, 122 solo HIR, 85 solo PUA; lectura HIR respaldada en 180
-  casos y PUA en 143; niveles de coincidencia 28 exacta / 216 contexto / 79
-  contexto_uno), **57** candidatos en entradas pendientes sin mapeo, **3**
-  menciones en comentarios, **211** no reportadas (153 con forma superficial
-  próxima, sin afirmar OCR/ortografía) y **20** mecánicas (17
-  `ocr_join_split`, 2 `pua_duplicate_fragment`, 1 `paratext`). Ruido excluido
+  `manifests/audits/book-01-hir-pua-puv-cross-audit.json` (actualizado el
+  2026-12-30 con la capa EDR-008): **556 casos** en 25 capítulos y 64
+  secciones; **323** cubiertos por variantes PUV activas (94 ambos lados, 127
+  solo HIR, 102 solo PUA; lectura HIR respaldada en 221 casos y PUA en 196;
+  niveles de coincidencia 54 exacta / 233 contexto / 130 contexto_uno), **0**
+  candidatos en entradas pendientes, **3** menciones en comentarios, **210** no
+  reportadas (153 con forma superficial próxima, sin afirmar OCR/ortografía) y
+  **20** mecánicas (17 `ocr_join_split`, 2 `pua_duplicate_fragment`, 1
+  `paratext`). Ruido excluido
   solo para comparación: 1 marcador romano en HIR, 36 en PUA, 34 letras de
   nota OCR sueltas en PUA y 1 encabezado corrido PUA. La hipótesis queda en
   **`partial_not_confirmed`**; los 556 casos están en `needs_review`

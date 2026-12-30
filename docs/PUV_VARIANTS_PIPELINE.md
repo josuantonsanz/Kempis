@@ -128,7 +128,13 @@ frontera quedan partidas:
    70 lecturas, 225 atestaciones, 25 comentarios, 8 pendientes sin mapeo y
    1 pendiente de hueco; 79 `call_id` originales sustituidos. Total vigente:
    **887 variantes, 2 397 lecturas, 6 551 atestaciones, 388 comentarios y
-   204 pendientes**. Todos `needs_review`.
+   204 pendientes** en la conversión del 2026-12-29. Actualización 2026-12-30
+   (EDR-008): la referencia contextual de aparato (`apparatus_reference`:
+   capítulo, título/versículo, orden) reconvierte los ocho runs con
+   `uv run python scripts/convert_puv_variants.py --all` (sin API) y deja la
+   capa vigente en **1 066 variantes, 2 860 lecturas, 7 951 atestaciones, 388
+   comentarios y 11 pendientes**; el agrupado por versículos de Puyol se usa en
+   la mesa de trabajo local. Todos `needs_review`.
 5. **Límite conocido.** El hueco de la página impresa 131 no se cose ni se
    completa: permanece como pendiente `unresolved_missing_scan_pages`.
 

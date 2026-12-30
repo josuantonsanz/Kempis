@@ -67,8 +67,11 @@ inventar texto ni modificar los artefactos originales.
   `puv-boundary-corrections-20261229-01`, 185 755 tokens / $0.510330 USD);
   79 `call_id` sustituidos; 15 variantes, 70 lecturas, 225 atestaciones,
   25 comentarios y 9 pendientes en la capa de corrección (8 sin mapeo + 1 hueco
-  278→280). Total vigente: 887 variantes, 2 397 lecturas, 6 551 atestaciones,
-  388 comentarios y 204 pendientes.
+  278→280). En la conversión de entonces (2026-12-29): 887 variantes, 2 397
+  lecturas, 6 551 atestaciones, 388 comentarios y 204 pendientes. Actualización
+  2026-12-30 (EDR-008, sin API): tras reconvertir con la referencia contextual
+  de aparato, la capa vigente suma **1 066 variantes, 2 860 lecturas, 7 951
+  atestaciones, 388 comentarios y 11 pendientes**.
 - **Límite conocido:** el hueco de la página impresa 131 es una laguna del
   escaneo y permanece pendiente de verificación; cualquier recuperación futura
   exigiría otra digitalización o autorización expresa.

@@ -30,6 +30,11 @@ import re
 from typing import Any
 import unicodedata
 
+from imitatio.alignment.apparatus import (
+    build_pua_verse_index,
+    discover_run_ids,
+    resolve_puv_apparatus,
+)
 from imitatio.alignment.segments import normalize_comparison
 
 _PUNCT_RE = re.compile(r"[^a-z0-9 ]+")
@@ -201,6 +206,7 @@ def convert_entry(
     source_ref: dict[str, Any],
     mapping_threshold: float = 0.55,
     verse_to_passage: dict[int, set[str]] | None = None,
+    resolved_reference: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Convierte una salida de pasada 2 en registros `variant`/`attestation`/`commentary`.
 
@@ -220,6 +226,12 @@ def convert_entry(
 
     lemma = output.get("lemma")
     readings = [r for r in (output.get("readings") or []) if isinstance(r, dict)]
+    # Los ejemplos de traducción y los comentarios no son variantes aunque el
+    # modelo haya rellenado lecturas de omisión en su interior.
+    if str(output.get("kind") or "") in {"commentary_only", "translation_example"}:
+        variant_readings: list[dict[str, Any]] = []
+    else:
+        variant_readings = readings
     lemma_mapping = find_passage_mapping(lemma, passage_candidates, threshold=mapping_threshold)
     marker_mapping = resolve_marker_verse(
         output.get("local_marker"), verse_to_passage or {}
@@ -243,15 +255,41 @@ def convert_entry(
                 "candidates": lemma_mapping.get("candidates", []),
                 "resolution": f"marcador_local_versiculo_{marker_mapping['verse']}",
             }
+    context_used = bool(
+        resolved_reference
+        and resolved_reference.get("kind") in {"title", "verse"}
+    )
+    if context_used and resolved_reference.get("passage_id"):
+        context_passage = str(resolved_reference["passage_id"])
+        mapping = {
+            "status": "mapped",
+            "passage_id": context_passage,
+            "score": lemma_mapping.get("score", 0.0),
+            "candidates": lemma_mapping.get("candidates", []),
+            "resolution": (
+                "contexto_aparato_"
+                + str(resolved_reference.get("resolution") or "referencia")
+            ),
+        }
     if mapping["status"] != "mapped":
         notes.append(
             f"Mapeo de lema a pasaje no confirmado ({mapping['status']}, "
             f"mejor similitud {mapping['score']}); no se asigna passage_id."
         )
     passage_id = mapping.get("passage_id") if mapping["status"] == "mapped" else None
+    apparatus_reference: dict[str, Any] | None = None
+    if resolved_reference and resolved_reference.get("kind") in {"title", "verse"}:
+        apparatus_reference = {
+            "chapter": resolved_reference.get("chapter"),
+            "kind": resolved_reference.get("kind"),
+            "verse": resolved_reference.get("verse"),
+            "inferred": bool(resolved_reference.get("inferred")),
+            "resolution": str(resolved_reference.get("resolution") or "contexto_aparato"),
+            "order": resolved_reference.get("order"),
+        }
 
     variant_id: str | None = None
-    if readings:
+    if variant_readings:
         if passage_id is None:
             pending.append(
                 {
@@ -262,6 +300,7 @@ def convert_entry(
                     "lemma": lemma,
                     "readings": reading_count_label(readings),
                     "mapping": mapping,
+                    "apparatus_reference": apparatus_reference,
                     "reason": "lemma_no_mapeado_a_passage_id",
                     "output": output,
                 }
@@ -270,7 +309,7 @@ def convert_entry(
             variant_id = f"VAR-{uid}"
             all_attestation_ids: list[str] = []
             out_readings: list[dict[str, Any]] = []
-            for r_index, reading in enumerate(readings, 1):
+            for r_index, reading in enumerate(variant_readings, 1):
                 r_uid = f"{uid}-R{r_index:02d}"
                 reading_id = f"RD-{r_uid}"
                 kind = str(reading.get("kind") or "uncertain")
@@ -384,10 +423,39 @@ def convert_entry(
             if not categories:
                 categories = ["UNC"]
                 notes.append("Categoría vacía en la salida; se asigna UNC por prudencia.")
+            if context_used and resolved_reference:
+                ref_chapter = resolved_reference.get("chapter")
+                ref_kind = resolved_reference.get("kind")
+                ref_inferred = " (inferida)" if resolved_reference.get("inferred") else ""
+                if ref_kind == "title":
+                    ref_note = (
+                        f"Referencia PUV: título del capítulo {ref_chapter} "
+                        f"({resolved_reference.get('resolution')})"
+                        f"{ref_inferred}; anclaje {passage_id} de capítulo, no de versículo; revisar."
+                    )
+                else:
+                    anchor_note = ""
+                    if resolved_reference.get("passage_anchor") in {
+                        "versiculos_adyacentes",
+                        "versiculo_anterior",
+                    }:
+                        anchor_note = (
+                            " [anclaje de sección por versículos contiguos]"
+                        )
+                    ref_note = (
+                        f"Referencia PUV: capítulo {ref_chapter}, versículo "
+                        f"{resolved_reference.get('verse')} "
+                        f"({resolved_reference.get('resolution')})"
+                        f"{ref_inferred}; mapeo a {passage_id}{anchor_note}; revisar."
+                    )
+            else:
+                ref_note = (
+                    f"Mapeo a {passage_id} por {mapping.get('resolution', 'lema')} "
+                    f"(similitud de lema {mapping['score']}); revisar."
+                )
             variant_notes = [
                 "Extracción mecánica de PUV; pendiente de revisión humana.",
-                f"Mapeo a {passage_id} por {mapping.get('resolution', 'lema')} "
-                f"(similitud de lema {mapping['score']}); revisar.",
+                ref_note,
             ]
             if output.get("notes"):
                 variant_notes.extend(str(n) for n in output["notes"])
@@ -396,8 +464,7 @@ def convert_entry(
                     "La salida no trae lemma; base_reading.text se deja vacío y el "
                     "pasaje se resolvió por marcador local u otra evidencia."
                 )
-            variants.append(
-                {
+            variant_record: dict[str, Any] = {
                     "variant_id": variant_id,
                     "passage_id": passage_id,
                     "source_id": "PUV",
@@ -426,7 +493,9 @@ def convert_entry(
                     "review_status": "needs_review",
                     "notes": variant_notes,
                 }
-            )
+            if apparatus_reference is not None:
+                variant_record["apparatus_reference"] = apparatus_reference
+            variants.append(variant_record)
 
     commentary_text = output.get("commentary")
     if isinstance(commentary_text, str) and commentary_text.strip():
@@ -457,7 +526,7 @@ def convert_entry(
             for variant in variants:
                 if variant["variant_id"] == variant_id:
                     variant["commentary_ids"].append(com_id)
-    elif not readings:
+    elif not variant_readings:
         # Entrada sin lecturas ni comentario: se conserva como pendiente.
         pending.append(
             {
@@ -533,22 +602,25 @@ def _load_conversion_context(root: Path, ocr_run: str) -> dict[str, Any]:
         ]
 
     verse_passages_by_chapter: dict[int, dict[int, set[str]]] = {}
-    fine_dir = root / "data" / "structured" / "book-01" / "fine"
-    if fine_dir.is_dir():
-        for chapter in range(1, 26):
+    for chapter in range(1, 26):
+        index = build_pua_verse_index(root, chapter)
+        verse_map = {
+            int(verse): set(passages)
+            for verse, passages in index["verse_to_passages"].items()
+        }
+        if not verse_map:
+            fine_dir = root / "data" / "structured" / "book-01" / "fine"
             path = fine_dir / f"chapter-{chapter:03d}.json"
-            if not path.is_file():
-                continue
-            fine = json.loads(path.read_text(encoding="utf-8"))
-            verse_map: dict[int, set[str]] = {}
-            for section in fine.get("sections") or []:
-                pid = str(section.get("passage_id"))
-                for row in section.get("rows") or []:
-                    verse = (row.get("pua") or {}).get("verse")
-                    if verse is None:
-                        continue
-                    verse_map.setdefault(int(verse), set()).add(pid)
-            verse_passages_by_chapter[chapter] = verse_map
+            if path.is_file():
+                fine = json.loads(path.read_text(encoding="utf-8"))
+                for section in fine.get("sections") or []:
+                    pid = str(section.get("passage_id"))
+                    for row in section.get("rows") or []:
+                        verse = (row.get("pua") or {}).get("verse")
+                        if verse is None:
+                            continue
+                        verse_map.setdefault(int(verse), set()).add(pid)
+        verse_passages_by_chapter[chapter] = verse_map
 
     return {
         "witness_index": witness_index,
@@ -567,6 +639,7 @@ def convert_experiment_run(
     output_dir: Path | None = None,
     ocr_run: str = "20261228-book1-ocr-v1-01",
     mapping_threshold: float = 0.55,
+    apparatus_context: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Convierte un run experimental de dos pasadas a los esquemas definitivos."""
     root = Path(root)
@@ -586,6 +659,12 @@ def convert_experiment_run(
     ocr_pages = ctx["ocr_pages"]
     hir_by_chapter = ctx["hir_by_chapter"]
     verse_passages_by_chapter = ctx["verse_passages_by_chapter"]
+    if apparatus_context is None:
+        apparatus_context = resolve_puv_apparatus(
+            root,
+            discover_run_ids(root, include=run_id),
+            ocr_run=ocr_run,
+        )
 
     manifest = json.loads((exp_dir / "manifest.json").read_text(encoding="utf-8"))
     # Mapa call_id -> metadatos de la pasada 1 (página y raw_text)
@@ -684,6 +763,14 @@ def convert_experiment_run(
             for ch in chapters:
                 for verse, pids in verse_passages_by_chapter.get(ch, {}).items():
                     verse_map.setdefault(verse, set()).update(pids)
+        reference = apparatus_context.get(call_id)
+        resolved_reference = None
+        if (
+            reference
+            and reference.get("kind") in {"title", "verse"}
+            and output.get("kind") in {"variant_entry", "uncertain", "heading"}
+        ):
+            resolved_reference = reference
         converted = convert_entry(
             output,
             call_id=call_id,
@@ -693,6 +780,7 @@ def convert_experiment_run(
             source_ref=source_ref,
             mapping_threshold=mapping_threshold,
             verse_to_passage=verse_map,
+            resolved_reference=resolved_reference,
         )
         all_variants.extend(converted["variants"])
         all_attestations.extend(converted["attestations"])
@@ -821,6 +909,7 @@ def convert_boundary_run(
     output_dir: Path | None = None,
     ocr_run: str = "20261228-book1-ocr-v1-01",
     mapping_threshold: float = 0.55,
+    apparatus_context: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Convierte un run Q-30 de corrección de fronteras de página de PUV.
 
@@ -849,6 +938,12 @@ def convert_boundary_run(
     ocr_pages = ctx["ocr_pages"]
     hir_by_chapter = ctx["hir_by_chapter"]
     verse_passages_by_chapter = ctx["verse_passages_by_chapter"]
+    if apparatus_context is None:
+        apparatus_context = resolve_puv_apparatus(
+            root,
+            discover_run_ids(root, include=run_id),
+            ocr_run=ocr_run,
+        )
 
     manifest = json.loads((exp_dir / "manifest.json").read_text(encoding="utf-8"))
     units_doc = json.loads(units_path.read_text(encoding="utf-8"))
@@ -913,6 +1008,14 @@ def convert_boundary_run(
             "char_end": None,
             "line_id": None,
         }
+        reference = apparatus_context.get(call_id)
+        resolved_reference = None
+        if (
+            reference
+            and reference.get("kind") in {"title", "verse"}
+            and output.get("kind") in {"variant_entry", "uncertain", "heading"}
+        ):
+            resolved_reference = reference
         converted = convert_entry(
             output,
             call_id=call_id,
@@ -922,6 +1025,7 @@ def convert_boundary_run(
             source_ref=source_ref,
             mapping_threshold=mapping_threshold,
             verse_to_passage=verse_map,
+            resolved_reference=resolved_reference,
         )
         provenance_note = _boundary_provenance_note(
             unit=unit,

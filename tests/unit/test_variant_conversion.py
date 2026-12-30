@@ -218,6 +218,150 @@ def test_convert_entry_leaves_unmapped_lemma_pending():
     assert result["pending"][0]["reason"] == "lemma_no_mapeado_a_passage_id"
 
 
+def test_convert_entry_accepts_resolved_apparatus_reference():
+    witness_index = load_witness_index(ROOT)
+    output = {
+        "segment_id": "PUV-P0331-page__S013",
+        "kind": "variant_entry",
+        "chapter_marker": "23,24",
+        "local_marker": "1)",
+        "lemma": "omnibus rebus respice",
+        "lemma_kind": "base_reading",
+        "readings": [
+            {
+                "reading_id": "r1",
+                "text": "omnibus respice",
+                "kind": "variant",
+                "literal_attribution": "s1.",
+                "explicit_sigla": ["s1"],
+                "explicit_names": [],
+                "collective_expressions": [],
+                "exception_expressions": [],
+                "attribution_status": "explicit",
+                "evidence_quote": "omnibus respice, s1.",
+            }
+        ],
+        "categories": ["OM"],
+        "commentary": None,
+        "commentary_kind": "none",
+        "cross_references": [],
+        "source_span": "1) omnibus rebus respice == omnibus respice, s1.",
+        "certainty": "high",
+        "notes": [],
+    }
+    result = convert_entry(
+        output,
+        call_id="PUV-P0331-page__S013",
+        page_meta={"pdf_page": 331, "printed_page": "163", "chapters": [23, 24]},
+        witness_index=witness_index,
+        passage_candidates=[
+            {"passage_id": "IC-B01-C024-U001", "text": "In omnibus rebus respice finem."},
+            {"passage_id": "IC-B01-C023-U003", "text": "Alia verba."},
+        ],
+        source_ref={
+            "source_id": "PUV",
+            "file_id": "PUV-F001",
+            "pdf_page": 331,
+            "printed_page": "163",
+            "transcription_id": "TR",
+            "char_start": 1512,
+            "char_end": 1558,
+            "line_id": None,
+        },
+        resolved_reference={
+            "chapter": 24,
+            "kind": "verse",
+            "verse": 1,
+            "inferred": False,
+            "resolution": "marcador_numerico",
+            "order": 1,
+            "passage_id": "IC-B01-C024-U001",
+        },
+    )
+    assert len(result["variants"]) == 1
+    assert result["pending"] == []
+    variant = result["variants"][0]
+    assert variant["passage_id"] == "IC-B01-C024-U001"
+    assert variant["apparatus_reference"] == {
+        "chapter": 24,
+        "kind": "verse",
+        "verse": 1,
+        "inferred": False,
+        "resolution": "marcador_numerico",
+        "order": 1,
+    }
+    assert any("Referencia PUV" in note and "versículo 1" in note for note in variant["notes"])
+    _validate(variant, "variant.schema.json")
+
+
+def test_convert_entry_anchors_title_variant_to_chapter():
+    witness_index = load_witness_index(ROOT)
+    output = {
+        "segment_id": "PUV-P0331-page__S012",
+        "kind": "variant_entry",
+        "chapter_marker": None,
+        "local_marker": "Titre)",
+        "lemma": "De judicio et pœnis peccatorum",
+        "lemma_kind": "heading",
+        "readings": [
+            {
+                "reading_id": "r1",
+                "text": "de judiciis et pœnis peccatorum",
+                "kind": "variant",
+                "literal_attribution": "a2",
+                "explicit_sigla": ["a2"],
+                "explicit_names": [],
+                "collective_expressions": [],
+                "exception_expressions": [],
+                "attribution_status": "explicit",
+                "evidence_quote": "de judiciis et pœnis peccatorum, a2.",
+            }
+        ],
+        "categories": ["LEX"],
+        "commentary": None,
+        "commentary_kind": "none",
+        "cross_references": [],
+        "source_span": "Titre) De judicio et pœnis peccatorum == de judiciis et pœnis peccatorum, a2.",
+        "certainty": "high",
+        "notes": [],
+    }
+    result = convert_entry(
+        output,
+        call_id="PUV-P0331-page__S012",
+        page_meta={"pdf_page": 331, "printed_page": "163", "chapters": [23, 24]},
+        witness_index=witness_index,
+        passage_candidates=[
+            {"passage_id": "IC-B01-C024-U001", "text": "In omnibus rebus respice finem."}
+        ],
+        source_ref={
+            "source_id": "PUV",
+            "file_id": "PUV-F001",
+            "pdf_page": 331,
+            "printed_page": "163",
+            "transcription_id": "TR",
+            "char_start": 1262,
+            "char_end": 1511,
+            "line_id": None,
+        },
+        resolved_reference={
+            "chapter": 24,
+            "kind": "title",
+            "verse": None,
+            "inferred": False,
+            "resolution": "marcador_titre",
+            "order": 0,
+            "passage_id": "IC-B01-C024-U001",
+        },
+    )
+    assert len(result["variants"]) == 1
+    variant = result["variants"][0]
+    assert variant["passage_id"] == "IC-B01-C024-U001"
+    assert variant["apparatus_reference"]["kind"] == "title"
+    assert variant["apparatus_reference"]["verse"] is None
+    assert any("título del capítulo 24" in note for note in variant["notes"])
+    _validate(variant, "variant.schema.json")
+
+
 def _write_jsonl(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
