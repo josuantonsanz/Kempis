@@ -35,7 +35,11 @@ texto limpio**:
   alineadas; Puyol usa los párrafos por versículo y Hirsche los fragmentos
   finos HIR por sección. No hay paginación ni números de línea visibles en la
   página pública. Se elimina el marcador OCR `⟨marca⟩` del texto público de
-  Hirsche; los datos de trabajo originales no se alteran.
+  Hirsche; los datos de trabajo originales no se alteran. Los títulos de
+  capítulo (en la cabecera y en el índice) se muestran en caja de frase, con
+  mayúscula inicial y sin versales. La columna de lectura es más ancha (hasta
+  44 rem) y se extiende hacia la derecha, con la columna derecha reducida a un
+  carril mínimo para el botón Info.
 - **Dos versiones y aparato.** El selector alterna `PUA` (Puyol · Aronensis) y
   `HIR` (Hirsche). Las variantes PUV ancladas por lema literal se marcan inline
   y su aparato se muestra en un popover fijo, recolocado dentro de la ventana,

@@ -84,6 +84,14 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
             for section in data["sections"]
             for paragraph in section["paragraphs"]
         )
+    assert chapter_one["titles"]["PUA"] == (
+        "De imitatione Christi, et contemptu omnium vanitatum mundi."
+    )
+    assert chapter_one["titles"]["HIR"] == (
+        "De imitatione Christi et contemptu omnium vanitatum mundi."
+    )
+    chapter_four = next(item for item in reader["chapters"] if item["chapter"] == 4)
+    assert chapter_four["titles"]["PUA"] == "De prudentia in agendis."
     assert chapter_one["versions"]["PUA"]["sections"][0]["paragraphs"][0]["text"].startswith(
         "Ut sequitur"
     )
@@ -98,7 +106,7 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
     assert "width: min(430px" in css or "min(430px" in css
     assert "variant-mark" in css
     assert "apparatus-popover" in css
-    assert "max-width: 34rem" in css
+    assert "max-width: 44rem" in css
     assert "@media (max-width: 920px)" in css
     assert "fonts.googleapis" not in css
     assert "linear-gradient" not in css

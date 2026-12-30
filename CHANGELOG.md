@@ -25,8 +25,11 @@ versiones publicadas.
 - **CSS/JS nuevos.** `styles.css` y `site.js` propios, sin fuentes ni recursos
   externos, con rejilla de tres columnas en escritorio, índice horizontal en
   pantallas estrechas, popover fijo recolocado dentro de la ventana y panel Info
-  con filtro de testigos. Pruebas actualizadas en `tests/unit/test_web.py`.
-  `uv run pytest -o addopts="" -q`: **219 passed**.
+  con filtro de testigos. Los títulos de capítulo se normalizan a caja de frase
+  (solo mayúscula inicial, conservando nombres propios como *Christi*) tanto en
+  la cabecera como en el índice, y la columna central se amplía hasta 44 rem
+  extendiéndose hacia la derecha. Pruebas actualizadas en
+  `tests/unit/test_web.py`. `uv run pytest -o addopts="" -q`: **219 passed**.
 
 ## [Sin versión de paquete] - 2026-12-30 - Edición de Puyol por secciones de corrido, sin paginación
 

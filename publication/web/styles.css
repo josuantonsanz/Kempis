@@ -54,11 +54,11 @@ a:hover { color: var(--ink); }
   backdrop-filter: blur(8px);
 }
 .topbar-inner {
-  max-width: 1380px;
+  max-width: 1480px;
   margin: 0 auto;
   padding: .72rem clamp(1rem, 3vw, 2.5rem);
   display: grid;
-  grid-template-columns: minmax(150px, 1fr) minmax(0, 34rem) minmax(96px, 1fr);
+  grid-template-columns: minmax(170px, 1fr) minmax(0, 44rem) minmax(48px, .35fr);
   column-gap: clamp(1.5rem, 4vw, 4rem);
   align-items: center;
 }
@@ -106,11 +106,11 @@ a:hover { color: var(--ink); }
 
 /* Rejilla principal: índice · texto (1/3) · columna derecha */
 .columns {
-  max-width: 1380px;
+  max-width: 1480px;
   margin: 0 auto;
   padding: 2.5rem clamp(1rem, 3vw, 2.5rem) 6rem;
   display: grid;
-  grid-template-columns: minmax(170px, 1fr) minmax(0, 34rem) minmax(96px, 1fr);
+  grid-template-columns: minmax(170px, 1fr) minmax(0, 44rem) minmax(48px, .35fr);
   column-gap: clamp(1.5rem, 4vw, 4rem);
   align-items: start;
 }
@@ -154,7 +154,7 @@ a:hover { color: var(--ink); }
 .toc-link.is-current .toc-num { color: var(--accent); }
 .toc-title { overflow-wrap: anywhere; }
 
-.reader { min-width: 0; max-width: 34rem; }
+.reader { min-width: 0; max-width: 44rem; }
 .chapter-head { margin: 0 0 2.25rem; }
 .chapter-kicker {
   margin: 0 0 .45rem;

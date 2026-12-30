@@ -64,6 +64,30 @@ def _public_text(text: str | None) -> str:
     return " ".join(value.split())
 
 
+_PROPER_TITLE_WORDS = {
+    "christi": "Christi",
+    "jesu": "Jesu",
+    "dei": "Dei",
+    "domini": "Domini",
+}
+
+
+def _display_title(text: str | None) -> str:
+    """Título en caja de frase: mayúscula inicial, sin títulos en versales."""
+    value = " ".join(str(text or "").split())
+    if not value:
+        return value
+    letters = [ch for ch in value if ch.isalpha()]
+    if letters and all(ch.isupper() for ch in letters):
+        value = value.lower()
+        value = value[0].upper() + value[1:]
+        for lower, proper in _PROPER_TITLE_WORDS.items():
+            value = re.sub(rf"\b{lower}\b", proper, value)
+    else:
+        value = value[0].upper() + value[1:]
+    return value
+
+
 def _merge_marks(marks: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Fusiona marcas solapadas (o contiguas del mismo lema) preservando IDs."""
     if not marks:
@@ -388,11 +412,13 @@ def build_reader_data(root: Path) -> dict[str, Any] | None:
             {
                 "chapter": int(chapter_data.get("chapter") or chapter),
                 "titles": {
-                    "PUA": chapter_data.get("puyol_title")
-                    or chapter_data.get("pua_title")
-                    or chapter_data.get("hir_title")
-                    or "",
-                    "HIR": chapter_data.get("hir_title") or "",
+                    "PUA": _display_title(
+                        chapter_data.get("puyol_title")
+                        or chapter_data.get("pua_title")
+                        or chapter_data.get("hir_title")
+                        or ""
+                    ),
+                    "HIR": _display_title(chapter_data.get("hir_title") or ""),
                 },
                 "versions": {
                     "PUA": pua_version,
