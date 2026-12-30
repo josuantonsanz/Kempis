@@ -641,6 +641,7 @@ def _build_provider(root: Path) -> OpenAIResponsesProvider:
         max_retries=int(policy.get("max_retries", 3)),
         backoff_base=float(policy.get("retry_backoff_base_seconds", 2.0)),
         timeout=float(policy.get("request_timeout_seconds", 300)),
+        stream=bool(policy.get("stream", True)),
     )
 
 

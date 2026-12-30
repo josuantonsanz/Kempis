@@ -13,7 +13,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import Any, Callable, Protocol
+from typing import Any, Callable, Iterable, Protocol
 
 from imitatio.api.base import (
     ProviderError,
@@ -26,6 +26,9 @@ DEFAULT_BASE_URL = "https://api.openai.com/v1/responses"
 RETRYABLE_STATUS = {408, 409, 429, 500, 502, 503, 504}
 
 Transport = Callable[[str, dict[str, str], bytes, float], tuple[int, bytes]]
+StreamTransport = Callable[
+    [str, dict[str, str], bytes, float], tuple[int, Iterable[bytes]]
+]
 
 
 class SleepFn(Protocol):
@@ -42,6 +45,124 @@ def urllib_transport(
             return int(response.status), response.read()
     except urllib.error.HTTPError as exc:
         return int(exc.code), exc.read()
+
+
+def urllib_stream_transport(
+    url: str, headers: dict[str, str], body: bytes, timeout: float
+) -> tuple[int, Iterable[bytes]]:
+    """Transporte HTTP real en streaming SSE (POST JSON).
+
+    Devuelve el estado y un iterable de líneas que se leen conforme llegan,
+    de modo que la conexión no queda inactiva mientras se genera la respuesta.
+    """
+    request = urllib.request.Request(url, data=body, headers=headers, method="POST")
+    try:
+        response = urllib.request.urlopen(request, timeout=timeout)
+    except urllib.error.HTTPError as exc:
+        return int(exc.code), [exc.read()]
+
+    def _lines() -> Iterable[bytes]:
+        try:
+            while True:
+                line = response.readline()
+                if not line:
+                    break
+                yield line
+        finally:
+            response.close()
+
+    return int(response.status), _lines()
+
+
+def _iter_sse_events(chunks: Iterable[bytes]) -> Iterable[dict[str, Any]]:
+    """Itera eventos JSON de un flujo SSE (`data: ...`)."""
+    data_parts: list[str] = []
+
+    def _flush() -> dict[str, Any] | None:
+        if not data_parts:
+            return None
+        payload = "\n".join(data_parts).strip()
+        data_parts.clear()
+        if not payload or payload == "[DONE]":
+            return None
+        try:
+            event = json.loads(payload)
+        except json.JSONDecodeError:
+            return None
+        return event if isinstance(event, dict) else None
+
+    for raw in chunks:
+        if isinstance(raw, bytes):
+            line = raw.decode("utf-8", errors="replace")
+        else:
+            line = str(raw)
+        line = line.rstrip("\r\n")
+        if line == "":
+            event = _flush()
+            if event is not None:
+                yield event
+            continue
+        if line.startswith("data:"):
+            data_parts.append(line[5:].lstrip())
+        elif line.startswith("event:") or line.startswith(":"):
+            continue
+    event = _flush()
+    if event is not None:
+        yield event
+
+
+def _consume_sse_response(chunks: Iterable[bytes]) -> dict[str, Any]:
+    """Extrae la respuesta final de una secuencia SSE de Responses API."""
+    final_response: dict[str, Any] | None = None
+    error_message: str | None = None
+    text_parts: list[str] = []
+    for event in _iter_sse_events(chunks):
+        event_type = str(event.get("type") or event.get("event") or "")
+        if event_type in {"response.completed", "response.failed", "response.incomplete"}:
+            response = event.get("response")
+            if isinstance(response, dict):
+                final_response = response
+        elif event_type in {"response.output_text.delta", "response.refusal.delta"}:
+            delta = event.get("delta")
+            if isinstance(delta, str):
+                text_parts.append(delta)
+        elif event_type == "error":
+            error = event.get("error")
+            if isinstance(error, dict):
+                error_message = str(error.get("message") or error)
+            else:
+                error_message = str(error or event.get("message") or "error de stream")
+    if final_response is not None:
+        if not final_response.get("output") and text_parts:
+            final_response = dict(final_response)
+            final_response["output"] = [
+                {
+                    "type": "message",
+                    "role": "assistant",
+                    "content": [
+                        {"type": "output_text", "text": "".join(text_parts)}
+                    ],
+                }
+            ]
+        return final_response
+    if error_message:
+        raise ProviderError(error_message)
+    raise ProviderError("El stream terminó sin evento response.completed")
+
+
+def _decode_response_body(response_body: bytes) -> dict[str, Any]:
+    """Acepta cuerpo JSON normal o SSE (para transportes simulados)."""
+    stripped = response_body.lstrip()
+    if (
+        stripped.startswith(b"data:")
+        or stripped.startswith(b"event:")
+        or b"\ndata:" in stripped
+    ):
+        return _consume_sse_response(response_body.splitlines())
+    if not response_body:
+        return {}
+    data = json.loads(response_body.decode("utf-8"))
+    return data if isinstance(data, dict) else {}
 
 
 def resolve_api_key(root: Path, env_var: str = "OPENAI_API_KEY") -> str | None:
@@ -176,16 +297,20 @@ class OpenAIResponsesProvider(VisionProvider):
         *,
         base_url: str = DEFAULT_BASE_URL,
         transport: Transport | None = None,
+        stream_transport: StreamTransport | None = None,
         sleep: SleepFn = time.sleep,
         max_retries: int = 3,
         backoff_base: float = 2.0,
         timeout: float = 300.0,
+        stream: bool = True,
     ) -> None:
         if not api_key:
             raise ProviderError("Falta la clave API (OPENAI_API_KEY) para el proveedor openai")
         self._api_key = api_key
         self._base_url = base_url
-        self._transport = transport or urllib_transport
+        self._transport = transport
+        self._stream_transport = stream_transport
+        self._stream = bool(stream)
         self._sleep = sleep
         self._max_retries = max(int(max_retries), 0)
         self._backoff_base = max(float(backoff_base), 0.0)
@@ -235,31 +360,64 @@ class OpenAIResponsesProvider(VisionProvider):
         return payload
 
     def transcribe_vision(self, request: VisionRequest) -> ProviderResponse:
-        body = json.dumps(self._build_payload(request), ensure_ascii=False).encode("utf-8")
+        payload = self._build_payload(request)
+        if self._stream:
+            payload["stream"] = True
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         headers = {
             "Authorization": f"Bearer {self._api_key}",
             "Content-Type": "application/json",
-            "Accept": "application/json",
+            "Accept": "text/event-stream" if self._stream else "application/json",
         }
         last_error = "Error desconocido"
         total_attempts = self._max_retries + 1
         for attempt in range(1, total_attempts + 1):
             started = time.monotonic()
+            data: dict[str, Any] = {}
             try:
-                status_code, response_body = self._transport(
-                    self._base_url, headers, body, self._timeout
-                )
-            except Exception as exc:  # error de red/timeout
+                if self._transport is not None:
+                    status_code, response_body = self._transport(
+                        self._base_url, headers, body, self._timeout
+                    )
+                    try:
+                        data = _decode_response_body(response_body)
+                    except (UnicodeDecodeError, json.JSONDecodeError):
+                        data = {}
+                elif self._stream:
+                    stream_transport = (
+                        self._stream_transport or urllib_stream_transport
+                    )
+                    status_code, chunks = stream_transport(
+                        self._base_url, headers, body, self._timeout
+                    )
+                    if status_code >= 400 or status_code < 200:
+                        raw_body = b"".join(
+                            chunk
+                            if isinstance(chunk, bytes)
+                            else str(chunk).encode("utf-8")
+                            for chunk in chunks
+                        )
+                        try:
+                            data = _decode_response_body(raw_body)
+                        except (UnicodeDecodeError, json.JSONDecodeError):
+                            data = {}
+                    else:
+                        data = _consume_sse_response(chunks)
+                else:
+                    status_code, response_body = urllib_transport(
+                        self._base_url, headers, body, self._timeout
+                    )
+                    try:
+                        data = _decode_response_body(response_body)
+                    except (UnicodeDecodeError, json.JSONDecodeError):
+                        data = {}
+            except Exception as exc:  # error de red/timeout/stream
                 last_error = f"Error de red: {exc}"
                 if attempt < total_attempts:
                     self._sleep(self._backoff_base * (2 ** (attempt - 1)))
                     continue
                 raise ProviderError(last_error, attempts=attempt) from exc
             elapsed_ms = int((time.monotonic() - started) * 1000)
-            try:
-                data = json.loads(response_body.decode("utf-8")) if response_body else {}
-            except (UnicodeDecodeError, json.JSONDecodeError):
-                data = {}
             if status_code >= 400 or status_code < 200:
                 message = f"HTTP {status_code}"
                 if isinstance(data, dict):

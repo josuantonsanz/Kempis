@@ -4,6 +4,19 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Streaming SSE en el proveedor OpenAI
+
+- `src/imitatio/api/openai_responses.py`: las peticiones a la Responses API usan
+  ahora `stream: true` con `Accept: text/event-stream` y lectura incremental de
+  eventos SSE; la respuesta final se toma de `response.completed` (con
+  reconstrucción del texto desde deltas si hiciera falta). Esto evita mantener
+  conexiones inactivas largas durante respuestas lentas, posible causa de los
+  cortes `Remote end closed connection without response`.
+- Configurable con `execution_policy.stream: true` en `config/models.yaml`;
+  `OpenAIResponsesProvider(..., stream=True)` por defecto. Pruebas nuevas en
+  `tests/unit/test_openai_provider.py`; el Libro II se relanzó en streaming
+  (`20261230-book2-ocr-v1-06`).
+
 ## [Sin versión de paquete] - 2026-12-30 - Reintentos OCR con pausa y continuación tras fallos de página
 
 - `src/imitatio/ocr/runner.py`: los errores de página ya no detienen el run

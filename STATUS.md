@@ -214,8 +214,12 @@
   del proveedor (`Remote end closed connection without response`); el runner
   se reforzó para continuar tras fallos de página, reintentar las páginas
   fallidas en rondas con pausa (`page_retries: 2`, 30 s) y detenerse solo ante
-  un cortacircuitos de fallos consecutivos o agotamiento de límites. Suite:
-  **225 passed**. El Libro II queda en curso; sin revisión humana.
+  un cortacircuitos de fallos consecutivos o agotamiento de límites. Además,
+  el proveedor OpenAI usa ahora streaming SSE (`stream: true`), para evitar
+  cortes por conexiones inactivas largas. Suite: **225 passed** antes de
+  streaming y pruebas del proveedor/runner actualizadas. El Libro II queda en
+  curso con el run en streaming `20261230-book2-ocr-v1-06`; sin revisión
+  humana.
 - **Lector público minimalista en GitHub Pages (ADR-016, 2026-12-30):** la
   portada de `publication/web/` se rehace como lector único del Libro I, con
   estilo sobrio de humanidades: columna central de lectura (≈ 1/3 de pantalla),

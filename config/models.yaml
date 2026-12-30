@@ -103,6 +103,9 @@ execution_policy:
   retry_backoff: exponential
   retry_backoff_base_seconds: 2.0
   request_timeout_seconds: 300
+  # Streaming SSE de la Responses API: evita conexiones inactivas largas y
+  # reduce los cortes por timeout de red/proxy durante respuestas lentas.
+  stream: true
   # Reintento a nivel de página/ronda tras errores de proveedor o de validación.
   # Tras cada ronda se espera `page_retry_pause_seconds` antes de reintentar
   # solo las páginas fallidas. Si se acumulan `max_consecutive_page_errors`

@@ -96,6 +96,80 @@ def test_openai_provider_builds_strict_structured_request_and_parses_usage():
     assert all(item["type"] == "message" for item in response.raw["output"])
 
 
+def _sse_body(events: list[dict]) -> list[bytes]:
+    lines: list[bytes] = []
+    for event in events:
+        lines.append(f"data: {json.dumps(event, ensure_ascii=False)}\n".encode("utf-8"))
+        lines.append(b"\n")
+    return lines
+
+
+def test_openai_provider_streams_sse_and_reconstructs_text_if_needed():
+    captured = {}
+
+    def stream_transport(url, headers, body, timeout):
+        captured["url"] = url
+        captured["headers"] = headers
+        captured["payload"] = json.loads(body.decode("utf-8"))
+        completed = _completed_body()
+        completed.pop("output")
+        lines = _sse_body(
+            [
+                {"type": "response.created", "response": {"id": "resp_123"}},
+                {
+                    "type": "response.output_text.delta",
+                    "delta": '{"text": ',
+                },
+                {
+                    "type": "response.output_text.delta",
+                    "delta": '"x"}',
+                },
+                {"type": "response.completed", "response": completed},
+            ]
+        )
+        return 200, iter(lines)
+
+    provider = OpenAIResponsesProvider(
+        "sk-test-secret",
+        stream_transport=stream_transport,
+        sleep=lambda _: None,
+        stream=True,
+    )
+    response = provider.transcribe_vision(REQUEST)
+    assert response.status == "completed"
+    assert response.output_text == '{"text": "x"}'
+    assert response.input_tokens == 100
+    assert response.output_tokens == 20
+    assert captured["headers"]["Accept"] == "text/event-stream"
+    assert captured["payload"]["stream"] is True
+
+
+def test_openai_provider_stream_interruption_is_retried():
+    calls = []
+    sleeps = []
+
+    def stream_transport(url, headers, body, timeout):
+        calls.append(1)
+        if len(calls) == 1:
+            return 200, iter([b"data: {\"type\": \"response.created\"}\n", b"\n"])
+        lines = _sse_body([{"type": "response.completed", "response": _completed_body()}])
+        return 200, iter(lines)
+
+    provider = OpenAIResponsesProvider(
+        "sk-test",
+        stream_transport=stream_transport,
+        sleep=sleeps.append,
+        max_retries=2,
+        backoff_base=2.0,
+        stream=True,
+    )
+    response = provider.transcribe_vision(REQUEST)
+    assert response.status == "completed"
+    assert response.attempts == 2
+    assert len(calls) == 2
+    assert sleeps == [2.0]
+
+
 def test_openai_provider_text_only_request_omits_input_image():
     captured = {}
 
