@@ -40,6 +40,7 @@ ALLOWED_ACTIONS = (
     "set_field",
     "set_witnesses",
     "set_review_status",
+    "split",
     "reorder",
     "restore",
 )
@@ -412,126 +413,265 @@ def _apply_events(
     witness_labels: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     witness_labels = witness_labels or {}
-    text_overrides: dict[str, str] = {}
-    role_overrides: dict[str, str] = {}
-    status_overrides: dict[str, str] = {}
-    field_overrides: dict[str, dict[str, str]] = {}
-    witness_overrides: dict[str, dict[str, list[str]]] = {}
-    orders: dict[str, list[str]] = {}
+    chapter = copy.deepcopy(base)
+    lists: dict[str, list[dict[str, Any]]] = {
+        "hir_fragments": chapter.get("hir_fragments") or [],
+        "pua_fragments": chapter.get("pua_fragments") or [],
+        "notes": chapter.get("notes") or [],
+    }
+    variants: list[dict[str, Any]] = chapter.get("variants") or []
+
+    def find_item(item_id: str) -> tuple[str, int, dict[str, Any]] | None:
+        for key, items in lists.items():
+            for index, item in enumerate(items):
+                if str(item.get("id")) == item_id:
+                    return key, index, item
+        return None
+
+    def find_variant(variant_id: str) -> dict[str, Any] | None:
+        for item in variants:
+            if str(item.get("variant_id")) == variant_id:
+                return item
+        return None
+
+    def descendants(root_id: str) -> set[str]:
+        found: set[str] = set()
+        changed = True
+        while changed:
+            changed = False
+            for items in lists.values():
+                for item in items:
+                    item_id = str(item.get("id"))
+                    parent = str(item.get("split_from") or "")
+                    if item_id in found:
+                        continue
+                    if parent == root_id or parent in found:
+                        found.add(item_id)
+                        changed = True
+        return found
 
     for event in events:
         action = str(event.get("action") or "")
         target_type = str(event.get("target_type") or "")
         target_id = str(event.get("target_id") or "")
+        if target_type == "order":
+            group = target_id.split(":", 1)[0] if ":" in target_id else ""
+            key = {
+                "hir": "hir_fragments",
+                "pua": "pua_fragments",
+                "notes": "notes",
+                "variants": "variants",
+            }.get(group)
+            value = event.get("value")
+            if not isinstance(value, list) or key is None:
+                continue
+            if key == "variants":
+                index = {str(item.get("variant_id")): item for item in variants}
+                ordered = [index[str(item_id)] for item_id in value if str(item_id) in index]
+                ordered_ids = {str(item.get("variant_id")) for item in ordered}
+                ordered.extend(
+                    item for item in variants if str(item.get("variant_id")) not in ordered_ids
+                )
+                variants = ordered
+                chapter["variants"] = ordered
+            else:
+                items = lists[key]
+                index = {str(item.get("id")): item for item in items}
+                ordered = [index[str(item_id)] for item_id in value if str(item_id) in index]
+                ordered_ids = {str(item.get("id")) for item in ordered}
+                ordered.extend(item for item in items if str(item.get("id")) not in ordered_ids)
+                lists[key] = ordered
+            continue
+
+        if target_type == "variant":
+            variant = find_variant(target_id)
+            if variant is None:
+                continue
+            if action == "set_field":
+                field = str(event.get("field") or "")
+                value = str(event.get("value") or "")
+                if field == "base_text":
+                    variant["base_text"] = value
+                elif field.startswith("reading:"):
+                    reading_id = field[len("reading:") :]
+                    for reading in variant.get("readings") or []:
+                        if str(reading.get("reading_id")) == reading_id:
+                            reading["text"] = value
+            elif action == "set_witnesses":
+                field = str(event.get("field") or "")
+                value = event.get("value")
+                if field.startswith("reading:") and isinstance(value, list):
+                    reading_id = field[len("reading:") :]
+                    witness_ids = [str(item) for item in value]
+                    for reading in variant.get("readings") or []:
+                        if str(reading.get("reading_id")) == reading_id:
+                            reading["witness_ids_explicit"] = list(witness_ids)
+                            reading["attribution_labels"] = [
+                                witness_labels.get(witness_id, witness_id)
+                                for witness_id in witness_ids
+                            ]
+            elif action == "set_review_status":
+                variant["review_status"] = str(
+                    event.get("value") or variant.get("review_status") or "needs_review"
+                )
+            elif action == "restore":
+                variant["base_text"] = variant.get("original_base_text", variant.get("base_text", ""))
+                variant["review_status"] = variant.get(
+                    "original_review_status", "needs_review"
+                )
+                for reading in variant.get("readings") or []:
+                    reading["text"] = reading.get("original_text")
+                    reading["witness_ids_explicit"] = list(
+                        reading.get("original_witness_ids_explicit")
+                        or reading.get("witness_ids_explicit")
+                        or []
+                    )
+                    reading["attribution_labels"] = list(
+                        reading.get("original_attribution_labels")
+                        or reading.get("attribution_labels")
+                        or []
+                    )
+            continue
+
+        found = find_item(target_id)
+        if found is None:
+            continue
+        key, index, item = found
         if action == "set_text":
-            text_overrides[target_id] = str(event.get("value") or "")
+            item["text"] = str(event.get("value") or "")
         elif action == "set_role":
-            role_overrides[target_id] = str(event.get("value") or "")
+            item["role"] = str(event.get("value") or item.get("role") or "main_text")
         elif action == "set_review_status":
-            status_overrides[target_id] = str(event.get("value") or "")
-        elif action == "set_field":
-            field = str(event.get("field") or "")
-            if target_type == "variant" and field:
-                field_overrides.setdefault(target_id, {})[field] = str(event.get("value") or "")
-        elif action == "set_witnesses":
-            field = str(event.get("field") or "")
+            item["review_status"] = str(
+                event.get("value") or item.get("review_status") or "needs_review"
+            )
+        elif action == "split":
             value = event.get("value")
-            if target_type == "variant" and field.startswith("reading:") and isinstance(value, list):
-                reading_id = field[len("reading:") :]
-                witness_overrides.setdefault(target_id, {})[reading_id] = [str(item) for item in value]
-        elif action == "reorder":
-            value = event.get("value")
-            if isinstance(value, list):
-                orders[target_id] = [str(item) for item in value]
+            if not isinstance(value, dict):
+                continue
+            try:
+                offset = int(value.get("offset"))
+            except (TypeError, ValueError):
+                continue
+            text = str(item.get("text") or "")
+            if offset <= 0 or offset >= len(text):
+                continue
+            item["text"] = text[:offset]
+            second_text = text[offset:]
+            existing_ids = {
+                str(other.get("id")) for items in lists.values() for other in items
+            }
+            suffix = 1
+            while f"{target_id}~S{suffix:02d}" in existing_ids:
+                suffix += 1
+            sibling = copy.deepcopy(item)
+            sibling["id"] = f"{target_id}~S{suffix:02d}"
+            sibling["text"] = second_text
+            sibling["original_text"] = second_text
+            sibling["original_role"] = item.get("role")
+            sibling["original_review_status"] = item.get("review_status", "needs_review")
+            sibling["split_from"] = target_id
+            sibling["edited_fields"] = []
+            sibling["edited"] = False
+            lists[key].insert(index + 1, sibling)
         elif action == "restore":
-            text_overrides.pop(target_id, None)
-            role_overrides.pop(target_id, None)
-            status_overrides.pop(target_id, None)
-            field_overrides.pop(target_id, None)
-            witness_overrides.pop(target_id, None)
-
-    result = copy.deepcopy(base)
-
-    def finalize_item(item: dict[str, Any]) -> dict[str, Any]:
-        target_id = str(item.get("id"))
-        base_role = item.get("original_role", "note" if item.get("target_type") == "note" else "main_text")
-        text = text_overrides.get(str(target_id), item.get("original_text", item.get("text", "")))
-        role = role_overrides.get(str(target_id), base_role)
-        review_status = status_overrides.get(str(target_id), item.get("original_review_status", "needs_review"))
-        edited_fields: list[str] = []
-        if str(target_id) in text_overrides:
-            edited_fields.append("text")
-        if str(target_id) in role_overrides and role != base_role:
-            edited_fields.append("role")
-        if str(target_id) in status_overrides and review_status != item.get("original_review_status", "needs_review"):
-            edited_fields.append("review_status")
-        item["text"] = text
-        item["original_text"] = item.get("original_text", text)
-        item["role"] = role
-        item["original_role"] = base_role
-        item["review_status"] = review_status
-        item["original_review_status"] = item.get("original_review_status", "needs_review")
-        item["edited_fields"] = edited_fields
-        item["edited"] = bool(edited_fields)
-        item["is_main_text"] = role == "main_text"
-        return item
+            root_item = item
+            seen: set[str] = set()
+            while root_item.get("split_from") and str(root_item.get("id")) not in seen:
+                seen.add(str(root_item.get("id")))
+                parent = find_item(str(root_item["split_from"]))
+                if parent is None:
+                    break
+                root_item = parent[2]
+            root_id = str(root_item.get("id"))
+            remove_ids = descendants(root_id)
+            if remove_ids:
+                for list_key in list(lists):
+                    lists[list_key] = [
+                        other
+                        for other in lists[list_key]
+                        if str(other.get("id")) not in remove_ids
+                    ]
+            root_item["text"] = root_item.get("original_text", root_item.get("text", ""))
+            root_item["role"] = root_item.get("original_role", root_item.get("role"))
+            root_item["review_status"] = root_item.get(
+                "original_review_status", "needs_review"
+            )
 
     for key in ("hir_fragments", "pua_fragments", "notes"):
-        group_id = {
-            "hir_fragments": "hir",
-            "pua_fragments": "pua",
-            "notes": "notes",
-        }[key] + ":" + base["prefix"]
-        items = [finalize_item(item) for item in result.get(key) or []]
-        order = orders.get(group_id)
-        if order:
-            index = {str(item["id"]): item for item in items}
-            ordered = [index[item_id] for item_id in order if item_id in index]
-            ordered_ids = {str(item["id"]) for item in ordered}
-            ordered.extend(item for item in items if str(item["id"]) not in ordered_ids)
-            items = ordered
-        result[key] = items
+        items = lists[key]
+        parents = {
+            str(item.get("split_from"))
+            for item in items
+            if item.get("split_from")
+        }
+        for item in items:
+            item["original_text"] = item.get("original_text", item.get("text", ""))
+            item["original_role"] = item.get(
+                "original_role",
+                "note" if item.get("target_type") == "note" else "main_text",
+            )
+            item["original_review_status"] = item.get(
+                "original_review_status", "needs_review"
+            )
+            fields: list[str] = []
+            if str(item.get("text", "")) != str(item.get("original_text", "")):
+                fields.append("text")
+            if str(item.get("role", "")) != str(item.get("original_role", "")):
+                fields.append("role")
+            if str(item.get("review_status", "needs_review")) != str(
+                item.get("original_review_status", "needs_review")
+            ):
+                fields.append("review_status")
+            if item.get("split_from") or str(item.get("id")) in parents:
+                fields.append("split")
+            item["edited_fields"] = fields
+            item["edited"] = bool(fields)
+            item["is_main_text"] = item.get("role") == "main_text"
+        chapter[key] = items
 
-    variant_items: list[dict[str, Any]] = []
-    for item in result.get("variants") or []:
-        target_id = str(item.get("variant_id"))
-        overrides = field_overrides.get(target_id, {})
-        witness_for_variant = witness_overrides.get(target_id, {})
-        edited_fields: list[str] = []
-        if "base_text" in overrides:
-            item["base_text"] = overrides["base_text"]
-            edited_fields.append("base_text")
-        for reading in item.get("readings") or []:
+    for variant in variants:
+        variant["original_base_text"] = variant.get(
+            "original_base_text", variant.get("base_text", "")
+        )
+        variant["original_review_status"] = variant.get(
+            "original_review_status", "needs_review"
+        )
+        fields = []
+        if str(variant.get("base_text", "")) != str(variant.get("original_base_text", "")):
+            fields.append("base_text")
+        for reading in variant.get("readings") or []:
             reading_id = str(reading.get("reading_id"))
-            field = f"reading:{reading_id}"
-            if field in overrides:
-                reading["text"] = overrides[field]
-                edited_fields.append(field)
-            if reading_id in witness_for_variant:
-                witness_ids = list(witness_for_variant[reading_id])
-                reading["witness_ids_explicit"] = witness_ids
-                reading["attribution_labels"] = [
-                    witness_labels.get(witness_id, witness_id) for witness_id in witness_ids
-                ]
-                edited_fields.append(f"witnesses:{reading_id}")
-            reading["edited"] = field in overrides or reading_id in witness_for_variant
-        review_status = status_overrides.get(target_id, item.get("original_review_status", "needs_review"))
-        if target_id in status_overrides and review_status != item.get("original_review_status", "needs_review"):
-            edited_fields.append("review_status")
-        item["review_status"] = review_status
-        item["edited_fields"] = edited_fields
-        item["edited"] = bool(edited_fields)
-        variant_items.append(item)
-    group_id = "variants:" + base["prefix"]
-    order = orders.get(group_id)
-    if order:
-        index = {str(item["variant_id"]): item for item in variant_items}
-        ordered = [index[item_id] for item_id in order if item_id in index]
-        ordered_ids = {str(item["variant_id"]) for item in ordered}
-        ordered.extend(item for item in variant_items if str(item["variant_id"]) not in ordered_ids)
-        variant_items = ordered
-    result["variants"] = variant_items
-    return result
+            reading["original_text"] = reading.get("original_text", reading.get("text"))
+            reading["original_witness_ids_explicit"] = list(
+                reading.get("original_witness_ids_explicit")
+                or reading.get("witness_ids_explicit")
+                or []
+            )
+            reading["original_attribution_labels"] = list(
+                reading.get("original_attribution_labels")
+                or reading.get("attribution_labels")
+                or []
+            )
+            if reading.get("text") != reading.get("original_text"):
+                fields.append(f"reading:{reading_id}")
+            if list(reading.get("witness_ids_explicit") or []) != list(
+                reading.get("original_witness_ids_explicit") or []
+            ):
+                fields.append(f"witnesses:{reading_id}")
+            reading["edited"] = (
+                reading.get("text") != reading.get("original_text")
+                or list(reading.get("witness_ids_explicit") or [])
+                != list(reading.get("original_witness_ids_explicit") or [])
+            )
+        if str(variant.get("review_status", "needs_review")) != str(
+            variant.get("original_review_status", "needs_review")
+        ):
+            fields.append("review_status")
+        variant["edited_fields"] = fields
+        variant["edited"] = bool(fields)
+    chapter["variants"] = variants
+    return chapter
 
 
 def build_workbench_chapter(
@@ -634,6 +774,29 @@ def _validate_event(base: dict[str, Any], event: dict[str, Any], root: Path) -> 
         if str(event.get("value") or "") not in ALLOWED_ROLES:
             raise ValueError("Rol no permitido")
         return
+    if action == "split":
+        if target_type not in {"fragment", "note"}:
+            raise ValueError("Solo se pueden dividir fragmentos o notas")
+        items = (
+            (base.get("hir_fragments") or [])
+            + (base.get("pua_fragments") or [])
+            + (base.get("notes") or [])
+        )
+        item = next((row for row in items if str(row.get("id")) == target_id), None)
+        if item is None:
+            raise ValueError("Fragmento o nota desconocida")
+        value = event.get("value")
+        if not isinstance(value, dict):
+            raise ValueError("split requiere un objeto con offset")
+        offset = value.get("offset")
+        if isinstance(offset, bool) or not isinstance(offset, int):
+            raise ValueError("El punto de división debe ser un entero")
+        text = str(item.get("text") or "")
+        if offset <= 0 or offset >= len(text):
+            raise ValueError("El punto de división debe estar dentro del texto")
+        if not text[:offset].strip() or not text[offset:].strip():
+            raise ValueError("Las dos partes de la división deben tener texto")
+        return
     if action == "set_field":
         if target_type != "variant":
             raise ValueError("set_field solo se aplica a variantes")
@@ -700,6 +863,8 @@ def record_workbench_event(root: Path, payload: dict[str, Any]) -> dict[str, Any
     base = _base_chapter(root, chapter)
     if base is None:
         raise ValueError("Capítulo sin fragmentos estructurados")
+    existing_events = _chapter_events(_read_events(root), chapter)
+    current = _apply_events(base, existing_events, _witness_labels(root))
     event = {
         "event_id": f"EV-{uuid4().hex[:12]}",
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -715,7 +880,7 @@ def record_workbench_event(root: Path, payload: dict[str, Any]) -> dict[str, Any
         event["value"] = payload.get("value")
     if payload.get("note"):
         event["note"] = str(payload.get("note"))[:500]
-    _validate_event(base, event, root)
+    _validate_event(current, event, root)
     with _EVENT_LOCK:
         path = events_path(root)
         path.parent.mkdir(parents=True, exist_ok=True)

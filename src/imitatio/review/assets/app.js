@@ -321,7 +321,7 @@
     var restore = textNode("button", null, "Restaurar");
     restore.type = "button";
     restore.disabled = !item.edited;
-    restore.title = "Restaurar la versión original";
+    restore.title = "Restaurar la versión original (deshace también divisiones si las hay)";
     restore.addEventListener("click", function (ev) {
       ev.stopPropagation();
       restoreItem(item);
@@ -336,6 +336,7 @@
     var metaText = itemMeta(item);
     if (metaText) { meta.appendChild(document.createTextNode(metaText)); }
     if (item.edited) { addBadge(meta, "badge-edited", "editado"); }
+    if (item.split_from) { addBadge(meta, "badge-split", "dividido de " + item.split_from); }
     if (item.role && item.role !== "main_text") {
       addBadge(meta, "badge-nonmain", "no principal · " + (ROLE_LABELS[item.role] || item.role));
     }
@@ -381,6 +382,14 @@
     });
     roleRow.appendChild(roleSelect);
     foot.appendChild(roleRow);
+    var splitButton = textNode("button", "split-button", "Dividir aquí");
+    splitButton.type = "button";
+    splitButton.title = "Divide el fragmento en la posición del cursor (deshacer con Restaurar)";
+    splitButton.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      splitItem(item, textarea, saved);
+    });
+    foot.appendChild(splitButton);
     foot.appendChild(saved);
     card.appendChild(foot);
     return card;
@@ -577,11 +586,11 @@
   }
 
   function saveText(item, value, textarea, savedNode) {
-    if (value === (item.text || "")) { return; }
+    if (value === (item.text || "")) { return Promise.resolve(); }
     var old = item.text || "";
     savedNode.textContent = "guardando…";
     savedNode.className = "saved-state";
-    postEvent({
+    return postEvent({
       chapter: state.chapterNumber,
       target_type: item.target_type,
       target_id: item.id,
@@ -590,11 +599,46 @@
     }).then(function () {
       item.text = value;
       markCardEdited(item, savedNode);
-    }).catch(function () {
+    }).catch(function (err) {
       textarea.value = old;
       savedNode.textContent = "error de guardado";
       savedNode.className = "saved-state err";
+      throw err;
     });
+  }
+
+  function splitItem(item, textarea, savedNode) {
+    var value = textarea.value;
+    var offset = textarea.selectionStart;
+    if (
+      offset <= 0 ||
+      offset >= value.length ||
+      !value.slice(0, offset).trim() ||
+      !value.slice(offset).trim()
+    ) {
+      savedNode.textContent = "Coloca el cursor dentro del texto para dividir";
+      savedNode.className = "saved-state err";
+      return;
+    }
+    function doSplit() {
+      savedNode.textContent = "dividiendo…";
+      savedNode.className = "saved-state";
+      postEvent({
+        chapter: state.chapterNumber,
+        target_type: item.target_type,
+        target_id: item.id,
+        action: "split",
+        value: { offset: offset },
+      }, { reload: true, selectId: item.id }).catch(function () {
+        savedNode.textContent = "error al dividir";
+        savedNode.className = "saved-state err";
+      });
+    }
+    if (value !== (item.text || "")) {
+      saveText(item, value, textarea, savedNode).then(doSplit).catch(function () {});
+    } else {
+      doSplit();
+    }
   }
 
   function saveRole(item, role, savedNode) {

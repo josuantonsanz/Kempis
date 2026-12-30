@@ -38,7 +38,11 @@ variantes PUV editables junto a su PDF.
   `main_text`, `note`, `page_number`, `heading`, `other` o `excluded`. El
   filtro «Mostrar solo texto principal» oculta lo demás. Cada grupo puede
   reordenarse (flechas ↑/↓) y cada elemento puede restaurarse a su versión
-  original.
+  original. **Dividir aquí** parte un fragmento o nota en la posición del
+  cursor: la segunda parte aparece justo debajo con un ID derivado estable
+  (`~S01`, etc.), el mismo visor y su propio rol editable; «Restaurar» en
+  cualquiera de las dos partes deshace la división y recupera el fragmento
+  original. Todo queda como evento local `split`, sin alterar los originales.
 - **Variantes PUV.** Se listan las variantes activas del capítulo (con la
   superposición Q-30 ya aplicada) con lema y lecturas editables, etiquetas de
   atribución literales, comentarios y estado de revisión. Su página PUV se
@@ -54,8 +58,8 @@ variantes PUV editables junto a su PDF.
   - `GET /api/workbench/book1/chapters/<n>`: capítulo efectivo con fragmentos
     HIR/PUA, notas, variantes, enlaces de imagen y metadatos de edición;
   - `POST /api/workbench/book1/events`: valida y añade un evento a la capa
-    local (texto, rol, campo de variante, testigos, estado de revisión, orden
-    o restauración);
+    local (texto, rol, campo de variante, testigos, estado de revisión,
+    división, orden o restauración);
   - `GET /api/workbench/book1/events?chapter=<n>`: historial de eventos;
   - `GET /api/workbench/book1/witnesses`: catálogo de testigos de Puyol para
     los selectores de la interfaz;

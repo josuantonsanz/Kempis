@@ -447,6 +447,86 @@ def test_workbench_witnesses_catalog_and_editing(tmp_path):
     assert reading["edited"] is False
 
 
+def test_workbench_split_fragment_and_restore(tmp_path):
+    _make_workbench_project(tmp_path)
+    original_text = "I. Qui sequitur me non ambulat in tenebris."
+    offset = 20
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "fragment",
+            "target_id": "HIR:IC-B01-C001-U001",
+            "action": "split",
+            "value": {"offset": offset},
+        },
+    )
+    chapter = build_workbench_chapter(tmp_path, 1)
+    assert len(chapter["hir_fragments"]) == 2
+    first, second = chapter["hir_fragments"]
+    assert first["id"] == "HIR:IC-B01-C001-U001"
+    assert first["text"] == original_text[:offset]
+    assert first["original_text"] == original_text
+    assert "split" in first["edited_fields"]
+    assert second["id"] == "HIR:IC-B01-C001-U001~S01"
+    assert second["split_from"] == "HIR:IC-B01-C001-U001"
+    assert second["text"] == original_text[offset:]
+    assert second["original_text"] == original_text[offset:]
+    assert second["edited"] is True
+    assert "split" in second["edited_fields"]
+
+    # El segundo fragmento se puede marcar como número de página y reordenar.
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "fragment",
+            "target_id": "HIR:IC-B01-C001-U001~S01",
+            "action": "set_role",
+            "value": "page_number",
+        },
+    )
+    chapter = build_workbench_chapter(tmp_path, 1)
+    second = chapter["hir_fragments"][1]
+    assert second["role"] == "page_number"
+    assert second["is_main_text"] is False
+    assert "role" in second["edited_fields"]
+
+    # Restaurar cualquiera de las partes deshace la división.
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "fragment",
+            "target_id": "HIR:IC-B01-C001-U001~S01",
+            "action": "restore",
+        },
+    )
+    chapter = build_workbench_chapter(tmp_path, 1)
+    assert len(chapter["hir_fragments"]) == 1
+    restored = chapter["hir_fragments"][0]
+    assert restored["id"] == "HIR:IC-B01-C001-U001"
+    assert restored["text"] == original_text
+    assert restored["edited"] is False
+
+    for bad_value in ({"offset": 0}, {"offset": len(original_text)}, {"offset": -1}, {"offset": "x"}):
+        try:
+            record_workbench_event(
+                tmp_path,
+                {
+                    "chapter": 1,
+                    "target_type": "fragment",
+                    "target_id": "HIR:IC-B01-C001-U001",
+                    "action": "split",
+                    "value": bad_value,
+                },
+            )
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("División inválida aceptada: " + repr(bad_value))
+
+
 def test_workbench_http_endpoints(tmp_path):
     _make_workbench_project(tmp_path)
     server = make_server(tmp_path, port=0, run_ids=[])

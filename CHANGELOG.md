@@ -4,6 +4,22 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Mesa de trabajo: dividir fragmentos
+
+- Nuevo botón **Dividir aquí** en cada fragmento/nota de la mesa de trabajo:
+  parte el texto en la posición del cursor en dos fragmentos locales; el
+  segundo aparece justo debajo con ID derivado estable (`...~S01`), el mismo
+  visor y rol editable (por ejemplo para separar un número de página del texto
+  principal). «Restaurar» en cualquiera de las dos partes deshace la división y
+  recupera el fragmento original. Nuevo evento local `split` con validación de
+  punto de división; los originales no se modifican.
+- `src/imitatio/review/workbench.py`: aplicación secuencial de eventos para
+  soportar división y restaurar la división; validación sobre el estado
+  efectivo (reordenaciones con fragmentos derivados incluidos).
+- Pruebas nuevas en `tests/unit/test_review_workbench.py` (división, rol de la
+  parte derivada, restauración y puntos inválidos).
+  `uv run pytest -o addopts="" -q`: **198 passed**.
+
 ## [Sin versión de paquete] - 2026-12-30 - Mesa de trabajo: testigos de variantes y página al editar
 
 - Al enfocar o editar cualquier campo de una variante PUV se carga su página

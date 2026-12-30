@@ -190,6 +190,9 @@ button:disabled { cursor: default; opacity: .45; }
   padding: .18rem .3rem;
   font-size: .73rem;
 }
+.split-button { border: 1px solid var(--rule); background: #fbfaf6; border-radius: 3px; padding: .18rem .42rem; font-size: .71rem; color: var(--muted); }
+.split-button:hover { border-color: #9c9485; color: var(--ink); }
+.badge-split { border-color: #c5b18f; color: #6f5529; background: #f8f1e4; }
 .saved-state { font-family: var(--mono); font-size: .67rem; color: var(--faint); }
 .saved-state.ok { color: #2f6b55; }
 .saved-state.err { color: #9a4126; }

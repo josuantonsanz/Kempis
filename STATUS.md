@@ -30,7 +30,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 197 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 198 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -142,7 +142,10 @@
   su página PUV; sus testigos explícitos se editan como etiquetas (quitar/añadir
   del catálogo de Puyol, `set_witnesses`) sin tocar las atestaciones originales.
   Borrar números de línea/sección en el texto editable no afecta a los
-  identificadores, la concordancia ni los originales.
+  identificadores, la concordancia ni los originales. **Dividir aquí** parte un
+  fragmento o nota en la posición del cursor en dos partes (la segunda con ID
+  derivado `~S01` y rol propio); «Restaurar» en cualquiera de las partes deshace
+  la división y recupera el original.
 - **Página web experimental del Libro I (2026-12-29):**
   `publication/web/experimentos/libro-i.html` (generada por
   `scripts/build_book1_web.py` con `src/imitatio/publication/book1_page.py`)
