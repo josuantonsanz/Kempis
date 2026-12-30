@@ -8,6 +8,7 @@
     data: null,
     status: null,
     version: "HIR",
+    book: 1,
     chapter: 1,
     popoverTimer: null,
     popoverAnchor: null,
@@ -22,23 +23,52 @@
     return element;
   }
 
+  function availableBooks() {
+    if (!state.data) { return []; }
+    if (Array.isArray(state.data.books) && state.data.books.length) {
+      return state.data.books;
+    }
+    return [{
+      book: (state.data.meta && state.data.meta.book) || 1,
+      slug: "book-01",
+      label: "Libro I",
+      stats: state.data.stats || {},
+      chapters: state.data.chapters || [],
+      entries: state.data.entries || {},
+    }];
+  }
+
+  function currentBook() {
+    var books = availableBooks();
+    if (!books.length) { return null; }
+    return books.find(function (item) {
+      return Number(item.book) === Number(state.book);
+    }) || books[0];
+  }
+
   function chapterByNumber(number) {
-    if (!state.data) { return null; }
-    return (state.data.chapters || []).find(function (chapter) {
+    var book = currentBook();
+    if (!book) { return null; }
+    return (book.chapters || []).find(function (chapter) {
       return Number(chapter.chapter) === Number(number);
     }) || null;
   }
 
   function parseHash() {
     var hash = String(window.location.hash || "");
-    var match = hash.match(/^#cap-(\d+)(?:\/(pua|hir))?$/i);
+    var match = hash.match(/^#(?:lib-(\d+)\/)?cap-(\d+)(?:\/(pua|hir))?$/i);
     if (!match) { return; }
-    state.chapter = Number(match[1]);
-    if (match[2]) { state.version = match[2].toUpperCase(); }
+    if (match[1]) { state.book = Number(match[1]); }
+    state.chapter = Number(match[2]);
+    if (match[3]) { state.version = match[3].toUpperCase(); }
   }
 
   function writeHash() {
-    var hash = "#cap-" + state.chapter + "/" + state.version.toLowerCase();
+    var book = currentBook();
+    var prefix = book && Number(book.book) !== 1
+      ? "lib-" + Number(book.book) + "/"
+      : "";
+    var hash = "#" + prefix + "cap-" + state.chapter + "/" + state.version.toLowerCase();
     if (window.location.hash !== hash) {
       window.history.replaceState(null, "", hash);
     }
@@ -91,7 +121,9 @@
   function showPopover(anchor, variantIds) {
     var popover = el("apparatus-popover");
     if (!popover || !state.data) { return; }
-    var entries = (state.data.entries && state.data.entries[state.version]) || {};
+    var book = currentBook() || {};
+    var allEntries = book.entries || state.data.entries || {};
+    var entries = (allEntries && allEntries[state.version]) || {};
     var ids = String(variantIds || "").split(",").filter(Boolean);
     cancelPopoverHide();
     popover.textContent = "";
@@ -126,11 +158,31 @@
   // Índice y texto
   // -------------------------------------------------------------------------
 
+  function populateBookSelect() {
+    var select = el("book-select");
+    if (!select || !state.data) { return; }
+    var books = availableBooks();
+    select.textContent = "";
+    books.forEach(function (book) {
+      var option = node("option", null, book.label || ("Libro " + book.book));
+      option.value = String(book.book);
+      select.appendChild(option);
+    });
+    select.value = String(Number((currentBook() || {}).book || 1));
+  }
+
   function buildToc() {
     var list = el("toc-list");
     if (!list || !state.data) { return; }
+    var book = currentBook();
+    if (!book) { return; }
+    var heading = el("toc-heading");
+    if (heading) {
+      heading.textContent = (book.label || "Libro") + " · capítulos";
+    }
+    populateBookSelect();
     list.textContent = "";
-    (state.data.chapters || []).forEach(function (chapter) {
+    (book.chapters || []).forEach(function (chapter) {
       var number = Number(chapter.chapter);
       var button = node("button", "toc-link");
       button.type = "button";
@@ -261,9 +313,16 @@
   function render() {
     var reader = el("reader");
     if (!reader || !state.data) { return; }
+    var book = currentBook();
+    if (!book) {
+      reader.textContent = "";
+      reader.appendChild(node("p", "error-state", "No hay libros disponibles."));
+      return;
+    }
+    state.book = Number(book.book) || 1;
     var chapter = chapterByNumber(state.chapter);
     if (!chapter) {
-      chapter = (state.data.chapters || [])[0];
+      chapter = (book.chapters || [])[0];
       if (!chapter) {
         reader.textContent = "";
         reader.appendChild(node("p", "error-state", "No hay capítulos disponibles."));
@@ -279,7 +338,8 @@
     reader.textContent = "";
 
     var head = node("header", "chapter-head");
-    head.appendChild(node("p", "chapter-kicker", "Libro I · Capítulo " + chapter.chapter));
+    head.appendChild(node("p", "chapter-kicker",
+      (book.label || "Libro") + " · Capítulo " + chapter.chapter));
     head.appendChild(node("h1", "chapter-title", title));
     reader.appendChild(head);
 
@@ -296,7 +356,7 @@
 
     reader.appendChild(renderColophon());
     updateTocCurrent();
-    document.title = "Cap. " + chapter.chapter +
+    document.title = (book.label ? book.label + " · " : "") + "Cap. " + chapter.chapter +
       (title ? " · " + title : "") + " · IMITATIO";
     writeHash();
   }
@@ -323,12 +383,24 @@
     if (!container || !state.data) { return; }
     container.textContent = "";
     var meta = state.data.meta || {};
-    var stats = state.data.stats || {};
+    var book = currentBook() || {};
+    var stats = book.stats || state.data.stats || {};
     var versions = state.data.versions || {};
+    var books = availableBooks();
 
     var about = node("section", "info-block");
     about.appendChild(node("h3", null, "Sobre esta edición"));
     about.appendChild(node("p", null, meta.note || "Edición en borrador."));
+    if (books.length > 1) {
+      about.appendChild(node(
+        "p",
+        "info-note",
+        "Libro seleccionado: " + (book.label || ("Libro " + book.book)) +
+        ". Libros disponibles: " + books.map(function (item) {
+          return item.label || ("Libro " + item.book);
+        }).join(", ") + "."
+      ));
+    }
     var counts = [];
     counts.push((versions.PUA && versions.PUA.label ? versions.PUA.label : "Puyol") +
       ": " + ((stats.PUA && stats.PUA.entries) || 0) + " variantes ancladas");
@@ -337,6 +409,13 @@
     about.appendChild(node("p", "info-note", counts.join(" · ") +
       ". Total de variantes PUV: " + (stats.total_variants || 0) +
       "; las que no tienen lema localizable no se subrayan."));
+    if (!stats.total_variants) {
+      about.appendChild(node(
+        "p",
+        "info-note",
+        "Este libro aún no tiene variantes PUV extraídas; el texto se muestra sin aparato."
+      ));
+    }
     about.appendChild(node("p", "info-note",
       "En Puyol se muestra primero Kempensis (s2) cuando consta; en Hirsche, Aronensis (a1). " +
       "Pasa el cursor sobre una palabra subrayada para ver su aparato crítico."));
@@ -485,6 +564,17 @@
         render();
       });
     });
+    var bookSelect = el("book-select");
+    if (bookSelect) {
+      bookSelect.addEventListener("change", function () {
+        state.book = Number(bookSelect.value) || 1;
+        state.chapter = 1;
+        hidePopover();
+        buildToc();
+        render();
+        window.scrollTo(0, 0);
+      });
+    }
     var infoToggle = el("info-toggle");
     if (infoToggle) {
       infoToggle.addEventListener("click", function () {
@@ -523,6 +613,12 @@
     window.addEventListener("hashchange", function () {
       parseHash();
       if (!state.data) { return; }
+      var books = availableBooks();
+      if (books.length && !books.some(function (item) {
+        return Number(item.book) === Number(state.book);
+      })) {
+        state.book = Number(books[0].book) || 1;
+      }
       document.querySelectorAll(".version-button").forEach(function (button) {
         var active = button.dataset.version === state.version;
         button.classList.toggle("is-active", active);
@@ -548,13 +644,21 @@
     Promise.all(requests).then(function (results) {
       state.data = results[0];
       state.status = results[1];
-      if (!state.data || !state.data.chapters || !state.data.chapters.length) {
+      var books = availableBooks();
+      if (!state.data || !books.length || !books.some(function (item) {
+        return item.chapters && item.chapters.length;
+      })) {
         var reader = el("reader");
         if (reader) {
           reader.textContent = "";
           reader.appendChild(node("p", "error-state", "No hay datos del lector disponibles."));
         }
         return;
+      }
+      if (!books.some(function (item) {
+        return Number(item.book) === Number(state.book);
+      })) {
+        state.book = Number(books[0].book) || 1;
       }
       if (!state.data.versions || !state.data.versions[state.version]) {
         state.version = "PUA";

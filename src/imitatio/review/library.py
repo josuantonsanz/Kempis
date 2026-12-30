@@ -17,6 +17,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from imitatio.core.books import book_label, book_slug, normalize_book
+
 MSK_PDF_REL = Path("corpus") / "manuscripts" / "MSK" / "original" / "C. brusselensis.pdf"
 MSK_INDEX_PDF_PAGE = 30  # Index capitulorum del manuscrito
 MSK_TEXT_START_PDF_PAGE = 31  # Libro I, cap. I: «Qui sequitur me…»
@@ -24,9 +26,10 @@ MSK_TEXT_END_PDF_PAGE = 260
 MSK_BLANK_PDF_PAGES = [25, 26, 27, 28, 29, 261, 262, 263, 264, 265, 266, 267]
 
 DEFAULT_RUNS = [
-    # El run del Libro I va primero para que los runs del piloto (posteriores)
-    # prevalezcan en las páginas del piloto si están disponibles.
+    # Los runs de cada libro van antes que los del piloto para que los runs del
+    # piloto (posteriores) prevalezcan en sus páginas si están disponibles.
     "20261228-book1-ocr-v1-01",
+    "20261230-book2-ocr-v1-06",
     "20261228-pilot-v3-pass2-01",
     "20261228-hir-v31-textonly-01",
 ]
@@ -287,13 +290,18 @@ def page_image_path(root: Path, source_id: str, pdf_page: int) -> Path | None:
 # ---------------------------------------------------------------------------
 
 
+def _book_dir(root: Path, book: int = 1) -> Path:
+    return Path(root) / "data" / "structured" / book_slug(book)
+
+
 def _book1_dir(root: Path) -> Path:
-    return Path(root) / "data" / "structured" / "book-01"
+    return _book_dir(root, 1)
 
 
-def list_book1_chapters(root: Path) -> list[dict[str, Any]]:
+def list_book_chapters(root: Path, book: int = 1) -> list[dict[str, Any]]:
     """Lista los capítulos con fragmentos y concordancia disponibles."""
-    base = _book1_dir(root) / "chapters"
+    resolved_book = normalize_book(book)
+    base = _book_dir(root, resolved_book) / "chapters"
     if not base.is_dir():
         return []
     out: list[dict[str, Any]] = []
@@ -316,6 +324,30 @@ def list_book1_chapters(root: Path) -> list[dict[str, Any]]:
     return out
 
 
+def list_book1_chapters(root: Path) -> list[dict[str, Any]]:
+    """Compatibilidad: capítulos del Libro I."""
+    return list_book_chapters(root, 1)
+
+
+def list_books(root: Path) -> list[dict[str, Any]]:
+    """Libros con capítulos estructurados disponibles (para el selector)."""
+    out: list[dict[str, Any]] = []
+    for book in (1, 2, 3, 4):
+        chapters = list_book_chapters(root, book)
+        if not chapters:
+            continue
+        out.append(
+            {
+                "book": book,
+                "slug": book_slug(book),
+                "label": book_label(book),
+                "chapters": len(chapters),
+                "chapter_numbers": [int(chapter["chapter"]) for chapter in chapters],
+            }
+        )
+    return out
+
+
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
     if not path.is_file():
         return []
@@ -329,9 +361,10 @@ def _read_jsonl(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
-def get_book1_chapter(root: Path, chapter: int) -> dict[str, Any] | None:
+def get_book_chapter(root: Path, book: int, chapter: int) -> dict[str, Any] | None:
     """Detalle de un capítulo: fragmentos HIR, versículos PUA y concordancia."""
-    base = _book1_dir(root)
+    resolved_book = normalize_book(book)
+    base = _book_dir(root, resolved_book)
     number = int(chapter)
     meta_path = base / "chapters" / f"chapter-{number:03d}.json"
     if not meta_path.is_file():
@@ -410,6 +443,7 @@ def get_book1_chapter(root: Path, chapter: int) -> dict[str, Any] | None:
         )
     matches_out.sort(key=lambda item: int(item.get("unit") or 0))
     return {
+        "book": resolved_book,
         "chapter": number,
         "hir_title": meta.get("hir_title"),
         "pua_title": meta.get("pua_title"),
@@ -421,3 +455,8 @@ def get_book1_chapter(root: Path, chapter: int) -> dict[str, Any] | None:
         "hir_apparatus": meta.get("hir_apparatus") or [],
         "notes": (meta.get("hir_notes") or []) + (meta.get("pua_notes") or []),
     }
+
+
+def get_book1_chapter(root: Path, chapter: int) -> dict[str, Any] | None:
+    """Compatibilidad: detalle de un capítulo del Libro I."""
+    return get_book_chapter(root, 1, chapter)

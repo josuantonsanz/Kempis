@@ -4,6 +4,30 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Interfaz multi-libro (mesa local y lector público) y dry-run PUV del Libro II
+
+- **Mesa de trabajo local multi-libro:** nuevo selector de libro (`Libro I` /
+  `Libro II`) alimentado por `GET /api/books`; rutas genéricas
+  `/api/books/<n>/chapters[/<cap>]` y `/api/workbench/book<n>/...` (se mantienen
+  las rutas `book1`). `workbench.py` acepta `book`, usa prefijos `IC-B02-...`,
+  carga variantes/finos de `data/<tipo>/book-02/` y guarda eventos en
+  `data/reviews/book-02/workbench_events.jsonl` de forma aislada del Libro I.
+  `library.py` añade `list_books`, `list_book_chapters` y `get_book_chapter`
+  y compone también el run OCR del Libro II (`20261230-book2-ocr-v1-06`).
+  Actualizados `app.js` e `index.html`; pruebas nuevas en
+  `test_review_ui.py` y `test_review_workbench.py`.
+- **Lector público multi-libro:** `reader.py` construye ahora `books` con los
+  libros con fragmentos disponibles (Libro I con su aparato y Libro II sin
+  variantes PUV todavía), manteniendo las claves de nivel superior del Libro I
+  por compatibilidad. `site.js`, `index.html` y `styles.css` incorporan selector
+  de libro, hash `#lib-2/cap-N/version` y aviso de ausencia de aparato; sitio
+  regenerado en `publication/web/` (incluido `data/reader.json`). Pruebas
+  actualizadas en `test_web.py`.
+- **Dry-run PUV del Libro II (sin API):** documentado en
+  `docs/PUV_VARIANTS_PIPELINE.md` §7.1; 62 páginas primarias, 62 llamadas de
+  segmentación planificadas, techo 438 241 tokens / $3.976482; estimación
+  orientativa de ambas pasadas ~3,4 M tokens / ~$6.1; ninguna llamada real.
+
 ## [Sin versión de paquete] - 2026-12-30 - OCR completo del Libro II en streaming y fragmentos HIR↔PUA
 
 - El run `20261230-book2-ocr-v1-06` (streaming SSE, concurrencia 6) completó

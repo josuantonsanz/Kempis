@@ -27,6 +27,7 @@ from imitatio.alignment.apparatus import (
     split_pua_fragment_text,
 )
 from imitatio.alignment.segments import SUPERSCRIPT_CHARS
+from imitatio.core.books import book_prefix, book_slug, normalize_book
 from imitatio.extraction.variants import load_converted_variants
 from imitatio.review.locate import (
     locate_in_page,
@@ -36,7 +37,7 @@ from imitatio.review.locate import (
 from imitatio.review.library import (
     _image_rel,
     _load_artifacts,
-    get_book1_chapter,
+    get_book_chapter,
     get_msk_info,
     page_image_path,
     resolve_runs,
@@ -44,6 +45,10 @@ from imitatio.review.library import (
 
 WORKBENCH_REL = Path("data") / "reviews" / "book-01"
 EVENTS_FILENAME = "workbench_events.jsonl"
+
+
+def workbench_rel(book: int = 1) -> Path:
+    return Path("data") / "reviews" / book_slug(book)
 
 ALLOWED_ROLES = ("main_text", "note", "page_number", "heading", "other", "excluded")
 ALLOWED_ACTIONS = (
@@ -72,12 +77,12 @@ REVIEW_STATUSES = (
 _EVENT_LOCK = threading.Lock()
 
 
-def events_path(root: Path) -> Path:
-    return Path(root) / WORKBENCH_REL / EVENTS_FILENAME
+def events_path(root: Path, book: int = 1) -> Path:
+    return Path(root) / workbench_rel(book) / EVENTS_FILENAME
 
 
-def chapter_prefix(chapter: int) -> str:
-    return f"IC-B01-C{int(chapter):03d}"
+def chapter_prefix(chapter: int, book: int = 1) -> str:
+    return f"{book_prefix(book)}-C{int(chapter):03d}"
 
 
 def _page_links(root: Path, source_id: str, pages: list[int]) -> list[dict[str, Any]]:
@@ -203,12 +208,14 @@ def _attach_page_highlights(
                 link["highlights"] = highlights
 
 
-def _load_fine_sections(root: Path, chapter: int) -> list[dict[str, Any]] | None:
+def _load_fine_sections(
+    root: Path, chapter: int, book: int = 1
+) -> list[dict[str, Any]] | None:
     path = (
         Path(root)
         / "data"
         / "structured"
-        / "book-01"
+        / book_slug(book)
         / "fine"
         / f"chapter-{int(chapter):03d}.json"
     )
@@ -350,8 +357,8 @@ def _fine_row_pages(
     return matched or list(section_pages)
 
 
-def _read_events(root: Path) -> list[dict[str, Any]]:
-    path = events_path(root)
+def _read_events(root: Path, book: int = 1) -> list[dict[str, Any]]:
+    path = events_path(root, book)
     if not path.is_file():
         return []
     events: list[dict[str, Any]] = []
@@ -373,15 +380,17 @@ def _base_chapter(
     run_ids: list[str] | None = None,
     *,
     include_highlights: bool = True,
+    book: int = 1,
 ) -> dict[str, Any] | None:
     """Construye el capítulo base (sin eventos) a partir de los datos actuales."""
     root = Path(root)
-    legacy = get_book1_chapter(root, chapter)
+    book = normalize_book(book)
+    legacy = get_book_chapter(root, book, chapter)
     if legacy is None:
         return None
-    prefix = chapter_prefix(chapter)
+    prefix = chapter_prefix(chapter, book)
 
-    verse_index = build_pua_verse_index(root, chapter, prefix=prefix)
+    verse_index = build_pua_verse_index(root, chapter, book=book, prefix=prefix)
     puyol_verses: list[dict[str, Any]] = []
     for chunk in verse_index["verses"]:
         pages = [int(page) for page in (chunk.get("pages") or [])]
@@ -410,7 +419,7 @@ def _base_chapter(
         )
 
     artifacts = _load_artifacts(root, resolve_runs(root, run_ids))
-    fine_sections = _load_fine_sections(root, chapter)
+    fine_sections = _load_fine_sections(root, chapter, book)
     hir_fragments: list[dict[str, Any]] = []
     hir_sections: list[dict[str, Any]] = []
     pua_fragments: list[dict[str, Any]] = []
@@ -675,7 +684,7 @@ def _base_chapter(
                 }
             )
 
-    variants = _base_variants(root, prefix)
+    variants = _base_variants(root, prefix, book=book)
     if include_highlights:
         _attach_page_highlights(
             root, hir_fragments + pua_fragments + variants, artifacts
@@ -698,6 +707,7 @@ def _base_chapter(
         None,
     )
     return {
+        "book": book,
         "chapter": int(chapter),
         "prefix": prefix,
         "hir_title": legacy.get("hir_title"),
@@ -853,8 +863,12 @@ def _witness_labels(root: Path) -> dict[str, str]:
     return labels
 
 
-def _base_variants(root: Path, prefix: str) -> list[dict[str, Any]]:
-    bundle = load_converted_variants(Path(root) / "data" / "variants" / "book-01")
+def _base_variants(
+    root: Path, prefix: str, *, book: int = 1
+) -> list[dict[str, Any]]:
+    bundle = load_converted_variants(
+        Path(root) / "data" / "variants" / book_slug(book)
+    )
     commentaries = bundle.get("commentaries") or {}
     attestations = bundle.get("attestations") or {}
     labels_by_reading: dict[str, list[str]] = {}
@@ -1396,21 +1410,23 @@ def build_workbench_chapter(
     run_ids: list[str] | None = None,
     *,
     include_highlights: bool = True,
+    book: int = 1,
 ) -> dict[str, Any] | None:
     """Devuelve el capítulo con el estado efectivo de la capa de trabajo local."""
     root = Path(root)
+    book = normalize_book(book)
     base = _base_chapter(
-        root, chapter, run_ids, include_highlights=include_highlights
+        root, chapter, run_ids, include_highlights=include_highlights, book=book
     )
     if base is None:
         return None
-    events = _chapter_events(_read_events(root), int(chapter))
+    events = _chapter_events(_read_events(root, book), int(chapter))
     chapter_data = _apply_events(base, events, _witness_labels(root))
     _attach_variant_groups(chapter_data, copy.deepcopy(base.get("puyol_verses") or []))
     chapter_data["editing"] = {
         "working_layer": True,
         "originals_untouched": True,
-        "events_file": (WORKBENCH_REL / EVENTS_FILENAME).as_posix(),
+        "events_file": (workbench_rel(book) / EVENTS_FILENAME).as_posix(),
         "events_count": len(events),
         "last_event_at": events[-1].get("created_at") if events else None,
         "note": (
@@ -1577,30 +1593,36 @@ def _validate_event(base: dict[str, Any], event: dict[str, Any], root: Path) -> 
     raise ValueError("Evento no válido")
 
 
-def list_workbench_events(root: Path, chapter: int | None = None) -> list[dict[str, Any]]:
-    events = _read_events(root)
+def list_workbench_events(
+    root: Path, chapter: int | None = None, *, book: int = 1
+) -> list[dict[str, Any]]:
+    events = _read_events(root, book)
     if chapter is None:
         return events
     return _chapter_events(events, int(chapter))
 
 
-def record_workbench_event(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
+def record_workbench_event(
+    root: Path, payload: dict[str, Any], *, book: int = 1
+) -> dict[str, Any]:
     """Valida y añade un evento a la capa local de trabajo (append-only)."""
     root = Path(root)
+    book = normalize_book(book)
     if not isinstance(payload, dict):
         raise ValueError("Evento vacío o inválido")
     try:
         chapter = int(payload.get("chapter"))
     except (TypeError, ValueError) as exc:
         raise ValueError("Capítulo no válido") from exc
-    base = _base_chapter(root, chapter)
+    base = _base_chapter(root, chapter, book=book)
     if base is None:
         raise ValueError("Capítulo sin fragmentos estructurados")
-    existing_events = _chapter_events(_read_events(root), chapter)
+    existing_events = _chapter_events(_read_events(root, book), chapter)
     current = _apply_events(base, existing_events, _witness_labels(root))
     event = {
         "event_id": f"EV-{uuid4().hex[:12]}",
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "book": book,
         "chapter": chapter,
         "target_type": str(payload.get("target_type") or ""),
         "target_id": str(payload.get("target_id") or ""),
@@ -1615,7 +1637,7 @@ def record_workbench_event(root: Path, payload: dict[str, Any]) -> dict[str, Any
         event["note"] = str(payload.get("note"))[:500]
     _validate_event(current, event, root)
     with _EVENT_LOCK:
-        path = events_path(root)
+        path = events_path(root, book)
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("a", encoding="utf-8", newline="\n") as handle:
             handle.write(json.dumps(event, ensure_ascii=False) + "\n")

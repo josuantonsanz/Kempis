@@ -724,6 +724,7 @@ def build_edition(
     source: str = "PUA",
     run_ids: list[str] | None = None,
     line_width: int = EDITION_LINE_WIDTH,
+    book: int = 1,
 ) -> dict[str, Any] | None:
     """Construye la edición efectiva de un capítulo por secciones.
 
@@ -737,7 +738,7 @@ def build_edition(
             "La edición de Hirsche aún no está disponible; "
             "esta primera entrega es la de Puyol · Aronensis."
         )
-    chapter_data = build_workbench_chapter(root, chapter, run_ids)
+    chapter_data = build_workbench_chapter(root, chapter, run_ids, book=book)
     if chapter_data is None:
         return None
     witnesses = list_witness_catalog(root)

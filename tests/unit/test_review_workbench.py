@@ -1364,7 +1364,76 @@ def test_workbench_edition_http_endpoint(tmp_path):
         assert "renderWitnessLegend" in script
         assert "showWitnessPopover" in script
         assert "buildEditionLine" in script
-        assert "/api/workbench/book1/edition/" in script
+        assert "workbenchUrl" in script
+        assert '"edition/"' in script
+        assert 'id="book-select"' in html
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_workbench_multibook_isolated_layers_and_api(tmp_path):
+    _make_workbench_project(tmp_path)
+    source_book = tmp_path / "data" / "structured" / "book-01"
+    target_book = tmp_path / "data" / "structured" / "book-02"
+    shutil.copytree(source_book, target_book)
+    for path in target_book.rglob("*"):
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        text = text.replace("IC-B01", "IC-B02").replace(
+            '"book": 1,', '"book": 2,'
+        )
+        path.write_text(text, encoding="utf-8")
+
+    book2 = build_workbench_chapter(tmp_path, 1, book=2)
+    assert book2 is not None
+    assert book2["book"] == 2
+    assert book2["prefix"] == "IC-B02-C001"
+    assert book2["hir_title"] == "De imitatione Christi."
+    assert book2["counts"]["variants"] == 0
+    assert book2["editing"]["events_file"] == "data/reviews/book-02/workbench_events.jsonl"
+    target_id = book2["pua_fragments"][0]["id"]
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "fragment",
+            "target_id": target_id,
+            "action": "set_text",
+            "value": "Texto editado solo en Libro II.",
+        },
+        book=2,
+    )
+    assert events_path(tmp_path, 2).is_file()
+    assert not events_path(tmp_path, 1).exists()
+    edited = build_workbench_chapter(tmp_path, 1, book=2)
+    assert edited["pua_fragments"][0]["text"] == "Texto editado solo en Libro II."
+    untouched = build_workbench_chapter(tmp_path, 1)
+    assert untouched["pua_fragments"][0]["text"] != "Texto editado solo en Libro II."
+
+    server = make_server(tmp_path, port=0, run_ids=[])
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        with urlopen(base + "/api/books") as response:
+            books = json.loads(response.read().decode("utf-8"))["books"]
+        assert [item["book"] for item in books] == [1, 2]
+        with urlopen(base + "/api/workbench/book2/chapters/1") as response:
+            chapter = json.loads(response.read().decode("utf-8"))
+        assert chapter["book"] == 2
+        assert chapter["prefix"] == "IC-B02-C001"
+        assert chapter["pua_fragments"][0]["text"] == "Texto editado solo en Libro II."
+        with urlopen(base + "/api/books/2/chapters/1") as response:
+            detail = json.loads(response.read().decode("utf-8"))
+        assert detail["book"] == 2
+        assert detail["matches"][0]["passage_id"] == "IC-B02-C001-U001"
+        with urlopen(base + "/api/workbench/book1/chapters/1") as response:
+            book1 = json.loads(response.read().decode("utf-8"))
+        assert book1["book"] == 1
+        assert book1["pua_fragments"][0]["text"] != "Texto editado solo en Libro II."
     finally:
         server.shutdown()
         server.server_close()

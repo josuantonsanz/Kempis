@@ -9,9 +9,12 @@ import pymupdf
 
 from imitatio.review.library import (
     get_book1_chapter,
+    get_book_chapter,
     get_msk_info,
     get_page,
     list_book1_chapters,
+    list_book_chapters,
+    list_books,
     list_pages,
     load_msk_chapters,
     page_image_path,
@@ -171,8 +174,17 @@ def test_review_http_server_serves_page_api_and_image(tmp_path):
     assert (ASSETS_DIR / "app.css").is_file()
 
 
-def _write_book1_fragments(root: Path) -> None:
-    base = root / "data" / "structured" / "book-01"
+def _write_book1_fragments(
+    root: Path,
+    book: int = 1,
+    *,
+    hir_page: int = 58,
+    pua_page: int = 73,
+) -> None:
+    slug = f"book-{book:02d}"
+    prefix = f"IC-B{book:02d}"
+    passage_id = f"{prefix}-C001-U001"
+    base = root / "data" / "structured" / slug
     for rel in ("chapters", "fragments/HIR", "fragments/PUA", "concordance"):
         (base / rel).mkdir(parents=True, exist_ok=True)
     meta = {
@@ -189,23 +201,23 @@ def _write_book1_fragments(root: Path) -> None:
     }
     (base / "chapters" / "chapter-001.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
     hir = {
-        "passage_id": "IC-B01-C001-U001",
+        "passage_id": passage_id,
         "work": "IC",
-        "book": 1,
+        "book": book,
         "chapter": 1,
         "unit": 1,
         "rhythm_member": None,
         "language": "la",
         "base_text": "I. Qui sequitur me non ambulat in tenebris.",
         "rhythm_division_status": "not_examined",
-        "source_ref": {"source_id": "HIR", "file_id": "HIR-F001", "pdf_page": 58, "transcription_id": "T1", "char_start": None, "char_end": None, "line_id": None},
+        "source_ref": {"source_id": "HIR", "file_id": "HIR-F001", "pdf_page": hir_page, "transcription_id": "T1", "char_start": None, "char_end": None, "line_id": None},
         "parent_id": None,
         "notes": ["machine_prepared_pending_review", "section_marker=I"],
     }
     (base / "fragments" / "HIR" / "chapter-001.jsonl").write_text(json.dumps(hir, ensure_ascii=False) + "\n", encoding="utf-8")
     pua_rows = [
-        {"record_type": "pua_fragment", "source_id": "PUA", "file_id": "PUA-F001", "book": 1, "chapter": 1, "seq": 1, "verse": 1, "section_marker": "I", "text": "I 1 Ut sequitur me non ambulat in tenebris.", "pdf_pages": [73], "aligned_passage_id": "IC-B01-C001-U001", "review_status": "machine_prepared_pending_review", "human_reviewed": False},
-        {"record_type": "pua_fragment", "source_id": "PUA", "file_id": "PUA-F001", "book": 1, "chapter": 1, "seq": 2, "verse": 2, "section_marker": None, "text": "2 Hæc sunt verba Christi.", "pdf_pages": [73], "aligned_passage_id": "IC-B01-C001-U001", "review_status": "machine_prepared_pending_review", "human_reviewed": False},
+        {"record_type": "pua_fragment", "source_id": "PUA", "file_id": "PUA-F001", "book": book, "chapter": 1, "seq": 1, "verse": 1, "section_marker": "I", "text": "I 1 Ut sequitur me non ambulat in tenebris.", "pdf_pages": [pua_page], "aligned_passage_id": passage_id, "review_status": "machine_prepared_pending_review", "human_reviewed": False},
+        {"record_type": "pua_fragment", "source_id": "PUA", "file_id": "PUA-F001", "book": book, "chapter": 1, "seq": 2, "verse": 2, "section_marker": None, "text": "2 Hæc sunt verba Christi.", "pdf_pages": [pua_page], "aligned_passage_id": passage_id, "review_status": "machine_prepared_pending_review", "human_reviewed": False},
     ]
     (base / "fragments" / "PUA" / "chapter-001.jsonl").write_text(
         "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in pua_rows), encoding="utf-8"
@@ -218,9 +230,9 @@ def _write_book1_fragments(root: Path) -> None:
         "human_reviewed": False,
         "matches": [
             {
-                "passage_id": "IC-B01-C001-U001",
+                "passage_id": passage_id,
                 "hir_fragment_seq": 1,
-                "hir_pages": [58],
+                "hir_pages": [hir_page],
                 "pua_fragment_seqs": [1, 2],
                 "pua_verses": [1, 2],
                 "similarity": 0.9,
@@ -231,7 +243,7 @@ def _write_book1_fragments(root: Path) -> None:
         "unmatched_pua": [],
     }
     (base / "concordance" / "chapter-001.json").write_text(json.dumps(conc, ensure_ascii=False), encoding="utf-8")
-    for source, page in (("HIR", 58), ("PUA", 73)):
+    for source, page in (("HIR", hir_page), ("PUA", pua_page)):
         image_dir = root / "data" / "images" / source / "300dpi"
         image_dir.mkdir(parents=True, exist_ok=True)
         Image.new("RGB", (40, 60), "white").save(image_dir / f"page-{page:04d}.png")
@@ -272,6 +284,46 @@ def test_review_book1_fragments_library_and_api(tmp_path):
         with urlopen(base + "/assets/app.css") as response:
             css = response.read().decode("utf-8")
         assert ".item-card" in css
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_review_multibook_library_and_api(tmp_path):
+    _write_book1_fragments(tmp_path)
+    _write_book1_fragments(tmp_path, 2, hir_page=140, pua_page=163)
+    books = list_books(tmp_path)
+    assert [item["book"] for item in books] == [1, 2]
+    assert books[1]["label"] == "Libro II"
+    assert [item["chapter"] for item in list_book_chapters(tmp_path, 2)] == [1]
+    detail = get_book_chapter(tmp_path, 2, 1)
+    assert detail is not None
+    assert detail["book"] == 2
+    assert detail["matches"][0]["passage_id"] == "IC-B02-C001-U001"
+    assert detail["matches"][0]["hir_image_urls"] == ["/media/page/HIR/140"]
+    assert detail["matches"][0]["pua_image_urls"] == ["/media/page/PUA/163"]
+    assert get_book_chapter(tmp_path, 2, 99) is None
+
+    server = make_server(tmp_path, port=0, run_ids=[])
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        with urlopen(base + "/api/books") as response:
+            api_books = json.loads(response.read().decode("utf-8"))["books"]
+        assert [item["book"] for item in api_books] == [1, 2]
+        with urlopen(base + "/api/books/2/chapters") as response:
+            chapters = json.loads(response.read().decode("utf-8"))["chapters"]
+        assert chapters[0]["chapter"] == 1
+        with urlopen(base + "/api/books/2/chapters/1") as response:
+            chapter = json.loads(response.read().decode("utf-8"))
+        assert chapter["book"] == 2
+        assert chapter["matches"][0]["hir_image_urls"] == ["/media/page/HIR/140"]
+        with urlopen(base + "/api/book1/chapters/1") as response:
+            legacy = json.loads(response.read().decode("utf-8"))
+        assert legacy["book"] == 1
+        assert legacy["matches"][0]["passage_id"] == "IC-B01-C001-U001"
     finally:
         server.shutdown()
         server.server_close()

@@ -21,6 +21,7 @@ import re
 from typing import Any
 
 from imitatio.alignment.segments import normalize_comparison
+from imitatio.core.books import book_chapters, book_label, book_slug
 from imitatio.review.edition import (
     _catalog_index,
     _commentary_text,
@@ -41,9 +42,9 @@ def _reader_fingerprint(root: Path) -> tuple[Any, ...]:
     tracked: list[tuple[Any, ...]] = []
     candidates = [
         root / "config" / "witnesses.yaml",
-        root / "data" / "reviews" / "book-01" / "workbench_events.jsonl",
-        root / "data" / "structured" / "book-01",
-        root / "data" / "variants" / "book-01",
+        root / "data" / "reviews",
+        root / "data" / "structured",
+        root / "data" / "variants",
     ]
     for base in candidates:
         if base.is_file():
@@ -396,32 +397,25 @@ def _load_witness_data(root: Path) -> list[dict[str, Any]]:
     return out
 
 
-def build_reader_data(root: Path) -> dict[str, Any] | None:
-    """Construye el JSON del lector público; None si faltan datos locales."""
-    root = Path(root).resolve()
-    required = [
-        root / "data" / "structured" / "book-01" / "fragments" / "PUA" / "chapter-001.jsonl",
-        root / "data" / "structured" / "book-01" / "fragments" / "HIR" / "chapter-001.jsonl",
-        root / "data" / "variants" / "book-01",
-    ]
-    if not all(path.exists() for path in required):
-        return None
-    cache_key = str(root)
-    fingerprint = _reader_fingerprint(root)
-    cached = _READER_CACHE.get(cache_key)
-    if cached and cached[0] == fingerprint:
-        return cached[1]
-    witnesses = list_witness_catalog(root)
-    if not witnesses:
-        return None
-    catalog, known_labels = _catalog_index(witnesses)
+def _book_has_fragments(root: Path, book: int) -> bool:
+    base = root / "data" / "structured" / book_slug(book) / "fragments"
+    return (base / "PUA" / "chapter-001.jsonl").is_file() and (
+        base / "HIR" / "chapter-001.jsonl"
+    ).is_file()
+
+
+def _build_book_reader_data(
+    root: Path,
+    book: int,
+    catalog: dict[str, dict[str, Any]],
+    known_labels: set[str],
+) -> dict[str, Any]:
     chapters: list[dict[str, Any]] = []
     entries_by_version: dict[str, dict[str, Any]] = {"PUA": {}, "HIR": {}}
     total_variants = 0
-
-    for chapter in range(1, BOOK_CHAPTERS + 1):
+    for chapter in book_chapters(book):
         chapter_data = build_workbench_chapter(
-            root, chapter, include_highlights=False
+            root, chapter, include_highlights=False, book=book
         )
         if chapter_data is None:
             continue
@@ -457,11 +451,55 @@ def build_reader_data(root: Path) -> dict[str, Any] | None:
                 },
             }
         )
+    return {
+        "book": int(book),
+        "slug": book_slug(book),
+        "label": book_label(book),
+        "stats": {
+            "chapters": len(chapters),
+            "total_variants": total_variants,
+            "PUA": {
+                "entries": len(entries_by_version["PUA"]),
+            },
+            "HIR": {
+                "entries": len(entries_by_version["HIR"]),
+            },
+        },
+        "chapters": chapters,
+        "entries": entries_by_version,
+    }
 
+
+def build_reader_data(root: Path) -> dict[str, Any] | None:
+    """Construye el JSON del lector público; None si faltan datos locales."""
+    root = Path(root).resolve()
+    available_books = [
+        book for book in (1, 2, 3, 4) if _book_has_fragments(root, book)
+    ]
+    if not available_books:
+        return None
+    cache_key = str(root)
+    fingerprint = _reader_fingerprint(root)
+    cached = _READER_CACHE.get(cache_key)
+    if cached and cached[0] == fingerprint:
+        return cached[1]
+    witnesses = list_witness_catalog(root)
+    if not witnesses:
+        return None
+    catalog, known_labels = _catalog_index(witnesses)
+    books: list[dict[str, Any]] = []
+    for book in available_books:
+        book_data = _build_book_reader_data(root, book, catalog, known_labels)
+        if book_data["chapters"]:
+            books.append(book_data)
+    if not books:
+        return None
+    primary = next((item for item in books if item["book"] == 1), books[0])
+    total_chapters = sum(int(item["stats"]["chapters"]) for item in books)
     result = {
         "meta": {
             "work": "De Imitatione Christi",
-            "book": 1,
+            "book": primary["book"],
             "status": "machine_prepared_pending_review",
             "human_reviewed": False,
             "note": (
@@ -482,18 +520,14 @@ def build_reader_data(root: Path) -> dict[str, Any] | None:
             },
         },
         "stats": {
-            "chapters": len(chapters),
-            "total_variants": total_variants,
-            "PUA": {
-                "entries": len(entries_by_version["PUA"]),
-            },
-            "HIR": {
-                "entries": len(entries_by_version["HIR"]),
-            },
+            **primary["stats"],
+            "books": len(books),
+            "total_chapters": total_chapters,
         },
         "witnesses": _load_witness_data(root),
-        "chapters": chapters,
-        "entries": entries_by_version,
+        "chapters": primary["chapters"],
+        "entries": primary["entries"],
+        "books": books,
     }
     _READER_CACHE[cache_key] = (fingerprint, result)
     return result

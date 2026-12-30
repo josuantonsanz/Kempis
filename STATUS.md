@@ -230,6 +230,21 @@
 - **Cuota de API del 2026-12-30 (hasta el cierre del OCR del Libro II):**
   consumidos **2 171 608 tokens** del cupo diario (incluye los intentos de red
   fallidos previos), **7 828 392 restantes**.
+- **Interfaz multi-libro (2026-12-30):** la mesa de trabajo local incorpora
+  selector de libro (Libro I y Libro II), rutas `/api/books` y
+  `/api/workbench/book<n>/...` con capa de eventos propia por libro
+  (`data/reviews/book-02/workbench_events.jsonl` para el Libro II) y prefijos
+  `IC-B02`; se mantienen las rutas antiguas `book1`. El lector público regenerado
+  en `publication/web/` incorpora selector de libro y `data/reader.json` con
+  `books`: Libro I (25 capítulos, 1 066 variantes) y Libro II (12 capítulos, sin
+  variantes PUV todavía; texto HIR/PUA visible). El servidor local se relanzó en
+  `0.0.0.0:8765` tras los cambios. Suite completa: **229 passed** (`test_web.py`
+  regenerado con Libro II y pruebas multi-libro nuevas).
+- **Dry-run PUV del Libro II (2026-12-30, sin API):** 62 páginas primarias de
+  aparato; pasada 1 planificada = 62 llamadas, techo 438 241 tokens /
+  $3.976482; estimación orientativa de ambas pasadas ~3,4 M tokens / ~$6.1.
+  Documentado en `docs/PUV_VARIANTS_PIPELINE.md` §7.1; no se ha llamado a la
+  API ni ejecutado lote real.
 - **Lector público minimalista en GitHub Pages (ADR-016, 2026-12-30):** la
   portada de `publication/web/` se rehace como lector único del Libro I, con
   estilo sobrio de humanidades: columna central de lectura (≈ 1/3 de pantalla),

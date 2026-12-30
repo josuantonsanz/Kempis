@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IMITATIO · De Imitatione Christi</title>
-<meta name="description" content="Lector del Libro I de De Imitatione Christi: texto limpio de Puyol o Hirsche con aparato crítico en popover.">
+<meta name="description" content="Lector de De Imitatione Christi: texto limpio de Puyol o Hirsche con aparato crítico en popover.">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="styles.css">
@@ -24,7 +24,9 @@
 
 <div class="columns">
   <aside class="toc" aria-label="Índice de capítulos">
-    <p class="toc-heading">Libro I</p>
+    <label for="book-select" class="toc-heading">Libro</label>
+    <select id="book-select" class="book-select" aria-label="Libro"></select>
+    <p class="toc-heading" id="toc-heading">Capítulos</p>
     <nav id="toc-list" class="toc-list"></nav>
   </aside>
 

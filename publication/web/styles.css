@@ -133,6 +133,17 @@ a:hover { color: var(--ink); }
   text-transform: uppercase;
   color: var(--faint);
 }
+.book-select {
+  width: 100%;
+  margin: 0 0 .9rem;
+  padding: .28rem .4rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: .75rem;
+}
+#toc-heading { margin-top: .35rem; }
 .toc-list { display: flex; flex-direction: column; gap: .08rem; }
 .toc-link {
   display: grid;

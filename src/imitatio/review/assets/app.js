@@ -23,6 +23,8 @@
   };
 
   var state = {
+    books: [],
+    book: 1,
     chapters: [],
     chapterNumber: null,
     chapter: null,
@@ -59,6 +61,16 @@
   var witnessPopoverAnchor = null;
 
   function el(id) { return document.getElementById(id); }
+
+  function workbenchUrl(suffix) {
+    return "/api/workbench/book" + encodeURIComponent(state.book) + "/" + suffix;
+  }
+
+  function currentBookInfo() {
+    return state.books.find(function (item) {
+      return Number(item.book) === Number(state.book);
+    }) || null;
+  }
 
   function api(url, options) {
     options = options || {};
@@ -652,8 +664,7 @@
     state.edition.chapter = chapterNumber;
     state.edition.data = null;
     if (state.mode === "edition") { renderList(); }
-    var url = "/api/workbench/book1/edition/" +
-      encodeURIComponent(chapterNumber) +
+    var url = workbenchUrl("edition/" + encodeURIComponent(chapterNumber)) +
       "?source=" + encodeURIComponent(state.edition.source);
     return api(url)
       .then(function (data) {
@@ -1318,7 +1329,7 @@
   function postEvent(payload, options) {
     options = options || {};
     setSaveStatus("Guardando en capa local…", "");
-    return api("/api/workbench/book1/events", { method: "POST", body: payload })
+    return api(workbenchUrl("events"), { method: "POST", body: payload })
       .then(function (result) {
         setSaveStatus("Guardado en capa local", "ok");
         if (options.reload) {
@@ -1826,7 +1837,7 @@
 
   function loadChapter(number, options) {
     options = options || {};
-    return api("/api/workbench/book1/chapters/" + encodeURIComponent(number))
+    return api(workbenchUrl("chapters/" + encodeURIComponent(number)))
       .then(function (chapter) {
         state.chapter = chapter;
         state.chapterNumber = chapter.chapter;
@@ -1900,18 +1911,47 @@
         (chapter.hir_title ? " · " + chapter.hir_title : "");
       select.appendChild(option);
     });
-    select.addEventListener("change", function () {
-      var keepEdition = state.mode === "edition";
-      if (!keepEdition) {
-        state.mode = "hir";
-        document.querySelectorAll(".mode-tab").forEach(function (button) {
-          var active = button.dataset.mode === "hir";
-          button.classList.toggle("active", active);
-          button.setAttribute("aria-selected", String(active));
-        });
-      }
-      loadChapter(Number(select.value), { selectId: null });
+  }
+
+  function populateBookSelect() {
+    var select = el("book-select");
+    if (!select) { return; }
+    select.textContent = "";
+    state.books.forEach(function (book) {
+      var option = document.createElement("option");
+      option.value = String(book.book);
+      option.textContent = book.label + " (" + book.chapters + " cap.)";
+      select.appendChild(option);
     });
+    select.value = String(state.book);
+  }
+
+  function loadBookChapters(bookNumber, options) {
+    state.book = Number(bookNumber) || 1;
+    populateBookSelect();
+    var info = currentBookInfo();
+    var subtitle = el("app-subtitle");
+    if (subtitle) {
+      subtitle.textContent = "Mesa de trabajo local" + (info ? " · " + info.label : "");
+    }
+    return api("/api/books/" + encodeURIComponent(state.book) + "/chapters")
+      .then(function (data) {
+        state.chapters = data.chapters || [];
+        populateChapterSelect();
+        if (!state.chapters.length) {
+          el("chapter-title").textContent = "Sin capítulos";
+          el("chapter-meta").textContent = "";
+          el("item-list").textContent = "";
+          el("item-list").appendChild(textNode(
+            "p",
+            "empty-list",
+            "No hay capítulos estructurados para este libro."
+          ));
+          return null;
+        }
+        el("chapter-select").value = String(state.chapters[0].chapter);
+        return loadChapter(Number(state.chapters[0].chapter), options || {});
+      });
   }
 
   function initMskControls() {
@@ -1954,6 +1994,33 @@
     document.querySelectorAll(".mode-tab").forEach(function (button) {
       button.addEventListener("click", function () { setMode(button.dataset.mode); });
     });
+    var bookSelect = el("book-select");
+    if (bookSelect) {
+      bookSelect.addEventListener("change", function () {
+        state.selectedId = null;
+        state.viewer.itemId = null;
+        state.chapters = [];
+        state.chapter = null;
+        loadBookChapters(Number(bookSelect.value), { selectId: null }).catch(function (err) {
+          setSaveStatus("Error al cargar libro: " + err.message, "err");
+        });
+      });
+    }
+    var chapterSelect = el("chapter-select");
+    if (chapterSelect) {
+      chapterSelect.addEventListener("change", function () {
+        var keepEdition = state.mode === "edition";
+        if (!keepEdition) {
+          state.mode = "hir";
+          document.querySelectorAll(".mode-tab").forEach(function (button) {
+            var active = button.dataset.mode === "hir";
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-selected", String(active));
+          });
+        }
+        loadChapter(Number(chapterSelect.value), { selectId: null });
+      });
+    }
     el("only-main").addEventListener("change", function (ev) {
       state.onlyMain = Boolean(ev.target.checked);
       var visible = visibleItems();
@@ -2054,7 +2121,7 @@
   function init() {
     bindControls();
     Promise.all([
-      api("/api/book1/chapters"),
+      api("/api/books"),
       api("/api/msk").catch(function (err) {
         return { available: false, note: "MSK no disponible: " + err.message };
       }),
@@ -2062,21 +2129,21 @@
         return { witnesses: [] };
       }),
     ]).then(function (results) {
-      state.chapters = results[0].chapters || [];
+      state.books = results[0].books || [];
+      state.book = state.books.length ? Number(state.books[0].book) : 1;
       state.mskInfo = results[1];
       state.witnesses = results[2].witnesses || [];
       state.witnesses.forEach(function (witness) {
         if (witness.witness_id) { state.witnessById[witness.witness_id] = witness; }
       });
       renderWitnessLegend();
-      populateChapterSelect();
+      populateBookSelect();
       initMskControls();
-      if (!state.chapters.length) {
-        el("item-list").appendChild(textNode("p", "empty-list", "No hay capítulos estructurados del Libro I. Ejecuta scripts/build_book1_fragments.py."));
+      if (!state.books.length) {
+        el("item-list").appendChild(textNode("p", "empty-list", "No hay capítulos estructurados. Ejecuta scripts/build_book1_fragments.py --book N."));
         return;
       }
-      el("chapter-select").value = String(state.chapters[0].chapter);
-      loadChapter(Number(state.chapters[0].chapter), {});
+      return loadBookChapters(state.book, {});
     }).catch(function (err) {
       setSaveStatus("Error de carga: " + err.message, "err");
       el("item-list").textContent = "No se pudo iniciar la mesa de trabajo: " + err.message;

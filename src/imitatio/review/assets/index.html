@@ -11,7 +11,7 @@
 <header class="topbar">
   <div class="brand">
     <span class="wordmark">IMITATIO</span>
-    <span class="subtitle">Mesa de trabajo local · Libro I</span>
+    <span class="subtitle" id="app-subtitle">Mesa de trabajo local</span>
   </div>
   <div class="topbar-right">
     <span id="save-status" class="status-chip" role="status">Capa local de trabajo · originales intactos</span>
@@ -22,8 +22,10 @@
   <section class="text-pane" aria-label="Texto por capítulos y secciones">
     <div class="pane-head">
       <div class="chapter-row">
+        <label for="book-select">Libro</label>
+        <select id="book-select" aria-label="Libro"></select>
         <label for="chapter-select">Capítulo</label>
-        <select id="chapter-select" aria-label="Capítulo del Libro I"></select>
+        <select id="chapter-select" aria-label="Capítulo"></select>
         <span id="chapter-status" class="hint"></span>
       </div>
       <h1 id="chapter-title">Cargando…</h1>
@@ -48,7 +50,7 @@
         <summary>Cómo editar y qué se guarda</summary>
         <ul>
           <li>Haz clic en un fragmento o variante para ver su página en el panel derecho. Si la capa de texto del PDF permite localizarla, el visor resalta esa zona y se desplaza hasta ella; si no, muestra la página completa.</li>
-          <li>El texto es editable: al salir del campo se guarda en la capa local de trabajo (<code>data/reviews/book-01/workbench_events.jsonl</code>). Los artefactos originales no se modifican.</li>
+          <li>El texto es editable: al salir del campo se guarda en la capa local de trabajo (<code>data/reviews/book-01/workbench_events.jsonl</code> para el Libro I, <code>data/reviews/book-02/workbench_events.jsonl</code> para el Libro II, etc.). Los artefactos originales no se modifican.</li>
           <li><strong>Rol</strong> permite marcar un fragmento como <em>texto principal</em>, <em>nota</em>, <em>número de página</em>, <em>encabezado</em>, <em>otro</em> o <em>excluido</em>. «Mostrar solo texto principal» oculta lo demás.</li>
           <li>Las flechas ↑ / ↓ reordenan el fragmento dentro de su grupo. «Restaurar» devuelve el texto, rol, versículo o campos editados a su versión original.</li>
           <li>En <strong>Puyol · Aronensis</strong>, el número de versículo (<code>v.</code>) de cada fragmento PUA es editable para confirmar o corregir la numeración; si el OCR no lo traía se muestra como «inferido».</li>

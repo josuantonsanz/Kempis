@@ -12,15 +12,19 @@ import json
 import mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import re
 from typing import Any
 from urllib.parse import parse_qs, unquote, urlparse
 import webbrowser
 
 from imitatio.review.library import (
     get_book1_chapter,
+    get_book_chapter,
     get_msk_info,
     get_page,
     list_book1_chapters,
+    list_book_chapters,
+    list_books,
     list_pages,
     page_image_path,
     render_msk_page_png,
@@ -36,6 +40,11 @@ from imitatio.review.workbench import (
 
 ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 ALLOWED_ASSETS = {"index.html": "text/html; charset=utf-8", "app.css": "text/css; charset=utf-8", "app.js": "application/javascript; charset=utf-8"}
+BOOK_ROUTE = re.compile(r"^/api/books/([1-4])/chapters(?:/(\d+))?$")
+WORKBENCH_ROUTE = re.compile(
+    r"^/api/workbench/book([1-4])/(witnesses|events|edition/(\d+)|chapters/(\d+))$"
+)
+WORKBENCH_EVENTS_ROUTE = re.compile(r"^/api/workbench/book([1-4])/events$")
 
 
 class ReviewRequestHandler(BaseHTTPRequestHandler):
@@ -122,33 +131,62 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
                 return
             self._send_text(404, "Capítulo inválido")
             return
-        if path == "/api/workbench/book1/witnesses":
-            self._send_json(200, {"witnesses": list_witness_catalog(self.project_root)})
+        if path == "/api/books":
+            self._send_json(200, {"books": list_books(self.project_root)})
             return
-        if path == "/api/workbench/book1/events":
-            query = parse_qs(urlparse(self.path).query)
-            raw_chapter = (query.get("chapter") or [None])[0]
-            chapter_filter = None
-            if raw_chapter:
-                if not str(raw_chapter).isdigit():
-                    self._send_text(400, "Capítulo inválido")
-                    return
-                chapter_filter = int(raw_chapter)
-            self._send_json(
-                200, {"events": list_workbench_events(self.project_root, chapter_filter)}
-            )
+        book_match = BOOK_ROUTE.match(path)
+        if book_match:
+            book = int(book_match.group(1))
+            raw_chapter = book_match.group(2)
+            if raw_chapter is None:
+                self._send_json(
+                    200, {"chapters": list_book_chapters(self.project_root, book)}
+                )
+                return
+            chapter = get_book_chapter(self.project_root, book, int(raw_chapter))
+            if chapter is not None:
+                self._send_json(200, chapter)
+            else:
+                self._send_json(404, {"error": "Capítulo sin fragmentos estructurados"})
             return
-        if path.startswith("/api/workbench/book1/edition/"):
-            raw = path[len("/api/workbench/book1/edition/") :].strip("/")
-            if raw.isdigit():
+        workbench_match = WORKBENCH_ROUTE.match(path)
+        if workbench_match:
+            book = int(workbench_match.group(1))
+            action = workbench_match.group(2)
+            if action == "witnesses":
+                self._send_json(
+                    200, {"witnesses": list_witness_catalog(self.project_root)}
+                )
+                return
+            if action == "events":
+                query = parse_qs(urlparse(self.path).query)
+                raw_chapter = (query.get("chapter") or [None])[0]
+                chapter_filter = None
+                if raw_chapter:
+                    if not str(raw_chapter).isdigit():
+                        self._send_text(400, "Capítulo inválido")
+                        return
+                    chapter_filter = int(raw_chapter)
+                self._send_json(
+                    200,
+                    {
+                        "events": list_workbench_events(
+                            self.project_root, chapter_filter, book=book
+                        )
+                    },
+                )
+                return
+            if action.startswith("edition/"):
+                chapter_number = int(workbench_match.group(3))
                 query = parse_qs(urlparse(self.path).query)
                 source = (query.get("source") or ["PUA"])[0]
                 try:
                     edition = build_edition(
                         self.project_root,
-                        int(raw),
+                        chapter_number,
                         source=source,
                         run_ids=self.run_ids,
+                        book=book,
                     )
                 except ValueError as exc:
                     self._send_json(400, {"error": str(exc)})
@@ -158,21 +196,16 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
                 else:
                     self._send_json(404, {"error": "Capítulo sin fragmentos estructurados"})
                 return
-            self._send_text(404, "Capítulo inválido")
-            return
-        if path.startswith("/api/workbench/book1/chapters/"):
-            raw = path[len("/api/workbench/book1/chapters/") :].strip("/")
-            if raw.isdigit():
+            if action.startswith("chapters/"):
+                chapter_number = int(workbench_match.group(4))
                 chapter = build_workbench_chapter(
-                    self.project_root, int(raw), self.run_ids
+                    self.project_root, chapter_number, self.run_ids, book=book
                 )
                 if chapter is not None:
                     self._send_json(200, chapter)
                 else:
                     self._send_json(404, {"error": "Capítulo sin fragmentos estructurados"})
                 return
-            self._send_text(404, "Capítulo inválido")
-            return
         if path.startswith("/media/page/"):
             parts = path[len("/media/page/") :].split("/")
             if len(parts) == 2 and parts[1].isdigit():
@@ -206,9 +239,11 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         path = unquote(urlparse(self.path).path)
-        if path != "/api/workbench/book1/events":
+        events_match = WORKBENCH_EVENTS_ROUTE.match(path)
+        if not events_match:
             self._send_text(404, "No encontrado")
             return
+        book = int(events_match.group(1))
         try:
             length = int(self.headers.get("Content-Length") or 0)
         except ValueError:
@@ -222,7 +257,7 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
             self._send_json(400, {"error": f"JSON inválido: {exc}"})
             return
         try:
-            event = record_workbench_event(self.project_root, payload)
+            event = record_workbench_event(self.project_root, payload, book=book)
         except ValueError as exc:
             self._send_json(400, {"error": str(exc)})
             return
