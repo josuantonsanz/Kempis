@@ -1,0 +1,142 @@
+{
+  "run_id": "20261230-book2-ocr-v1-06",
+  "book": 2,
+  "generated_at": "2026-12-30T14:31:28+00:00",
+  "status": "machine_prepared_pending_review",
+  "human_reviewed": false,
+  "totals": {
+    "hir_fragments": 28,
+    "hir_apparatus_blocks": 29,
+    "pua_fragments": 331,
+    "matched_hir": 28,
+    "unmatched_hir": 0,
+    "unmatched_pua": 31
+  },
+  "chapters": {
+    "1": {
+      "hir_title": "De interna conversatione.",
+      "pua_title": "DE INTERNA CONVERSATIONE.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 38,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "2": {
+      "hir_title": "De humili submissione.",
+      "pua_title": "DE HUMILI SUBMISSIONE SUB PRÆLATI REGIMINE.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 12,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "3": {
+      "hir_title": "De bono pacifico homine.",
+      "pua_title": "DE BONO PACIFICO HOMINE.",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 19,
+      "matched_hir": 3,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "4": {
+      "hir_title": "De pura mente et simplici intentione.",
+      "pua_title": "DE PURA MENTE ET SIMPLICI INTENTIONE.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 14,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "5": {
+      "hir_title": "De propria consideratione.",
+      "pua_title": "DE PROPRIA CONSIDERATIONE.",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 19,
+      "matched_hir": 3,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "6": {
+      "hir_title": "De lætitia bonæ conscientiæ.",
+      "pua_title": "DE LÆTITIA BONÆ CONSCIENTIÆ.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 1,
+      "pua_fragments": 27,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "7": {
+      "hir_title": "De amore Jesu super omnia.",
+      "pua_title": "DE AMORE JESU SUPER OMNIA.",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 15,
+      "matched_hir": 3,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "8": {
+      "hir_title": "De familiari amicitia Jesu.",
+      "pua_title": "DE FAMILIARI AMICITIA JESU.",
+      "hir_fragments": 1,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 33,
+      "matched_hir": 1,
+      "unmatched_hir": 0,
+      "unmatched_pua": 21
+    },
+    "9": {
+      "hir_title": "De carentia omnis solatii.",
+      "pua_title": "DE CARENTIA OMNIS SOLATII",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 36,
+      "matched_hir": 3,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "10": {
+      "hir_title": "De gratitudine pro gratia Dei.",
+      "pua_title": "DE GRATITUDINE PRO GRATIA DEI.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 28,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "11": {
+      "hir_title": "De paucitate amatorum crucis Jesu.",
+      "pua_title": "DE PAUCITATE AMATORUM CRUCIS JESU.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 27,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "12": {
+      "hir_title": "De regia via sanctæ crucis.",
+      "pua_title": "DE REGIA VIA SANCTÆ CRUCIS.",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 4,
+      "pua_fragments": 63,
+      "matched_hir": 3,
+      "unmatched_hir": 0,
+      "unmatched_pua": 10
+    }
+  },
+  "warnings": [],
+  "notes": [
+    "Los fragmentos y textos completos quedan en data/structured/book-02/ (ignorado por Git).",
+    "Segmentación y alineación automáticas; pendientes de revisión humana."
+  ]
+}

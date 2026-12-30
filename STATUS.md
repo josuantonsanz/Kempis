@@ -208,18 +208,28 @@
   La mesa de trabajo local y la portada pública siguen centradas en el Libro I
   hasta que existan datos OCR de los demás libros. No se ha llamado a la API.
 - **OCR del Libro II y robustez del runner (2026-12-30):** renderizadas en
-  local las páginas de HIR/PUA/PUV del Libro II (41/50/62 primarias) y
-  lanzado el OCR con límites autorizados (`--max-tokens 3400000 --max-usd
-  25.50`). Los primeros runs reales se vieron interrumpidos por cortes de red
-  del proveedor (`Remote end closed connection without response`); el runner
-  se reforzó para continuar tras fallos de página, reintentar las páginas
-  fallidas en rondas con pausa (`page_retries: 2`, 30 s) y detenerse solo ante
-  un cortacircuitos de fallos consecutivos o agotamiento de límites. Además,
-  el proveedor OpenAI usa ahora streaming SSE (`stream: true`), para evitar
-  cortes por conexiones inactivas largas. Suite: **225 passed** antes de
-  streaming y pruebas del proveedor/runner actualizadas. El Libro II queda en
-  curso con el run en streaming `20261230-book2-ocr-v1-06`; sin revisión
-  humana.
+  local las páginas de HIR/PUA/PUV del Libro II (41/50/62 primarias). Los
+  primeros runs reales se vieron interrumpidos por cortes de red del proveedor
+  (`Remote end closed connection without response`); el runner se reforzó para
+  continuar tras fallos de página, reintentar las páginas fallidas en rondas
+  con pausa (`page_retries: 2`, 30 s) y detenerse solo ante un cortacircuitos
+  de fallos consecutivos o agotamiento de límites. Además, el proveedor OpenAI
+  usa ahora streaming SSE (`stream: true`), que eliminó los cortes: el run
+  `20261230-book2-ocr-v1-06` (concurrencia 6, streaming) terminó **153/153
+  páginas, 0 fallos**, sin reintentos de ronda (`attempt_round: 1`), **1 952 453
+  tokens** (entrada 1 221 101; salida 731 352; cacheados 543 621) y
+  **$10.239908 USD**; 132 páginas `needs_review`, 1 `completed` y 20 en caché
+  de runs previos, todas pendientes de revisión humana. Limitaciones mecánicas:
+  48 páginas sin `lines` y 76 sin `punctuation.signs` (el texto sí está en las
+  153). Fragmentos HIR↔PUA del Libro II (`--book 2`, sin API): 28 secciones
+  HIR, 29 bloques de aparato HIR, 331 fragmentos PUA, 28 emparejados, 0 HIR sin
+  pareja y 31 PUA sin pareja; alineación fina: 28 secciones, 300 filas, 0
+  filas sin HIR, 0 desajustes de concatenación (similitud media 0,9266). Todo
+  `machine_prepared_pending_review`, `human_reviewed: false`. Suite completa:
+  **227 passed**.
+- **Cuota de API del 2026-12-30 (hasta el cierre del OCR del Libro II):**
+  consumidos **2 171 608 tokens** del cupo diario (incluye los intentos de red
+  fallidos previos), **7 828 392 restantes**.
 - **Lector público minimalista en GitHub Pages (ADR-016, 2026-12-30):** la
   portada de `publication/web/` se rehace como lector único del Libro I, con
   estilo sobrio de humanidades: columna central de lectura (≈ 1/3 de pantalla),

@@ -4,6 +4,22 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - OCR completo del Libro II en streaming y fragmentos HIR↔PUA
+
+- El run `20261230-book2-ocr-v1-06` (streaming SSE, concurrencia 6) completó
+  **153/153 páginas** del Libro II (HIR 41, PUA 50, PUV 62), **0 fallos** y 0
+  reintentos de ronda: 132 `needs_review`, 1 `completed` y 20 en caché;
+  **1 952 453 tokens** y **$10.239908 USD** (límites `3 400 000` / `$25.50`).
+  Limitaciones mecánicas: 48 páginas sin `lines` y 76 sin `punctuation.signs`.
+- Pipeline local del Libro II (sin API): fragmentos HIR↔PUA
+  (`--book 2`, run anterior) = 28 secciones HIR, 29 bloques de aparato HIR,
+  331 fragmentos PUA, 28 emparejados, 31 PUA sin pareja y 0 HIR sin pareja;
+  alineación fina = 28 secciones, 300 filas, 0 desajustes (similitud media
+  0,9266). Manifiestos nuevos `manifests/fragments/book-02.json` y
+  `book-02-fine.json`, todo `machine_prepared_pending_review`.
+- Cuota diaria consumida hasta ese punto: 2 171 608 tokens (7 828 392
+  restantes). Suite: **227 passed**.
+
 ## [Sin versión de paquete] - 2026-12-30 - Streaming SSE en el proveedor OpenAI
 
 - `src/imitatio/api/openai_responses.py`: las peticiones a la Responses API usan

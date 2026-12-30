@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-12-30T14:31:33+00:00",
+  "status": "machine_prepared_pending_review",
+  "human_reviewed": false,
+  "totals": {
+    "sections": 28,
+    "rows": 300,
+    "empty_hir_rows": 0,
+    "concat_mismatches": 0
+  },
+  "similarity": {
+    "min": 0.1467,
+    "max": 1.0,
+    "mean": 0.9266
+  },
+  "chapters": {
+    "1": {
+      "sections": 2,
+      "rows": 38,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 38
+    },
+    "2": {
+      "sections": 2,
+      "rows": 12,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 12
+    },
+    "3": {
+      "sections": 3,
+      "rows": 19,
+      "empty_hir_rows": 0,
+      "hir_fragments": 3,
+      "pua_fragments": 19
+    },
+    "4": {
+      "sections": 2,
+      "rows": 14,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 14
+    },
+    "5": {
+      "sections": 3,
+      "rows": 19,
+      "empty_hir_rows": 0,
+      "hir_fragments": 3,
+      "pua_fragments": 19
+    },
+    "6": {
+      "sections": 2,
+      "rows": 27,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 27
+    },
+    "7": {
+      "sections": 3,
+      "rows": 15,
+      "empty_hir_rows": 0,
+      "hir_fragments": 3,
+      "pua_fragments": 15
+    },
+    "8": {
+      "sections": 1,
+      "rows": 12,
+      "empty_hir_rows": 0,
+      "hir_fragments": 1,
+      "pua_fragments": 33
+    },
+    "9": {
+      "sections": 3,
+      "rows": 36,
+      "empty_hir_rows": 0,
+      "hir_fragments": 3,
+      "pua_fragments": 36
+    },
+    "10": {
+      "sections": 2,
+      "rows": 28,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 28
+    },
+    "11": {
+      "sections": 2,
+      "rows": 27,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 27
+    },
+    "12": {
+      "sections": 3,
+      "rows": 53,
+      "empty_hir_rows": 0,
+      "hir_fragments": 3,
+      "pua_fragments": 63
+    }
+  },
+  "warnings": [],
+  "notes": [
+    "La división principal es la sección de HIR; las filas finas proyectan las divisiones de PUA sobre el texto literal de HIR.",
+    "La concatenación de los cortes de HIR de cada sección reproduce exactamente el texto original de la sección; no se reescribe ni completa HIR.",
+    "Alineación automática; pendiente de revisión humana."
+  ]
+}
