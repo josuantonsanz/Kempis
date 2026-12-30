@@ -160,7 +160,7 @@ def test_review_http_server_serves_page_api_and_image(tmp_path):
 
         with urlopen(base + "/assets/app.css") as response:
             css = response.read().decode("utf-8")
-        assert ".compare-grid" in css
+        assert ".workbench" in css
     finally:
         server.shutdown()
         server.server_close()
@@ -271,7 +271,7 @@ def test_review_book1_fragments_library_and_api(tmp_path):
             assert response.read().startswith(b"\x89PNG")
         with urlopen(base + "/assets/app.css") as response:
             css = response.read().decode("utf-8")
-        assert ".book1-grid" in css
+        assert ".item-card" in css
     finally:
         server.shutdown()
         server.server_close()

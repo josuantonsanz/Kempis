@@ -1,6 +1,6 @@
 # STATUS.md — Estado actual del proyecto
 
-> Última actualización: 2026-12-29
+> Última actualización: 2026-12-30
 > Fase actual: **Fase 0 — Fundación (completada en lo esencial)** · **Fase 1 — Ingesta (iniciada)** · **Fase 2 — OCR (piloto de 43 páginas y Libro I completo HIR/PUA/PUV procesados mecánicamente con v3/v3.1; pendiente revisión humana)**
 > Próximo hito: revisión visual humana de mapas y artefactos v3, promoción a L3
 > y segmentación en párrafos/fragmentos (sin MSK).
@@ -30,7 +30,7 @@
   `source list|verify|inspect`, `images extract`, `embedded-ocr extract`,
   `page-map build|show`, `ocr estimate`, `ocr run`, `quota status`,
   `manifests build`, `web build`.
-- **Pruebas: 193 passed** con `uv run pytest` (sin API, sin red, sin coste).
+- **Pruebas: 196 passed** con `uv run pytest` (sin API, sin red, sin coste).
 - **Preparación del piloto OCR (2026-12-28):** mapas de página HIR, PUA y PUV
   en `manifests/page-maps/` (preparados mecánicamente,
   `machine_prepared_pending_review`, `human_reviewed: false`; Q-14 parcial);
@@ -123,6 +123,22 @@
   crítico HIR separado; botones para abrir la página HIR/PUA en el visor de
   páginas. Panel MSK sigue reservado y sin facsímil. Reiniciar el servidor si
   estaba en marcha para cargar la nueva versión.
+- **Mesa de trabajo local editable (ADR-011, 2026-12-30):** la interfaz
+  `imitatio review serve` se reorganiza en dos paneles: a la izquierda texto
+  por capítulos y secciones de HIR, fragmentos PUA, notas (aparato HIR y notas
+  PUA) y variantes PUV activas; a la derecha la página del PDF con pestañas,
+  zoom/arrastre y botón MSK con zoom y navegación por página/capítulo del
+  Libro I. El texto, el rol (`main_text`, `note`, `page_number`, `heading`,
+  `other`, `excluded`), el orden (↑/↓), el lema/lecturas de variantes y el
+  estado de revisión son editables; todo se guarda como eventos append-only en
+  la capa local `data/reviews/book-01/workbench_events.jsonl` (ignorada por
+  Git), sin modificar originales. Endpoints nuevos
+  `GET /api/workbench/book1/chapters/<n>`,
+  `POST /api/workbench/book1/events` y
+  `GET /api/workbench/book1/events?chapter=<n>`; pruebas
+  `tests/unit/test_review_workbench.py`. Limitación: el visor muestra la página
+  completa, no un recorte automático del fragmento, porque los artefactos OCR
+  no guardan coordenadas de línea/fragmento.
 - **Página web experimental del Libro I (2026-12-29):**
   `publication/web/experimentos/libro-i.html` (generada por
   `scripts/build_book1_web.py` con `src/imitatio/publication/book1_page.py`)

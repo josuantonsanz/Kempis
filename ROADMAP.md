@@ -1,6 +1,6 @@
 # ROADMAP.md — Fases, hitos y tareas
 
-> Última actualización: 2026-12-29
+> Última actualización: 2026-12-30
 > Detalle operativo diario en `STATUS.md`. La especificación manda: `PROJECT_SPEC.md` §35 y §45.
 
 ## Hitos tangibles (recomendación de `ideas_iniciales.md`)
@@ -108,7 +108,12 @@ IA dentro de cupo y presupuesto; sin autorización por llamada):
 8. **Interfaz de escritorio**: prototipo local ya iniciado (`imitatio review
    serve`, ADR-011); **[x] ampliado** para mostrar las páginas del Libro I y los
    fragmentos HIR↔PUA (`IC-B01-CNNN-UUU`) junto a las imágenes HIR/PUA, con
-   aparato crítico separado y panel MSK reservado; **[x] página web experimental**
+   aparato crítico separado y panel MSK reservado; **[x] mesa de trabajo local
+   editable (2026-12-30):** dos paneles (texto HIR/PUA/notas/variantes PUV
+   editable y reordenable a la izquierda; página del PDF con zoom/arrastre y
+   MSK con zoom a la derecha), capa de eventos local append-only sin modificar
+   originales; falta el recorte automático por coordenadas de fragmento (los
+   artefactos OCR no las guardan todavía); **[x] página web experimental**
    `publication/web/experimentos/libro-i.html` a dos columnas por capítulos
    (HIR/PUA, aparato PUV desplegable y 887 variantes PUV vigentes del Libro I
    a la altura de su fragmento, con superposición Q-30 y 204 pendientes

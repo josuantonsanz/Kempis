@@ -1,52 +1,85 @@
-# ADR-011 — Interfaz local de revisión (prototipo de escritorio)
+# ADR-011 — Interfaz local de revisión y mesa de trabajo editable
 
-- **Estado:** aceptada (prototipo ampliado con páginas y fragmentos del Libro I)
-- **Fecha:** 2026-12-28 (ampliación 2026-12-29)
+- **Estado:** aceptada (prototipo ampliado a mesa de trabajo local editable,
+  2026-12-30)
+- **Fecha:** 2026-12-28 (ampliaciones 2026-12-29 y 2026-12-30)
 - **Responsable:** desarrollo asistido; prioridades editoriales del responsable
 
 ## Contexto
 El responsable pidió empezar a montar una interfaz de escritorio para revisar
 las transcripciones comparándolas con la imagen del PDF original y, cuando
 proceda, con el manuscrito MSK. El proyecto exige Python + uv sin Node.js
-(ADR-008) y funciona local-first (ADR-001).
+(ADR-008) y funciona local-first (ADR-001). Tras probar el primer prototipo,
+pidió darle la vuelta: texto por capítulos y secciones de Hirsche y de Puyol a
+la izquierda, imagen de la página a la derecha, texto editable y marcable,
+fragmentos excluibles o reordenables, notas editables, zoom del manuscrito y
+variantes PUV editables junto a su PDF.
 
 ## Decisión
-- Se implementa un **servidor local HTTP con la biblioteca estándar de Python**
+- Se mantiene un **servidor local HTTP con la biblioteca estándar de Python**
   (`http.server`) y una **página servida en el navegador** (HTML/CSS/JS sin
   dependencias externas). Se abre con `uv run imitatio review serve` en
   `127.0.0.1:8765` y se puede cerrar con Ctrl+C.
-- La interfaz es **de solo lectura** en este prototipo: no modifica
-  transcripciones, no llama a la API y no publica nada. Sirve:
-  - `GET /api/pages`: lista de páginas del piloto y runs disponibles;
-  - `GET /api/page/<fuente>/<pdf_page>`: texto, `reading_text`, notas,
-    advertencias y fragmentos provisionales;
-  - `GET /media/page/<fuente>/<pdf_page>`: PNG renderizado de la página
-    original (300 ppp; 150 ppp como alternativa);
-  - assets estáticos de la propia interfaz.
-- La composición por defecto usa los mejores artefactos locales disponibles:
-  `20261228-book1-ocr-v1-01` (Libro I completo), `20261228-pilot-v3-pass2-01`
-  (PUA/PUV del piloto) y `20261228-hir-v31-textonly-01` (HIR del piloto), con
-  opción `--run-id` repetible para sobrescribir páginas.
-- **Ampliación 2026-12-29:** la interfaz sirve también
-  `GET /api/book1/chapters` y `GET /api/book1/chapters/<n>` con los fragmentos
-  HIR `IC-B01-CNNN-UUU`, los versículos PUA concordados, la similitud y el
-  aparato crítico HIR separado (ADR-014), leyendo `data/structured/book-01/`.
-  El panel «Fragmentos HIR↔PUA» muestra la imagen de la página HIR, la imagen
-  de la página PUA y los textos concordados. Los fragmentos de página siguen
-  siendo **provisionales** (bloques de lectura); los fragmentos estructurados
-  del Libro I son la segmentación mecánica de ADR-014 y están pendientes de
-  revisión humana y de sustitución por los fragmentos TEI numerados.
-- La comparación con el manuscrito queda como **panel reservado no
-  disponible**: MSK no se toca ni se colaciona ahora (Q-09, Q-18); la interfaz
-  muestra el aviso, no sirve el facsímil.
+- **Mesa de trabajo de dos paneles (2026-12-30):**
+  - izquierda: selector de capítulo, pestañas **Hirsche**, **Puyol ·
+    Aronensis**, **Variantes PUV** y **Notas**; lista de tarjetas con texto
+    editable, rol, estado de edición, orden y restauración;
+  - derecha: visor de la página del PDF elegido con pestañas de página si el
+    fragmento ocupa varias, zoom, arrastre para desplazar y botón **MSK** para
+    contrastar con el facsímil del manuscrito (zoom y navegación por PDF y por
+    capítulo del Libro I).
+- **Capa de trabajo local, sin tocar originales.** Las ediciones, marcas de
+  rol, cambios de estado de revisión y reordenaciones se registran como
+  eventos append-only en `data/reviews/book-01/workbench_events.jsonl`
+  (ignorado por Git). Los arranque originales (`data/structured/`,
+  `data/variants/`, `data/ocr-runs/`, PDFs) no se modifican; se reconstruye un
+  estado efectivo a partir de ellos y de los eventos.
+- **Fragmentos y roles.** Cada sección HIR, fragmento PUA y nota tiene un rol:
+  `main_text`, `note`, `page_number`, `heading`, `other` o `excluded`. El
+  filtro «Mostrar solo texto principal» oculta lo demás. Cada grupo puede
+  reordenarse (flechas ↑/↓) y cada elemento puede restaurarse a su versión
+  original.
+- **Variantes PUV.** Se listan las variantes activas del capítulo (con la
+  superposición Q-30 ya aplicada) con lema y lecturas editables, etiquetas de
+  atribución literales, comentarios y estado de revisión. Su página PUV se
+  muestra a la derecha con el mismo visor y zoom.
+- **Notas.** Se incluyen el aparato crítico HIR separado y las notas marginales
+  y a pie de PUA de las páginas del capítulo, con texto editable, rol y orden.
+- **API local nueva:**
+  - `GET /api/workbench/book1/chapters/<n>`: capítulo efectivo con fragmentos
+    HIR/PUA, notas, variantes, enlaces de imagen y metadatos de edición;
+  - `POST /api/workbench/book1/events`: valida y añade un evento a la capa
+    local (texto, rol, campo de variante, estado de revisión, orden o
+    restauración);
+  - `GET /api/workbench/book1/events?chapter=<n>`: historial de eventos;
+  - se conservan los endpoints de lectura anteriores (`/api/pages`,
+    `/api/page/...`, `/api/book1/chapters...`, `/api/msk`, `/media/...`).
+- **Sin revisión humana automática.** Ningún evento cambia por sí solo el
+  estado global a revisado; el estado de revisión de una variante solo cambia
+  si el usuario lo registra expresamente. Todo sigue siendo un borrador local
+  y los originales permanecen inmutables.
+- La comparación con el manuscrito MSK está disponible en el visor derecho
+  (zoom, página y capítulo del Libro I), sin OCR ni colación automática
+  (Q-09, Q-18, Q-22).
+
+## Limitaciones conocidas (2026-12-30)
+- El visor muestra la **página completa** del PDF, no un recorte automático del
+  fragmento: los artefactos OCR actuales no guardan coordenadas de línea o de
+  fragmento (solo texto y desplazamientos de carácter). El recorte por
+  coordenadas queda para cuando existan esas cajas.
+- La capa de trabajo es local y de un solo usuario; no es todavía el estado
+  editorial SQLite definitivo (ADR-002) ni se publica en el sitio estático.
+- Las variantes pendientes de mapeo no se editan todavía en esta mesa.
 
 ## Consecuencias
 - Nuevo comando `uv run imitatio review serve [--port 8765] [--no-browser]
   [--run-id ...]`.
-- Nuevos módulos `src/imitatio/review/library.py`, `server.py` y assets
-  `assets/{index.html,app.css,app.js}`.
-- Pruebas sin red ni coste en `tests/unit/test_review_ui.py` (composición de
-  runs, fragmentos provisionales, API y servidor HTTP).
-- El prototipo sirve para revisar el piloto ya procesado; la edición, el
-  guardado de correcciones y la integración de TEI/manuscrito quedan para
-  iteraciones posteriores.
+- Módulos `src/imitatio/review/library.py`, `server.py` y
+  `workbench.py`; assets `assets/{index.html,app.css,app.js}`.
+- Pruebas sin red ni coste en `tests/unit/test_review_ui.py` y
+  `tests/unit/test_review_workbench.py` (capítulo base, eventos, restauración,
+  validación, API y servidor HTTP).
+- La edición y el guardado de correcciones ya se pueden probar localmente sin
+  riesgo para los originales; la integración TEI/SQLite, el recorte por
+  coordenadas y la edición de variantes pendientes quedan para iteraciones
+  posteriores.

@@ -4,6 +4,38 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2026-12-30 - Mesa de trabajo local editable (ADR-011)
+
+- Reorganización de la interfaz local `imitatio review serve` en dos paneles:
+  - izquierda: selector de capítulo, pestañas **Hirsche**, **Puyol ·
+    Aronensis**, **Variantes PUV** y **Notas**; tarjetas con texto editable,
+    rol (`main_text`, `note`, `page_number`, `heading`, `other`, `excluded`),
+    orden ↑/↓, restauración y filtro «Mostrar solo texto principal».
+  - derecha: página del PDF del fragmento seleccionado (pestañas si ocupa
+    varias), zoom, arrastre y botón **MSK** con zoom y navegación por página y
+    por capítulo del Libro I.
+- Nueva capa local append-only en `data/reviews/book-01/workbench_events.jsonl`
+  (ignorada por Git): ediciones de texto, roles, lema/lecturas y estado de
+  revisión de variantes, orden y restauración. Los artefactos originales no se
+  modifican. Nuevo `src/imitatio/review/workbench.py` con
+  `build_workbench_chapter`, `record_workbench_event` y
+  `list_workbench_events`.
+- Servidor local: nuevos endpoints `GET /api/workbench/book1/chapters/<n>`,
+  `POST /api/workbench/book1/events` (con validación) y
+  `GET /api/workbench/book1/events?chapter=<n>`; se conservan los endpoints de
+  lectura anteriores. `server.py` incorpora `do_POST`.
+- Activos de la interfaz renovados (`assets/index.html`, `app.css`, `app.js`):
+  visor con zoom/arrastre para página y MSK, edición y guardado en la capa
+  local con aviso de estado. Limitación conocida: se muestra la página
+  completa, no un recorte automático del fragmento, porque los artefactos OCR
+  actuales no guardan coordenadas de línea/fragmento.
+- Documentación: ADR-011 actualizado (mesa de trabajo editable), `DECISIONS.md`,
+  `STATUS.md` y `ROADMAP.md`.
+- Pruebas nuevas `tests/unit/test_review_workbench.py` (capítulo base, eventos,
+  restauración, validación, API HTTP y originales intactos); actualizadas las
+  aserciones de activos en `tests/unit/test_review_ui.py`.
+  `uv run pytest -o addopts="" -q`: **196 passed**.
+
 ## [Sin versión de paquete] - 2026-12-29 - Experimento «Hirsche en verso» (variantes al margen)
 
 - Nueva página experimental minimalista y autocontenida

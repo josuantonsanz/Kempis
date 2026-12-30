@@ -1,0 +1,434 @@
+import json
+import threading
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+from PIL import Image
+
+from imitatio.review.server import make_server
+from imitatio.review.workbench import (
+    build_workbench_chapter,
+    events_path,
+    record_workbench_event,
+)
+
+
+def _write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def _write_jsonl(path: Path, rows) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
+        encoding="utf-8",
+    )
+
+
+def _make_workbench_project(root: Path) -> None:
+    base = root / "data" / "structured" / "book-01"
+    _write_json(
+        base / "chapters" / "chapter-001.json",
+        {
+            "chapter": 1,
+            "hir_title": "De imitatione Christi.",
+            "pua_title": "DE IMITATIONE CHRISTI.",
+            "hir_fragment_count": 1,
+            "pua_fragment_count": 2,
+            "hir_apparatus": [
+                {"kind": "hir_critical_note", "pdf_page": 60, "text": "Confer ad v. 1"}
+            ],
+            "hir_notes": ["mecánico"],
+            "pua_notes": ["mecánico"],
+            "status": "machine_prepared_pending_review",
+            "human_reviewed": False,
+        },
+    )
+    _write_jsonl(
+        base / "fragments" / "HIR" / "chapter-001.jsonl",
+        [
+            {
+                "passage_id": "IC-B01-C001-U001",
+                "work": "IC",
+                "book": 1,
+                "chapter": 1,
+                "unit": 1,
+                "rhythm_member": None,
+                "language": "la",
+                "base_text": "I. Qui sequitur me non ambulat in tenebris.",
+                "source_ref": {
+                    "source_id": "HIR",
+                    "file_id": "HIR-F001",
+                    "pdf_page": 58,
+                    "transcription_id": "T1",
+                    "char_start": None,
+                    "char_end": None,
+                    "line_id": None,
+                },
+                "notes": ["machine_prepared_pending_review", "section_marker=I"],
+            }
+        ],
+    )
+    _write_jsonl(
+        base / "fragments" / "PUA" / "chapter-001.jsonl",
+        [
+            {
+                "record_type": "pua_fragment",
+                "source_id": "PUA",
+                "file_id": "PUA-F001",
+                "book": 1,
+                "chapter": 1,
+                "seq": 1,
+                "verse": 1,
+                "section_marker": "I",
+                "text": "I 1 Ut sequitur me non ambulat in tenebris.",
+                "pdf_pages": [73],
+                "aligned_passage_id": "IC-B01-C001-U001",
+                "review_status": "machine_prepared_pending_review",
+                "human_reviewed": False,
+            },
+            {
+                "record_type": "pua_fragment",
+                "source_id": "PUA",
+                "file_id": "PUA-F001",
+                "book": 1,
+                "chapter": 1,
+                "seq": 2,
+                "verse": 2,
+                "section_marker": None,
+                "text": "2 Hæc sunt verba Christi.",
+                "pdf_pages": [73],
+                "aligned_passage_id": "IC-B01-C001-U001",
+                "review_status": "machine_prepared_pending_review",
+                "human_reviewed": False,
+            },
+        ],
+    )
+    _write_json(
+        base / "concordance" / "chapter-001.json",
+        {
+            "chapter": 1,
+            "hir_title": "De imitatione Christi.",
+            "pua_title": "DE IMITATIONE CHRISTI.",
+            "status": "machine_prepared_pending_review",
+            "human_reviewed": False,
+            "matches": [
+                {
+                    "passage_id": "IC-B01-C001-U001",
+                    "hir_fragment_seq": 1,
+                    "hir_pages": [58],
+                    "pua_fragment_seqs": [1, 2],
+                    "pua_verses": [1, 2],
+                    "similarity": 0.9,
+                    "relation": "one_to_many",
+                }
+            ],
+        },
+    )
+    for source, page in (("HIR", 58), ("PUA", 73), ("PUV", 158)):
+        image_dir = root / "data" / "images" / source / "300dpi"
+        image_dir.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (40, 60), "white").save(image_dir / f"page-{page:04d}.png")
+
+    run_dir = root / "data" / "variants" / "book-01" / "run-test"
+    _write_json(run_dir / "manifest.json", {"run_id": "run-test"})
+    _write_jsonl(
+        run_dir / "variants.jsonl",
+        [
+            {
+                "variant_id": "VAR-PUV-TEST-1",
+                "passage_id": "IC-B01-C001-U001",
+                "source_id": "PUV",
+                "apparatus_locator": {
+                    "source_id": "PUV",
+                    "pdf_page": 158,
+                    "printed_page": "70",
+                    "entry_number": "1)",
+                    "transcription_id": "T1",
+                    "char_start": 0,
+                    "char_end": 10,
+                },
+                "base_reading": {"text": "Qui sequitur", "edition": "HIR"},
+                "categories": ["LEX"],
+                "readings": [
+                    {
+                        "reading_id": "RD-T-1",
+                        "text": "Ut sequitur",
+                        "attestation_ids": ["ATT-T-1"],
+                        "witness_ids_explicit": ["W-ARON"],
+                    },
+                    {
+                        "reading_id": "RD-T-2",
+                        "text": "Qui sequitur",
+                        "attestation_ids": [],
+                        "witness_ids_explicit": [],
+                    },
+                ],
+                "commentary_ids": [],
+                "cross_references": [],
+                "discrepancy_ids": [],
+                "review_status": "needs_review",
+                "notes": ["nota de prueba"],
+            }
+        ],
+    )
+    _write_jsonl(
+        run_dir / "attestations.jsonl",
+        [
+            {
+                "attestation_id": "ATT-T-1",
+                "reading_id": "RD-T-1",
+                "witness_id": "W-ARON",
+                "siglum": "a1",
+                "attribution_type": "explicit",
+                "presence": "present",
+                "evidence_type": "editorial_report",
+                "review_status": "needs_review",
+            }
+        ],
+    )
+    _write_jsonl(run_dir / "commentaries.jsonl", [])
+    _write_jsonl(run_dir / "pending.jsonl", [])
+
+
+def test_build_workbench_chapter_base(tmp_path):
+    _make_workbench_project(tmp_path)
+    chapter = build_workbench_chapter(tmp_path, 1)
+    assert chapter is not None
+    assert chapter["chapter"] == 1
+    assert chapter["prefix"] == "IC-B01-C001"
+    assert chapter["editing"]["working_layer"] is True
+    assert chapter["editing"]["events_count"] == 0
+    assert chapter["counts"] == {
+        "hir_fragments": 1,
+        "pua_fragments": 2,
+        "notes": 1,
+        "variants": 1,
+        "edited": 0,
+    }
+    hir = chapter["hir_fragments"][0]
+    assert hir["id"] == "HIR:IC-B01-C001-U001"
+    assert hir["text"].startswith("I. Qui sequitur")
+    assert hir["role"] == "main_text"
+    assert hir["page_links"] == [
+        {"pdf_page": 58, "image_url": "/media/page/HIR/58"}
+    ]
+    pua = chapter["pua_fragments"][0]
+    assert pua["id"] == "PUA:IC-B01-C001-S001"
+    assert pua["page_links"] == [
+        {"pdf_page": 73, "image_url": "/media/page/PUA/73"}
+    ]
+    note = chapter["notes"][0]
+    assert note["id"] == "NOTE:HIR:IC-B01-C001-A01"
+    assert note["role"] == "note"
+    variant = chapter["variants"][0]
+    assert variant["variant_id"] == "VAR-PUV-TEST-1"
+    assert variant["base_text"] == "Qui sequitur"
+    assert variant["readings"][0]["attribution_labels"] == ["a1"]
+    assert variant["page_links"] == [
+        {"pdf_page": 158, "image_url": "/media/page/PUV/158"}
+    ]
+    assert build_workbench_chapter(tmp_path, 99) is None
+
+
+def test_workbench_events_apply_and_restore_without_touching_originals(tmp_path):
+    _make_workbench_project(tmp_path)
+    original_hir = (
+        tmp_path / "data" / "structured" / "book-01" / "fragments" / "HIR" / "chapter-001.jsonl"
+    ).read_bytes()
+    original_variant = (
+        tmp_path / "data" / "variants" / "book-01" / "run-test" / "variants.jsonl"
+    ).read_bytes()
+
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "fragment",
+            "target_id": "HIR:IC-B01-C001-U001",
+            "action": "set_text",
+            "value": "Texto corregido.",
+        },
+    )
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "fragment",
+            "target_id": "HIR:IC-B01-C001-U001",
+            "action": "set_role",
+            "value": "page_number",
+        },
+    )
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "order",
+            "target_id": "pua:IC-B01-C001",
+            "action": "reorder",
+            "value": ["PUA:IC-B01-C001-S002", "PUA:IC-B01-C001-S001"],
+        },
+    )
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "variant",
+            "target_id": "VAR-PUV-TEST-1",
+            "action": "set_field",
+            "field": "base_text",
+            "value": "Nuevo lema",
+        },
+    )
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "variant",
+            "target_id": "VAR-PUV-TEST-1",
+            "action": "set_field",
+            "field": "reading:RD-T-1",
+            "value": "Nueva lectura",
+        },
+    )
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "variant",
+            "target_id": "VAR-PUV-TEST-1",
+            "action": "set_review_status",
+            "value": "human_reviewed",
+        },
+    )
+
+    chapter = build_workbench_chapter(tmp_path, 1)
+    assert chapter["editing"]["events_count"] == 6
+    hir = chapter["hir_fragments"][0]
+    assert hir["text"] == "Texto corregido."
+    assert hir["original_text"].startswith("I. Qui sequitur")
+    assert hir["role"] == "page_number"
+    assert hir["is_main_text"] is False
+    assert hir["edited"] is True
+    assert [item["seq"] for item in chapter["pua_fragments"]] == [2, 1]
+    variant = chapter["variants"][0]
+    assert variant["base_text"] == "Nuevo lema"
+    assert variant["original_base_text"] == "Qui sequitur"
+    assert variant["readings"][0]["text"] == "Nueva lectura"
+    assert variant["readings"][0]["original_text"] == "Ut sequitur"
+    assert variant["readings"][0]["edited"] is True
+    assert "base_text" in variant["edited_fields"]
+    assert "reading:RD-T-1" in variant["edited_fields"]
+    assert variant["review_status"] == "human_reviewed"
+    assert variant["original_review_status"] == "needs_review"
+    assert events_path(tmp_path).is_file()
+
+    # Originales intactos.
+    assert (
+        tmp_path / "data" / "structured" / "book-01" / "fragments" / "HIR" / "chapter-001.jsonl"
+    ).read_bytes() == original_hir
+    assert (
+        tmp_path / "data" / "variants" / "book-01" / "run-test" / "variants.jsonl"
+    ).read_bytes() == original_variant
+
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "fragment",
+            "target_id": "HIR:IC-B01-C001-U001",
+            "action": "restore",
+        },
+    )
+    record_workbench_event(
+        tmp_path,
+        {
+            "chapter": 1,
+            "target_type": "variant",
+            "target_id": "VAR-PUV-TEST-1",
+            "action": "restore",
+        },
+    )
+    restored = build_workbench_chapter(tmp_path, 1)
+    hir = restored["hir_fragments"][0]
+    assert hir["text"].startswith("I. Qui sequitur")
+    assert hir["role"] == "main_text"
+    assert hir["edited"] is False
+    variant = restored["variants"][0]
+    assert variant["base_text"] == "Qui sequitur"
+    assert variant["readings"][0]["text"] == "Ut sequitur"
+    assert variant["review_status"] == "needs_review"
+    assert variant["edited"] is False
+
+    # Validación de eventos inválidos.
+    for payload in (
+        {"chapter": 1, "target_type": "fragment", "target_id": "NOEXISTE", "action": "set_text", "value": "x"},
+        {"chapter": 1, "target_type": "fragment", "target_id": "HIR:IC-B01-C001-U001", "action": "set_role", "value": "inventado"},
+        {"chapter": 1, "target_type": "order", "target_id": "hir:IC-B01-C001", "action": "reorder", "value": ["OTRO"]},
+    ):
+        try:
+            record_workbench_event(tmp_path, payload)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Evento inválido aceptado: " + repr(payload))
+
+
+def test_workbench_http_endpoints(tmp_path):
+    _make_workbench_project(tmp_path)
+    server = make_server(tmp_path, port=0, run_ids=[])
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        with urlopen(base + "/api/workbench/book1/chapters/1") as response:
+            chapter = json.loads(response.read().decode("utf-8"))
+        assert chapter["counts"]["variants"] == 1
+        payload = {
+            "chapter": 1,
+            "target_type": "fragment",
+            "target_id": "PUA:IC-B01-C001-S001",
+            "action": "set_text",
+            "value": "Ut sequitur (editado).",
+        }
+        request = Request(
+            base + "/api/workbench/book1/events",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        assert response.status == 200
+        assert result["ok"] is True
+        assert result["event"]["action"] == "set_text"
+        with urlopen(base + "/api/workbench/book1/chapters/1") as response:
+            chapter = json.loads(response.read().decode("utf-8"))
+        assert chapter["pua_fragments"][0]["text"] == "Ut sequitur (editado)."
+        assert chapter["editing"]["events_count"] == 1
+        with urlopen(base + "/api/workbench/book1/events?chapter=1") as response:
+            data = json.loads(response.read().decode("utf-8"))
+        assert len(data["events"]) == 1
+        bad = Request(
+            base + "/api/workbench/book1/events",
+            data=json.dumps({"chapter": 1, "action": "nope"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            urlopen(bad)
+        except HTTPError as exc:
+            assert exc.code == 400
+        else:
+            raise AssertionError("Se esperaba HTTP 400")
+        with urlopen(base + "/") as response:
+            html = response.read().decode("utf-8")
+        assert 'id="msk-image"' in html
+        assert 'class="workbench"' in html
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)

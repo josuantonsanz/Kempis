@@ -1,29 +1,64 @@
 (function () {
   "use strict";
 
-  var state = {
-    pages: [],
-    current: null,
-    currentIndex: -1,
-    zoom: 1,
-    fit: true,
-    showDiplomatic: false,
-    showTechnical: false,
-    showManuscript: false,
-    selectedFragment: null,
-    book1Chapters: [],
-    book1Chapter: null,
-    book1Fragment: null,
-    mskInfo: null,
-    mskPage: 31,
+  var ROLE_LABELS = {
+    main_text: "Texto principal",
+    note: "Nota",
+    page_number: "Número de página",
+    heading: "Encabezado",
+    other: "Otro / paratexto",
+    excluded: "Excluido",
   };
 
-  var el = function (id) { return document.getElementById(id); };
+  var REVIEW_LABELS = {
+    unprocessed: "sin procesar",
+    machine_processed: "procesado por máquina",
+    machine_checked: "comprobado por máquina",
+    needs_review: "pendiente de revisión",
+    human_reviewed: "revisado por humano",
+    human_verified: "verificado por humano",
+    approved: "aprobado",
+    superseded: "sustituido",
+    disputed: "en disputa",
+  };
 
-  function api(url) {
-    return fetch(url).then(function (res) {
-      if (!res.ok) { throw new Error("HTTP " + res.status); }
-      return res.json();
+  var state = {
+    chapters: [],
+    chapterNumber: null,
+    chapter: null,
+    mode: "hir",
+    selectedId: null,
+    onlyMain: false,
+    viewer: {
+      mode: "page",
+      itemId: null,
+      pages: [],
+      index: 0,
+      zoom: 1,
+      fit: true,
+    },
+    mskInfo: null,
+    mskPage: 31,
+    drag: null,
+  };
+
+  function el(id) { return document.getElementById(id); }
+
+  function api(url, options) {
+    options = options || {};
+    var init = {
+      method: options.method || "GET",
+      headers: Object.assign({}, options.headers || {}),
+    };
+    if (options.body !== undefined) {
+      init.headers["Content-Type"] = "application/json";
+      init.body = JSON.stringify(options.body);
+    }
+    return fetch(url, init).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok) { throw new Error(data.error || ("HTTP " + res.status)); }
+        return data;
+      });
     });
   }
 
@@ -34,229 +69,661 @@
     return node;
   }
 
-  function renderSidebar() {
-    var list = el("page-list");
-    list.textContent = "";
-    var groups = {};
-    state.pages.forEach(function (page) {
-      if (!groups[page.source_id]) { groups[page.source_id] = []; }
-      groups[page.source_id].push(page);
-    });
-    Object.keys(groups).forEach(function (source) {
-      var group = textNode("div", "source-group");
-      group.appendChild(textNode("h2", null, source + " (" + groups[source].length + ")"));
-      groups[source].forEach(function (page) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "page-button" + (state.current && state.current.source_id === page.source_id && state.current.pdf_page === page.pdf_page ? " active" : "");
-        btn.dataset.source = page.source_id;
-        btn.dataset.page = String(page.pdf_page);
-        btn.appendChild(textNode("span", "page-num", source + " · PDF " + page.pdf_page + (page.printed_page ? " · p. " + page.printed_page : "")));
-        if (page.has_marginalia || page.has_footnotes) {
-          btn.appendChild(textNode("span", "page-tag page-tag--notes", "notas"));
-        }
-        btn.addEventListener("click", function () {
-          selectPage(page.source_id, page.pdf_page);
-        });
-        group.appendChild(btn);
+  function autoGrow(textarea) {
+    if (!textarea) { return; }
+    textarea.style.height = "auto";
+    textarea.style.height = Math.max(textarea.scrollHeight, 34) + "px";
+  }
+
+  function setSaveStatus(text, kind) {
+    var chip = el("save-status");
+    chip.textContent = text;
+    chip.classList.remove("ok", "err");
+    if (kind) { chip.classList.add(kind); }
+  }
+
+  function updateLayerStatus() {
+    var chapter = state.chapter;
+    if (!chapter || !chapter.editing) { return; }
+    var editing = chapter.editing;
+    var edited = chapter.counts ? chapter.counts.edited : 0;
+    el("layer-status").textContent =
+      "Capa local: " + editing.events_count + " evento(s) · " +
+      edited + " elemento(s) editado(s) · " + editing.events_file;
+  }
+
+  function modeItems(mode) {
+    var chapter = state.chapter;
+    if (!chapter) { return []; }
+    if (mode === "hir") { return chapter.hir_fragments || []; }
+    if (mode === "pua") { return chapter.pua_fragments || []; }
+    if (mode === "notes") { return chapter.notes || []; }
+    if (mode === "variants") { return chapter.variants || []; }
+    return [];
+  }
+
+  function visibleItems() {
+    var items = modeItems(state.mode);
+    if (state.onlyMain && (state.mode === "hir" || state.mode === "pua")) {
+      return items.filter(function (item) { return item.role === "main_text"; });
+    }
+    return items;
+  }
+
+  function findItemById(id) {
+    if (!state.chapter || !id) { return null; }
+    var keys = ["hir_fragments", "pua_fragments", "notes", "variants"];
+    for (var k = 0; k < keys.length; k += 1) {
+      var found = (state.chapter[keys[k]] || []).find(function (item) {
+        return (item.id || item.variant_id) === id;
       });
-      list.appendChild(group);
-    });
+      if (found) { return found; }
+    }
+    return null;
   }
 
-  function updateActiveButton() {
-    document.querySelectorAll(".page-button").forEach(function (btn) {
-      var active = state.current && btn.dataset.source === state.current.source_id && Number(btn.dataset.page) === state.current.pdf_page;
-      btn.classList.toggle("active", Boolean(active));
-    });
+  function groupForItem(item) {
+    var prefix = state.chapter && state.chapter.prefix;
+    if (!prefix) { return { group: "", ids: [] }; }
+    if (item.target_type === "variant") {
+      return {
+        group: "variants:" + prefix,
+        ids: (state.chapter.variants || []).map(function (x) { return x.id; }),
+      };
+    }
+    if (item.target_type === "note") {
+      return {
+        group: "notes:" + prefix,
+        ids: (state.chapter.notes || []).map(function (x) { return x.id; }),
+      };
+    }
+    if (state.mode === "pua" || item.source_id === "PUA") {
+      return {
+        group: "pua:" + prefix,
+        ids: (state.chapter.pua_fragments || []).map(function (x) { return x.id; }),
+      };
+    }
+    return {
+      group: "hir:" + prefix,
+      ids: (state.chapter.hir_fragments || []).map(function (x) { return x.id; }),
+    };
   }
 
-  function applyZoom() {
-    var img = el("page-image");
-    var label = el("zoom-label");
-    if (!img.src) { return; }
-    if (state.fit) {
-      img.classList.add("fit");
-      label.textContent = "Ajustar";
+  function itemLabel(item) {
+    if (item.target_type === "variant") {
+      var extra = item.entry_number && item.entry_number !== "—" ? " · entrada " + item.entry_number : "";
+      return "PUV · " + item.variant_id + extra;
+    }
+    if (item.target_type === "note") {
+      return item.label || item.id;
+    }
+    if (item.kind === "pua_fragment") {
+      return "PUA · v. " + (item.verse !== null && item.verse !== undefined ? item.verse : "—") +
+        " · fragmento " + item.seq + (item.section_marker ? " · sección " + item.section_marker : "");
+    }
+    return "HIR · " + item.passage_id + (item.section_marker ? " · sección " + item.section_marker : "");
+  }
+
+  function itemMeta(item) {
+    var bits = [];
+    if (item.target_type === "variant") {
+      bits.push(item.passage_id);
+      if (item.printed_page) { bits.push("PUV p. impresa " + item.printed_page); }
+      if (item.pdf_page) { bits.push("PDF " + item.pdf_page); }
     } else {
-      img.classList.remove("fit");
-      var baseWidth = Math.max(300, Math.round(img.parentElement.clientWidth - 26));
-      img.style.width = Math.round(baseWidth * state.zoom) + "px";
-      label.textContent = Math.round(state.zoom * 100) + "%";
+      if (item.pages && item.pages.length) { bits.push("PDF " + item.pages.join(", ")); }
+      if (item.target_type === "note" && item.anchor) { bits.push("junto a: " + item.anchor); }
+      if (item.target_type === "note" && item.passage_id) { bits.push(item.passage_id); }
+    }
+    return bits.join(" · ");
+  }
+
+  function addBadge(container, className, text) {
+    container.appendChild(textNode("span", "badge " + (className || ""), text));
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    document.querySelectorAll(".mode-tab").forEach(function (button) {
+      var active = button.dataset.mode === mode;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-selected", String(active));
+    });
+    state.selectedId = null;
+    state.viewer.itemId = null;
+    renderList();
+    var items = visibleItems();
+    if (items.length) {
+      state.selectedId = items[0].id;
+      updateActiveCards();
+      state.viewer.itemId = items[0].id;
+      showViewerForItem(items[0]);
+    } else {
+      clearViewer("No hay elementos en esta vista.");
     }
   }
 
-  function renderNotes(page) {
-    var container = el("notes-view");
-    container.textContent = "";
-    if (page.marginalia && page.marginalia.length) {
-      var box = textNode("div", "notes-box");
-      box.appendChild(textNode("h4", null, "Notas al margen (" + page.marginalia.length + ")"));
-      var ul = document.createElement("ul");
-      page.marginalia.forEach(function (item) {
-        var li = document.createElement("li");
-        var side = { left: "izquierda", right: "derecha", top: "arriba", bottom: "abajo", interlinear: "interlineal", other: "otro" }[item.side] || item.side || "—";
-        li.appendChild(document.createTextNode("Margen " + side + " "));
-        if (item.anchor) { li.appendChild(textNode("span", "anchor", "junto a: " + item.anchor)); }
-        li.appendChild(textNode("div", "note-text", item.text || ""));
-        ul.appendChild(li);
-      });
-      box.appendChild(ul);
-      container.appendChild(box);
-    }
-    if (page.footnotes && page.footnotes.length) {
-      var fbox = textNode("div", "notes-box");
-      fbox.appendChild(textNode("h4", null, "Notas a pie de página (" + page.footnotes.length + ")"));
-      var ful = document.createElement("ul");
-      page.footnotes.forEach(function (item) {
-        var li = document.createElement("li");
-        li.appendChild(textNode("strong", null, item.label || "—"));
-        li.appendChild(textNode("div", "note-text", item.text || ""));
-        ful.appendChild(li);
-      });
-      fbox.appendChild(ful);
-      container.appendChild(fbox);
+  function updateActiveCards() {
+    document.querySelectorAll(".item-card").forEach(function (card) {
+      card.classList.toggle("active", card.dataset.id === state.selectedId);
+    });
+  }
+
+  function selectItem(id, options) {
+    options = options || {};
+    var item = findItemById(id);
+    if (!item) { return; }
+    var changed = state.selectedId !== id;
+    state.selectedId = id;
+    updateActiveCards();
+    if (!options.silent && (changed || state.viewer.itemId !== id)) {
+      state.viewer.itemId = id;
+      showViewerForItem(item);
     }
   }
 
-  function renderFragments(page) {
-    var container = el("fragment-view");
+  function renderChapterHeader() {
+    var chapter = state.chapter;
+    if (!chapter) { return; }
+    var title = chapter.hir_title || chapter.pua_title || "";
+    el("chapter-title").textContent = "Cap. " + chapter.chapter + (title ? " · " + title : "");
+    var counts = chapter.counts || {};
+    el("chapter-meta").textContent =
+      (counts.hir_fragments || 0) + " secciones HIR · " +
+      (counts.pua_fragments || 0) + " fragmentos PUA · " +
+      (counts.notes || 0) + " notas · " +
+      (counts.variants || 0) + " variantes PUV · " +
+      "borrador mecánico, revisión humana pendiente";
+    el("count-hir").textContent = "(" + (counts.hir_fragments || 0) + ")";
+    el("count-pua").textContent = "(" + (counts.pua_fragments || 0) + ")";
+    el("count-variants").textContent = "(" + (counts.variants || 0) + ")";
+    el("count-notes").textContent = "(" + (counts.notes || 0) + ")";
+    el("mode-hint").textContent =
+      state.mode === "variants"
+        ? "Edita lema y lecturas; clic para ver la página PUV"
+        : "Edita el texto; clic para ver la página";
+    updateLayerStatus();
+  }
+
+  function renderList() {
+    var container = el("item-list");
     container.textContent = "";
-    if (!page.fragments || !page.fragments.length) {
-      container.appendChild(textNode("p", "muted", "Esta página no tiene texto para mostrar."));
+    var items = visibleItems();
+    if (!items.length) {
+      var message = state.mode === "variants"
+        ? "No hay variantes PUV activas para este capítulo."
+        : state.mode === "notes"
+          ? "No hay notas para este capítulo."
+          : "No hay elementos que mostrar con el filtro actual.";
+      container.appendChild(textNode("p", "empty-list", message));
       return;
     }
-    page.fragments.forEach(function (fragment) {
-      var card = textNode("article", "fragment" + (state.selectedFragment === fragment.fragment_id ? " active" : ""));
-      card.tabIndex = 0;
-      card.appendChild(textNode("span", "fragment-label", "Fragmento provisional " + fragment.ordinal + " · " + fragment.fragment_id));
-      card.appendChild(textNode("div", "fragment-text", fragment.text));
-      function select() {
-        state.selectedFragment = state.selectedFragment === fragment.fragment_id ? null : fragment.fragment_id;
-        renderFragments(page);
-        if (state.selectedFragment) {
-          var all = container.querySelectorAll(".fragment-text");
-          var index = page.fragments.findIndex(function (f) { return f.fragment_id === state.selectedFragment; });
-          if (all[index]) { all[index].scrollIntoView({ block: "nearest", behavior: "smooth" }); }
-        }
+    items.forEach(function (item) {
+      container.appendChild(
+        item.target_type === "variant" ? buildVariantCard(item) : buildFragmentCard(item)
+      );
+    });
+    container.querySelectorAll("textarea").forEach(autoGrow);
+  }
+
+  function buildCardHeader(item) {
+    var card = document.createElement("article");
+    var classes = ["item-card"];
+    if (item.target_type === "variant") { classes.push("variant-card"); }
+    if (item.id === state.selectedId) { classes.push("active"); }
+    var role = item.role || "";
+    if (item.target_type === "note" || (role && role !== "main_text")) { classes.push("nonmain"); }
+    if (role === "excluded" || item.review_status === "superseded") { classes.push("excluded"); }
+    card.className = classes.join(" ");
+    card.dataset.id = item.id;
+
+    var head = textNode("div", "item-head");
+    var select = textNode("button", "item-select", itemLabel(item));
+    select.type = "button";
+    select.addEventListener("click", function () { selectItem(item.id); });
+    head.appendChild(select);
+
+    var actions = textNode("div", "item-actions");
+    var group = groupForItem(item);
+    var index = group.ids.indexOf(item.id);
+    var up = textNode("button", null, "↑");
+    up.type = "button";
+    up.title = "Subir";
+    up.setAttribute("aria-label", "Subir " + itemLabel(item));
+    up.disabled = index <= 0;
+    up.addEventListener("click", function (ev) { ev.stopPropagation(); saveReorder(item, -1); });
+    var down = textNode("button", null, "↓");
+    down.type = "button";
+    down.title = "Bajar";
+    down.setAttribute("aria-label", "Bajar " + itemLabel(item));
+    down.disabled = index < 0 || index >= group.ids.length - 1;
+    down.addEventListener("click", function (ev) { ev.stopPropagation(); saveReorder(item, 1); });
+    var restore = textNode("button", null, "Restaurar");
+    restore.type = "button";
+    restore.disabled = !item.edited;
+    restore.title = "Restaurar la versión original";
+    restore.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      restoreItem(item);
+    });
+    actions.appendChild(up);
+    actions.appendChild(down);
+    actions.appendChild(restore);
+    head.appendChild(actions);
+    card.appendChild(head);
+
+    var meta = textNode("div", "item-meta");
+    var metaText = itemMeta(item);
+    if (metaText) { meta.appendChild(document.createTextNode(metaText)); }
+    if (item.edited) { addBadge(meta, "badge-edited", "editado"); }
+    if (item.role && item.role !== "main_text") {
+      addBadge(meta, "badge-nonmain", "no principal · " + (ROLE_LABELS[item.role] || item.role));
+    }
+    card.appendChild(meta);
+    card.addEventListener("click", function (ev) {
+      if (ev.target && ["TEXTAREA", "BUTTON", "SELECT", "INPUT", "A"].indexOf(ev.target.tagName) >= 0) { return; }
+      selectItem(item.id);
+    });
+    return card;
+  }
+
+  function buildFragmentCard(item) {
+    var card = buildCardHeader(item);
+    var textarea = document.createElement("textarea");
+    textarea.className = "item-text";
+    textarea.value = item.text || "";
+    textarea.rows = 1;
+    textarea.spellcheck = false;
+    textarea.setAttribute("aria-label", "Texto de " + itemLabel(item));
+    textarea.addEventListener("focus", function () { selectItem(item.id, { silent: true }); });
+    textarea.addEventListener("input", function () { autoGrow(textarea); });
+    var saved = textNode("span", "saved-state", item.edited ? "editado" : "");
+    textarea.addEventListener("change", function () {
+      saveText(item, textarea.value, textarea, saved);
+    });
+    card.appendChild(textarea);
+
+    var foot = textNode("div", "item-foot");
+    var roleRow = textNode("label", "role-row", "Rol ");
+    var roleSelect = document.createElement("select");
+    roleSelect.className = "role-select";
+    roleSelect.setAttribute("aria-label", "Rol de " + itemLabel(item));
+    Object.keys(ROLE_LABELS).forEach(function (role) {
+      var option = document.createElement("option");
+      option.value = role;
+      option.textContent = ROLE_LABELS[role];
+      roleSelect.appendChild(option);
+    });
+    roleSelect.value = item.role || (item.target_type === "note" ? "note" : "main_text");
+    roleSelect.addEventListener("change", function () {
+      saveRole(item, roleSelect.value, saved);
+    });
+    roleRow.appendChild(roleSelect);
+    foot.appendChild(roleRow);
+    foot.appendChild(saved);
+    card.appendChild(foot);
+    return card;
+  }
+
+  function buildVariantCard(item) {
+    var card = buildCardHeader(item);
+    var meta = card.querySelector(".item-meta");
+    (item.categories || []).forEach(function (category) { addBadge(meta, "badge-role", category); });
+    addBadge(meta, "", "estado: " + (item.review_status || "needs_review"));
+
+    var block = textNode("div", "variant-block");
+    var baseField = textNode("div", "variant-field");
+    var baseLabel = textNode("label", null, "Lema / lectura base");
+    baseField.appendChild(baseLabel);
+    var baseArea = document.createElement("textarea");
+    baseArea.value = item.base_text || "";
+    baseArea.rows = 1;
+    baseArea.spellcheck = false;
+    baseArea.setAttribute("aria-label", "Lema de " + item.variant_id);
+    baseArea.addEventListener("focus", function () { selectItem(item.id, { silent: true }); });
+    baseArea.addEventListener("input", function () { autoGrow(baseArea); });
+    var baseSaved = textNode("span", "saved-state", item.edited_fields && item.edited_fields.indexOf("base_text") >= 0 ? "editado" : "");
+    baseArea.addEventListener("change", function () {
+      saveVariantField(item, "base_text", baseArea.value, baseArea, baseSaved);
+    });
+    baseField.appendChild(baseArea);
+    var baseFoot = textNode("div", "reading-tools");
+    baseFoot.appendChild(baseSaved);
+    baseField.appendChild(baseFoot);
+    block.appendChild(baseField);
+
+    (item.readings || []).forEach(function (reading) {
+      var field = textNode("div", "variant-field");
+      var label = textNode("label", null);
+      label.appendChild(document.createTextNode(
+        "Lectura " + reading.reading_id + (reading.is_base_reading ? " · base" : "")
+      ));
+      var attrBits = [];
+      if (reading.attribution_labels && reading.attribution_labels.length) {
+        attrBits = reading.attribution_labels;
+      } else if (reading.collective_expressions && reading.collective_expressions.length) {
+        attrBits = reading.collective_expressions;
+      } else if (reading.witness_ids_explicit && reading.witness_ids_explicit.length) {
+        attrBits = reading.witness_ids_explicit;
       }
-      card.addEventListener("click", select);
-      card.addEventListener("keydown", function (ev) {
-        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(); }
+      if (attrBits.length) {
+        label.appendChild(textNode("span", "attr", attrBits.join(", ")));
+      }
+      field.appendChild(label);
+      var area = document.createElement("textarea");
+      area.value = reading.text === null || reading.text === undefined ? "" : reading.text;
+      area.rows = 1;
+      area.spellcheck = false;
+      if (reading.text === null || reading.text === undefined) {
+        area.placeholder = "(omisión / sin texto)";
+      }
+      area.setAttribute("aria-label", "Lectura " + reading.reading_id + " de " + item.variant_id);
+      area.addEventListener("focus", function () { selectItem(item.id, { silent: true }); });
+      area.addEventListener("input", function () { autoGrow(area); });
+      var saved = textNode("span", "saved-state", reading.edited ? "editado" : "");
+      area.addEventListener("change", function () {
+        saveVariantField(item, "reading:" + reading.reading_id, area.value, area, saved);
       });
-      container.appendChild(card);
+      field.appendChild(area);
+      var tools = textNode("div", "reading-tools");
+      tools.appendChild(saved);
+      field.appendChild(tools);
+      block.appendChild(field);
+    });
+    card.appendChild(block);
+
+    var foot = textNode("div", "item-foot");
+    var statusRow = textNode("label", "role-row", "Estado de revisión ");
+    var statusSelect = document.createElement("select");
+    statusSelect.className = "status-select";
+    statusSelect.setAttribute("aria-label", "Estado de revisión de " + item.variant_id);
+    Object.keys(REVIEW_LABELS).forEach(function (status) {
+      var opt = document.createElement("option");
+      opt.value = status;
+      opt.textContent = REVIEW_LABELS[status];
+      statusSelect.appendChild(opt);
+    });
+    statusSelect.value = item.review_status || "needs_review";
+    statusSelect.addEventListener("change", function () {
+      saveReviewStatus(item, statusSelect.value);
+    });
+    statusRow.appendChild(statusSelect);
+    foot.appendChild(statusRow);
+    var savedState = textNode("span", "saved-state", item.edited ? "editado" : "");
+    foot.appendChild(savedState);
+    card.appendChild(foot);
+
+    (item.commentaries || []).forEach(function (commentary) {
+      card.appendChild(textNode("p", "variant-comment", "Comentario PUV (" + (commentary.kind || "nota") + "): " + (commentary.text || "")));
+    });
+    if (item.notes && item.notes.length) {
+      card.appendChild(textNode("p", "variant-notes", item.notes.join(" · ")));
+    }
+    return card;
+  }
+
+  function postEvent(payload, options) {
+    options = options || {};
+    setSaveStatus("Guardando en capa local…", "");
+    return api("/api/workbench/book1/events", { method: "POST", body: payload })
+      .then(function (result) {
+        setSaveStatus("Guardado en capa local", "ok");
+        if (options.reload) {
+          return loadChapter(state.chapterNumber, {
+            selectId: options.selectId || state.selectedId,
+            keepViewer: true,
+          });
+        }
+        if (state.chapter && state.chapter.editing) {
+          state.chapter.editing.events_count += 1;
+          state.chapter.editing.last_event_at = result.event.created_at;
+          updateLayerStatus();
+        }
+        return result;
+      })
+      .catch(function (err) {
+        setSaveStatus("Error al guardar: " + err.message, "err");
+        throw err;
+      });
+  }
+
+  function markCardEdited(item, savedNode) {
+    var wasEdited = Boolean(item.edited);
+    item.edited = true;
+    if (!item.edited_fields) { item.edited_fields = []; }
+    if (item.edited_fields.indexOf("text") < 0) { item.edited_fields.push("text"); }
+    if (!wasEdited && state.chapter && state.chapter.counts) {
+      state.chapter.counts.edited = (state.chapter.counts.edited || 0) + 1;
+      updateLayerStatus();
+    }
+    if (savedNode) { savedNode.textContent = "guardado ✓"; savedNode.className = "saved-state ok"; }
+    var card = document.querySelector('.item-card[data-id="' + CSS.escape(item.id) + '"]');
+    if (card && !card.querySelector(".badge-edited")) {
+      var meta = card.querySelector(".item-meta");
+      if (meta) { addBadge(meta, "badge-edited", "editado"); }
+    }
+  }
+
+  function saveText(item, value, textarea, savedNode) {
+    if (value === (item.text || "")) { return; }
+    var old = item.text || "";
+    savedNode.textContent = "guardando…";
+    savedNode.className = "saved-state";
+    postEvent({
+      chapter: state.chapterNumber,
+      target_type: item.target_type,
+      target_id: item.id,
+      action: "set_text",
+      value: value,
+    }).then(function () {
+      item.text = value;
+      markCardEdited(item, savedNode);
+    }).catch(function () {
+      textarea.value = old;
+      savedNode.textContent = "error de guardado";
+      savedNode.className = "saved-state err";
     });
   }
 
-  function renderPage(page) {
-    state.current = page;
-    state.selectedFragment = null;
-    el("empty-state").hidden = true;
-    el("book1-view").hidden = true;
-    el("page-view").hidden = false;
-    el("page-title").textContent = page.source_id + " · PDF " + page.pdf_page + (page.printed_page ? " · página impresa " + page.printed_page : "");
-    el("page-meta").textContent = "Fragmentos provisionales: " + page.fragments.length + " · estado mecánico: " + (page.status || "—");
-    updateActiveButton();
+  function saveRole(item, role, savedNode) {
+    if (!role || role === item.role) { return; }
+    savedNode.textContent = "guardando…";
+    postEvent({
+      chapter: state.chapterNumber,
+      target_type: item.target_type,
+      target_id: item.id,
+      action: "set_role",
+      value: role,
+    }, { reload: true }).catch(function () {
+      savedNode.textContent = "error de guardado";
+      savedNode.className = "saved-state err";
+    });
+  }
 
-    var img = el("page-image");
-    var missing = el("image-missing");
+  function saveVariantField(item, field, value, textarea, savedNode) {
+    var old;
+    if (field === "base_text") {
+      old = item.base_text || "";
+    } else {
+      var readingId = field.slice("reading:".length);
+      var reading = (item.readings || []).find(function (r) { return r.reading_id === readingId; });
+      old = reading && reading.text !== null && reading.text !== undefined ? reading.text : "";
+    }
+    if (value === old) { return; }
+    savedNode.textContent = "guardando…";
+    savedNode.className = "saved-state";
+    postEvent({
+      chapter: state.chapterNumber,
+      target_type: "variant",
+      target_id: item.id,
+      action: "set_field",
+      field: field,
+      value: value,
+    }, { reload: true }).catch(function () {
+      textarea.value = old;
+      savedNode.textContent = "error de guardado";
+      savedNode.className = "saved-state err";
+    });
+  }
+
+  function saveReviewStatus(item, status) {
+    if (!status || status === item.review_status) { return; }
+    postEvent({
+      chapter: state.chapterNumber,
+      target_type: "variant",
+      target_id: item.id,
+      action: "set_review_status",
+      value: status,
+    }, { reload: true }).catch(function () {});
+  }
+
+  function saveReorder(item, delta) {
+    var group = groupForItem(item);
+    var index = group.ids.indexOf(item.id);
+    var target = index + delta;
+    if (index < 0 || target < 0 || target >= group.ids.length) { return; }
+    var ids = group.ids.slice();
+    ids[index] = ids[target];
+    ids[target] = item.id;
+    postEvent({
+      chapter: state.chapterNumber,
+      target_type: "order",
+      target_id: group.group,
+      action: "reorder",
+      value: ids,
+    }, { reload: true, selectId: item.id }).catch(function () {});
+  }
+
+  function restoreItem(item) {
+    if (!item.edited) { return; }
+    postEvent({
+      chapter: state.chapterNumber,
+      target_type: item.target_type,
+      target_id: item.id,
+      action: "restore",
+    }, { reload: true, selectId: item.id }).catch(function () {});
+  }
+
+  // -------------------------------------------------------------------------
+  // Visor de imagen (página y MSK)
+  // -------------------------------------------------------------------------
+
+  function clearViewer(message) {
+    el("viewer-title").textContent = "Sin fragmento seleccionado";
+    el("viewer-meta").textContent = "";
+    el("viewer-page-tabs").textContent = "";
+    el("viewer-image").hidden = true;
+    el("viewer-image").removeAttribute("src");
+    el("msk-wrap").hidden = true;
+    el("msk-image").hidden = true;
+    el("msk-viewer").hidden = true;
+    el("btn-msk").setAttribute("aria-pressed", "false");
+    el("viewer-missing").hidden = false;
+    el("viewer-missing").textContent = message || "Selecciona un fragmento para ver su página.";
+    el("viewer-note").textContent = "";
+  }
+
+  function viewerDescription(item) {
+    var bits = [];
+    if (item.target_type === "variant") {
+      bits.push(item.passage_id);
+      if (item.printed_page) { bits.push("PUV p. " + item.printed_page); }
+      if (item.pdf_page) { bits.push("PDF " + item.pdf_page); }
+      if (item.entry_number && item.entry_number !== "—") { bits.push("entrada " + item.entry_number); }
+    } else {
+      if (item.target_type === "note") { bits.push(item.kind || "nota"); }
+      if (item.pages && item.pages.length) { bits.push("PDF " + item.pages.join(", ")); }
+      if (item.passage_id) { bits.push(item.passage_id); }
+    }
+    return bits.join(" · ");
+  }
+
+  function renderPageTabs() {
+    var container = el("viewer-page-tabs");
+    container.textContent = "";
+    var pages = state.viewer.pages || [];
+    if (pages.length <= 1) { return; }
+    pages.forEach(function (page, index) {
+      var button = textNode("button", "page-tab" + (index === state.viewer.index ? " active" : ""), "PDF " + page.pdf_page);
+      button.type = "button";
+      button.setAttribute("role", "tab");
+      button.setAttribute("aria-selected", String(index === state.viewer.index));
+      button.addEventListener("click", function () { loadViewerPage(index); });
+      container.appendChild(button);
+    });
+  }
+
+  function loadViewerPage(index) {
+    var pages = state.viewer.pages || [];
+    var img = el("viewer-image");
+    var missing = el("viewer-missing");
+    if (!pages.length) {
+      img.hidden = true;
+      img.removeAttribute("src");
+      missing.hidden = false;
+      missing.textContent = "Este elemento no tiene página asociada.";
+      return;
+    }
+    state.viewer.index = index;
+    var page = pages[index];
     if (page.image_url) {
       img.hidden = false;
       missing.hidden = true;
-      img.onload = function () { state.fit = true; applyZoom(); };
-      img.src = page.image_url + "?v=" + Date.now();
-      img.alt = "Página PDF " + page.pdf_page + " de " + page.source_id;
+      img.onload = function () { applyZoom(); };
+      img.onerror = function () {
+        img.hidden = true;
+        missing.hidden = false;
+        missing.textContent = "No se pudo cargar la imagen de la página PDF " + page.pdf_page + ".";
+      };
+      img.src = page.image_url;
+      img.alt = "Imagen de la página PDF " + page.pdf_page;
     } else {
       img.hidden = true;
+      img.removeAttribute("src");
       missing.hidden = false;
+      missing.textContent = "No hay imagen renderizada para la página PDF " + page.pdf_page + ".";
     }
-
-    renderFragments(page);
-    el("full-view").textContent = "";
-    var pre = textNode("pre", "full-text", page.reading_text || "");
-    el("full-view").appendChild(pre);
-    renderNotes(page);
-
-    var dip = el("diplomatic-view");
-    dip.textContent = "";
-    dip.appendChild(textNode("pre", "diplomatic-text", page.diplomatic_text || ""));
-    dip.hidden = !state.showDiplomatic;
-    el("btn-diplomatic").setAttribute("aria-pressed", String(state.showDiplomatic));
-
-    var tech = el("technical-panel");
-    tech.textContent = "";
-    tech.hidden = !state.showTechnical;
-    if (state.showTechnical) {
-      tech.appendChild(textNode("p", null, "Origen: " + page.run_id + " · artefacto: " + page.artifact_path));
-      tech.appendChild(textNode("p", null, "Líneas: " + page.lines_count + " · signos de puntuación: " + page.punctuation_signs + " · avisos automáticos: " + page.warnings.length));
-      if (page.warnings.length) {
-        var ul = document.createElement("ul");
-        page.warnings.forEach(function (w) { ul.appendChild(textNode("li", null, w)); });
-        tech.appendChild(ul);
-      }
-    }
-    el("btn-technical").setAttribute("aria-pressed", String(state.showTechnical));
-
-    applyMskAvailability(page);
-    var grid = el("compare-grid");
-    var mpanel = el("manuscript-panel");
-    mpanel.hidden = !page.manuscript_available && !state.showManuscript;
-    grid.classList.toggle("has-manuscript", state.showManuscript);
-    el("btn-manuscript").setAttribute("aria-pressed", String(state.showManuscript));
-    if (!state.showManuscript) { mpanel.hidden = true; } else { mpanel.hidden = false; }
+    renderPageTabs();
   }
 
-  function applyMskAvailability(page) {
-    var info = state.mskInfo;
-    var available = Boolean((info && info.available) || (page && page.manuscript_available));
-    el("manuscript-note").textContent = (page && page.manuscript_note) || (info && info.note) || "";
-    el("msk-viewer").hidden = !available;
-    el("manuscript-placeholder").hidden = available;
-    if (available && info) {
-      el("msk-note").textContent = info.note || "";
-      el("msk-page-input").max = String(info.page_count || 270);
-      loadMskPage(state.mskPage);
-    }
+  function showViewerForItem(item) {
+    if (!item) { return; }
+    state.viewer.mode = "page";
+    state.viewer.itemId = item.id;
+    state.viewer.pages = item.page_links || [];
+    state.viewer.index = 0;
+    state.viewer.zoom = 1;
+    state.viewer.fit = true;
+    el("btn-msk").setAttribute("aria-pressed", "false");
+    el("msk-viewer").hidden = true;
+    el("msk-wrap").hidden = true;
+    el("msk-image").hidden = true;
+    el("msk-image").removeAttribute("src");
+    el("msk-chapter-note").hidden = true;
+    el("viewer-title").textContent = itemLabel(item);
+    el("viewer-meta").textContent = viewerDescription(item);
+    el("viewer-note").textContent = item.target_type === "variant"
+      ? "Página del aparato PUV. Texto editable a la izquierda; original PUV intacto."
+      : "Página completa de la fuente; usa el zoom y arrastra para contrastar.";
+    loadViewerPage(0);
   }
 
-  function loadMskPage(page) {
-    var info = state.mskInfo;
-    if (!info || !info.available) { return; }
-    var total = Number(info.page_count || 270);
-    var target = Math.max(1, Math.min(total, Number(page) || Number(info.default_pdf_page) || 31));
-    state.mskPage = target;
-    var img = el("msk-image");
-    var missing = el("msk-missing");
-    var label = el("msk-page-label");
-    if (label) { label.textContent = "PDF " + target + " de " + total; }
-    var input = el("msk-page-input");
-    if (input) { input.value = String(target); }
-    el("msk-prev").disabled = target <= 1;
-    el("msk-next").disabled = target >= total;
-    img.hidden = false;
-    missing.hidden = true;
-    img.onload = function () { img.hidden = false; missing.hidden = true; };
-    img.onerror = function () { img.hidden = true; missing.hidden = false; };
-    img.src = "/media/msk/" + target + "?v=" + Date.now();
-    img.alt = "Facsímil del manuscrito MSK, PDF " + target;
-    updateMskChapterNote(target);
-  }
-
-  function mskChapterLabel(chapter) {
-    var title = chapter.title_hir || chapter.incipit_ref_pua || "";
-    var bits = ["Cap. " + chapter.chapter + " · PDF " + chapter.pdf_page];
-    if (chapter.approx_line) {
-      bits.push("≈ línea " + chapter.approx_line);
+  function applyZoom() {
+    var scroll = el("viewer-scroll");
+    var isMsk = state.viewer.mode === "msk";
+    var img = isMsk ? el("msk-image") : el("viewer-image");
+    if (!img || img.hidden || !img.getAttribute("src")) { return; }
+    var label = el("zoom-label");
+    if (state.viewer.fit) {
+      img.classList.add("fit");
+      img.style.width = "";
+      label.textContent = "Ajustar";
+    } else {
+      img.classList.remove("fit");
+      var baseWidth = Math.max(260, scroll.clientWidth - 28);
+      img.style.width = Math.round(baseWidth * state.viewer.zoom) + "px";
+      label.textContent = Math.round(state.viewer.zoom * 100) + "%";
     }
-    if (chapter.approx_vertical_fraction !== null && chapter.approx_vertical_fraction !== undefined) {
-      bits.push(Math.round(Number(chapter.approx_vertical_fraction) * 100) + "% de la altura");
-    }
-    bits.push("estado " + (chapter.status || "pending_review"));
-    var detail = bits.join(" · ");
-    if (title) { detail += " · " + title; }
-    if (chapter.incipit_ref_pua) { detail += " — incipit ref.: " + chapter.incipit_ref_pua; }
-    if (chapter.notes && chapter.notes.length) { detail += " · " + chapter.notes.join(" "); }
-    return detail;
   }
 
   function updateMskChapterNote(page) {
@@ -264,260 +731,271 @@
     var chapters = info.chapters || [];
     var matches = chapters.filter(function (ch) { return Number(ch.pdf_page) === Number(page); });
     var note = el("msk-chapter-note");
-    var select = el("msk-chapter-select");
     if (matches.length) {
-      note.textContent = matches.map(mskChapterLabel).join("  |  ");
+      note.textContent = matches.map(function (ch) {
+        return "Cap. " + ch.chapter + " · PDF " + ch.pdf_page +
+          (ch.title_hir ? " · " + ch.title_hir : "") +
+          " · estado " + (ch.status || "pending_review");
+      }).join("  |  ");
       note.hidden = false;
     } else {
       note.textContent = "";
       note.hidden = true;
     }
+    var select = el("msk-chapter-select");
     if (select) {
-      if (matches.length === 1) {
-        select.value = String(matches[0].chapter);
-      } else {
-        select.value = "";
-      }
+      select.value = matches.length === 1 ? String(matches[0].chapter) : "";
     }
   }
 
-  function initMsk() {
-    api("/api/msk").then(function (info) {
-      state.mskInfo = info;
-      if (info && info.available) {
-        state.mskPage = Number(info.default_pdf_page) || 31;
-      }
-      var select = el("msk-chapter-select");
-      if (select && info && info.available) {
-        select.textContent = "";
-        var placeholder = document.createElement("option");
-        placeholder.value = "";
-        placeholder.textContent = "Ir a capítulo…";
-        select.appendChild(placeholder);
-        (info.chapters || []).forEach(function (ch) {
-          var option = document.createElement("option");
-          option.value = String(ch.chapter);
-          option.textContent = "Cap. " + ch.chapter + " · PDF " + ch.pdf_page +
-            (ch.title_hir ? " · " + ch.title_hir : "") + " (pendiente de revisión)";
-          select.appendChild(option);
-        });
-      }
-      applyMskAvailability(state.current);
-    }).catch(function (err) {
-      state.mskInfo = { available: false, note: "MSK no disponible: " + err };
-      applyMskAvailability(state.current);
-    });
-  }
-
-  function selectPage(source, pdfPage) {
-    var idx = state.pages.findIndex(function (p) { return p.source_id === source && p.pdf_page === Number(pdfPage); });
-    state.currentIndex = idx;
-    api("/api/page/" + encodeURIComponent(source) + "/" + Number(pdfPage))
-      .then(renderPage)
-      .catch(function (err) { console.error(err); });
-  }
-
-  function renderBook1Sidebar() {
-    var list = el("fragment-list");
-    list.textContent = "";
-    var chapter = state.book1Chapter;
-    if (!chapter || !chapter.matches || !chapter.matches.length) {
-      list.appendChild(textNode("p", "muted", "No hay fragmentos estructurados del Libro I."));
+  function loadMskPage(page) {
+    var info = state.mskInfo;
+    if (!info || !info.available) {
+      el("msk-missing").hidden = false;
+      el("msk-missing").textContent = "MSK no está disponible en la interfaz.";
       return;
     }
-    chapter.matches.forEach(function (match) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "fragment-link" + (state.book1Fragment && state.book1Fragment.passage_id === match.passage_id ? " active" : "");
-      btn.appendChild(textNode("span", "page-num", match.passage_id + (match.section_marker ? " · " + match.section_marker : "")));
-      btn.appendChild(textNode("span", "fragment-sim", match.pua_fragments.length + " v. PUA · " + Math.round((match.similarity || 0) * 100) + "%"));
-      btn.addEventListener("click", function () { showBook1Fragment(match.passage_id); });
-      list.appendChild(btn);
-    });
-  }
-
-  function setBook1Image(imgId, missingId, urls, labelId, pages) {
-    var img = el(imgId);
-    var missing = el(missingId);
-    el(labelId).textContent = "PDF " + (pages && pages.length ? pages.join(", ") : "—");
-    if (urls && urls.length) {
-      img.hidden = false;
-      missing.hidden = true;
-      img.src = urls[0] + "?v=" + Date.now();
-    } else {
+    var total = Number(info.page_count || 270);
+    var target = Math.max(1, Math.min(total, Number(page) || Number(info.default_pdf_page) || 31));
+    state.mskPage = target;
+    el("msk-page-input").value = String(target);
+    el("msk-page-label").textContent = "PDF " + target + " de " + total;
+    el("msk-prev").disabled = target <= 1;
+    el("msk-next").disabled = target >= total;
+    var img = el("msk-image");
+    var missing = el("msk-missing");
+    img.hidden = false;
+    missing.hidden = true;
+    img.onload = function () { applyZoom(); };
+    img.onerror = function () {
       img.hidden = true;
       missing.hidden = false;
-    }
+      missing.textContent = "No se pudo cargar la página MSK PDF " + target + ".";
+    };
+    img.src = "/media/msk/" + target + "?v=" + Date.now();
+    img.alt = "Facsímil del manuscrito MSK, PDF " + target;
+    updateMskChapterNote(target);
   }
 
-  function showBook1Fragment(passageId) {
-    var chapter = state.book1Chapter;
-    if (!chapter) { return; }
-    var match = chapter.matches.find(function (m) { return m.passage_id === passageId; });
-    if (!match) { return; }
-    state.book1Fragment = match;
-    el("empty-state").hidden = true;
-    el("page-view").hidden = true;
-    el("book1-view").hidden = false;
-    el("book1-title").textContent = "Cap. " + chapter.chapter + " · " + (chapter.hir_title || chapter.pua_title || "—") + " · " + match.passage_id;
-    el("book1-meta").textContent =
-      "HIR PDF " + (match.hir_pages.join(", ") || "—") +
-      " · PUA PDF " + (match.pua_pages.join(", ") || "—") +
-      " · " + match.pua_fragments.length + " versículo(s) PUA · similitud " +
-      (match.similarity !== null && match.similarity !== undefined ? match.similarity : "—") +
-      " · estado mecánico: " + chapter.status + " · revisión humana: no";
-    setBook1Image("hir-image", "hir-image-missing", match.hir_image_urls, "hir-pages-label", match.hir_pages);
-    setBook1Image("pua-image", "pua-image-missing", match.pua_image_urls, "pua-pages-label", match.pua_pages);
-
-    var container = el("book1-text");
-    container.textContent = "";
-    var hirCard = textNode("article", "fragment active");
-    hirCard.appendChild(textNode("span", "fragment-label", "HIR · " + match.passage_id + (match.section_marker ? " · sección " + match.section_marker : "")));
-    hirCard.appendChild(textNode("div", "fragment-text", match.hir_text || ""));
-    container.appendChild(hirCard);
-
-    match.pua_fragments.forEach(function (frag) {
-      var card = textNode("article", "fragment");
-      var label = "PUA · versículo " + (frag.verse !== null && frag.verse !== undefined ? frag.verse : "—");
-      if (frag.section_marker) { label += " · sección " + frag.section_marker; }
-      label += " · PDF " + (frag.pages.length ? frag.pages.join(", ") : "—");
-      card.appendChild(textNode("span", "fragment-label", label));
-      card.appendChild(textNode("div", "fragment-text", frag.text || ""));
-      container.appendChild(card);
-    });
-
-    if (chapter.hir_apparatus && chapter.hir_apparatus.length) {
-      var det = document.createElement("details");
-      det.className = "apparatus-box";
-      det.appendChild(textNode("summary", null, "Aparato crítico HIR separado (" + chapter.hir_apparatus.length + ")"));
-      chapter.hir_apparatus.forEach(function (block) {
-        det.appendChild(textNode("pre", "apparatus-text", "PDF " + block.pdf_page + "\n" + (block.text || "")));
-      });
-      container.appendChild(det);
+  function toggleMsk() {
+    var info = state.mskInfo;
+    if (!info || !info.available) {
+      el("viewer-note").textContent = (info && info.note) || "MSK no está disponible.";
+      return;
     }
-    renderBook1Sidebar();
+    if (state.viewer.mode === "msk") {
+      state.viewer.mode = "page";
+      state.viewer.zoom = 1;
+      state.viewer.fit = true;
+      el("btn-msk").setAttribute("aria-pressed", "false");
+      el("msk-viewer").hidden = true;
+      el("msk-wrap").hidden = true;
+      el("msk-image").hidden = true;
+      el("msk-chapter-note").hidden = true;
+      el("viewer-image").hidden = false;
+      el("viewer-missing").hidden = true;
+      loadViewerPage(state.viewer.index);
+      return;
+    }
+    state.viewer.mode = "msk";
+    state.viewer.zoom = 1;
+    state.viewer.fit = true;
+    el("btn-msk").setAttribute("aria-pressed", "true");
+    el("viewer-image").hidden = true;
+    el("viewer-missing").hidden = true;
+    el("msk-viewer").hidden = false;
+    el("msk-wrap").hidden = false;
+    el("viewer-page-tabs").textContent = "";
+    var target = state.mskPage || (state.chapter && state.chapter.msk_start_page) || info.default_pdf_page || 31;
+    el("viewer-note").textContent = "Facsímil MSK (ed. Ruelens, 1885): sin OCR ni colación automática; pendiente de revisión humana.";
+    loadMskPage(target);
   }
 
-  function loadBook1Chapter(number, showFirst) {
-    return api("/api/book1/chapters/" + encodeURIComponent(number))
+  // -------------------------------------------------------------------------
+  // Carga de capítulo
+  // -------------------------------------------------------------------------
+
+  function loadChapter(number, options) {
+    options = options || {};
+    return api("/api/workbench/book1/chapters/" + encodeURIComponent(number))
       .then(function (chapter) {
-        state.book1Chapter = chapter;
-        state.book1Fragment = null;
-        renderBook1Sidebar();
-        if (showFirst && chapter.matches && chapter.matches.length) {
-          showBook1Fragment(chapter.matches[0].passage_id);
+        state.chapter = chapter;
+        state.chapterNumber = chapter.chapter;
+        var keepId = options.selectId !== undefined ? options.selectId : state.selectedId;
+        if (options.keepViewer) {
+          // Conservar la vista y el visor; solo se refresca la lista/estado.
+          var existing = keepId ? findItemById(keepId) : null;
+          var vis = visibleItems();
+          if (!existing || !vis.some(function (item) { return item.id === keepId; })) {
+            keepId = vis.length ? vis[0].id : null;
+          }
+          state.selectedId = keepId;
+          renderChapterHeader();
+          renderList();
+          updateActiveCards();
+          if (state.chapter.msk_start_page && state.viewer.mode !== "msk") {
+            // No mover la página MSK mientras el usuario está en la página.
+          }
+          return chapter;
         }
+        // Capítulo nuevo o cambio de modo: página MSK al inicio del capítulo.
+        if (chapter.msk_start_page) { state.mskPage = chapter.msk_start_page; }
+        if (options.selectId === null) { state.selectedId = null; }
+        state.viewer.itemId = null;
+        renderChapterHeader();
+        var visible = visibleItems();
+        if (options.selectId && findItemById(options.selectId)) {
+          state.selectedId = options.selectId;
+        } else if (!state.selectedId || !findItemById(state.selectedId)) {
+          state.selectedId = visible.length ? visible[0].id : null;
+        }
+        renderList();
+        updateActiveCards();
+        if (state.selectedId) {
+          state.viewer.itemId = state.selectedId;
+          showViewerForItem(findItemById(state.selectedId));
+        } else {
+          clearViewer("No hay elementos en esta vista.");
+        }
+        return chapter;
       })
-      .catch(function (err) { console.error(err); });
+      .catch(function (err) {
+        setSaveStatus("Error al cargar capítulo: " + err.message, "err");
+        el("item-list").textContent = "No se pudo cargar el capítulo: " + err.message;
+        throw err;
+      });
   }
 
-  function initBook1() {
-    api("/api/book1/chapters").then(function (data) {
-      state.book1Chapters = data.chapters || [];
-      var select = el("chapter-select");
+  function populateChapterSelect() {
+    var select = el("chapter-select");
+    select.textContent = "";
+    state.chapters.forEach(function (chapter) {
+      var option = document.createElement("option");
+      option.value = String(chapter.chapter);
+      option.textContent = "Cap. " + chapter.chapter +
+        (chapter.hir_title ? " · " + chapter.hir_title : "");
+      select.appendChild(option);
+    });
+    select.addEventListener("change", function () {
+      state.mode = "hir";
+      document.querySelectorAll(".mode-tab").forEach(function (button) {
+        var active = button.dataset.mode === "hir";
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-selected", String(active));
+      });
+      loadChapter(Number(select.value), { selectId: null });
+    });
+  }
+
+  function initMskControls() {
+    var info = state.mskInfo;
+    if (!info || !info.available) { return; }
+    state.mskPage = Number(info.default_pdf_page) || 31;
+    var select = el("msk-chapter-select");
+    if (select) {
       select.textContent = "";
-      if (!state.book1Chapters.length) {
-        var opt = document.createElement("option");
-        opt.textContent = "Sin fragmentos estructurados";
-        select.appendChild(opt);
-        el("fragment-list").appendChild(textNode("p", "muted", "Ejecuta scripts/build_book1_fragments.py para generar la concordancia."));
-        return;
-      }
-      state.book1Chapters.forEach(function (ch) {
+      var placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Ir a capítulo…";
+      select.appendChild(placeholder);
+      (info.chapters || []).forEach(function (ch) {
         var option = document.createElement("option");
         option.value = String(ch.chapter);
-        option.textContent = "Cap. " + ch.chapter + (ch.hir_title ? " · " + ch.hir_title : "") +
-          " (" + ch.hir_fragment_count + " HIR / " + ch.pua_fragment_count + " PUA)";
+        option.textContent = "Cap. " + ch.chapter + " · PDF " + ch.pdf_page +
+          (ch.title_hir ? " · " + ch.title_hir : "") + " (pendiente de revisión)";
         select.appendChild(option);
       });
-      select.addEventListener("change", function () { loadBook1Chapter(Number(select.value), true); });
-      loadBook1Chapter(Number(state.book1Chapters[0].chapter), false);
-    }).catch(function (err) {
-      el("fragment-list").appendChild(textNode("p", "muted", "Sin fragmentos disponibles: " + err));
-    });
-  }
-
-  function setTab(tab) {
-    var fragments = tab === "fragments";
-    el("tab-fragments").classList.toggle("active", fragments);
-    el("tab-full").classList.toggle("active", !fragments);
-    el("fragment-view").hidden = !fragments;
-    el("full-view").hidden = fragments;
-  }
-
-  function bindControls() {
-    el("tab-fragments").addEventListener("click", function () { setTab("fragments"); });
-    el("tab-full").addEventListener("click", function () { setTab("full"); });
-    el("btn-manuscript").addEventListener("click", function () {
-      state.showManuscript = !state.showManuscript;
-      if (state.current) { renderPage(state.current); }
-    });
-    el("btn-diplomatic").addEventListener("click", function () {
-      state.showDiplomatic = !state.showDiplomatic;
-      if (state.current) { renderPage(state.current); }
-    });
-    el("btn-technical").addEventListener("click", function () {
-      state.showTechnical = !state.showTechnical;
-      if (state.current) { renderPage(state.current); }
-    });
-    el("zoom-in").addEventListener("click", function () {
-      state.fit = false; state.zoom = Math.min(4, state.zoom + 0.25); applyZoom();
-    });
-    el("zoom-out").addEventListener("click", function () {
-      state.fit = false; state.zoom = Math.max(0.5, state.zoom - 0.25); applyZoom();
-    });
-    el("zoom-fit").addEventListener("click", function () {
-      state.fit = true; applyZoom();
-    });
-    el("open-hir-page").addEventListener("click", function () {
-      if (state.book1Fragment && state.book1Fragment.hir_pages.length) {
-        selectPage("HIR", state.book1Fragment.hir_pages[0]);
-      }
-    });
-    el("open-pua-page").addEventListener("click", function () {
-      if (state.book1Fragment && state.book1Fragment.pua_pages.length) {
-        selectPage("PUA", state.book1Fragment.pua_pages[0]);
-      }
-    });
-    el("msk-prev").addEventListener("click", function () {
-      loadMskPage(state.mskPage - 1);
-    });
-    el("msk-next").addEventListener("click", function () {
-      loadMskPage(state.mskPage + 1);
-    });
+      select.addEventListener("change", function (ev) {
+        var chapterNumber = Number(ev.target.value);
+        if (!chapterNumber) { return; }
+        var chapter = (info.chapters || []).find(function (ch) {
+          return Number(ch.chapter) === chapterNumber;
+        });
+        if (chapter && state.viewer.mode === "msk") {
+          loadMskPage(Number(chapter.pdf_page));
+        }
+      });
+    }
+    el("msk-prev").addEventListener("click", function () { loadMskPage(state.mskPage - 1); });
+    el("msk-next").addEventListener("click", function () { loadMskPage(state.mskPage + 1); });
     el("msk-page-input").addEventListener("change", function (ev) {
       loadMskPage(Number(ev.target.value));
     });
-    el("msk-chapter-select").addEventListener("change", function (ev) {
-      var chapterNumber = Number(ev.target.value);
-      if (!chapterNumber || !state.mskInfo) { return; }
-      var chapter = (state.mskInfo.chapters || []).find(function (ch) {
-        return Number(ch.chapter) === chapterNumber;
-      });
-      if (chapter) { loadMskPage(Number(chapter.pdf_page)); }
+  }
+
+  function bindControls() {
+    document.querySelectorAll(".mode-tab").forEach(function (button) {
+      button.addEventListener("click", function () { setMode(button.dataset.mode); });
     });
-    document.addEventListener("keydown", function (ev) {
-      if (ev.target && ["INPUT", "TEXTAREA", "SELECT"].indexOf(ev.target.tagName) >= 0) { return; }
-      if (ev.key === "ArrowRight" && state.currentIndex >= 0 && state.currentIndex < state.pages.length - 1) {
-        var next = state.pages[state.currentIndex + 1];
-        selectPage(next.source_id, next.pdf_page);
-      } else if (ev.key === "ArrowLeft" && state.currentIndex > 0) {
-        var prev = state.pages[state.currentIndex - 1];
-        selectPage(prev.source_id, prev.pdf_page);
+    el("only-main").addEventListener("change", function (ev) {
+      state.onlyMain = Boolean(ev.target.checked);
+      var visible = visibleItems();
+      if (state.selectedId && !visible.some(function (item) { return item.id === state.selectedId; })) {
+        state.selectedId = null;
+        state.viewer.itemId = null;
       }
+      renderList();
+      updateActiveCards();
+    });
+    document.querySelectorAll("#zoom-in, #zoom-out, #zoom-fit").forEach(function (button) {
+      button.addEventListener("click", function () {
+        if (button.id === "zoom-fit") {
+          state.viewer.fit = true;
+          state.viewer.zoom = 1;
+        } else {
+          state.viewer.fit = false;
+          state.viewer.zoom = Math.max(0.5, Math.min(4, state.viewer.zoom + (button.id === "zoom-in" ? 0.25 : -0.25)));
+        }
+        applyZoom();
+      });
+    });
+    el("btn-msk").addEventListener("click", toggleMsk);
+    var scroll = el("viewer-scroll");
+    scroll.addEventListener("mousedown", function (ev) {
+      if (ev.button !== 0 || ev.target.tagName !== "IMG") { return; }
+      state.drag = {
+        x: ev.clientX,
+        y: ev.clientY,
+        left: scroll.scrollLeft,
+        top: scroll.scrollTop,
+      };
+      scroll.classList.add("dragging");
+      ev.preventDefault();
+    });
+    window.addEventListener("mousemove", function (ev) {
+      if (!state.drag) { return; }
+      scroll.scrollLeft = state.drag.left - (ev.clientX - state.drag.x);
+      scroll.scrollTop = state.drag.top - (ev.clientY - state.drag.y);
+    });
+    window.addEventListener("mouseup", function () {
+      state.drag = null;
+      scroll.classList.remove("dragging");
     });
   }
 
-  api("/api/pages").then(function (data) {
-    state.pages = data.pages || [];
-    renderSidebar();
-    if (state.pages.length) {
-      selectPage(state.pages[0].source_id, state.pages[0].pdf_page);
-    }
-  }).catch(function (err) {
-    el("page-list").textContent = "No se pudieron cargar las páginas: " + err;
-  });
-  bindControls();
-  initMsk();
-  initBook1();
+  function init() {
+    bindControls();
+    Promise.all([
+      api("/api/book1/chapters"),
+      api("/api/msk").catch(function (err) {
+        return { available: false, note: "MSK no disponible: " + err.message };
+      }),
+    ]).then(function (results) {
+      state.chapters = results[0].chapters || [];
+      state.mskInfo = results[1];
+      populateChapterSelect();
+      initMskControls();
+      if (!state.chapters.length) {
+        el("item-list").appendChild(textNode("p", "empty-list", "No hay capítulos estructurados del Libro I. Ejecuta scripts/build_book1_fragments.py."));
+        return;
+      }
+      el("chapter-select").value = String(state.chapters[0].chapter);
+      loadChapter(Number(state.chapters[0].chapter), {});
+    }).catch(function (err) {
+      setSaveStatus("Error de carga: " + err.message, "err");
+      el("item-list").textContent = "No se pudo iniciar la mesa de trabajo: " + err.message;
+    });
+  }
+
+  init();
 })();

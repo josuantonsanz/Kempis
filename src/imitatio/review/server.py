@@ -13,7 +13,7 @@ import mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 import webbrowser
 
 from imitatio.review.library import (
@@ -25,6 +25,11 @@ from imitatio.review.library import (
     page_image_path,
     render_msk_page_png,
     resolve_runs,
+)
+from imitatio.review.workbench import (
+    build_workbench_chapter,
+    list_workbench_events,
+    record_workbench_event,
 )
 
 ASSETS_DIR = Path(__file__).resolve().parent / "assets"
@@ -115,6 +120,32 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
                 return
             self._send_text(404, "Capítulo inválido")
             return
+        if path == "/api/workbench/book1/events":
+            query = parse_qs(urlparse(self.path).query)
+            raw_chapter = (query.get("chapter") or [None])[0]
+            chapter_filter = None
+            if raw_chapter:
+                if not str(raw_chapter).isdigit():
+                    self._send_text(400, "Capítulo inválido")
+                    return
+                chapter_filter = int(raw_chapter)
+            self._send_json(
+                200, {"events": list_workbench_events(self.project_root, chapter_filter)}
+            )
+            return
+        if path.startswith("/api/workbench/book1/chapters/"):
+            raw = path[len("/api/workbench/book1/chapters/") :].strip("/")
+            if raw.isdigit():
+                chapter = build_workbench_chapter(
+                    self.project_root, int(raw), self.run_ids
+                )
+                if chapter is not None:
+                    self._send_json(200, chapter)
+                else:
+                    self._send_json(404, {"error": "Capítulo sin fragmentos estructurados"})
+                return
+            self._send_text(404, "Capítulo inválido")
+            return
         if path.startswith("/media/page/"):
             parts = path[len("/media/page/") :].split("/")
             if len(parts) == 2 and parts[1].isdigit():
@@ -145,6 +176,33 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
             self._send_json(200, {"status": "ok", "root": str(self.project_root)})
             return
         self._send_text(404, "No encontrado")
+
+    def do_POST(self) -> None:  # noqa: N802
+        path = unquote(urlparse(self.path).path)
+        if path != "/api/workbench/book1/events":
+            self._send_text(404, "No encontrado")
+            return
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            length = 0
+        if length <= 0 or length > 250_000:
+            self._send_json(400, {"error": "Cuerpo de evento vacío o demasiado grande"})
+            return
+        try:
+            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            self._send_json(400, {"error": f"JSON inválido: {exc}"})
+            return
+        try:
+            event = record_workbench_event(self.project_root, payload)
+        except ValueError as exc:
+            self._send_json(400, {"error": str(exc)})
+            return
+        except Exception as exc:  # pragma: no cover - defensa local
+            self._send_json(500, {"error": f"No se pudo guardar el evento: {exc}"})
+            return
+        self._send_json(200, {"ok": True, "event": event})
 
 
 def make_server(

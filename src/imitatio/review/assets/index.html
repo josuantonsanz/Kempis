@@ -3,171 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IMITATIO · Revisión local</title>
+<title>IMITATIO · Mesa de trabajo local</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/app.css">
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
     <span class="wordmark">IMITATIO</span>
-    <span class="subtitle">Revisión local · prototipo</span>
+    <span class="subtitle">Mesa de trabajo local · Libro I</span>
   </div>
-  <span class="status-chip">Borrador mecánico · sin revisión humana</span>
+  <div class="topbar-right">
+    <span id="save-status" class="status-chip" role="status">Capa local de trabajo · originales intactos</span>
+  </div>
 </header>
 
-<div class="layout">
-  <aside class="sidebar" aria-label="Fuentes y páginas">
-    <div class="sidebar-head">
-      <h1>Libro I · páginas y fragmentos</h1>
-      <p class="muted">HIR, PUA y PUV · OCR mecánico sin revisar</p>
-    </div>
-    <details class="book1-panel" open>
-      <summary>Fragmentos HIR↔PUA (capítulos 1–25)</summary>
-      <select id="chapter-select" aria-label="Capítulo del Libro I"></select>
-      <div id="fragment-list" class="fragment-list"></div>
-    </details>
-    <div id="page-list" class="page-list"></div>
-    <details class="help">
-      <summary>Cómo usar esta ventana</summary>
-      <ul>
-        <li>Elige una página a la izquierda o un fragmento HIR↔PUA del capítulo que quieras.</li>
-        <li>La imagen de la izquierda es la página renderizada del PDF original.</li>
-        <li>En los fragmentos del Libro I se comparan la imagen HIR, la imagen PUA y los textos concordados.</li>
-        <li>A la derecha tienes los fragmentos provisionales, el texto diplomático y las notas.</li>
-        <li>Las flechas ← y → cambian de página.</li>
-        <li>El botón «Manuscrito (MSK)» abre el visor del facsímil; puede navegarse por PDF (el Libro I, cap. I empieza en PDF 31). La foliación y la correlación fina con cada página siguen pendientes de revisión humana.</li>
-      </ul>
-    </details>
-  </aside>
-
-  <main class="workspace">
-    <div id="empty-state" class="empty-state">
-      <h2>Selecciona una página</h2>
-      <p>Esta es una interfaz local de revisión. Muestra el borrador mecánico junto a la imagen de la página original para poder compararlos.</p>
-    </div>
-
-    <div id="book1-view" hidden>
-      <div class="page-header">
-        <div>
-          <h2 id="book1-title">—</h2>
-          <p id="book1-meta" class="muted">—</p>
-        </div>
-        <div class="toolbar" role="group" aria-label="Abrir páginas del fragmento">
-          <button id="open-hir-page" type="button">Abrir página HIR</button>
-          <button id="open-pua-page" type="button">Abrir página PUA</button>
-        </div>
+<div class="workbench">
+  <section class="text-pane" aria-label="Texto por capítulos y secciones">
+    <div class="pane-head">
+      <div class="chapter-row">
+        <label for="chapter-select">Capítulo</label>
+        <select id="chapter-select" aria-label="Capítulo del Libro I"></select>
+        <span id="chapter-status" class="hint"></span>
       </div>
-      <div class="compare-grid book1-grid">
-        <section class="panel" aria-labelledby="hir-image-title">
-          <div class="panel-head">
-            <h3 id="hir-image-title">HIR · imagen de página</h3>
-            <span id="hir-pages-label" class="hint"></span>
-          </div>
-          <div class="image-scroll book1-image-scroll">
-            <img id="hir-image" alt="Página HIR del fragmento" hidden>
-            <p id="hir-image-missing" class="muted" hidden>Sin imagen HIR.</p>
-          </div>
-        </section>
-        <section class="panel" aria-labelledby="pua-image-title">
-          <div class="panel-head">
-            <h3 id="pua-image-title">PUA · imagen de página</h3>
-            <span id="pua-pages-label" class="hint"></span>
-          </div>
-          <div class="image-scroll book1-image-scroll">
-            <img id="pua-image" alt="Página PUA del fragmento" hidden>
-            <p id="pua-image-missing" class="muted" hidden>Sin imagen PUA.</p>
-          </div>
-        </section>
-        <section class="panel text-panel" aria-labelledby="fragment-text-title">
-          <div class="panel-head">
-            <h3 id="fragment-text-title">Fragmento y concordancia</h3>
-            <span class="hint">Borrador mecánico · pendiente de revisión humana</span>
-          </div>
-          <div id="book1-text" class="fragment-view"></div>
-        </section>
+      <h1 id="chapter-title">Cargando…</h1>
+      <p id="chapter-meta" class="muted"></p>
+      <div class="mode-tabs" role="tablist" aria-label="Fuente o vista del texto">
+        <button class="mode-tab active" type="button" role="tab" aria-selected="true" data-mode="hir">Hirsche <span class="tab-count" id="count-hir"></span></button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="pua">Puyol · Aronensis <span class="tab-count" id="count-pua"></span></button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="variants">Variantes PUV <span class="tab-count" id="count-variants"></span></button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="notes">Notas <span class="tab-count" id="count-notes"></span></button>
+      </div>
+      <div class="list-controls">
+        <label class="check"><input id="only-main" type="checkbox"> Mostrar solo texto principal</label>
+        <span id="mode-hint" class="hint"></span>
       </div>
     </div>
 
-    <div id="page-view" hidden>
-      <div class="page-header">
-        <div>
-          <h2 id="page-title">—</h2>
-          <p id="page-meta" class="muted">—</p>
-        </div>
-        <div class="toolbar" role="group" aria-label="Controles de vista">
-          <button id="btn-manuscript" type="button" aria-pressed="false">Manuscrito (MSK)</button>
-          <button id="btn-diplomatic" type="button" aria-pressed="false">Texto diplomático</button>
-          <button id="btn-technical" type="button" aria-pressed="false">Detalles</button>
-        </div>
+    <div id="item-list" class="item-list" aria-live="polite"></div>
+
+    <footer class="pane-foot">
+      <details class="help">
+        <summary>Cómo editar y qué se guarda</summary>
+        <ul>
+          <li>Haz clic en un fragmento o variante para ver su página en el panel derecho.</li>
+          <li>El texto es editable: al salir del campo se guarda en la capa local de trabajo (<code>data/reviews/book-01/workbench_events.jsonl</code>). Los artefactos originales no se modifican.</li>
+          <li><strong>Rol</strong> permite marcar un fragmento como <em>texto principal</em>, <em>nota</em>, <em>número de página</em>, <em>encabezado</em>, <em>otro</em> o <em>excluido</em>. «Mostrar solo texto principal» oculta lo demás.</li>
+          <li>Las flechas ↑ / ↓ reordenan el fragmento dentro de su grupo. «Restaurar» devuelve el texto, rol o campos editados a su versión original.</li>
+          <li>En variantes PUV puedes editar el lema y cada lectura; el estado de revisión también se registra como evento local.</li>
+          <li>El botón <strong>MSK</strong> abre el facsímil del manuscrito en el visor derecho, con zoom y navegación por página. El zoom y el arrastre funcionan en las imágenes de página y en MSK.</li>
+        </ul>
+      </details>
+      <span id="layer-status" class="muted"></span>
+    </footer>
+  </section>
+
+  <section class="viewer-pane" aria-label="Imagen de la página">
+    <header class="viewer-head">
+      <div class="viewer-heading">
+        <h2 id="viewer-title">Selecciona un fragmento</h2>
+        <p id="viewer-meta" class="muted"></p>
       </div>
+      <div class="viewer-tools" role="group" aria-label="Controles del visor">
+        <button id="zoom-out" type="button" aria-label="Reducir zoom">−</button>
+        <span id="zoom-label" class="zoom-label">Ajustar</span>
+        <button id="zoom-in" type="button" aria-label="Ampliar zoom">+</button>
+        <button id="zoom-fit" type="button">Ajustar</button>
+        <button id="btn-msk" type="button" aria-pressed="false">MSK</button>
+      </div>
+    </header>
 
-      <div id="technical-panel" class="technical-panel" hidden></div>
+    <div id="viewer-page-tabs" class="page-tabs" role="tablist" aria-label="Páginas del fragmento"></div>
 
-      <div id="compare-grid" class="compare-grid">
-        <section class="panel image-panel" aria-labelledby="image-title">
-          <div class="panel-head">
-            <h3 id="image-title">Imagen del PDF original</h3>
-            <div class="zoom-controls" role="group" aria-label="Zoom de la imagen">
-              <button id="zoom-out" type="button" aria-label="Reducir">−</button>
-              <span id="zoom-label">100%</span>
-              <button id="zoom-in" type="button" aria-label="Ampliar">+</button>
-              <button id="zoom-fit" type="button">Ajustar</button>
-            </div>
-          </div>
-          <div id="image-scroll" class="image-scroll">
-            <img id="page-image" alt="Página original renderizada del PDF" hidden>
-            <p id="image-missing" class="muted" hidden>No hay imagen renderizada para esta página.</p>
-          </div>
-        </section>
-
-        <section class="panel text-panel" aria-labelledby="text-title">
-          <div class="panel-head">
-            <h3 id="text-title">Lectura mecánica</h3>
-            <span class="hint">Haz clic en un fragmento para aislarlo</span>
-          </div>
-          <div class="text-tabs">
-            <button id="tab-fragments" class="tab active" type="button">Fragmentos</button>
-            <button id="tab-full" class="tab" type="button">Página completa</button>
-          </div>
-          <div id="fragment-view" class="fragment-view"></div>
-          <div id="full-view" class="full-view" hidden></div>
-          <div id="notes-view"></div>
-          <div id="diplomatic-view" class="diplomatic-view" hidden></div>
-        </section>
-
-        <section id="manuscript-panel" class="panel manuscript-panel" aria-labelledby="manuscript-title" hidden>
-          <div class="panel-head">
-            <h3 id="manuscript-title">Manuscrito (MSK)</h3>
-            <span id="msk-page-label" class="hint"></span>
-          </div>
-          <div id="msk-viewer" hidden>
-            <div class="msk-controls" role="group" aria-label="Navegación del facsímil MSK">
-              <button id="msk-prev" type="button" aria-label="Página MSK anterior">←</button>
-              <label for="msk-page-input" class="msk-page-label">PDF</label>
-              <input id="msk-page-input" type="number" min="1" max="270" value="31" inputmode="numeric">
-              <button id="msk-next" type="button" aria-label="Página MSK siguiente">→</button>
-            </div>
-            <div class="msk-chapter-nav">
-              <label for="msk-chapter-select" class="msk-page-label">Libro I (MSK)</label>
-              <select id="msk-chapter-select" aria-label="Ir a un capítulo del Libro I en MSK">
-                <option value="">Ir a capítulo…</option>
-              </select>
-            </div>
-            <div class="image-scroll msk-image-scroll">
-              <img id="msk-image" alt="Facsímil del manuscrito MSK" hidden>
-              <p id="msk-missing" class="muted" hidden>No se pudo cargar la página MSK.</p>
-            </div>
-            <p id="msk-chapter-note" class="msk-chapter-note" hidden></p>
-            <p id="msk-note" class="muted msk-note"></p>
-          </div>
-          <div id="manuscript-placeholder" class="manuscript-placeholder">
-            <p><strong>MSK no disponible.</strong></p>
-            <p id="manuscript-note" class="muted"></p>
-          </div>
-        </section>
+    <div id="msk-viewer" class="msk-viewer" hidden>
+      <div class="msk-controls" role="group" aria-label="Navegación del facsímil MSK">
+        <button id="msk-prev" type="button" aria-label="Página MSK anterior">←</button>
+        <label for="msk-page-input">PDF</label>
+        <input id="msk-page-input" type="number" min="1" max="270" value="31" inputmode="numeric">
+        <button id="msk-next" type="button" aria-label="Página MSK siguiente">→</button>
+        <span id="msk-page-label" class="hint"></span>
+        <label for="msk-chapter-select" class="msk-chapter-label">Capítulo</label>
+        <select id="msk-chapter-select" aria-label="Ir a un capítulo del Libro I en MSK">
+          <option value="">Ir a capítulo…</option>
+        </select>
       </div>
     </div>
-  </main>
+
+    <div id="viewer-scroll" class="viewer-scroll">
+      <img id="viewer-image" alt="" hidden>
+      <p id="viewer-missing" class="muted" hidden>Selecciona un fragmento para ver su página.</p>
+      <div id="msk-wrap" hidden>
+        <img id="msk-image" alt="Facsímil del manuscrito MSK" hidden>
+        <p id="msk-missing" class="muted" hidden>No se pudo cargar la página MSK.</p>
+      </div>
+    </div>
+    <p id="msk-chapter-note" class="msk-note" hidden></p>
+    <p id="viewer-note" class="muted viewer-note"></p>
+  </section>
 </div>
 <script src="/assets/app.js"></script>
 </body>
