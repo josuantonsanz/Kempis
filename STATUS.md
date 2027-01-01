@@ -285,6 +285,15 @@
   `data/reviews/book-01/variant_anchor_proposals_hir.jsonl` y
   `manifests/audits/book-01-variant-anchor-proposals-hir.json`; se conserva la
   primera pasada. Cupo restante: **5 088 064 tokens**.
+- **Plan y cola de revisión OCR palabra a palabra del Libro I (2027-01-01):**
+  `docs/PLAN_REVISION_OCR_LIBRO_I.md`; `scripts/build_ocr_review_queue.py`
+  genera 210 casos y 379 recortes (P1 12, P2 41, P3 157) en
+  `manifests/audits/book-01-ocr-review.json` y
+  `data/reviews/book-01/ocr_review_cases.jsonl`; capa
+  `review/ocr_review.py` para decisiones append-only. Primer caso
+  `XVAL-B01-0001`: imagen PUA PDF 73 «QUI séquitur» frente a OCR «Ut
+  sequitur», propuesta `ocr_error_pua` → `Qui` registrada sin aplicar ni
+  declarar revisión humana.
 - **Libro IV en el pipeline local (2027-01-01, sin API):** fragmentos HIR
   47, bloques de aparato 45, PUA 325, emparejados 45 (2 HIR y 14 PUA sin
   pareja); alineación fina 45 secciones, 311 filas, 0 desajustes, similitud

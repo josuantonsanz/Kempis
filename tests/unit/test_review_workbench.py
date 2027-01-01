@@ -1376,6 +1376,57 @@ def test_workbench_edition_http_endpoint(tmp_path):
         thread.join(timeout=2)
 
 
+def test_ocr_review_decisions_layer(tmp_path):
+    from imitatio.review.ocr_review import (
+        list_ocr_review_cases,
+        record_ocr_review_decision,
+    )
+
+    _write_jsonl(
+        tmp_path / "data" / "reviews" / "book-01" / "ocr_review_cases.jsonl",
+        [
+            {
+                "case_id": "XVAL-B01-0001",
+                "category": "short_lexical_candidate",
+                "priority": "P1",
+                "review_status": "needs_review",
+                "human_reviewed": False,
+                "hir_tokens": ["qui"],
+                "pua_tokens": ["ut"],
+            }
+        ],
+    )
+    cases = list_ocr_review_cases(tmp_path, 1)
+    assert cases[0]["decision"] is None
+    decision = record_ocr_review_decision(
+        tmp_path,
+        1,
+        "XVAL-B01-0001",
+        {
+            "category": "ocr_error_pua",
+            "corrected_text": "Qui",
+            "note": "La imagen muestra QUI; OCR leyó Ut.",
+            "evidence_refs": ["PUA-P0073"],
+        },
+    )
+    assert decision["category"] == "ocr_error_pua"
+    assert decision["corrected_text"] == "Qui"
+    assert decision["human_reviewed"] is False
+    cases = list_ocr_review_cases(tmp_path, 1)
+    assert cases[0]["decision"]["category"] == "ocr_error_pua"
+    assert (tmp_path / "data" / "reviews" / "book-01" / "ocr_review_decisions.jsonl").is_file()
+    import pytest
+
+    with pytest.raises(ValueError, match="corrected_text"):
+        record_ocr_review_decision(
+            tmp_path, 1, "XVAL-B01-0001", {"category": "ocr_error_pua"}
+        )
+    with pytest.raises(ValueError, match="Categoría"):
+        record_ocr_review_decision(
+            tmp_path, 1, "XVAL-B01-0001", {"category": "inventada"}
+        )
+
+
 def test_anchor_proposals_api_and_decisions(tmp_path):
     proposal = {
         "proposal_id": "ANCHOR-BOOK-01-VAR-TEST-1",

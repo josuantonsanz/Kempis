@@ -4,6 +4,20 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2027-01-01 - Plan y cola de revisión OCR palabra a palabra del Libro I
+
+- Nuevo `docs/PLAN_REVISION_OCR_LIBRO_I.md` con la taxonomía palabra a palabra
+  (error OCR HIR/PUA, ortografía editorial, variante PUV, lectura externa de
+  HIR, lectura propia de Puyol, alineación, sin cambio, unresolved).
+- Nuevo `scripts/build_ocr_review_queue.py` (sin API): cola de 210 casos
+  `unreported_variant` del Libro I, 379 recortes HIR/PUA en `data/crops/` y
+  resumen `manifests/audits/book-01-ocr-review.json` (P1 12, P2 41, P3 157).
+- Nuevo `src/imitatio/review/ocr_review.py` con decisiones append-only en
+  `data/reviews/book-01/ocr_review_decisions.jsonl`. Primer caso revisado en
+  imagen: `XVAL-B01-0001`, PUA OCR «Ut sequitur» → propuesta «Qui»
+  (`ocr_error_pua`, sin aplicar ni marcar como revisión humana). Prueba nueva
+  en `test_review_workbench.py`.
+
 ## [Sin versión de paquete] - 2027-01-01 - Segunda pasada de anclaje P1 del Libro I con contexto HIR
 
 - Nuevo `prompts/extraction/puyol-variant-anchor-v2.md` y ampliación de
