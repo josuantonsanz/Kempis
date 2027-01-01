@@ -277,6 +277,14 @@
   `docs/OCR_REVIEW_PIPELINE.md` §4.1. La mesa local incorpora la pestaña
   **«Anclaje PUV»** con filtros y registro de decisiones append-only en
   `data/reviews/book-01/variant_anchor_decisions.jsonl`.
+- **Segunda pasada P1 con HIR (2027-01-01):** prompt v2 + run
+  `variant-anchor-book1-hir-20270101-01` sobre los 43 casos P1:
+  39 `located` (35 alta, 4 media), 4 `not_found`, 34 citas literales;
+  9 mejoras y 4 regresiones respecto de la primera pasada; 427 477 tokens /
+  $0.925928. Cola y resumen en
+  `data/reviews/book-01/variant_anchor_proposals_hir.jsonl` y
+  `manifests/audits/book-01-variant-anchor-proposals-hir.json`; se conserva la
+  primera pasada. Cupo restante: **5 088 064 tokens**.
 - **Libro IV en el pipeline local (2027-01-01, sin API):** fragmentos HIR
   47, bloques de aparato 45, PUA 325, emparejados 45 (2 HIR y 14 PUA sin
   pareja); alineación fina 45 secciones, 311 filas, 0 desajustes, similitud

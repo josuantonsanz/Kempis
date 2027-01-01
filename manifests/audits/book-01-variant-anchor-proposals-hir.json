@@ -1,0 +1,1789 @@
+{
+  "kind": "puv_variant_anchor_proposals",
+  "book": 1,
+  "slug": "book-01",
+  "source_run_id": "variant-anchor-book1-hir-20270101-01",
+  "generated_at": "2027-01-01T15:23:31+00:00",
+  "status": "machine_proposals_pending_review",
+  "human_reviewed": false,
+  "totals": {
+    "proposals": 43,
+    "located": 39,
+    "not_found": 4,
+    "priority": {
+      "P1": 35,
+      "P2": 3,
+      "P3": 5
+    },
+    "flags": {
+      "changed_reference": 10,
+      "confidence_not_high": 4,
+      "no_lexical_overlap": 29,
+      "not_found": 4,
+      "quote_not_literal": 5
+    }
+  },
+  "proposals": [
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0170-page-S003",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0170-page-S003",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P3",
+      "flags": [],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 170,
+        "printed_page": "82",
+        "entry_number": "—"
+      },
+      "mechanical_reference": {
+        "chapter": 3,
+        "kind": "verse",
+        "verse": 3,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 3,
+        "proposed_verse": 3,
+        "proposed_passage_id": "IC-B01-C003-U001",
+        "matched_text": "non\narguemur in judicio quia ignoravimus",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": [
+          "arguemur",
+          "non"
+        ]
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0166-page-S014",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0166-page-S014",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 166,
+        "printed_page": "78",
+        "entry_number": "—"
+      },
+      "mechanical_reference": {
+        "chapter": 2,
+        "kind": "verse",
+        "verse": 8,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 2,
+        "proposed_verse": 8,
+        "proposed_passage_id": "IC-B01-C002-U001",
+        "matched_text": "saluti suæ deserunt.",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0193-page-S001",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0193-page-S001",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "quote_not_literal",
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 193,
+        "printed_page": "85",
+        "entry_number": "—"
+      },
+      "mechanical_reference": {
+        "chapter": 3,
+        "kind": "verse",
+        "verse": 15,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 3,
+        "proposed_verse": 15,
+        "proposed_passage_id": "IC-B01-C003-U002",
+        "matched_text": "propria exquistióne",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": false,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0194-page-S014",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0194-page-S014",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "quote_not_literal",
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_vacio",
+      "locator": {
+        "pdf_page": 194,
+        "printed_page": "86",
+        "entry_number": "—"
+      },
+      "mechanical_reference": {
+        "chapter": 3,
+        "kind": "verse",
+        "verse": 26,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 3,
+        "proposed_verse": 26,
+        "proposed_passage_id": "IC-B01-C003-U003",
+        "matched_text": "quid legimus sed quid fecimus, nec quam bene diximus, sed quam religiose viximus.",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": false,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0199-page-S002",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0199-page-S002",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P3",
+      "flags": [],
+      "automated_anchor_status": "lema_vacio",
+      "locator": {
+        "pdf_page": 199,
+        "printed_page": "91",
+        "entry_number": "PUV-P0199-page__S002"
+      },
+      "mechanical_reference": {
+        "chapter": 4,
+        "kind": "verse",
+        "verse": 3,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 4,
+        "proposed_verse": 3,
+        "proposed_passage_id": "IC-B01-C004-U001",
+        "matched_text": "in verbo satis labilem",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": [
+          "labilem"
+        ]
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0195-page-S001",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0195-page-S001",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 195,
+        "printed_page": "87",
+        "entry_number": "PUV-P0195-page__S001"
+      },
+      "mechanical_reference": {
+        "chapter": 3,
+        "kind": "verse",
+        "verse": 26,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 3,
+        "proposed_verse": 26,
+        "proposed_passage_id": "IC-B01-C003-U003",
+        "matched_text": "diximus",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0200-page-S011",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0200-page-S011",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P2",
+      "flags": [
+        "changed_reference"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 200,
+        "printed_page": "92",
+        "entry_number": "—"
+      },
+      "mechanical_reference": {
+        "chapter": 5,
+        "kind": "verse",
+        "verse": 1,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 5,
+        "proposed_verse": 2,
+        "proposed_passage_id": "IC-B01-C005-U001",
+        "matched_text": "ex spiritu",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": [
+          "spiritu"
+        ]
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0201-page-S007",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0201-page-S007",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 201,
+        "printed_page": "93",
+        "entry_number": "—"
+      },
+      "mechanical_reference": {
+        "chapter": 5,
+        "kind": "verse",
+        "verse": 8,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 5,
+        "proposed_verse": 8,
+        "proposed_passage_id": "IC-B01-C005-U002",
+        "matched_text": "únus modus lóquitur nobis Deusᶜ.",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0205-page-S002",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0205-page-S002",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 205,
+        "printed_page": "97",
+        "entry_number": "—"
+      },
+      "mechanical_reference": {
+        "chapter": 7,
+        "kind": "verse",
+        "verse": 5,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 7,
+        "proposed_verse": 5,
+        "proposed_passage_id": "IC-B01-C007-U001",
+        "matched_text": "astútia vivéntis",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0210-page-S003",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0210-page-S003",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_vacio",
+      "locator": {
+        "pdf_page": 210,
+        "printed_page": "102",
+        "entry_number": "PUV-P0210-page__S003"
+      },
+      "mechanical_reference": {
+        "chapter": 9,
+        "kind": "verse",
+        "verse": 12,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 9,
+        "proposed_verse": 12,
+        "proposed_passage_id": "IC-B01-C009-U002",
+        "matched_text": "Signum est superbiae aut pertinaciaeᵃ.",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0215-page-S004",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0215-page-S004",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_vacio",
+      "locator": {
+        "pdf_page": 215,
+        "printed_page": "107",
+        "entry_number": "PUV-P0215-page__S004"
+      },
+      "mechanical_reference": {
+        "chapter": 11,
+        "kind": "verse",
+        "verse": 21,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 11,
+        "proposed_verse": 21,
+        "proposed_passage_id": "IC-B01-C011-U002",
+        "matched_text": "malam dedisce consuetúdinem",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0235-page-S005",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0235-page-S005",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P2",
+      "flags": [
+        "changed_reference"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 235,
+        "printed_page": "117",
+        "entry_number": "—"
+      },
+      "mechanical_reference": {
+        "chapter": 13,
+        "kind": "verse",
+        "verse": 20,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 13,
+        "proposed_verse": 29,
+        "proposed_passage_id": "IC-B01-C013-U005",
+        "matched_text": "in omni tentatione, et tribulatione,\nquia humiles spiritu salvabit et exaltabit.",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": [
+          "exaltabit",
+          "salvabit",
+          "tentatione",
+          "tribulatione"
+        ]
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0235-page-S008",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0235-page-S008",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 235,
+        "printed_page": "117",
+        "entry_number": "—"
+      },
+      "mechanical_reference": {
+        "chapter": 13,
+        "kind": "verse",
+        "verse": 30,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 13,
+        "proposed_verse": 30,
+        "proposed_passage_id": "IC-B01-C013-U005",
+        "matched_text": "majus\nmeritum ibi existit",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0236-page-S010",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0236-page-S010",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P3",
+      "flags": [],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 236,
+        "printed_page": "118",
+        "entry_number": "3)"
+      },
+      "mechanical_reference": {
+        "chapter": 14,
+        "kind": "verse",
+        "verse": 3,
+        "inferred": false
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 14,
+        "proposed_verse": 3,
+        "proposed_passage_id": "IC-B01-C014-U002",
+        "matched_text": "rerum judicium,b propter privátum amórem facilíter\npérdimus.",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": [
+          "judicium",
+          "propter"
+        ]
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0236-page-S011",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0236-page-S011",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "quote_not_literal"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 236,
+        "printed_page": "118",
+        "entry_number": "—"
+      },
+      "mechanical_reference": {
+        "chapter": 14,
+        "kind": "verse",
+        "verse": 3,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 14,
+        "proposed_verse": 3,
+        "proposed_passage_id": "IC-B01-C014-U002",
+        "matched_text": "Sicut nobis res cordi est, sic de ea frequénter judicámus.",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": false,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": [
+          "cordi",
+          "est",
+          "res"
+        ]
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0241-page-S005",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0241-page-S005",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P2",
+      "flags": [
+        "changed_reference"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 241,
+        "printed_page": "123",
+        "entry_number": "1)"
+      },
+      "mechanical_reference": {
+        "chapter": 15,
+        "kind": "verse",
+        "verse": 1,
+        "inferred": false
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 15,
+        "proposed_verse": 14,
+        "proposed_passage_id": "IC-B01-C015-U002",
+        "matched_text": "profécto ómnia terréna",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": [
+          "omnia",
+          "profecto"
+        ]
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0239-page-S007",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0239-page-S007",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap",
+        "confidence_not_high"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 239,
+        "printed_page": "121",
+        "entry_number": "7)"
+      },
+      "mechanical_reference": {
+        "chapter": 15,
+        "kind": "verse",
+        "verse": 7,
+        "inferred": false
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 15,
+        "proposed_verse": 7,
+        "proposed_passage_id": "IC-B01-C015-U001",
+        "matched_text": "Multum facit, qui rem bene facit.",
+        "confidence": "medium"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0242-page-S019",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0242-page-S019",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 242,
+        "printed_page": "124",
+        "entry_number": "PUV-P0242-page__S019"
+      },
+      "mechanical_reference": {
+        "chapter": 16,
+        "kind": "verse",
+        "verse": 11,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 16,
+        "proposed_verse": 11,
+        "proposed_passage_id": "IC-B01-C016-U002",
+        "matched_text": "proximum,\nsicut nos ipsos amámus.",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0265-page-S001",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0265-page-S001",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "quote_not_literal",
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 265,
+        "printed_page": "127",
+        "entry_number": "4)"
+      },
+      "mechanical_reference": {
+        "chapter": 17,
+        "kind": "verse",
+        "verse": 4,
+        "inferred": false
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 17,
+        "proposed_verse": 4,
+        "proposed_passage_id": "IC-B01-C017-U001",
+        "matched_text": "tenéas te",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": false,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0243-page-S009",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0243-page-S009",
+      "status": "unresolved",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "not_found"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 243,
+        "printed_page": "125",
+        "entry_number": "PUV-P0243-page__S009"
+      },
+      "mechanical_reference": {
+        "chapter": 16,
+        "kind": "verse",
+        "verse": 14,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "not_found",
+        "proposed_chapter": null,
+        "proposed_verse": null,
+        "proposed_passage_id": null,
+        "matched_text": null,
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": false,
+        "proposed_passage_matches_context": false,
+        "matched_text_literal_in_verse": false,
+        "matched_text_in_verse_normalized": false,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0266-page-S013",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0266-page-S013",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 266,
+        "printed_page": "128",
+        "entry_number": "—"
+      },
+      "mechanical_reference": {
+        "chapter": 18,
+        "kind": "verse",
+        "verse": 3,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 18,
+        "proposed_verse": 3,
+        "proposed_passage_id": "IC-B01-C018-U001",
+        "matched_text": "in frigore et nuditate",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0266-page-S014",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0266-page-S014",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "quote_not_literal"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 266,
+        "printed_page": "128",
+        "entry_number": "—"
+      },
+      "mechanical_reference": {
+        "chapter": 18,
+        "kind": "verse",
+        "verse": 3,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 18,
+        "proposed_verse": 3,
+        "proposed_passage_id": "IC-B01-C018-U001",
+        "matched_text": "in jejuniis et sanctis meditationibus",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": false,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": [
+          "jejuniis",
+          "sanctis"
+        ]
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0267-page-S008",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0267-page-S008",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 267,
+        "printed_page": "129",
+        "entry_number": "—"
+      },
+      "mechanical_reference": {
+        "chapter": 18,
+        "kind": "verse",
+        "verse": 5,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 18,
+        "proposed_verse": 5,
+        "proposed_passage_id": "IC-B01-C018-U001",
+        "matched_text": "in vitam ætérnam póssideant easᵃ",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0278-page-S004",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0278-page-S004",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_vacio",
+      "locator": {
+        "pdf_page": 278,
+        "printed_page": "130",
+        "entry_number": "PUV-P0278-page__S004"
+      },
+      "mechanical_reference": {
+        "chapter": 18,
+        "kind": "verse",
+        "verse": 6,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 18,
+        "proposed_verse": 6,
+        "proposed_passage_id": "IC-B01-C018-U001",
+        "matched_text": "advérsus edomatiónem vitiórum",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0291-page-S002",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0291-page-S002",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 291,
+        "printed_page": "143",
+        "entry_number": "16)"
+      },
+      "mechanical_reference": {
+        "chapter": 20,
+        "kind": "verse",
+        "verse": 16,
+        "inferred": false
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 20,
+        "proposed_verse": 16,
+        "proposed_passage_id": "IC-B01-C020-U002",
+        "matched_text": "éxstitit",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0290-page-S014",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0290-page-S014",
+      "status": "unresolved",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "not_found"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 290,
+        "printed_page": "142",
+        "entry_number": "13)"
+      },
+      "mechanical_reference": {
+        "chapter": 20,
+        "kind": "verse",
+        "verse": 13,
+        "inferred": false
+      },
+      "proposal": {
+        "status": "not_found",
+        "proposed_chapter": null,
+        "proposed_verse": null,
+        "proposed_passage_id": null,
+        "matched_text": null,
+        "confidence": "low"
+      },
+      "validation": {
+        "verse_found": false,
+        "proposed_passage_matches_context": false,
+        "matched_text_literal_in_verse": false,
+        "matched_text_in_verse_normalized": false,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0291-page-S009",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0291-page-S009",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 291,
+        "printed_page": "143",
+        "entry_number": "PUV-P0291-page__S009"
+      },
+      "mechanical_reference": {
+        "chapter": 20,
+        "kind": "verse",
+        "verse": 19,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 20,
+        "proposed_verse": 19,
+        "proposed_passage_id": "IC-B01-C020-U002",
+        "matched_text": "nimiam confidéntiam",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0295-page-S006",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0295-page-S006",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 295,
+        "printed_page": "147",
+        "entry_number": "—"
+      },
+      "mechanical_reference": {
+        "chapter": 21,
+        "kind": "verse",
+        "verse": 7,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 21,
+        "proposed_verse": 7,
+        "proposed_passage_id": "IC-B01-C021-U001",
+        "matched_text": "ad unionem se\nredícere sanctæ compunctionis",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0295-page-S007",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0295-page-S007",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_vacio",
+      "locator": {
+        "pdf_page": 295,
+        "printed_page": "147",
+        "entry_number": "PUV-P0295-page__S007"
+      },
+      "mechanical_reference": {
+        "chapter": 21,
+        "kind": "verse",
+        "verse": 7,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 21,
+        "proposed_verse": 7,
+        "proposed_passage_id": "IC-B01-C021-U001",
+        "matched_text": "ad unionem se\nredícere sanctæ compunctionis",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0295-page-S009",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0295-page-S009",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 295,
+        "printed_page": "147",
+        "entry_number": "9)"
+      },
+      "mechanical_reference": {
+        "chapter": 21,
+        "kind": "verse",
+        "verse": 9,
+        "inferred": false
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 21,
+        "proposed_verse": 9,
+        "proposed_passage_id": "IC-B01-C021-U002",
+        "matched_text": "Centa vinitér, consuétudo consuetudine vincítur.",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0328-page-S005",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0328-page-S005",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P3",
+      "flags": [],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 328,
+        "printed_page": "160",
+        "entry_number": "PUV-P0328-page__S005"
+      },
+      "mechanical_reference": {
+        "chapter": 23,
+        "kind": "verse",
+        "verse": 25,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 23,
+        "proposed_verse": 25,
+        "proposed_passage_id": "IC-B01-C023-U002",
+        "matched_text": "Noli confidere super amicos et proximos, nec in futuris tuam salutem",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": [
+          "futuris",
+          "nec",
+          "proximos"
+        ]
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-B0326-P0327",
+      "book": 1,
+      "variant_id": "VAR-PUV-B0326-P0327",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P3",
+      "flags": [],
+      "automated_anchor_status": "lema_vacio",
+      "locator": {
+        "pdf_page": 326,
+        "printed_page": "158",
+        "entry_number": "PUV-B0326-P0327"
+      },
+      "mechanical_reference": {
+        "chapter": 23,
+        "kind": "verse",
+        "verse": 21,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 23,
+        "proposed_verse": 21,
+        "proposed_passage_id": "IC-B01-C023-U001",
+        "matched_text": "Quam felix et prudens, qui talis nunc\nnítitur esse in vita, qualis optat inveniri\nin morte!",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": [
+          "quam"
+        ]
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0329-page-S007",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0329-page-S007",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap",
+        "confidence_not_high"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 329,
+        "printed_page": "161",
+        "entry_number": "PUV-P0329-page__S007"
+      },
+      "mechanical_reference": {
+        "chapter": 23,
+        "kind": "verse",
+        "verse": 29,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 23,
+        "proposed_verse": 29,
+        "proposed_passage_id": "IC-B01-C023-U002",
+        "matched_text": "impetrábis.",
+        "confidence": "medium"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0348-page-S007",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0348-page-S007",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 348,
+        "printed_page": "168",
+        "entry_number": "19)"
+      },
+      "mechanical_reference": {
+        "chapter": 24,
+        "kind": "verse",
+        "verse": 19,
+        "inferred": false
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 24,
+        "proposed_verse": 19,
+        "proposed_passage_id": "IC-B01-C024-U002",
+        "matched_text": "se súbjicit",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0330-page-S006",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0330-page-S006",
+      "status": "unresolved",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "not_found"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 330,
+        "printed_page": "162",
+        "entry_number": "PUV-P0330-page__S006"
+      },
+      "mechanical_reference": {
+        "chapter": 23,
+        "kind": "verse",
+        "verse": 31,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "not_found",
+        "proposed_chapter": null,
+        "proposed_verse": null,
+        "proposed_passage_id": null,
+        "matched_text": null,
+        "confidence": "low"
+      },
+      "validation": {
+        "verse_found": false,
+        "proposed_passage_matches_context": false,
+        "matched_text_literal_in_verse": false,
+        "matched_text_in_verse_normalized": false,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0357-page-S007",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0357-page-S007",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap",
+        "changed_reference"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 357,
+        "printed_page": "177",
+        "entry_number": "PUV-P0357-page__S007"
+      },
+      "mechanical_reference": {
+        "chapter": 25,
+        "kind": "verse",
+        "verse": 51,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 25,
+        "proposed_verse": 52,
+        "proposed_passage_id": "IC-B01-C025-U003",
+        "matched_text": "FINIS LIBRI PRIMI.",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0357-page-S008",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0357-page-S008",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap",
+        "changed_reference"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 357,
+        "printed_page": "177",
+        "entry_number": "PUV-P0357-page__S008"
+      },
+      "mechanical_reference": {
+        "chapter": 25,
+        "kind": "verse",
+        "verse": 51,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 25,
+        "proposed_verse": 52,
+        "proposed_passage_id": "IC-B01-C025-U003",
+        "matched_text": "FINIS LIBRI PRIMI.",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0357-page-S009",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0357-page-S009",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap",
+        "changed_reference",
+        "confidence_not_high"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 357,
+        "printed_page": "177",
+        "entry_number": "PUV-P0357-page__S009"
+      },
+      "mechanical_reference": {
+        "chapter": 25,
+        "kind": "verse",
+        "verse": 51,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 25,
+        "proposed_verse": 52,
+        "proposed_passage_id": "IC-B01-C025-U003",
+        "matched_text": "Amen.\nFINIS LIBRI PRIMI.",
+        "confidence": "medium"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0357-page-S010",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0357-page-S010",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap",
+        "changed_reference",
+        "confidence_not_high"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 357,
+        "printed_page": "177",
+        "entry_number": "PUV-P0357-page__S010"
+      },
+      "mechanical_reference": {
+        "chapter": 25,
+        "kind": "verse",
+        "verse": 51,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 25,
+        "proposed_verse": 52,
+        "proposed_passage_id": "IC-B01-C025-U003",
+        "matched_text": "FINIS LIBRI PRIMI.",
+        "confidence": "medium"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0357-page-S012",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0357-page-S012",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap",
+        "changed_reference"
+      ],
+      "automated_anchor_status": "lema_vacio",
+      "locator": {
+        "pdf_page": 357,
+        "printed_page": "177",
+        "entry_number": "PUV-P0357-page__S012"
+      },
+      "mechanical_reference": {
+        "chapter": 25,
+        "kind": "verse",
+        "verse": 51,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 25,
+        "proposed_verse": 52,
+        "proposed_passage_id": "IC-B01-C025-U003",
+        "matched_text": "Amen.\nFINIS LIBRI PRIMI.",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0357-page-S011",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0357-page-S011",
+      "status": "unresolved",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "not_found"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 357,
+        "printed_page": "177",
+        "entry_number": "PUV-P0357-page__S011"
+      },
+      "mechanical_reference": {
+        "chapter": 25,
+        "kind": "verse",
+        "verse": 51,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "not_found",
+        "proposed_chapter": null,
+        "proposed_verse": null,
+        "proposed_passage_id": null,
+        "matched_text": null,
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": false,
+        "proposed_passage_matches_context": false,
+        "matched_text_literal_in_verse": false,
+        "matched_text_in_verse_normalized": false,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0357-page-S013",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0357-page-S013",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap",
+        "changed_reference"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 357,
+        "printed_page": "177",
+        "entry_number": "PUV-P0357-page__S013"
+      },
+      "mechanical_reference": {
+        "chapter": 25,
+        "kind": "verse",
+        "verse": 51,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 25,
+        "proposed_verse": 52,
+        "proposed_passage_id": "IC-B01-C025-U003",
+        "matched_text": "FINIS LIBRI PRIMI.",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    },
+    {
+      "proposal_id": "ANCHOR-BOOK-01-VAR-PUV-P0357-page-S014",
+      "book": 1,
+      "variant_id": "VAR-PUV-P0357-page-S014",
+      "status": "pending_verification",
+      "review_status": "needs_review",
+      "human_reviewed": false,
+      "priority": "P1",
+      "flags": [
+        "no_lexical_overlap",
+        "changed_reference"
+      ],
+      "automated_anchor_status": "lema_no_localizado",
+      "locator": {
+        "pdf_page": 357,
+        "printed_page": "177",
+        "entry_number": "PUV-P0357-page__S014"
+      },
+      "mechanical_reference": {
+        "chapter": 25,
+        "kind": "verse",
+        "verse": 51,
+        "inferred": true
+      },
+      "proposal": {
+        "status": "located",
+        "proposed_chapter": 25,
+        "proposed_verse": 52,
+        "proposed_passage_id": "IC-B01-C025-U003",
+        "matched_text": "FINIS LIBRI PRIMI.",
+        "confidence": "high"
+      },
+      "validation": {
+        "verse_found": true,
+        "proposed_passage_matches_context": true,
+        "matched_text_literal_in_verse": true,
+        "matched_text_in_verse_normalized": true,
+        "overlap_with_variant_terms": []
+      },
+      "source_run_id": "variant-anchor-book1-hir-20270101-01"
+    }
+  ],
+  "notes": [
+    "Propuestas mecánicas de anclaje; no modifican los originales ni se declaran revisadas.",
+    "P1: no localizada, cita no literal o sin solapamiento léxico con la variante.",
+    "P2: referencia mecánica distinta o confianza no alta.",
+    "P3: localizada, literal, con solapamiento y misma referencia mecánica; sigue pendiente de revisión."
+  ]
+}

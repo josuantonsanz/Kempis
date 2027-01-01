@@ -186,6 +186,16 @@ Se ejecutó `scripts/locate_unanchored_variants.py --book 1` con
   P1/P2/P3 y estado, enlaces a las páginas PUV/PUA propuestas y decisiones
   append-only en `data/reviews/book-01/variant_anchor_decisions.jsonl`
   (`accept`, `defer`, `reject`, `note`). No modifica propuestas ni originales.
+- **Segunda pasada P1 con contexto HIR (2027-01-01):**
+  `prompts/extraction/puyol-variant-anchor-v2.md` + run
+  `variant-anchor-book1-hir-20270101-01` sobre los 43 casos P1, con secciones
+  HIR además de versículos PUA: 43 completadas, 0 errores de esquema, **39
+  `located`** (35 alta, 4 media) y **4 `not_found`**; 34 citas literales;
+  9 casos mejoraron a cita literal respecto de la primera pasada, 4
+  empeoraron/no localizados; 427 477 tokens / $0.925928. Resumen en
+  `manifests/audits/book-01-variant-anchor-proposals-hir.json` y cola
+  `data/reviews/book-01/variant_anchor_proposals_hir.jsonl`. No sustituye a
+  la primera pasada: ambas quedan para revisión humana.
 
 ## 5. Decisiones pendientes de confirmación
 

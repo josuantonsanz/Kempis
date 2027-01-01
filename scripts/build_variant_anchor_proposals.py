@@ -31,7 +31,9 @@ def _read_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def build_proposals(root: Path, book: int, run_id: str) -> dict[str, Any]:
+def build_proposals(
+    root: Path, book: int, run_id: str, *, suffix: str = ""
+) -> dict[str, Any]:
     root = Path(root)
     resolved_book = normalize_book(book)
     slug = book_slug(resolved_book)
@@ -153,13 +155,16 @@ def build_proposals(root: Path, book: int, run_id: str) -> dict[str, Any]:
     }
     data_dir = root / "data" / "reviews" / slug
     data_dir.mkdir(parents=True, exist_ok=True)
-    proposals_path = data_dir / "variant_anchor_proposals.jsonl"
+    clean_suffix = "".join(ch for ch in suffix.strip().lower() if ch.isalnum() or ch in "-_")
+    proposals_name = "variant_anchor_proposals" + (f"_{clean_suffix}" if clean_suffix else "") + ".jsonl"
+    proposals_path = data_dir / proposals_name
     proposals_path.write_text(
         "".join(json.dumps(item, ensure_ascii=False) + "\n" for item in proposals),
         encoding="utf-8",
         newline="\n",
     )
-    manifest_out = root / "manifests" / "audits" / f"{slug}-variant-anchor-proposals.json"
+    manifest_name = f"{slug}-variant-anchor-proposals" + (f"-{clean_suffix}" if clean_suffix else "") + ".json"
+    manifest_out = root / "manifests" / "audits" / manifest_name
     manifest_out.parent.mkdir(parents=True, exist_ok=True)
     manifest_out.write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
@@ -175,8 +180,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--book", type=int, default=1)
     parser.add_argument("--run-id", required=True)
+    parser.add_argument("--suffix", default="", help="Sufijo opcional para no sobrescribir la cola principal.")
     args = parser.parse_args()
-    build_proposals(ROOT, args.book, args.run_id)
+    build_proposals(ROOT, args.book, args.run_id, suffix=args.suffix)
 
 
 if __name__ == "__main__":

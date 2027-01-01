@@ -57,7 +57,7 @@ from imitatio.ocr.prompting import (  # noqa: E402
 )
 from imitatio.review.edition import build_edition  # noqa: E402
 
-PROMPT_PATH = ROOT / "prompts" / "extraction" / "puyol-variant-anchor-v1.md"
+PROMPT_PATH = ROOT / "prompts" / "extraction" / "puyol-variant-anchor-v2.md"
 SCHEMA_PATH = ROOT / "schemas" / "puv-variant-anchor.schema.json"
 DEFAULT_RUN_ID = "variant-anchor-experiment-01"
 
@@ -171,6 +171,57 @@ def load_unanchored(
     return out
 
 
+def _hir_sections_for_chapter(root: Path, book: int, chapter: int) -> list[dict[str, Any]]:
+    base = root / "data" / "structured" / book_slug(book)
+    fine_path = base / "fine" / f"chapter-{int(chapter):03d}.json"
+    sections: list[dict[str, Any]] = []
+    if fine_path.is_file():
+        try:
+            data = json.loads(fine_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            data = {}
+        for section in data.get("sections") or []:
+            if not isinstance(section, dict):
+                continue
+            text = str(section.get("hir_text") or "")
+            if not text.strip():
+                continue
+            sections.append(
+                {
+                    "passage_id": section.get("passage_id"),
+                    "section_marker": section.get("section_marker"),
+                    "pages": section.get("hir_pages") or [],
+                    "text": text,
+                }
+            )
+        return sections
+    frag_path = base / "fragments" / "HIR" / f"chapter-{int(chapter):03d}.jsonl"
+    if frag_path.is_file():
+        for line in frag_path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            text = str(row.get("base_text") or "")
+            if not text.strip():
+                continue
+            marker = None
+            for note in row.get("notes") or []:
+                if isinstance(note, str) and note.startswith("section_marker="):
+                    marker = note.split("=", 1)[1]
+            sections.append(
+                {
+                    "passage_id": row.get("passage_id"),
+                    "section_marker": marker,
+                    "pages": [],
+                    "text": text,
+                }
+            )
+    return sections
+
+
 def build_context_chapters(
     root: Path, book: int, chapter: int, *, neighbor_count: int = 1
 ) -> list[dict[str, Any]]:
@@ -199,6 +250,7 @@ def build_context_chapters(
                 "chapter": ch,
                 "title": index.get("title"),
                 "verses": verses,
+                "hir_sections": _hir_sections_for_chapter(root, book, ch),
             }
         )
     return contexts
@@ -256,7 +308,8 @@ def build_user_payload(
             "Devuelve JSON conforme a schemas/puv-variant-anchor.schema.json: "
             "variant_id, status located|ambiguous|not_found, proposed_chapter, "
             "proposed_verse, proposed_passage_id, matched_text (cita literal de "
-            "un versículo suministrado), evidence, confidence, alternatives, notes."
+            "un versículo PUA suministrado), evidence, confidence, alternatives, "
+            "notes. Usa hir_sections para contrastar el lema base de Hirsche."
         ),
     }
 
@@ -288,6 +341,15 @@ def _literal_quote_check(parsed: dict[str, Any], payload: dict[str, Any]) -> dic
     ] + [str(r.get("text") or "") for r in variant.get("readings") or []]
     variant_terms = set(_norm(" ".join(variant_texts)).split())
     overlap = sorted(set(quoted_terms) & variant_terms)
+    hir_sections: list[str] = []
+    for ctx_chapter in payload.get("context", {}).get("chapters") or []:
+        for section in ctx_chapter.get("hir_sections") or []:
+            if isinstance(section, dict) and section.get("text"):
+                hir_sections.append(str(section["text"]))
+    hir_literal = bool(quote) and any(quote in section for section in hir_sections)
+    hir_norm = bool(quote_norm) and any(
+        quote_norm in _norm(section) for section in hir_sections
+    )
     return {
         "verse_found": verse_entry is not None,
         "proposed_passage_matches_context": bool(
@@ -296,6 +358,8 @@ def _literal_quote_check(parsed: dict[str, Any], payload: dict[str, Any]) -> dic
         ),
         "matched_text_literal_in_verse": literal,
         "matched_text_in_verse_normalized": bool(quote_norm) and quote_norm in text_norm,
+        "matched_text_literal_in_hir": hir_literal,
+        "matched_text_in_hir_normalized": hir_norm,
         "overlap_with_variant_terms": overlap,
     }
 

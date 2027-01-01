@@ -4,6 +4,20 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2027-01-01 - Segunda pasada de anclaje P1 del Libro I con contexto HIR
+
+- Nuevo `prompts/extraction/puyol-variant-anchor-v2.md` y ampliación de
+  `locate_unanchored_variants.py` para incluir secciones HIR del capítulo y
+  validar citas también frente a HIR. Run
+  `variant-anchor-book1-hir-20270101-01` sobre los 43 casos P1: 43/43
+  completadas, 0 errores de esquema, 39 `located` (35 alta, 4 media), 4
+  `not_found`, 34 citas literales; 9 mejoras y 4 regresiones respecto de la
+  primera pasada; **427 477 tokens / $0.925928**. Exportadas a
+  `manifests/audits/book-01-variant-anchor-proposals-hir.json` y
+  `data/reviews/book-01/variant_anchor_proposals_hir.jsonl` mediante
+  `build_variant_anchor_proposals.py --suffix hir`; la primera pasada se
+  conserva. Cupo restante tras la pasada: **5 088 064 tokens**.
+
 ## [Sin versión de paquete] - 2027-01-01 - Pestaña de revisión de anclaje PUV en la mesa local
 
 - Nueva pestaña **«Anclaje PUV»** en `imitatio review serve`: lista las
