@@ -261,8 +261,20 @@
 - **Experimento de anclaje de variantes no ancladas (2027-01-01):** prompt,
   esquema y script nuevos; 14 llamadas gpt-5.6-terra de prueba (83 855 tokens /
   ~$0.198): 8/8 localizadas con cita literal en la primera muestra y 5/6 +
-  1 cita solo normalizada en la muestra difícil. Propuestas mecánicas
-  pendientes de verificación humana; ver `docs/OCR_REVIEW_PIPELINE.md`.
+  1 cita solo normalizada en la muestra difícil. **Piloto Libro I completo:**
+  run `variant-anchor-book1-20270101-01` sobre las **236 variantes no
+  ancladas** del Libro I: 236 completadas, 0 errores de esquema; **234
+  `located`** (223 alta, 11 media), **2 `not_found`** (baja confianza),
+  **222 citas literales** y **14 no literales/solo normalizadas** (revisión
+  obligatoria antes de aceptar); **63 propuestas cambian capítulo/versículo**
+  respecto de la referencia mecánica (no aplicadas). Consumo: **1 671 721
+  tokens / $3.903872 USD**; cupo diario consumido: **4 484 459**, restantes
+  **5 515 541**. Ver `docs/OCR_REVIEW_PIPELINE.md` §4.1.
+- **Libro IV en el pipeline local (2027-01-01, sin API):** fragmentos HIR
+  47, bloques de aparato 45, PUA 325, emparejados 45 (2 HIR y 14 PUA sin
+  pareja); alineación fina 45 secciones, 311 filas, 0 desajustes, similitud
+  media 0,9269. `DEFAULT_RUNS` y lector público actualizados: **3 libros
+  (I, II, IV), 55 capítulos**; Libro IV aún sin variantes PUV extraídas.
 - **PUV del Libro II completada (2026-12-30; mapa corregido el 2027-01-01):**
   3 lotes de dos pasadas (`puv-book2-variants-20261230-b1/b2/b3`) y corrección
   de 22 fronteras (`puv-book2-boundary-corrections-20261230-01`): **3 781 604

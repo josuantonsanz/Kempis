@@ -1,0 +1,150 @@
+{
+  "generated_at": "2027-01-01T14:13:11+00:00",
+  "status": "machine_prepared_pending_review",
+  "human_reviewed": false,
+  "totals": {
+    "sections": 45,
+    "rows": 311,
+    "empty_hir_rows": 0,
+    "concat_mismatches": 0
+  },
+  "similarity": {
+    "min": 0.4,
+    "max": 1.0,
+    "mean": 0.9269
+  },
+  "chapters": {
+    "1": {
+      "sections": 7,
+      "rows": 43,
+      "empty_hir_rows": 0,
+      "hir_fragments": 8,
+      "pua_fragments": 48
+    },
+    "2": {
+      "sections": 2,
+      "rows": 25,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 25
+    },
+    "3": {
+      "sections": 2,
+      "rows": 15,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 15
+    },
+    "4": {
+      "sections": 2,
+      "rows": 23,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 23
+    },
+    "5": {
+      "sections": 2,
+      "rows": 19,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 19
+    },
+    "6": {
+      "sections": 1,
+      "rows": 4,
+      "empty_hir_rows": 0,
+      "hir_fragments": 1,
+      "pua_fragments": 4
+    },
+    "7": {
+      "sections": 2,
+      "rows": 4,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 4
+    },
+    "8": {
+      "sections": 1,
+      "rows": 11,
+      "empty_hir_rows": 0,
+      "hir_fragments": 1,
+      "pua_fragments": 11
+    },
+    "9": {
+      "sections": 5,
+      "rows": 15,
+      "empty_hir_rows": 0,
+      "hir_fragments": 5,
+      "pua_fragments": 15
+    },
+    "10": {
+      "sections": 2,
+      "rows": 23,
+      "empty_hir_rows": 0,
+      "hir_fragments": 3,
+      "pua_fragments": 23
+    },
+    "11": {
+      "sections": 4,
+      "rows": 25,
+      "empty_hir_rows": 0,
+      "hir_fragments": 4,
+      "pua_fragments": 34
+    },
+    "12": {
+      "sections": 3,
+      "rows": 23,
+      "empty_hir_rows": 0,
+      "hir_fragments": 3,
+      "pua_fragments": 23
+    },
+    "13": {
+      "sections": 2,
+      "rows": 15,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 15
+    },
+    "14": {
+      "sections": 2,
+      "rows": 8,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 8
+    },
+    "15": {
+      "sections": 2,
+      "rows": 14,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 14
+    },
+    "16": {
+      "sections": 2,
+      "rows": 11,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 11
+    },
+    "17": {
+      "sections": 2,
+      "rows": 10,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 10
+    },
+    "18": {
+      "sections": 2,
+      "rows": 23,
+      "empty_hir_rows": 0,
+      "hir_fragments": 2,
+      "pua_fragments": 23
+    }
+  },
+  "warnings": [],
+  "notes": [
+    "La división principal es la sección de HIR; las filas finas proyectan las divisiones de PUA sobre el texto literal de HIR.",
+    "La concatenación de los cortes de HIR de cada sección reproduce exactamente el texto original de la sección; no se reescribe ni completa HIR.",
+    "Alineación automática; pendiente de revisión humana."
+  ]
+}

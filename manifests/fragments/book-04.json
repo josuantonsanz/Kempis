@@ -1,0 +1,207 @@
+{
+  "run_id": "20270101-book4-ocr-hir-01+20270101-book4-ocr-pua-01+20270101-book4-ocr-puv-01",
+  "run_ids": [
+    "20270101-book4-ocr-hir-01",
+    "20270101-book4-ocr-pua-01",
+    "20270101-book4-ocr-puv-01"
+  ],
+  "book": 4,
+  "generated_at": "2027-01-01T14:13:11+00:00",
+  "status": "machine_prepared_pending_review",
+  "human_reviewed": false,
+  "totals": {
+    "hir_fragments": 47,
+    "hir_apparatus_blocks": 45,
+    "pua_fragments": 325,
+    "matched_hir": 45,
+    "unmatched_hir": 2,
+    "unmatched_pua": 14
+  },
+  "chapters": {
+    "1": {
+      "hir_title": "spiritus et vita sunt. Cum quanta reverentia Christus sit suscipiendus.",
+      "pua_title": null,
+      "hir_fragments": 8,
+      "hir_apparatus_blocks": 5,
+      "pua_fragments": 48,
+      "matched_hir": 7,
+      "unmatched_hir": 1,
+      "unmatched_pua": 5
+    },
+    "2": {
+      "hir_title": "homini exhibetur. Vox discipuli.",
+      "pua_title": "QUOD MAGNA BONITAS ET CARITAS DEI IN SACRAMENTO EXHIBETUR HOMINI.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 25,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "3": {
+      "hir_title": "Quod utile sit sæpe communicare. Vox discipuli.",
+      "pua_title": "QUOD UTILE SIT SÆPE COMMUNICARE.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 15,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "4": {
+      "hir_title": "cantibus. Vox discipuli.",
+      "pua_title": "QUOD MULTA BONA PRESTANTUR DEVOTE COMMUNICANTIBUS.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 4,
+      "pua_fragments": 23,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "5": {
+      "hir_title": "De dignitate sacramenti et statu sacerdotali. Vox dilecti.",
+      "pua_title": "DE DIGNITATE SACRAMENTI ET STATU SACERDOTALI.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 19,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "6": {
+      "hir_title": "Interrogatio de exercitio ante communionem. Vox discipuli.",
+      "pua_title": "INTERROGATIO DE EXERCITIO ANTE COMMUNIONEM.",
+      "hir_fragments": 1,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 4,
+      "matched_hir": 1,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "7": {
+      "hir_title": "proposito. Vox dilecti.",
+      "pua_title": "DE DISCUSSIONE PROPRIÆ CONSCIENTIÆ ET EMENDATIONIS PROPOSITO.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 1,
+      "pua_fragments": 4,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "8": {
+      "hir_title": "De oblatione Christi in cruce et propria resignatione. Vox dilecti.",
+      "pua_title": "DE OBLATIONE CHRISTI IN CRUCE ET PROPRIA RESIGNATIONE.",
+      "hir_fragments": 1,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 11,
+      "matched_hir": 1,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "9": {
+      "hir_title": "et pro omnibus orare. Vox discipuli.",
+      "pua_title": "QUOD NOS ET OMNIA NOSTRA DEO DEBEMUS OFFERRE ET PRO OMNIBUS ORARE.",
+      "hir_fragments": 5,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 15,
+      "matched_hir": 5,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "10": {
+      "hir_title": "Quod sacra communio de facili non est relinquenda. Vox dilecti.",
+      "pua_title": "QUOD SACRA COMMUNIO NON EST DE FACILI RELINQUENDA.",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 23,
+      "matched_hir": 2,
+      "unmatched_hir": 1,
+      "unmatched_pua": 0
+    },
+    "11": {
+      "hir_title": null,
+      "pua_title": "QUOD CORPUS CHRISTI ET SACRA SCRIPTURA MAXIME SUNT ANIMÆ FIDELI NECESSARIA.",
+      "hir_fragments": 4,
+      "hir_apparatus_blocks": 4,
+      "pua_fragments": 34,
+      "matched_hir": 4,
+      "unmatched_hir": 0,
+      "unmatched_pua": 9
+    },
+    "12": {
+      "hir_title": "Christo præparare. Vox dilecti",
+      "pua_title": "QUOD MAGNA DILIGENTIA SE DEBEAT COMMUNICATURUS CHRISTO PRÆPARARE.",
+      "hir_fragments": 3,
+      "hir_apparatus_blocks": 2,
+      "pua_fragments": 23,
+      "matched_hir": 3,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "13": {
+      "hir_title": "sacramento affectare debet. Vox discipuli.",
+      "pua_title": "QUOD TOTO CORDE ANIMA DEVOTA CHRISTI UNIONEM IN SACRAMENTO AFFECTARE DEBET.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 15,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "14": {
+      "hir_title": "corpus Christi. Vox discipuli.",
+      "pua_title": "DE QUORUMDAM DEVOTORUM ARDENTI DESIDERIO AD CORPUS CHRISTI.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 8,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "15": {
+      "hir_title": "abnegatione acquiritur. Vox dilecti.",
+      "pua_title": "QUOD GRATIA DEVOTIONIS HUMILITATE ET SUI IPSIUS ABNEGATIONE ADQUIRITUR.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 1,
+      "pua_fragments": 14,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "16": {
+      "hir_title": "gratiam postulare debemus. Vox discipuli.",
+      "pua_title": "QUOD NECESSITATES NOSTRAS CHRISTO APERIRE ET GRATIAM EJUS POSTULARE DEBEMUS.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 1,
+      "pua_fragments": 11,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "17": {
+      "hir_title": "Christum. Vox discipuli.",
+      "pua_title": "DE ARDENTI AMORE ET VEHEMENTI AFFECTU SUSCIPIENDI CHRISTUM.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 1,
+      "pua_fragments": 10,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    },
+    "18": {
+      "hir_title": "suum sacræ fidei. Vox dilecti.",
+      "pua_title": "QUOD HOMO NON SIT CURIOSUS SCRUTATOR SACRAMENTI SED HUMILIS IMITATOR CHRISTI SUBDENDO SENSUM SUUM SACRÆ FIDEI.",
+      "hir_fragments": 2,
+      "hir_apparatus_blocks": 3,
+      "pua_fragments": 23,
+      "matched_hir": 2,
+      "unmatched_hir": 0,
+      "unmatched_pua": 0
+    }
+  },
+  "warnings": [],
+  "notes": [
+    "Los fragmentos y textos completos quedan en data/structured/book-04/ (ignorado por Git).",
+    "Segmentación y alineación automáticas; pendientes de revisión humana."
+  ]
+}

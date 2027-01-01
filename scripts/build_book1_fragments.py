@@ -60,21 +60,36 @@ ROMAN_LIST = {
 }
 
 
-def _load_artifacts(root: Path, run_id: str) -> dict[tuple[str, int], dict[str, Any]]:
-    manifest_path = root / "data" / "ocr-runs" / run_id / "run.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+def _normalize_run_ids(run_ids: str | list[str] | tuple[str, ...]) -> list[str]:
+    if isinstance(run_ids, str):
+        values = [part.strip() for part in run_ids.split(",")]
+    else:
+        values = [str(part).strip() for part in run_ids]
+    cleaned = [value for value in values if value]
+    if not cleaned:
+        raise SystemExit("Debe indicarse al menos un --run-id")
+    return cleaned
+
+
+def _load_artifacts(
+    root: Path, run_ids: str | list[str] | tuple[str, ...]
+) -> dict[tuple[str, int], dict[str, Any]]:
     result: dict[tuple[str, int], dict[str, Any]] = {}
-    for entry in manifest.get("pages") or []:
-        artifact_path = root / entry["artifact"]
-        if not artifact_path.is_file():
-            continue
-        artifact = json.loads(artifact_path.read_text(encoding="utf-8"))
-        text = artifact.get("reading_text") or artifact.get("text") or ""
-        result[(entry["source_id"], int(entry["pdf_page"]))] = {
-            "text": text,
-            "transcription_id": artifact.get("transcription_id"),
-            "artifact": artifact,
-        }
+    for run_id in _normalize_run_ids(run_ids):
+        manifest_path = root / "data" / "ocr-runs" / run_id / "run.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for entry in manifest.get("pages") or []:
+            artifact_path = root / entry["artifact"]
+            if not artifact_path.is_file():
+                continue
+            artifact = json.loads(artifact_path.read_text(encoding="utf-8"))
+            text = artifact.get("reading_text") or artifact.get("text") or ""
+            result[(entry["source_id"], int(entry["pdf_page"]))] = {
+                "text": text,
+                "transcription_id": artifact.get("transcription_id"),
+                "artifact": artifact,
+                "run_id": run_id,
+            }
     return result
 
 
@@ -170,7 +185,7 @@ def _source_pages(
 
 def build(
     root: Path,
-    run_id: str,
+    run_id: str | list[str] | tuple[str, ...],
     output_dir: Path | None = None,
     *,
     book: int = 1,
@@ -178,7 +193,9 @@ def build(
     root = Path(root)
     book = normalize_book(book)
     max_chapters = max(book_chapters(book))
-    artifacts = _load_artifacts(root, run_id)
+    run_ids = _normalize_run_ids(run_id)
+    run_id_label = "+".join(run_ids)
+    artifacts = _load_artifacts(root, run_ids)
     schema = json.loads((root / "schemas" / "passage.schema.json").read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
     out_root = output_dir or (root / "data" / "structured" / book_slug(book))
@@ -193,7 +210,8 @@ def build(
     hir_map = load_page_map(root, "HIR")
     pua_map = load_page_map(root, "PUA")
     summary: dict[str, Any] = {
-        "run_id": run_id,
+        "run_id": run_id_label,
+        "run_ids": run_ids,
         "book": book,
         "status": "machine_prepared_pending_review",
         "human_reviewed": False,
@@ -365,7 +383,8 @@ def build(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     versioned = {
-        "run_id": run_id,
+        "run_id": run_id_label,
+        "run_ids": run_ids,
         "book": book,
         "generated_at": summary["generated_at"],
         "status": summary["status"],
@@ -400,11 +419,17 @@ def build(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--book", type=int, default=1, help="Libro 1-4 (por defecto 1).")
-    parser.add_argument("--run-id", default="20261228-book1-ocr-v1-01")
+    parser.add_argument(
+        "--run-id",
+        action="append",
+        default=None,
+        help="Run OCR a leer (repetible; por defecto el run histórico del Libro I).",
+    )
     parser.add_argument("--output", default=None)
     args = parser.parse_args()
     output = Path(args.output) if args.output else None
-    build(ROOT, args.run_id, output, book=args.book)
+    run_ids = args.run_id or ["20261228-book1-ocr-v1-01"]
+    build(ROOT, run_ids, output, book=args.book)
 
 
 if __name__ == "__main__":

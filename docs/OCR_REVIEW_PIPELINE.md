@@ -152,6 +152,26 @@ no se puede resolver con seguridad:
 6. Registrar `ocr_review_unresolved` y flags prioritarios.
 7. Validación cruzada formal (`validate_book1_cross_audit.py --book N`).
 
+## 4.1 Prueba piloto real en el Libro I (2027-01-01)
+
+Se ejecutó `scripts/locate_unanchored_variants.py --book 1` con
+`gpt-5.6-terra` sobre las **236 variantes no ancladas** del Libro I
+(`variant-anchor-book1-20270101-01`), con contexto de capítulos vecinos,
+`max_output_tokens=3000`, concurrencia 4 y límites `2 550 000 tokens / $12.20`:
+
+- **236/236 respuestas completadas**, 0 errores de esquema.
+- Propuestas: **234 `located`** (223 alta, 11 media) y **2 `not_found`**
+  (baja confianza); 0 `ambiguous`.
+- Validación de cita: **222 con cita literal** en el versículo propuesto y
+  **14 solo con coincidencia normalizada o no literal** → estas 14 deben
+  quedar marcadas para revisión antes de aceptar cualquier anclaje.
+- **63 propuestas** cambian capítulo/versículo respecto de la referencia
+  mecánica; son candidatas a revisión, no cambios aplicados.
+- Consumo real: **1 671 721 tokens** (entrada 1 615 678, salida 56 043) y
+  **$3.903872 USD**. Los resultados completos están en el run ignorado
+  `data/ocr-experiments/variant-anchor-book1-20270101-01/`; los originales no
+  se han modificado y ninguna propuesta se presenta como revisión humana.
+
 ## 5. Decisiones pendientes de confirmación
 
 1. **Correcciones automáticas**: ¿basta con dejar propuestas y aplicar solo a

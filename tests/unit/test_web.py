@@ -65,11 +65,11 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
     assert reader["stats"]["total_variants"] == 1066
     assert reader["stats"]["PUA"]["entries"] > 0
     assert reader["stats"]["HIR"]["entries"] > 0
-    assert reader["stats"]["books"] == 2
-    assert reader["stats"]["total_chapters"] == 37
+    assert reader["stats"]["books"] == 3
+    assert reader["stats"]["total_chapters"] == 55
     assert len(reader["witnesses"]) == 67
     assert len(reader["chapters"]) == 25
-    assert [item["book"] for item in reader["books"]] == [1, 2]
+    assert [item["book"] for item in reader["books"]] == [1, 2, 4]
     book2 = reader["books"][1]
     assert book2["label"] == "Libro II"
     assert book2["stats"]["chapters"] == 12
@@ -83,6 +83,15 @@ def test_render_site_generates_expected_files_and_status(tmp_path):
         assert book2_chone["versions"][version]["sections"]
         assert book2_chone["versions"][version]["marks"] > 0
         assert book2_chone["versions"][version]["total_variants"] > 0
+    book4 = reader["books"][2]
+    assert book4["label"] == "Libro IV"
+    assert book4["stats"]["chapters"] == 18
+    assert book4["stats"]["total_variants"] == 0
+    assert len(book4["chapters"]) == 18
+    book4_chone = book4["chapters"][0]
+    for version in ("PUA", "HIR"):
+        assert book4_chone["versions"][version]["sections"]
+        assert book4_chone["versions"][version]["marks"] == 0
     chapter_one = reader["chapters"][0]
     assert chapter_one["chapter"] == 1
     for version in ("PUA", "HIR"):

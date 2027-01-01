@@ -30,6 +30,9 @@ DEFAULT_RUNS = [
     # piloto (posteriores) prevalezcan en sus páginas si están disponibles.
     "20261228-book1-ocr-v1-01",
     "20261230-book2-ocr-v1-06",
+    "20270101-book4-ocr-hir-01",
+    "20270101-book4-ocr-pua-01",
+    "20270101-book4-ocr-puv-01",
     "20261228-pilot-v3-pass2-01",
     "20261228-hir-v31-textonly-01",
 ]

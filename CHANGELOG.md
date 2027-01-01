@@ -4,6 +4,26 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2027-01-01 - Libro IV en el pipeline y anclaje piloto del Libro I
+
+- **Libro IV en el pipeline local (sin API):** `build_book1_fragments.py` acepta
+  varios `--run-id` (los tres runs OCR por fuente del Libro IV). Generados
+  fragmentos del Libro IV: 47 HIR, 45 bloques de aparato, 325 PUA, 45
+  emparejados, 2 HIR y 14 PUA sin pareja; alineación fina: 45 secciones,
+  311 filas, 0 desajustes de concatenación (similitud media 0,9269). Añadidos
+  los tres runs del Libro IV a `DEFAULT_RUNS`; lector público regenerado con
+  **Libros I, II y IV** (3 libros, 55 capítulos; Libro IV sin variantes PUV
+  todavía). `test_web.py` actualizado.
+- **Anclaje piloto del Libro I (API, solo Libro I):** run
+  `variant-anchor-book1-20270101-01` sobre 236 variantes no ancladas con
+  `gpt-5.6-terra`: 236 completadas, 0 errores de esquema, 234 `located`
+  (223 alta, 11 media) y 2 `not_found` (baja); 222 citas literales y 14 no
+  literales/solo normalizadas (marcar para revisión); 63 propuestas cambian
+  capítulo/versículo respecto de la referencia mecánica (no aplicadas).
+  Consumo real: **1 671 721 tokens / $3.903872 USD**. Propuestas mecánicas
+  pendientes de verificación humana; run en `data/ocr-experiments/`. Cupo
+  diario tras el piloto: **4 484 459 consumidos, 5 515 541 restantes**.
+
 ## [Sin versión de paquete] - 2027-01-01 - Corrección del mapa PUV (duplicados interlibro), OCR del Libro IV y experimento de anclaje
 
 - **Mapa PUV corregido:** `scripts/build_books_page_maps.py` detecta ahora
