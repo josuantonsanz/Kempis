@@ -88,6 +88,11 @@ def build_proposals(root: Path, book: int, run_id: str) -> dict[str, Any]:
                 "priority": priority,
                 "flags": flags,
                 "automated_anchor_status": variant.get("automated_anchor_status"),
+                "locator": {
+                    "pdf_page": (variant.get("apparatus_locator") or {}).get("pdf_page"),
+                    "printed_page": (variant.get("apparatus_locator") or {}).get("printed_page"),
+                    "entry_number": (variant.get("apparatus_locator") or {}).get("entry_number"),
+                },
                 "mechanical_reference": {
                     "chapter": reference.get("chapter"),
                     "kind": reference.get("kind"),

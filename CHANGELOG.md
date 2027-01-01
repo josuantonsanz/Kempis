@@ -4,6 +4,18 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2027-01-01 - Pestaña de revisión de anclaje PUV en la mesa local
+
+- Nueva pestaña **«Anclaje PUV»** en `imitatio review serve`: lista las
+  propuestas de `data/reviews/book-0N/variant_anchor_proposals.jsonl` con
+  filtros de prioridad (P1/P2/P3) y estado, enlace a páginas PUV/PUA y
+  decisiones `accept`/`defer`/`reject`/`note` en
+  `variant_anchor_decisions.jsonl` (append-only; no modifica originales).
+- Nuevos `GET /api/workbench/book<n>/anchors` y
+  `POST /api/workbench/book<n>/anchors/<proposal_id>/decision`; módulo
+  `review/anchors.py`, estilos y pruebas nuevas en `test_review_workbench.py`
+  (232 passed). Servidor local reiniciado.
+
 ## [Sin versión de paquete] - 2027-01-01 - Cola de propuestas de anclaje del Libro I
 
 - Nuevo `scripts/build_variant_anchor_proposals.py` (sin API): exporta las

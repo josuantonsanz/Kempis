@@ -36,9 +36,29 @@
         <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="variants">Variantes PUV <span class="tab-count" id="count-variants"></span></button>
         <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="notes">Notas <span class="tab-count" id="count-notes"></span></button>
         <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="edition">Edición por secciones</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="anchors">Anclaje PUV <span class="tab-count" id="count-anchors"></span></button>
       </div>
       <div class="list-controls">
         <label class="check"><input id="only-main" type="checkbox"> Mostrar solo texto principal</label>
+        <span id="anchor-controls" class="anchor-controls" hidden>
+          <label>Prioridad
+            <select id="anchor-priority-filter" aria-label="Filtrar por prioridad">
+              <option value="">Todas</option>
+              <option value="P1">P1</option>
+              <option value="P2">P2</option>
+              <option value="P3">P3</option>
+            </select>
+          </label>
+          <label>Estado
+            <select id="anchor-status-filter" aria-label="Filtrar por estado">
+              <option value="open">Pendientes</option>
+              <option value="all">Todas</option>
+              <option value="accept">Aceptadas</option>
+              <option value="reject">Rechazadas</option>
+              <option value="defer">Diferidas</option>
+            </select>
+          </label>
+        </span>
         <span id="mode-hint" class="hint"></span>
       </div>
     </div>
@@ -61,6 +81,7 @@
           <li><strong>Dividir aquí</strong> parte el fragmento en la posición del cursor en dos fragmentos (el segundo aparece justo debajo, con su propio rol editable). «Restaurar» en cualquiera de las dos partes deshace la división y recupera el fragmento original.</li>
           <li><strong>Edición por secciones</strong> (de momento Puyol · Aronensis) muestra cada capítulo dividido en secciones, con cada sección entera y de corrido, y las líneas numeradas de nuevo siguiendo el texto. Las palabras o expresiones con variantes aparecen subrayadas: pasa el cursor o pulsa sobre ellas para ver su aparato crítico en formato tradicional (<code>lema] lectura testigos; om. testigos | comentario</code>); pulsa una entrada del popover para abrir su página PUV en el visor. Los números de línea son nuevos, no los impresos originales. En Puyol se muestra primero el testigo Kempensis (<code>s2</code>) cuando consta en la lectura; las variantes sin anclaje literal seguro quedan en un desplegable «Sin anclar / revisar». En el panel derecho, encima del PDF, puedes consultar y filtrar el significado de cada sigla de testigo; pasa el cursor o pulsa sobre una entrada para ver su descripción breve.</li>
           <li>El botón <strong>MSK</strong> abre el facsímil del manuscrito en el visor derecho, con zoom y navegación por página. El zoom y el arrastre funcionan en las imágenes de página y en MSK. El resaltado de la zona localizada es orientativo y se apoya en la capa de texto del PDF.</li>
+          <li><strong>Anclaje PUV</strong> muestra las propuestas mecánicas de anclaje de variantes no ancladas, filtrables por prioridad (P1/P2/P3) y estado. Puedes abrir las páginas PUV/PUA propuestas y registrar una decisión (<em>Aceptar</em>, <em>Diferir</em>, <em>Rechazar</em> o <em>Guardar nota</em>) en la capa local append-only; no modifica las variantes ni los originales.</li>
         </ul>
       </details>
       <span id="layer-status" class="muted"></span>

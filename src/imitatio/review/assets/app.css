@@ -251,6 +251,27 @@ button:disabled { cursor: default; opacity: .45; }
 .variant-group-cards { display: flex; flex-direction: column; }
 .empty-verse { margin: .1rem 0 .2rem; color: var(--faint); font-size: .73rem; font-style: italic; }
 
+.anchor-controls { display: inline-flex; align-items: center; gap: .6rem; font-size: .72rem; color: var(--muted); }
+.anchor-controls[hidden] { display: none; }
+.anchor-controls select { border: 1px solid var(--rule); border-radius: 3px; padding: .16rem .3rem; background: #fff; font-size: .72rem; }
+.anchor-card { cursor: default; }
+.anchor-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; margin-bottom: .2rem; }
+.anchor-id { font-family: var(--mono); font-size: .72rem; color: var(--ink); }
+.badge-p1 { border-color: #c98d84; color: #8a2f1c; background: #f9e8e3; }
+.badge-p2 { border-color: #d4b09d; color: #8a5a28; background: #f8efe4; }
+.badge-p3 { border-color: #9bb5a7; color: #275b49; background: var(--accent-soft); }
+.badge-accept { border-color: #9bb5a7; color: #275b49; background: var(--accent-soft); }
+.badge-reject { border-color: #c98d84; color: #8a2f1c; background: #f9e8e3; }
+.badge-defer { border-color: #c5b18f; color: #6f5529; background: #f8f1e4; }
+.anchor-quote { margin: .35rem 0 .2rem; padding: .35rem .5rem; border-left: 2px solid var(--rule); background: #faf7f1; font-family: var(--serif); font-size: .88rem; line-height: 1.45; white-space: pre-wrap; }
+.anchor-evidence { margin: .25rem 0; font-size: .73rem; color: #504a41; }
+.anchor-validation { margin: .22rem 0; font-size: .7rem; color: var(--muted); }
+.anchor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .4rem; }
+.anchor-actions button { border: 1px solid var(--rule); background: #fff; border-radius: 3px; padding: .18rem .45rem; font-size: .7rem; color: var(--ink); }
+.anchor-actions button:hover { border-color: #9c9485; background: #fbf9f4; }
+.anchor-actions button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.anchor-note { flex: 1 1 12rem; min-width: 8rem; border: 1px solid var(--rule); border-radius: 3px; padding: .2rem .35rem; font-size: .72rem; background: #fff; }
+
 .pane-foot {
   flex: 0 0 auto;
   border-top: 1px solid var(--rule);

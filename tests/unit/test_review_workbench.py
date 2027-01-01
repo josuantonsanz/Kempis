@@ -1366,7 +1366,93 @@ def test_workbench_edition_http_endpoint(tmp_path):
         assert "buildEditionLine" in script
         assert "workbenchUrl" in script
         assert '"edition/"' in script
+        assert "renderAnchors" in script
         assert 'id="book-select"' in html
+        assert 'id="anchor-priority-filter"' in html
+        assert 'data-mode="anchors"' in html
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_anchor_proposals_api_and_decisions(tmp_path):
+    proposal = {
+        "proposal_id": "ANCHOR-BOOK-01-VAR-TEST-1",
+        "book": 1,
+        "variant_id": "VAR-TEST-1",
+        "status": "pending_verification",
+        "review_status": "needs_review",
+        "human_reviewed": False,
+        "priority": "P1",
+        "flags": ["no_lexical_overlap"],
+        "automated_anchor_status": "lema_no_localizado",
+        "locator": {"pdf_page": 158, "printed_page": "70", "entry_number": "1)"},
+        "mechanical_reference": {"chapter": 1, "kind": "verse", "verse": 2, "inferred": False},
+        "proposal": {
+            "status": "located",
+            "proposed_chapter": 1,
+            "proposed_verse": 2,
+            "proposed_passage_id": "IC-B01-C001-U001",
+            "matched_text": "verba Christi",
+            "confidence": "high",
+        },
+        "validation": {
+            "verse_found": True,
+            "proposed_passage_matches_context": True,
+            "matched_text_literal_in_verse": True,
+            "matched_text_in_verse_normalized": True,
+            "overlap_with_variant_terms": ["verba"],
+        },
+        "source_run_id": "run-test",
+    }
+    _write_jsonl(
+        tmp_path / "data" / "reviews" / "book-01" / "variant_anchor_proposals.jsonl",
+        [proposal],
+    )
+    server = make_server(tmp_path, port=0, run_ids=[])
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        with urlopen(base + "/api/workbench/book1/anchors") as response:
+            data = json.loads(response.read().decode("utf-8"))
+        assert len(data["proposals"]) == 1
+        item = data["proposals"][0]
+        assert item["proposal_id"] == "ANCHOR-BOOK-01-VAR-TEST-1"
+        assert item["decision"] is None
+        assert item["page_links"][0]["source_id"] == "PUV"
+        assert item["page_links"][0]["pdf_page"] == 158
+
+        request = Request(
+            base + "/api/workbench/book1/anchors/ANCHOR-BOOK-01-VAR-TEST-1/decision",
+            data=json.dumps({"action": "defer", "note": "revisar cita"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        assert result["ok"] is True
+        assert result["decision"]["action"] == "defer"
+        assert result["decision"]["note"] == "revisar cita"
+        assert (tmp_path / "data" / "reviews" / "book-01" / "variant_anchor_decisions.jsonl").is_file()
+
+        with urlopen(base + "/api/workbench/book1/anchors") as response:
+            data = json.loads(response.read().decode("utf-8"))
+        assert data["proposals"][0]["decision"]["action"] == "defer"
+
+        bad_request = Request(
+            base + "/api/workbench/book1/anchors/ANCHOR-BOOK-01-VAR-TEST-1/decision",
+            data=json.dumps({"action": "inventada"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            urlopen(bad_request)
+        except HTTPError as exc:
+            assert exc.code == 400
+        else:
+            raise AssertionError("Acción inválida debe devolver 400")
     finally:
         server.shutdown()
         server.server_close()

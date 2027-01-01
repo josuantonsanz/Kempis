@@ -274,7 +274,9 @@
   `manifests/audits/book-01-variant-anchor-proposals.json` y
   `data/reviews/book-01/variant_anchor_proposals.jsonl` (236 propuestas:
   P1 43, P2 53, P3 140; sin modificar originales; todo `needs_review`). Ver
-  `docs/OCR_REVIEW_PIPELINE.md` §4.1.
+  `docs/OCR_REVIEW_PIPELINE.md` §4.1. La mesa local incorpora la pestaña
+  **«Anclaje PUV»** con filtros y registro de decisiones append-only en
+  `data/reviews/book-01/variant_anchor_decisions.jsonl`.
 - **Libro IV en el pipeline local (2027-01-01, sin API):** fragmentos HIR
   47, bloques de aparato 45, PUA 325, emparejados 45 (2 HIR y 14 PUA sin
   pareja); alineación fina 45 secciones, 311 filas, 0 desajustes, similitud

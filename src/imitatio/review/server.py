@@ -30,6 +30,7 @@ from imitatio.review.library import (
     render_msk_page_png,
     resolve_runs,
 )
+from imitatio.review.anchors import list_anchor_proposals, record_anchor_decision
 from imitatio.review.edition import build_edition
 from imitatio.review.workbench import (
     build_workbench_chapter,
@@ -42,9 +43,12 @@ ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 ALLOWED_ASSETS = {"index.html": "text/html; charset=utf-8", "app.css": "text/css; charset=utf-8", "app.js": "application/javascript; charset=utf-8"}
 BOOK_ROUTE = re.compile(r"^/api/books/([1-4])/chapters(?:/(\d+))?$")
 WORKBENCH_ROUTE = re.compile(
-    r"^/api/workbench/book([1-4])/(witnesses|events|edition/(\d+)|chapters/(\d+))$"
+    r"^/api/workbench/book([1-4])/(witnesses|events|anchors|edition/(\d+)|chapters/(\d+))$"
 )
 WORKBENCH_EVENTS_ROUTE = re.compile(r"^/api/workbench/book([1-4])/events$")
+ANCHOR_DECISION_ROUTE = re.compile(
+    r"^/api/workbench/book([1-4])/anchors/([^/]+)/decision$"
+)
 
 
 class ReviewRequestHandler(BaseHTTPRequestHandler):
@@ -158,6 +162,15 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
                     200, {"witnesses": list_witness_catalog(self.project_root)}
                 )
                 return
+            if action == "anchors":
+                self._send_json(
+                    200,
+                    {
+                        "book": book,
+                        "proposals": list_anchor_proposals(self.project_root, book),
+                    },
+                )
+                return
             if action == "events":
                 query = parse_qs(urlparse(self.path).query)
                 raw_chapter = (query.get("chapter") or [None])[0]
@@ -240,10 +253,11 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:  # noqa: N802
         path = unquote(urlparse(self.path).path)
         events_match = WORKBENCH_EVENTS_ROUTE.match(path)
-        if not events_match:
+        decision_match = ANCHOR_DECISION_ROUTE.match(path)
+        if not events_match and not decision_match:
             self._send_text(404, "No encontrado")
             return
-        book = int(events_match.group(1))
+        book = int((events_match or decision_match).group(1))
         try:
             length = int(self.headers.get("Content-Length") or 0)
         except ValueError:
@@ -257,6 +271,12 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
             self._send_json(400, {"error": f"JSON inválido: {exc}"})
             return
         try:
+            if decision_match:
+                decision = record_anchor_decision(
+                    self.project_root, book, decision_match.group(2), payload
+                )
+                self._send_json(200, {"ok": True, "decision": decision})
+                return
             event = record_workbench_event(self.project_root, payload, book=book)
         except ValueError as exc:
             self._send_json(400, {"error": str(exc)})

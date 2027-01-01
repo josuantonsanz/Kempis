@@ -54,6 +54,12 @@
       entryById: {},
       popoverAnchor: null,
     },
+    anchors: {
+      data: null,
+      book: null,
+      priority: "",
+      status: "open",
+    },
   };
 
   var editionPopoverTimer = null;
@@ -270,7 +276,9 @@
     var workbench = document.querySelector(".workbench");
     if (workbench) { workbench.classList.toggle("edition-mode", mode === "edition"); }
     var onlyMainLabel = el("only-main") ? el("only-main").parentElement : null;
-    if (onlyMainLabel) { onlyMainLabel.style.visibility = mode === "edition" ? "hidden" : ""; }
+    if (onlyMainLabel) { onlyMainLabel.style.visibility = (mode === "edition" || mode === "anchors") ? "hidden" : ""; }
+    var anchorControls = el("anchor-controls");
+    if (anchorControls) { anchorControls.hidden = mode !== "anchors"; }
     var legend = el("witness-legend");
     if (legend) { legend.hidden = mode !== "edition"; }
     hideEditionPopover();
@@ -278,6 +286,12 @@
     state.selectedId = null;
     state.viewer.itemId = null;
     renderChapterHeader();
+    if (mode === "anchors") {
+      renderList();
+      clearViewer("Selecciona una propuesta para abrir sus páginas PUV/PUA.");
+      loadAnchors(false);
+      return;
+    }
     if (mode === "edition") {
       renderList();
       var editionList = el("item-list");
@@ -318,6 +332,24 @@
   }
 
   function renderChapterHeader() {
+    if (state.mode === "anchors") {
+      var bookInfo = currentBookInfo();
+      var proposals = state.anchors.data || [];
+      var p1 = proposals.filter(function (item) { return item.priority === "P1"; }).length;
+      var p2 = proposals.filter(function (item) { return item.priority === "P2"; }).length;
+      var p3 = proposals.filter(function (item) { return item.priority === "P3"; }).length;
+      var decided = proposals.filter(function (item) { return item.decision; }).length;
+      el("chapter-title").textContent = "Anclaje PUV" + (bookInfo ? " · " + bookInfo.label : "");
+      el("chapter-meta").textContent =
+        proposals.length + " propuestas · P1 " + p1 + " · P2 " + p2 + " · P3 " + p3 +
+        " · " + decided + " con decisión · propuestas mecánicas pendientes de verificación humana";
+      var countAnchors = el("count-anchors");
+      if (countAnchors) { countAnchors.textContent = "(" + proposals.length + ")"; }
+      el("mode-hint").textContent = state.anchors.data === null
+        ? "Cargando propuestas…"
+        : "Filtra por prioridad o estado; abre las páginas y registra tu decisión en la capa local";
+      return;
+    }
     var chapter = state.chapter;
     if (!chapter) { return; }
     var title = chapter.hir_title || chapter.pua_title || "";
@@ -346,9 +378,196 @@
     updateLayerStatus();
   }
 
+  function loadAnchors(force) {
+    if (!force && state.anchors.data && state.anchors.book === state.book) {
+      return Promise.resolve(state.anchors.data);
+    }
+    state.anchors.data = null;
+    state.anchors.book = state.book;
+    renderChapterHeader();
+    return api(workbenchUrl("anchors"))
+      .then(function (data) {
+        if (state.anchors.book !== state.book) { return []; }
+        state.anchors.data = data.proposals || [];
+        if (state.mode === "anchors") { renderChapterHeader(); renderList(); }
+        return state.anchors.data;
+      })
+      .catch(function (err) {
+        state.anchors.data = [];
+        setSaveStatus("Error al cargar propuestas de anclaje: " + err.message, "err");
+        if (state.mode === "anchors") { renderChapterHeader(); renderList(); }
+        return [];
+      });
+  }
+
+  function showAnchorPages(proposal, startIndex) {
+    var pages = proposal.page_links || [];
+    if (!pages.length) {
+      clearViewer("Esta propuesta no tiene páginas enlazadas.");
+      return;
+    }
+    state.viewer.mode = "page";
+    state.viewer.itemId = "anchor:" + proposal.proposal_id;
+    state.viewer.pages = pages;
+    state.viewer.index = Math.max(0, Math.min(pages.length - 1, Number(startIndex) || 0));
+    state.viewer.zoom = 1;
+    state.viewer.fit = true;
+    el("btn-msk").setAttribute("aria-pressed", "false");
+    el("msk-viewer").hidden = true;
+    el("msk-wrap").hidden = true;
+    el("msk-image").hidden = true;
+    el("msk-image").removeAttribute("src");
+    el("msk-chapter-note").hidden = true;
+    state.viewer.highlights = [];
+    var ref = proposal.mechanical_reference || {};
+    el("viewer-title").textContent = "Anclaje " + proposal.variant_id;
+    el("viewer-meta").textContent =
+      "Ref. mecánica cap. " + (ref.chapter !== null && ref.chapter !== undefined ? ref.chapter : "-") +
+      ", v. " + (ref.verse !== null && ref.verse !== undefined ? ref.verse : "-") +
+      " · propuesta " + (proposal.proposal.proposed_chapter != null ? proposal.proposal.proposed_chapter : "-") +
+      ", v. " + (proposal.proposal.proposed_verse != null ? proposal.proposal.proposed_verse : "-") +
+      " (" + (proposal.proposal.confidence || "-") + ")";
+    el("viewer-note").textContent =
+      "Páginas PUV/PUA de la propuesta mecánica; usa las pestañas y el zoom para contrastar. Originales intactos.";
+    loadViewerPage(state.viewer.index);
+  }
+
+  function saveAnchorDecision(proposal, action, note, savedNode) {
+    setSaveStatus("Guardando decisión de anclaje…", "");
+    return api(workbenchUrl("anchors/" + encodeURIComponent(proposal.proposal_id) + "/decision"), {
+      method: "POST",
+      body: { action: action, note: note || "", reviewer: "local" },
+    }).then(function (result) {
+      proposal.decision = result.decision || proposal.decision;
+      setSaveStatus("Decisión guardada en la capa local", "ok");
+      if (savedNode) { savedNode.textContent = "guardado"; savedNode.className = "saved-state ok"; }
+      renderChapterHeader();
+      renderList();
+      return result;
+    }).catch(function (err) {
+      setSaveStatus("Error al guardar decisión: " + err.message, "err");
+      throw err;
+    });
+  }
+
+  function renderAnchors(container) {
+    if (state.anchors.data === null) {
+      container.appendChild(textNode("p", "empty-list", "Cargando propuestas…"));
+      return;
+    }
+    var priorityFilter = state.anchors.priority || "";
+    var statusFilter = state.anchors.status || "open";
+    var items = state.anchors.data.filter(function (item) {
+      if (priorityFilter && item.priority !== priorityFilter) { return false; }
+      var action = item.decision ? item.decision.action : null;
+      if (statusFilter === "all") { return true; }
+      if (statusFilter === "open") { return !action; }
+      return action === statusFilter;
+    });
+    if (!items.length) {
+      container.appendChild(textNode("p", "empty-list", "No hay propuestas con estos filtros."));
+      return;
+    }
+    items.forEach(function (proposal) {
+      var card = textNode("article", "item-card anchor-card");
+      card.dataset.id = proposal.proposal_id;
+      var head = textNode("div", "anchor-head");
+      head.appendChild(textNode("span", "anchor-id", proposal.variant_id));
+      head.appendChild(textNode("span", "badge priority-" + String(proposal.priority || "").toLowerCase(), proposal.priority || "-"));
+      (proposal.flags || []).forEach(function (flag) {
+        head.appendChild(textNode("span", "badge", flag));
+      });
+      if (proposal.decision) {
+        head.appendChild(textNode(
+          "span",
+          "badge badge-" + proposal.decision.action,
+          "decisión: " + proposal.decision.action
+        ));
+      }
+      card.appendChild(head);
+
+      var ref = proposal.mechanical_reference || {};
+      var prop = proposal.proposal || {};
+      var meta = textNode("div", "item-meta");
+      meta.appendChild(textNode("span", null,
+        "Ref. mecánica: cap. " + (ref.chapter != null ? ref.chapter : "-") +
+        " · v. " + (ref.verse != null ? ref.verse : "-")
+      ));
+      meta.appendChild(textNode("span", null,
+        "→ propuesta: cap. " + (prop.proposed_chapter != null ? prop.proposed_chapter : "-") +
+        " · v. " + (prop.proposed_verse != null ? prop.proposed_verse : "-") +
+        (prop.proposed_passage_id ? " · " + prop.proposed_passage_id : "") +
+        " · " + (prop.status || "-") + " (" + (prop.confidence || "-") + ")"
+      ));
+      card.appendChild(meta);
+      if (prop.matched_text) {
+        card.appendChild(textNode("p", "anchor-quote", "«" + prop.matched_text + "»"));
+      }
+      if (proposal.evidence_excerpt) {
+        card.appendChild(textNode("p", "anchor-evidence", proposal.evidence_excerpt));
+      }
+      var validation = proposal.validation || {};
+      var valBits = [
+        "cita literal: " + (validation.matched_text_literal_in_verse ? "sí" : "no"),
+        "normalizada: " + (validation.matched_text_in_verse_normalized ? "sí" : "no"),
+        "solapamiento: " + ((validation.overlap_with_variant_terms || []).join(", ") || "ninguno"),
+      ];
+      card.appendChild(textNode("p", "anchor-validation", valBits.join(" · ")));
+
+      var actions = textNode("div", "anchor-actions");
+      (proposal.page_links || []).forEach(function (page, index) {
+        var pageButton = textNode("button", null, page.label || ("PDF " + page.pdf_page));
+        pageButton.type = "button";
+        if (!page.image_url) { pageButton.disabled = true; }
+        pageButton.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          showAnchorPages(proposal, index);
+        });
+        actions.appendChild(pageButton);
+      });
+      var noteInput = document.createElement("input");
+      noteInput.type = "text";
+      noteInput.className = "anchor-note";
+      noteInput.placeholder = "Nota de revisión (opcional)";
+      noteInput.value = proposal.decision && proposal.decision.note ? proposal.decision.note : "";
+      actions.appendChild(noteInput);
+      var saved = textNode("span", "saved-state", "");
+      [
+        ["accept", "Aceptar"],
+        ["defer", "Diferir"],
+        ["reject", "Rechazar"],
+        ["note", "Guardar nota"],
+      ].forEach(function (pair) {
+        var action = pair[0];
+        var label = pair[1];
+        var button = textNode("button", null, label);
+        button.type = "button";
+        if (proposal.decision && proposal.decision.action === action) {
+          button.classList.add("active");
+        }
+        button.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          saveAnchorDecision(proposal, action, noteInput.value, saved).catch(function () {});
+        });
+        actions.appendChild(button);
+      });
+      actions.appendChild(saved);
+      card.appendChild(actions);
+      card.addEventListener("click", function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest("button, input, textarea, select")) { return; }
+        showAnchorPages(proposal, 0);
+      });
+      container.appendChild(card);
+    });
+  }
+
   function renderList() {
     var container = el("item-list");
     container.textContent = "";
+    if (state.mode === "anchors") {
+      renderAnchors(container);
+      return;
+    }
     if (state.mode === "edition") {
       renderEdition(container);
       return;
@@ -1580,7 +1799,7 @@
     var pages = state.viewer.pages || [];
     if (pages.length <= 1) { return; }
     pages.forEach(function (page, index) {
-      var button = textNode("button", "page-tab" + (index === state.viewer.index ? " active" : ""), "PDF " + page.pdf_page);
+      var button = textNode("button", "page-tab" + (index === state.viewer.index ? " active" : ""), page.label || ("PDF " + page.pdf_page));
       button.type = "button";
       button.setAttribute("role", "tab");
       button.setAttribute("aria-selected", String(index === state.viewer.index));
@@ -1950,6 +2169,12 @@
           return null;
         }
         el("chapter-select").value = String(state.chapters[0].chapter);
+        if (state.mode === "anchors") {
+          state.anchors.data = null;
+          renderChapterHeader();
+          renderList();
+          return loadAnchors(true);
+        }
         return loadChapter(Number(state.chapters[0].chapter), options || {});
       });
   }
@@ -2006,9 +2231,24 @@
         });
       });
     }
+    var anchorPriority = el("anchor-priority-filter");
+    if (anchorPriority) {
+      anchorPriority.addEventListener("change", function () {
+        state.anchors.priority = anchorPriority.value;
+        if (state.mode === "anchors") { renderList(); }
+      });
+    }
+    var anchorStatus = el("anchor-status-filter");
+    if (anchorStatus) {
+      anchorStatus.addEventListener("change", function () {
+        state.anchors.status = anchorStatus.value;
+        if (state.mode === "anchors") { renderList(); }
+      });
+    }
     var chapterSelect = el("chapter-select");
     if (chapterSelect) {
       chapterSelect.addEventListener("change", function () {
+        if (state.mode === "anchors") { return; }
         var keepEdition = state.mode === "edition";
         if (!keepEdition) {
           state.mode = "hir";
