@@ -165,15 +165,24 @@ las variantes PUV activas del mismo `passage_id`, exigiendo lectura exacta o al
 menos un token de contexto adyacente. Las entradas pendientes se buscan aparte
 como candidatos y los comentarios como mención documental separada.
 
-Resultado del Libro I (2026-12-29,
-`manifests/audits/book-01-hir-pua-puv-cross-audit.json`): **556 casos**;
-**265** cubiertos por variantes PUV activas (58 ambos lados, 122 solo HIR, 85
-solo PUA), **57** candidatos en pendientes, **3** menciones en comentarios,
-**211** no reportadas (153 de forma superficial próxima), **20** mecánicas (17
-`ocr_join_split`, 2 `pua_duplicate_fragment`, 1 `paratext`). La hipótesis queda
-en **`partial_not_confirmed`** y todos los casos en `needs_review`; los 57
-candidatos pendientes no cuentan como cobertura. La revisión humana y la
-concordancia con el texto limpio de referencia siguen pendientes.
+Resultados actuales (`manifests/audits/book-0N-hir-pua-puv-cross-audit.json`,
+2027-01-01):
+
+- **Libro I:** **556 casos**; **323** cubiertos por variantes PUV activas (94
+  ambos lados, 127 solo HIR, 102 solo PUA; 58,1 % del total y 60,3 % de los no
+  mecánicos), **0** candidatos en pendientes, **3** menciones en comentarios,
+  **210** no reportadas (153 de forma superficial próxima), **20** mecánicas
+  (17 `ocr_join_split`, 2 `pua_duplicate_fragment`, 1 `paratext`).
+- **Libro II (tras limpiar duplicados):** **387 casos**; **264** cubiertos por
+  variantes PUV activas (60 ambos lados, 107 solo HIR, 97 solo PUA; 68,2 % del
+  total y 70,0 % de los no mecánicos), **2** candidatos en pendientes, **3**
+  menciones en comentarios, **108** no reportadas (69 de forma superficial
+  próxima), **10** mecánicas (`ocr_join_split`).
+- **Conjunto I+II:** 943 diferencias, 587 cubiertas por PUV activo (62,2 %),
+  312 no reportadas; la hipótesis queda en **`partial_not_confirmed`** en ambos
+  libros y todos los casos en `needs_review` (`human_reviewed: false`). La
+  revisión humana y la concordancia con el texto limpio de referencia siguen
+  pendientes; las propuestas de anclaje P1 del Libro I no se han aplicado aún.
 
 ## 7. Extrapolación a los cuatro libros de la *Imitatio*
 

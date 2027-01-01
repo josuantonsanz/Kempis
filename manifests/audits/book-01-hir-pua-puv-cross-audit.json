@@ -3,7 +3,7 @@
   "book": 1,
   "status": "machine_audit_needs_review",
   "human_reviewed": false,
-  "generated_at": "2026-12-30T09:29:33+00:00",
+  "generated_at": "2027-01-01T15:47:00+00:00",
   "hypothesis": {
     "statement": "HIR = PUA + variantes PUV (cotejo a nivel de palabras; sin puntuación)",
     "machine_status": "partial_not_confirmed",
