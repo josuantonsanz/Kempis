@@ -180,6 +180,12 @@ Se ejecutó `scripts/locate_unanchored_variants.py --book 1` con
   referencia; sigue pendiente de revisión). Banderas: 61 `changed_reference`,
   33 `no_lexical_overlap`, 12 `quote_not_literal`, 11 `confidence_not_high`,
   2 `not_found`.
+- **Revisión en la mesa local:** nueva pestaña **«Anclaje PUV»** en
+  `imitatio review serve` (`GET /api/workbench/book1/anchors` y
+  `POST /api/workbench/book1/anchors/<proposal_id>/decision`), con filtros
+  P1/P2/P3 y estado, enlaces a las páginas PUV/PUA propuestas y decisiones
+  append-only en `data/reviews/book-01/variant_anchor_decisions.jsonl`
+  (`accept`, `defer`, `reject`, `note`). No modifica propuestas ni originales.
 
 ## 5. Decisiones pendientes de confirmación
 
