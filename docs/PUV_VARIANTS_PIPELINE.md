@@ -178,8 +178,9 @@ Resultados actuales (`manifests/audits/book-0N-hir-pua-puv-cross-audit.json`,
   total y 70,0 % de los no mecánicos), **2** candidatos en pendientes, **3**
   menciones en comentarios, **108** no reportadas (69 de forma superficial
   próxima), **10** mecánicas (`ocr_join_split`).
-- **Conjunto I+II:** 943 diferencias, 587 cubiertas por PUV activo (62,2 %),
-  312 no reportadas; la hipótesis queda en **`partial_not_confirmed`** en ambos
+- **Conjunto I+II:** 943 diferencias, 587 cubiertas por PUV activo (62,2 %
+  del total y 64,3 % de las no mecánicas), 318 no reportadas (33,7 %); la
+  hipótesis queda en **`partial_not_confirmed`** en ambos
   libros y todos los casos en `needs_review` (`human_reviewed: false`). La
   revisión humana y la concordancia con el texto limpio de referencia siguen
   pendientes; las propuestas de anclaje P1 del Libro I no se han aplicado aún.
