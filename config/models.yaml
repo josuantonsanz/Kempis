@@ -66,6 +66,15 @@ models:
     input: [transcription, image, sigla_catalog, verified_editor_rules]
     experimental: false
 
+  variant_anchor:
+    provider: openai
+    model: gpt-5.6-terra
+    reason: Propuesta experimental de anclaje de variantes PUV no ancladas (texto PUA)
+    reasoning_effort: medium
+    input: [variant_record, pua_verses_context]
+    experimental: true
+    requires_human_review: true
+
   discrepancy_review:
     provider: openai
     model: gpt-5.6-terra

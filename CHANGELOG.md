@@ -4,6 +4,38 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2027-01-01 - Corrección del mapa PUV (duplicados interlibro), OCR del Libro IV y experimento de anclaje
+
+- **Mapa PUV corregido:** `scripts/build_books_page_maps.py` detecta ahora
+  duplicados entre rangos de libro; PDF 362–368 (escaneos duplicados de PDF
+  352–358 del Libro I, cap. 25) quedan `is_duplicate: true`, `book: 1`,
+  `primary_pdf_page: 352..358`; PDF 378 remite a 358. Corregidos números
+  impresos 376→186, 416→206 y 419→209 con evidencia de capa de texto/imagen.
+  Duplicados PUV: 259. `variants.py` y `apparatus.py` excluyen páginas
+  duplicadas/ajenas del libro al convertir y resolver aparato; conversión del
+  Libro II regenerada: **618 variantes, 3 294 atestaciones, 139 comentarios y
+  64 pendientes** (92 llamadas de b1 omitidas); auditoría de fronteras: 54
+  fronteras (22 reprocesadas, 0 huecos, 32 sin corte). Lector público
+  actualizado (418 entradas PUA / 327 HIR en Libro II).
+- **OCR del Libro IV completado (2027-01-01, tras reinicio de cupo):**
+  `20270101-book4-ocr-hir-01` (64 páginas; 2 caché + 62 `needs_review`;
+  755 243 tokens / $4.858207), `20270101-book4-ocr-pua-01` (72; 1 411 855 /
+  $6.604979) y `20270101-book4-ocr-puv-01` (47; 561 785 / $3.429542);
+  **183/183 páginas, 0 fallos**, total **2 728 883 tokens / $14.892728**.
+- **Experimento de anclaje de variantes no ancladas (gpt-5.6-terra, API):**
+  nuevos `prompts/extraction/puyol-variant-anchor-v1.md`,
+  `schemas/puv-variant-anchor.schema.json`, rol `variant_anchor` y
+  `scripts/locate_unanchored_variants.py` (dry-run, caché, cupo, límites y
+  validación de cita literal). Pruebas reales con 14 casos del Libro II:
+  8/8 localizados en la primera prueba (45 019 tokens / $0.108) y 5/6 con
+  cita literal + 1 con cita normalizada no literal en la segunda (38 836
+  tokens / $0.0898); las propuestas son mecánicas y requieren revisión
+  humana. Hallazgo asociado: 63 variantes no ancladas procedían de los PDF
+  362–368 duplicados del Libro I.
+- **Validación cruzada Libro II actualizada** tras la limpieza del mapa:
+  387 casos; PUV activo 264 (60 ambos lados, 107 solo HIR, 97 solo PUA),
+  pendientes candidatos 2, comentarios 3, no reportadas 108, mecánicas 10.
+
 ## [Sin versión de paquete] - 2026-12-30 - Validación cruzada del Libro II (sin API); OCR del Libro IV detenido
 
 - `validation/cross_audit.py` y `validate_book1_cross_audit.py` admiten

@@ -572,7 +572,7 @@ def _load_conversion_context(
     pages_by_num = {
         int(p["pdf_page"]): p
         for p in page_map.get("pages") or []
-        if p.get("book") in (None, book)
+        if p.get("book") in (None, book) and not p.get("is_duplicate")
     }
     file_id = page_map.get("file_id") or "PUV-F001"
 
@@ -710,6 +710,7 @@ def convert_experiment_run(
     all_commentaries: list[dict[str, Any]] = []
     all_pending: list[dict[str, Any]] = []
     per_entry: list[dict[str, Any]] = []
+    skipped_calls: list[dict[str, Any]] = []
 
     for path in sorted((exp_dir / "variants").glob("*.json")):
         call_id = path.stem
@@ -726,6 +727,15 @@ def convert_experiment_run(
                     "call_id": call_id,
                     "reason": "pagina_desconocida",
                     "output": output,
+                }
+            )
+            continue
+        if int(page_num) not in pages_by_num:
+            skipped_calls.append(
+                {
+                    "call_id": call_id,
+                    "pdf_page": int(page_num),
+                    "reason": "pagina_duplicada_o_fuera_del_mapa_del_libro",
                 }
             )
             continue
@@ -868,11 +878,13 @@ def convert_experiment_run(
             "pending": len(all_pending),
         },
         "entries": per_entry,
+        "skipped_calls": skipped_calls,
         "notes": [
             "Conversión mecánica; todas las variantes, atestaciones y comentarios "
             "están en review_status needs_review.",
             "Los lemas sin mapeo seguro a passage_id HIR quedan en pending.jsonl.",
             "Las siglas desconocidas no se convierten en witness_id inventados.",
+            "Las llamadas de páginas duplicadas o ajenas al mapa del libro se omiten y se listan en skipped_calls.",
         ],
     }
     (out_root / "manifest.json").write_text(
@@ -1004,6 +1016,10 @@ def convert_boundary_run(
             boundary_corrections.append(correction_row)
             continue
         output = json.loads(variant_path.read_text(encoding="utf-8"))
+        if left_pdf not in pages_by_num or right_pdf not in pages_by_num:
+            correction_row["reason"] = "pagina_duplicada_o_fuera_del_mapa_del_libro"
+            boundary_corrections.append(correction_row)
+            continue
         left_page = pages_by_num.get(left_pdf, {})
         right_page = pages_by_num.get(right_pdf, {})
         chapters = _boundary_chapters(

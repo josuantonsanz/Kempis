@@ -46,6 +46,36 @@ BOOK_RANGES: dict[str, dict[int, tuple[int, int]]] = {
 
 HIR_BOOK_TOKENS = {2: ("II", "2"), 3: ("III", "3"), 4: ("IV", "4")}
 
+# Correcciones puntuales verificadas contra la capa de texto original y/o la
+# imagen renderizada del PDF PUV. No se inventan valores: se documenta el
+# valor impreso observado y la razón de la corrección.
+PUV_PRINTED_PAGE_CORRECTIONS: dict[int, tuple[str, str]] = {
+    376: (
+        "186",
+        "la capa de texto original muestra la cabecera 186 entre las páginas 185 y 187",
+    ),
+    416: (
+        "206",
+        "la capa de texto original muestra la cabecera 206 entre las páginas 205 y 207",
+    ),
+    419: (
+        "209",
+        "la capa de texto original OCR dice 200, pero la imagen renderizada muestra "
+        "claramente 209 entre las páginas 208 y 210",
+    ),
+}
+
+
+def _puv_text_key(text: str) -> str:
+    raw = re.sub(r"\s+", " ", str(text or "")).strip()
+    return re.sub(r"[^a-z0-9à-ÿ ]", "", raw.lower())[:700]
+
+
+def _puv_printed_number(text: str) -> int | None:
+    raw = re.sub(r"\s+", " ", str(text or "")).strip()
+    match = re.match(r"[-–—]*\s*(\d{1,3})\b", raw)
+    return int(match.group(1)) if match else None
+
 
 def _source_path(source_id: str) -> Path:
     data = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
@@ -371,8 +401,52 @@ def _puv_primaries(
 
 def _build_puv_pages(doc: pymupdf.Document) -> list[dict[str, Any]]:
     entries: list[dict[str, Any]] = []
+    prior_primary_texts: dict[int, str] = {}
+    prior_primary_entries: dict[int, dict[str, Any]] = {}
+    existing = yaml.safe_load(MAP_CONFIG.read_text(encoding="utf-8"))
+    for raw_entry in (existing.get("maps", {}).get("PUV", {}) or {}).get("pages") or []:
+        if raw_entry.get("book") != 1 or raw_entry.get("is_duplicate"):
+            continue
+        pdf_page = int(raw_entry["pdf_page"])
+        if 1 <= pdf_page <= doc.page_count:
+            prior_primary_entries[pdf_page] = raw_entry
+            prior_primary_texts[pdf_page] = _puv_text_key(
+                doc[pdf_page - 1].get_text("text") or ""
+            )
     for book, (start, end) in BOOK_RANGES["PUV"].items():
         primaries, duplicates, raw_texts = _puv_primaries(doc, start, end)
+        texts = {p: _puv_text_key(raw_texts[p]) for p in range(start, end + 1)}
+        nums = {p: _puv_printed_number(raw_texts[p]) for p in range(start, end + 1)}
+        # Duplicados entre rangos de libros (p. ej. escaneos de páginas del
+        # Libro I intercalados en el rango PDF del Libro II).
+        cross_duplicates: dict[int, int] = {}
+        kept_primaries: list[int] = []
+        for pdf_page in primaries:
+            best: int | None = None
+            best_score = 0.0
+            for previous in sorted(prior_primary_texts):
+                score = SequenceMatcher(
+                    None, texts[pdf_page], prior_primary_texts[previous]
+                ).ratio()
+                if score > best_score:
+                    best_score = score
+                    best = previous
+            prior_entry = prior_primary_entries.get(best) if best is not None else None
+            same_num = (
+                best is not None
+                and nums[pdf_page] is not None
+                and prior_entry is not None
+                and prior_entry.get("printed_page") is not None
+                and str(prior_entry.get("printed_page")).isdigit()
+                and nums[pdf_page] == int(prior_entry["printed_page"])
+            )
+            if best is not None and (
+                best_score > 0.90 or (same_num and best_score > 0.72)
+            ):
+                cross_duplicates[pdf_page] = best
+            else:
+                kept_primaries.append(pdf_page)
+        primaries = kept_primaries
         primary_pages = [(p, raw_texts[p]) for p in primaries]
         chapters = _assign_chapter_lists_from_text(primary_pages, book)
         for index, pdf_page in enumerate(primaries):
@@ -391,7 +465,13 @@ def _build_puv_pages(doc: pymupdf.Document) -> list[dict[str, Any]]:
             match = re.match(r"[-–—]*\s*(\d{1,3})\b", raw)
             printed = match.group(1) if match else None
             notes = []
-            if printed is None:
+            correction = PUV_PRINTED_PAGE_CORRECTIONS.get(pdf_page)
+            if correction:
+                printed, reason = correction
+                notes.append(
+                    f"Número impreso corregido a {printed}: {reason}."
+                )
+            elif printed is None:
                 notes.append("Número impreso no reconocido en la capa de texto.")
             entries.append(
                 _page_entry(
@@ -406,6 +486,27 @@ def _build_puv_pages(doc: pymupdf.Document) -> list[dict[str, Any]]:
             )
         primary_map = {entry["pdf_page"]: entry for entry in entries if entry["book"] == book}
         for pdf_page, primary in sorted(duplicates.items()):
+            if primary in cross_duplicates:
+                resolved = cross_duplicates[primary]
+                primary_entry = prior_primary_entries.get(resolved) or {}
+                entries.append(
+                    _page_entry(
+                        pdf_page,
+                        primary_entry.get("printed_page"),
+                        "apparatus",
+                        "duplicate_scan",
+                        int(primary_entry.get("book") or book),
+                        list(primary_entry.get("chapters") or []),
+                        notes=[
+                            f"Escaneo duplicado de PDF {resolved} (Libro {primary_entry.get('book')}) "
+                            f"detectado por similitud de texto/número impreso; el duplicado intermedio "
+                            f"PDF {primary} remite a su vez a {resolved}."
+                        ],
+                        is_duplicate=True,
+                        primary_pdf_page=resolved,
+                    )
+                )
+                continue
             primary_entry = primary_map.get(primary)
             printed = primary_entry.get("printed_page") if primary_entry else None
             if printed is None:
@@ -424,6 +525,28 @@ def _build_puv_pages(doc: pymupdf.Document) -> list[dict[str, Any]]:
                     primary_pdf_page=primary,
                 )
             )
+        for pdf_page, primary in sorted(cross_duplicates.items()):
+            primary_entry = prior_primary_entries.get(primary) or {}
+            entries.append(
+                _page_entry(
+                    pdf_page,
+                    primary_entry.get("printed_page"),
+                    "apparatus",
+                    "duplicate_scan",
+                    int(primary_entry.get("book") or book),
+                    list(primary_entry.get("chapters") or []),
+                    notes=[
+                        f"Escaneo duplicado de PDF {primary} (Libro {primary_entry.get('book')}) "
+                        "detectado por similitud de texto/número impreso entre rangos de libro."
+                    ],
+                    is_duplicate=True,
+                    primary_pdf_page=primary,
+                )
+            )
+        for entry in entries:
+            if entry.get("book") == book and not entry.get("is_duplicate"):
+                prior_primary_entries[int(entry["pdf_page"])] = entry
+                prior_primary_texts[int(entry["pdf_page"])] = texts[int(entry["pdf_page"])]
     entries.sort(key=lambda item: item["pdf_page"])
     return entries
 
@@ -482,7 +605,7 @@ def main() -> None:
     finally:
         for doc in docs.values():
             doc.close()
-    data["updated"] = "2026-12-30"
+    data["updated"] = "2027-01-01"
     MAP_CONFIG.write_text(
         yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=120),
         encoding="utf-8",

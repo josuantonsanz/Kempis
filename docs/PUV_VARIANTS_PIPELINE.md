@@ -227,19 +227,27 @@ supera el cupo disponible.
   **3 781 604 tokens / $6.828346 USD**. La segmentación produjo 903 unidades
   de pasada 2 (300 + 312 + 291); la unidad `PUV-P0443-page__S002` (2487
   caracteres) y algunos fragmentos muy breves se procesaron según el esquema.
+- **Corrección del mapa PUV (2027-01-01):** los PDF **362–368** son escaneos
+  duplicados de páginas del Libro I (primarios PDF **352–358**, cap. 25), pero
+  estaban marcados como Libro II; el generador ahora detecta duplicados entre
+  rangos de libro y los marca `is_duplicate: true`, `book: 1`,
+  `primary_pdf_page: 352..358`. El duplicado PDF 378 se resuelve también al
+  primario 358. Se corrigieron los números impresos **376→186, 416→206,
+  419→209** con evidencia de la capa de texto original y de la imagen
+  renderizada. Duplicados PUV en el mapa: 259.
 - **Auditoría de fronteras (`manifests/audits/puv-book-02-page-boundaries.json`):**
-  61 fronteras en orden lógico; **22 `reprocess`**, 1 hueco de escaneo
-  (`375→377`, sin PDF intermedio en el mapa), 1 `separate_entries` y 37
-  `not_split`. El orden de auditoría interpola solo la posición de páginas sin
-  número impreso o con número duplicado (`376`, `416`, `419`), sin modificar el
-  mapa ni inventar números; se recomienda revisar esos tres valores del mapa.
+  54 fronteras en orden lógico tras excluir los duplicados; **22 `reprocess`**,
+  0 huecos de escaneo, 0 `separate_entries` y 32 `not_split`. Las 22 unidades
+  reprocesadas coinciden con el run de correcciones ya ejecutado.
 - **Capa PUV vigente del Libro II** (tras reconvertir los cuatro runs con
-  `convert_puv_variants.py --book 2 --all --ocr-run 20261230-book2-ocr-v1-06`):
-  **687 variantes, 3 696 atestaciones, 151 comentarios y 80 pendientes**;
-  43 `call_id` sustituidos por correcciones de frontera. Todos los registros
-  quedan `needs_review` / `machine_prepared_pending_review`, sin revisión
-  humana. El lector público ya muestra las variantes ancladas del Libro II
-  (417 entradas PUA y 327 HIR en `data/reader.json`).
+  `convert_puv_variants.py --book 2 --all --ocr-run 20261230-book2-ocr-v1-06`,
+  omitiendo llamadas de páginas duplicadas/ajenas): **618 variantes, 3 294
+  atestaciones, 139 comentarios y 64 pendientes**; 43 `call_id` sustituidos
+  por correcciones de frontera; 92 llamadas de b1 omitidas por corresponder a
+  los PDF 362–368 duplicados del Libro I. Todos los registros quedan
+  `needs_review` / `machine_prepared_pending_review`, sin revisión humana. El
+  lector público ya muestra las variantes ancladas del Libro II (418 entradas
+  PUA y 327 HIR en `data/reader.json`).
 - **Cuota diaria al cierre (2026-12-30):** 5 953 212 tokens consumidos,
   **4 046 788 restantes**.
 

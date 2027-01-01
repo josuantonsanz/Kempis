@@ -240,31 +240,40 @@
   variantes PUV todavía; texto HIR/PUA visible). El servidor local se relanzó en
   `0.0.0.0:8765` tras los cambios. Suite completa: **229 passed** (`test_web.py`
   regenerado con Libro II y pruebas multi-libro nuevas).
-- **Validación cruzada del Libro II (2026-12-30, sin API):** informe
-  `manifests/audits/book-02-hir-pua-puv-cross-audit.json`: **387 casos** (PUV
-  activo 262: 59 ambos lados, 107 solo HIR, 96 solo PUA; pendientes candidatos
-  4; comentarios 3; no reportadas 108; mecánicas 10), todo pendiente de
-  revisión humana.
-- **OCR del Libro IV interrumpido por orden del responsable (2026-12-30):**
-  páginas renderizadas en local y plan por fuentes preparado; run
-  `20261230-book4-ocr-hir-01` detenido tras 2 páginas (19 519 tokens /
-  $0.109108). Cupo diario: **5 972 731 consumidos**, **4 027 269 restantes**.
-  PUA y PUV no iniciados.
-- **PUV del Libro II completada (2026-12-30):** 62 páginas primarias en 3
-  lotes de dos pasadas (`puv-book2-variants-20261230-b1/b2/b3`; 20/20/22
-  páginas; 0 errores de esquema) y corrección de 22 fronteras
-  (`puv-book2-boundary-corrections-20261230-01`): total **3 781 604 tokens /
-  $6.828346 USD** (b1 1 214 248/$2.126874; b2 1 262 362/$2.184909; b3
-  1 198 446/$2.217598; fronteras 106 548/$0.298965). Auditoría:
-  `manifests/audits/puv-book-02-page-boundaries.json` (61 fronteras: 22
-  `reprocess`, 1 hueco de escaneo `375→377`, 1 `separate_entries`, 37
-  `not_split`; revisar números impresos dudosos `376`, `416`, `419`). Capa
-  convertida vigente: **687 variantes, 3 696 atestaciones, 151 comentarios y
-  80 pendientes**; 43 `call_id` sustituidos. El lector público
-  (`publication/web/data/reader.json`) ya incluye el aparato del Libro II (417
-  entradas PUA / 327 HIR). Cupo diario consumido: **5 953 212 tokens**, quedan
-  **4 046 788**. Todo pendiente de revisión humana. Documentado en
-  `docs/PUV_VARIANTS_PIPELINE.md` §7.1.
+- **Validación cruzada del Libro II (actualizada 2027-01-01, sin API):**
+  informe `manifests/audits/book-02-hir-pua-puv-cross-audit.json`: **387
+  casos** (PUV activo 264: 60 ambos lados, 107 solo HIR, 97 solo PUA;
+  pendientes candidatos 2; comentarios 3; no reportadas 108; mecánicas 10),
+  todo pendiente de revisión humana.
+- **OCR del Libro IV completado (2027-01-01):** tres runs por fuente,
+  183/183 páginas, 0 fallos (`20270101-book4-ocr-hir-01` 64 páginas,
+  755 243 tokens / $4.858207; `...pua-01` 72, 1 411 855 / $6.604979;
+  `...puv-01` 47, 561 785 / $3.429542). Total **2 728 883 tokens /
+  $14.892728**; todo `needs_review` sin revisión humana. Cupo diario
+  (2027-01-01, incluye los experimentos de anclaje): **2 812 738 consumidos**,
+  **7 187 262 restantes**.
+- **Mapa PUV corregido (2027-01-01):** PDF 362–368 marcados duplicados del
+  Libro I (352–358), PDF 378 resuelto a 358, impresos 376→186, 416→206,
+  419→209; duplicados PUV 259. Conversión Libro II limpia: **618 variantes,
+  3 294 atestaciones, 139 comentarios, 64 pendientes**; 92 llamadas duplicadas
+  omitidas. Auditoría Book II: 54 fronteras (22 reprocesadas, 0 huecos, 32 sin
+  corte). Lector público regenerado (Libro II: 418/327 entradas).
+- **Experimento de anclaje de variantes no ancladas (2027-01-01):** prompt,
+  esquema y script nuevos; 14 llamadas gpt-5.6-terra de prueba (83 855 tokens /
+  ~$0.198): 8/8 localizadas con cita literal en la primera muestra y 5/6 +
+  1 cita solo normalizada en la muestra difícil. Propuestas mecánicas
+  pendientes de verificación humana; ver `docs/OCR_REVIEW_PIPELINE.md`.
+- **PUV del Libro II completada (2026-12-30; mapa corregido el 2027-01-01):**
+  3 lotes de dos pasadas (`puv-book2-variants-20261230-b1/b2/b3`) y corrección
+  de 22 fronteras (`puv-book2-boundary-corrections-20261230-01`): **3 781 604
+  tokens / $6.828346 USD** (b1 1 214 248; b2 1 262 362; b3 1 198 446;
+  fronteras 106 548). La conversión limpia (excluyendo las 92 llamadas de los
+  PDF 362–368 duplicados del Libro I) deja **618 variantes, 3 294
+  atestaciones, 139 comentarios y 64 pendientes**; 43 `call_id` sustituidos.
+  Auditoría vigente: 54 fronteras (22 `reprocess`, 32 `not_split`, 0 huecos).
+  Lector público regenerado (418 entradas PUA / 327 HIR en Libro II). Todo
+  pendiente de revisión humana. Documentado en `docs/PUV_VARIANTS_PIPELINE.md`
+  §7.1.
 - **Lector público minimalista en GitHub Pages (ADR-016, 2026-12-30):** la
   portada de `publication/web/` se rehace como lector único del Libro I, con
   estilo sobrio de humanidades: columna central de lectura (≈ 1/3 de pantalla),

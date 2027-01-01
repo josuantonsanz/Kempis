@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/puv-variant-anchor.schema.json",
+  "title": "PuvVariantAnchor",
+  "description": "Propuesta experimental de anclaje de una variante PUV no anclada a un versiculo PUA.",
+  "type": "object",
+  "required": [
+    "variant_id",
+    "status",
+    "proposed_chapter",
+    "proposed_verse",
+    "proposed_passage_id",
+    "matched_text",
+    "evidence",
+    "confidence",
+    "alternatives",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "variant_id": {"type": "string"},
+    "status": {"enum": ["located", "ambiguous", "not_found"]},
+    "proposed_chapter": {"type": ["integer", "null"]},
+    "proposed_verse": {"type": ["integer", "null"]},
+    "proposed_passage_id": {"type": ["string", "null"]},
+    "matched_text": {"type": ["string", "null"]},
+    "evidence": {"type": "string"},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "chapter",
+          "verse",
+          "passage_id",
+          "matched_text",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "chapter": {"type": "integer"},
+          "verse": {"type": "integer"},
+          "passage_id": {"type": ["string", "null"]},
+          "matched_text": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  }
+}

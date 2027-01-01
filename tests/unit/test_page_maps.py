@@ -251,7 +251,7 @@ def test_committed_pilot_page_maps_are_consistent_with_registry():
     registry = load_registry(ROOT)
     expected_pilot = {"HIR": 10, "PUA": 11, "PUV": 22}
     # Incluye los duplicados del Libro I y los detectados en los Libros II–IV.
-    expected_duplicates = {"HIR": 0, "PUA": 0, "PUV": 248}
+    expected_duplicates = {"HIR": 0, "PUA": 0, "PUV": 259}
     for source_id, pilot_count in expected_pilot.items():
         payload = load_page_map(ROOT, source_id)
         source = registry.get(source_id)

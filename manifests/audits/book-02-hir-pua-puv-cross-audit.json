@@ -3,7 +3,7 @@
   "book": 2,
   "status": "machine_audit_needs_review",
   "human_reviewed": false,
-  "generated_at": "2026-12-30T18:30:45+00:00",
+  "generated_at": "2027-01-01T14:05:50+00:00",
   "hypothesis": {
     "statement": "HIR = PUA + variantes PUV (cotejo a nivel de palabras; sin puntuación)",
     "machine_status": "partial_not_confirmed",
@@ -26,10 +26,10 @@
     "hir_tokens": 4739,
     "pua_tokens": 4613,
     "puv_active": {
-      "variants": 687,
-      "attestations": 3696,
-      "commentaries": 151,
-      "pending": 80,
+      "variants": 618,
+      "attestations": 3294,
+      "commentaries": 139,
+      "pending": 64,
       "superseded_call_ids": 43
     }
   },
@@ -114,10 +114,10 @@
     "note": "Ruido excluido solo en la comparación; los textos originales se conservan íntegros."
   },
   "case_type_counts": {
-    "puv_both_sides": 59,
+    "puv_both_sides": 60,
     "puv_hir_side_only": 107,
-    "puv_pua_side_only": 96,
-    "pending_puv_candidate": 4,
+    "puv_pua_side_only": 97,
+    "pending_puv_candidate": 2,
     "puv_commentary_mention": 3,
     "unreported_variant": 108,
     "ocr_join_split": 10,
@@ -126,24 +126,24 @@
   },
   "coverage": {
     "puv_match_levels": {
-      "exact_reading": 30,
+      "exact_reading": 32,
       "context": 195,
-      "context_one": 96
+      "context_one": 97
     },
     "cases_total": 387,
-    "puv_mapped_cases": 262,
-    "puv_both_sides_cases": 59,
+    "puv_mapped_cases": 264,
+    "puv_both_sides_cases": 60,
     "puv_hir_side_only_cases": 107,
-    "puv_pua_side_only_cases": 96,
-    "puv_hir_reading_supported_cases": 166,
-    "puv_pua_reading_supported_cases": 155,
-    "pending_puv_candidate_cases": 4,
+    "puv_pua_side_only_cases": 97,
+    "puv_hir_reading_supported_cases": 167,
+    "puv_pua_reading_supported_cases": 157,
+    "pending_puv_candidate_cases": 2,
     "puv_commentary_mention_cases": 3,
     "unreported_variant_cases": 108,
     "mechanical_cases": 10,
     "non_mechanical_cases": 377,
-    "puv_mapped_share_of_cases": 0.677,
-    "puv_mapped_share_of_non_mechanical_cases": 0.695,
+    "puv_mapped_share_of_cases": 0.6822,
+    "puv_mapped_share_of_non_mechanical_cases": 0.7003,
     "surface_near_cases": 69
   },
   "chapters": {
@@ -326,10 +326,10 @@
       "pua_tokens": 413,
       "cases_total": 31,
       "by_classification": {
-        "puv_both_sides": 7,
+        "puv_both_sides": 8,
         "puv_hir_side_only": 11,
-        "puv_pua_side_only": 5,
-        "pending_puv_candidate": 2,
+        "puv_pua_side_only": 6,
+        "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
         "unreported_variant": 4,
         "ocr_join_split": 2,
@@ -15297,18 +15297,14 @@
       "pua_row_seqs": [
         16
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_pua_side_only",
       "flags": [],
       "puv_matches": {
         "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
-        "hir": [],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0419-page__S001",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0419-page-S001",
             "reading_id": null,
             "text": "adscribe",
             "match_level": "exact_reading",
@@ -15317,9 +15313,9 @@
             "right_context_matched": 0
           },
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0419-page__S001",
-            "reading_id": "r1",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0419-page-S001",
+            "reading_id": "RD-PUV-P0419-page-S001-R01",
             "text": "adscribe",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -15328,12 +15324,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Solo el lado PUA se halla en el aparato PUV activo; la lectura de HIR no consta en las variantes activas del pasaje."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -15369,18 +15369,14 @@
       "pua_row_seqs": [
         16
       ],
-      "classification": "pending_puv_candidate",
+      "classification": "puv_both_sides",
       "flags": [],
       "puv_matches": {
-        "hir": [],
-        "pua": []
-      },
-      "pending_matches": {
         "hir": [
           {
-            "kind": "pending_reading",
-            "ref_id": "PUV-P0419-page__S002",
-            "reading_id": "R4",
+            "kind": "reading",
+            "ref_id": "VAR-PUV-P0419-page-S002",
+            "reading_id": "RD-PUV-P0419-page-S002-R04",
             "text": "tribue",
             "match_level": "exact_reading",
             "context_matched": 0,
@@ -15390,8 +15386,8 @@
         ],
         "pua": [
           {
-            "kind": "pending_lemma",
-            "ref_id": "PUV-P0419-page__S002",
+            "kind": "base",
+            "ref_id": "VAR-PUV-P0419-page-S002",
             "reading_id": null,
             "text": "gratia tribuens",
             "match_level": "context_one",
@@ -15401,12 +15397,16 @@
           }
         ]
       },
+      "pending_matches": {
+        "hir": [],
+        "pua": []
+      },
       "commentary_matches": {
         "hir": [],
         "pua": []
       },
       "notes": [
-        "Sin coincidencia en variantes activas; coincide con una entrada PUV pendiente de mapeo del mismo capítulo (candidato, no confirmado)."
+        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,

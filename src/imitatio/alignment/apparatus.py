@@ -410,7 +410,7 @@ def resolve_puv_apparatus(
     pages_by_num = {
         int(page["pdf_page"]): page
         for page in page_map.get("pages") or []
-        if page.get("book") in (None, book)
+        if page.get("book") in (None, book) and not page.get("is_duplicate")
     }
     ocr_pages = _load_ocr_pages(root, ocr_run)
     pua_indexes = {
@@ -480,6 +480,8 @@ def resolve_puv_apparatus(
                     segment = int(match.group(2))
                 else:
                     continue
+            if left_pdf not in pages_by_num:
+                continue
             page_entry = pages_by_num.get(left_pdf, {})
             printed_raw = page_entry.get("printed_page")
             try:

@@ -4,17 +4,10 @@
   "book": 2,
   "status": "machine_audit_needs_review",
   "human_reviewed": false,
-  "primary_pages": 62,
-  "boundaries_total": 61,
+  "primary_pages": 55,
+  "boundaries_total": 54,
   "missing_segment_pages": [],
   "logical_page_order": [
-    362,
-    363,
-    364,
-    365,
-    366,
-    367,
-    368,
     359,
     360,
     361,
@@ -71,74 +64,13 @@
     462,
     463
   ],
-  "scan_order_anomalies": [
-    {
-      "logical_index": 0,
-      "expected_pdf_page": 359,
-      "actual_pdf_page": 362,
-      "printed_page": "172"
-    },
-    {
-      "logical_index": 1,
-      "expected_pdf_page": 360,
-      "actual_pdf_page": 363,
-      "printed_page": "173"
-    },
-    {
-      "logical_index": 2,
-      "expected_pdf_page": 361,
-      "actual_pdf_page": 364,
-      "printed_page": "174"
-    },
-    {
-      "logical_index": 3,
-      "expected_pdf_page": 362,
-      "actual_pdf_page": 365,
-      "printed_page": "175"
-    },
-    {
-      "logical_index": 4,
-      "expected_pdf_page": 363,
-      "actual_pdf_page": 366,
-      "printed_page": "176"
-    },
-    {
-      "logical_index": 5,
-      "expected_pdf_page": 364,
-      "actual_pdf_page": 367,
-      "printed_page": "177"
-    },
-    {
-      "logical_index": 6,
-      "expected_pdf_page": 365,
-      "actual_pdf_page": 368,
-      "printed_page": "178"
-    },
-    {
-      "logical_index": 7,
-      "expected_pdf_page": 366,
-      "actual_pdf_page": 359,
-      "printed_page": "179"
-    },
-    {
-      "logical_index": 8,
-      "expected_pdf_page": 367,
-      "actual_pdf_page": 360,
-      "printed_page": "180"
-    },
-    {
-      "logical_index": 9,
-      "expected_pdf_page": 368,
-      "actual_pdf_page": 361,
-      "printed_page": "181"
-    }
-  ],
+  "scan_order_anomalies": [],
   "decision_counts": {
     "reprocess": 22,
-    "unresolved_missing_scan_pages": 1,
+    "unresolved_missing_scan_pages": 0,
     "ambiguous_keep_pending": 0,
-    "separate_entries": 1,
-    "not_split": 37,
+    "separate_entries": 0,
+    "not_split": 32,
     "missing_segments": 0,
     "empty_segments": 0
   },
@@ -149,325 +81,10 @@
     "split_variant_commentary": 0,
     "ambiguous_continuation": 0
   },
-  "review_required": 23,
-  "no_obvious_issue": 38,
+  "review_required": 22,
+  "no_obvious_issue": 32,
   "note": "Detección mecánica por indicios y reglas documentadas; no confirma por sí sola unidades partidas ni reemplaza la revisión humana. Los artefactos originales no se modifican (Q-30).",
   "boundaries": [
-    {
-      "boundary_id": "PUV-B0362-P0363",
-      "left_pdf_page": 362,
-      "right_pdf_page": 363,
-      "left_printed_page": "172",
-      "right_printed_page": "173",
-      "chapters_left": [
-        1
-      ],
-      "chapters_right": [
-        1
-      ],
-      "left_run": "puv-book2-variants-20261230-b1",
-      "right_run": "puv-book2-variants-20261230-b1",
-      "left_segment_id": "S016",
-      "right_segment_id": "S002",
-      "left_call_id": "PUV-P0362-page__S016",
-      "right_call_id": "PUV-P0363-page__S002",
-      "extra_left_segment_ids": [],
-      "context_strategy": "left_last_plus_right_first",
-      "left_kind": "variant_unit",
-      "right_kind": "commentary",
-      "left_notes": [],
-      "right_notes": [],
-      "decision": "not_split",
-      "split_kind": null,
-      "merge_rule": null,
-      "flags": [],
-      "reasons": [
-        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
-      ],
-      "note": null,
-      "left_tail_excerpt": "13) multos, manque dans i1.",
-      "right_head_excerpt": "S. Bonaventure ou l'auteur quel qu'il soit des Collationes ad\nTolosanos a inséré dans son recueil les numéros 13, 14, 15, 18,\n24, 27, 29, 30, 31, 32.\nLa leçon des Collationes ne se rapporte pas aux manuscrits\nconnus. Elle contient des leçons particulières :",
-      "left_previous_excerpt": "— essent futura = futura essent, a2; essent ventura, u2.\n",
-      "right_next_excerpt": "13, à perfecta",
-      "ocr_boundary": {
-        "left_last_line": "13) multos, manque dans i1.",
-        "right_first_line": "— 173 —"
-      },
-      "status": "no_split_detected"
-    },
-    {
-      "boundary_id": "PUV-B0363-P0364",
-      "left_pdf_page": 363,
-      "right_pdf_page": 364,
-      "left_printed_page": "173",
-      "right_printed_page": "174",
-      "chapters_left": [
-        1
-      ],
-      "chapters_right": [
-        1
-      ],
-      "left_run": "puv-book2-variants-20261230-b1",
-      "right_run": "puv-book2-variants-20261230-b1",
-      "left_segment_id": "S019",
-      "right_segment_id": "S001",
-      "left_call_id": "PUV-P0363-page__S019",
-      "right_call_id": "PUV-P0364-page__S001",
-      "extra_left_segment_ids": [],
-      "context_strategy": "left_last_plus_right_first",
-      "left_kind": "variant_unit",
-      "right_kind": "variant_unit",
-      "left_notes": [
-        "La unidad termina al final del tramo y podría continuar fuera de él."
-      ],
-      "right_notes": [],
-      "decision": "not_split",
-      "split_kind": null,
-      "merge_rule": null,
-      "flags": [
-        "right_starts_unit_marker"
-      ],
-      "reasons": [
-        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
-      ],
-      "note": null,
-      "left_tail_excerpt": "18) subtrahere se violenter = subtrahere violenter, i2, l1, y1,\ny2; se subtrahere violenter, m1, m2, m5, n1, n2, n4.",
-      "right_head_excerpt": "— ad quod = ab eo ad quod, r1, r2, r3, x1, x4.",
-      "left_previous_excerpt": "— etiamsi plures = etsi plures, i1.",
-      "right_next_excerpt": "— inclinatur = inclinetur, d1; se inclinat, y1.\n",
-      "ocr_boundary": {
-        "left_last_line": "y2; se subtrahere violenter, m1, m2, m5, n1, n2, n4.",
-        "right_first_line": "— ad quod = ab eo ad quod, r1, r2, r3, x1, x4."
-      },
-      "status": "no_split_detected"
-    },
-    {
-      "boundary_id": "PUV-B0364-P0365",
-      "left_pdf_page": 364,
-      "right_pdf_page": 365,
-      "left_printed_page": "174",
-      "right_printed_page": "175",
-      "chapters_left": [
-        1
-      ],
-      "chapters_right": [
-        1
-      ],
-      "left_run": "puv-book2-variants-20261230-b1",
-      "right_run": "puv-book2-variants-20261230-b1",
-      "left_segment_id": "S017",
-      "right_segment_id": "S001",
-      "left_call_id": "PUV-P0364-page__S017",
-      "right_call_id": "PUV-P0365-page__S001",
-      "extra_left_segment_ids": [],
-      "context_strategy": "left_last_plus_right_first",
-      "left_kind": "variant_unit",
-      "right_kind": "variant_unit",
-      "left_notes": [],
-      "right_notes": [],
-      "decision": "not_split",
-      "split_kind": null,
-      "merge_rule": null,
-      "flags": [
-        "right_starts_unit_marker"
-      ],
-      "reasons": [
-        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
-      ],
-      "note": null,
-      "left_tail_excerpt": "28) in cor nostrum veniret = in cor veniret nostrum, h1;\nmanque dans r4.",
-      "right_head_excerpt": "29) capit quæ = capit ea quæ, l2.",
-      "left_previous_excerpt": "27) in sanctissima vita et passione = in sanctissima vita domini Jesu salvatoris nostri, n2, n3.\net passione, manque dans d1, d2, r4.\n",
-      "right_next_excerpt": "quæ illi jubentur. Cod. Clarom., vel occurrerint, unde Valart\naddit, et occurrunt. In sequenti versu, editor idem omittit, cum\nDessau et Cajetan., ex C. Aron., super tribulationem, licet alibi\nsimiliter, tristitiam super tristitiam habere, sit locutio auctoris e\nScriptura. (Gence.) Les mots, super tribulationem, se trouvent\ndans l’Aron. et le Raven.\n",
-      "ocr_boundary": {
-        "left_last_line": "manque dans r4.",
-        "right_first_line": "29) capit quæ = capit ea quæ, l2."
-      },
-      "status": "no_split_detected"
-    },
-    {
-      "boundary_id": "PUV-B0365-P0366",
-      "left_pdf_page": 365,
-      "right_pdf_page": 366,
-      "left_printed_page": "175",
-      "right_printed_page": "176",
-      "chapters_left": [
-        1
-      ],
-      "chapters_right": [
-        1
-      ],
-      "left_run": "puv-book2-variants-20261230-b1",
-      "right_run": "puv-book2-variants-20261230-b1",
-      "left_segment_id": "S016",
-      "right_segment_id": "S001",
-      "left_call_id": "PUV-P0365-page__S016",
-      "right_call_id": "PUV-P0366-page__S001",
-      "extra_left_segment_ids": [],
-      "context_strategy": "left_last_plus_right_first",
-      "left_kind": "variant_unit",
-      "right_kind": "commentary",
-      "left_notes": [],
-      "right_notes": [],
-      "decision": "not_split",
-      "split_kind": null,
-      "merge_rule": null,
-      "flags": [],
-      "reasons": [
-        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
-      ],
-      "note": null,
-      "left_tail_excerpt": "cienses\ncluniacenses, r1; attende cartusiensium cistercensium cluniacensium et diversi, r4; attende cluniacenses cistercienses et diversa, r3; attende cartusienses cluniacenses cistercienses et diversa, x2; ac diversæ, b1, b2, c1, c2, c3; diversæ legionis, e2.",
-      "right_head_excerpt": "Les mss. d’Avignon énumèrent parmi les religieux dignes\nd’être imités : les Célestins. Si à cet endroit le texte était pur,\nl’I. C. n’aurait pu être citée par saint Bonaventure mort plus\nde vingt ans avant que les Célestins ne prissent leur nom, s’il\nest vrai ",
-      "left_previous_excerpt": "— prolongant = perlongant, r1.\n",
-      "right_next_excerpt": "36) ad psallendum Domino ut tu debes. Et ideo turpe est te\nin tam sancto opere pigritare, r1.\n   surgunt ut tu deberes et ideo turpe est et detestabile te pigritare, r4.\n   turpe esset, c1, c2, c3, m5, n1, n2, n4, q1.\n   dormitare et pigritari, c1 ; pigritari, s2, s3.\n",
-      "ocr_boundary": {
-        "left_last_line": "cluniacenses, r1; attende cartusiensium cistercensium cluniacensium et diversi, r4; attende cluniacenses cistercienses et diversa, r3; attende cartusienses cluniacenses cistercienses et diversa, x2; ac diversæ, b1, b2, c1, c2, c3; diversæ legionis, e2.",
-        "right_first_line": "Les mss. d’Avignon énumèrent parmi les religieux dignes"
-      },
-      "status": "no_split_detected"
-    },
-    {
-      "boundary_id": "PUV-B0366-P0367",
-      "left_pdf_page": 366,
-      "right_pdf_page": 367,
-      "left_printed_page": "176",
-      "right_printed_page": "177",
-      "chapters_left": [
-        1
-      ],
-      "chapters_right": [
-        1
-      ],
-      "left_run": "puv-book2-variants-20261230-b1",
-      "right_run": "puv-book2-variants-20261230-b1",
-      "left_segment_id": "S011",
-      "right_segment_id": "S001",
-      "left_call_id": "PUV-P0366-page__S011",
-      "right_call_id": "PUV-P0367-page__S001",
-      "extra_left_segment_ids": [],
-      "context_strategy": "left_last_plus_right_first",
-      "left_kind": "variant_unit",
-      "right_kind": "variant_unit",
-      "left_notes": [],
-      "right_notes": [
-        "La unidad parece continuar desde un lema o contexto anterior al tramo."
-      ],
-      "decision": "not_split",
-      "split_kind": null,
-      "merge_rule": null,
-      "flags": [
-        "right_starts_unit_marker"
-      ],
-      "reasons": [
-        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
-      ],
-      "note": null,
-      "left_tail_excerpt": "49) ad majores = ad majora, b1, b2, c1, c2, c3, d3, h2, l1,\nl3, m2, m5, o1, o2, q1, p3, s3, y1, y2, y3.",
-      "right_head_excerpt": "50) semper de vespere = b1, b2, c1, c2, c3, l1, l3, m1, m2,\nm5, n1, n2, n4, o1, o2, p3, q1, q2, s1, s3, x2.",
-      "left_previous_excerpt": "48) vitiis et passionibus = vitiis peccatis et passionibus, n1,\nn2, n4 ; vitiis quam corporalibus, m4 ; resistere passionibus et\nvitiis, s1.\n",
-      "right_next_excerpt": "— diem expendas = diem expendis, d2, d3, e1, e2, r1 ; diem\nexpendes, b2, c1 ; diem expenderis, u2.\n",
-      "ocr_boundary": {
-        "left_last_line": "l3, m2, m5, o1, o2, q1, p3, s3, y1, y2, y3.",
-        "right_first_line": "50) semper de vespere = b1, b2, c1, c2, c3, l1, l3, m1, m2,"
-      },
-      "status": "no_split_detected"
-    },
-    {
-      "boundary_id": "PUV-B0367-P0368",
-      "left_pdf_page": 367,
-      "right_pdf_page": 368,
-      "left_printed_page": "177",
-      "right_printed_page": "178",
-      "chapters_left": [
-        1
-      ],
-      "chapters_right": [
-        1
-      ],
-      "left_run": "puv-book2-variants-20261230-b1",
-      "right_run": "puv-book2-variants-20261230-b1",
-      "left_segment_id": "S014",
-      "right_segment_id": "S002",
-      "left_call_id": "PUV-P0367-page__S014",
-      "right_call_id": "PUV-P0368-page__S002",
-      "extra_left_segment_ids": [],
-      "context_strategy": "left_last_plus_right_first",
-      "left_kind": "variant_unit",
-      "right_kind": "variant_unit",
-      "left_notes": [
-        "La unidad puede continuar fuera del tramo."
-      ],
-      "right_notes": [
-        "La unidad parece continuar desde antes del tramo: no presenta marcador visible inicial en este fragmento."
-      ],
-      "decision": "separate_entries",
-      "split_kind": null,
-      "merge_rule": null,
-      "flags": [
-        "right_starts_lowercase",
-        "explicit_entry_list"
-      ],
-      "reasons": [
-        "la página derecha comienza una entrada independiente (lista de Explicit/Incipit); no hay continuación sintáctica"
-      ],
-      "note": null,
-      "left_tail_excerpt": "d2 Explicit liber primus de I. C. et contemplu omnium vanitatum mundi.",
-      "right_head_excerpt": "d3 Explicit liber primus de I. C. et contemptu omnium vanitatum mundi.\ne1 Explicit liber primus.\ne2 Explicit liber primus.\ne3 Explicit liber primus. Deo Gratias. Amen.\ne4 Explicit liber primus.\nf2 Explicit liber primus.\ng1 Explicit liber primus.\ng2 Explicit li",
-      "left_previous_excerpt": "d1 Finit liber primus.\n",
-      "right_next_excerpt": null,
-      "ocr_boundary": {
-        "left_last_line": "d2 Explicit liber primus de I. C. et contemplu omnium vanitatum mundi.",
-        "right_first_line": "— 178 —"
-      },
-      "status": "separate_entries"
-    },
-    {
-      "boundary_id": "PUV-B0368-P0359",
-      "left_pdf_page": 368,
-      "right_pdf_page": 359,
-      "left_printed_page": "178",
-      "right_printed_page": "179",
-      "chapters_left": [
-        1
-      ],
-      "chapters_right": [
-        1
-      ],
-      "left_run": "puv-book2-variants-20261230-b1",
-      "right_run": "puv-book2-variants-20261230-b1",
-      "left_segment_id": "S002",
-      "right_segment_id": "S002",
-      "left_call_id": "PUV-P0368-page__S002",
-      "right_call_id": "PUV-P0359-page__S002",
-      "extra_left_segment_ids": [],
-      "context_strategy": "left_last_plus_right_first",
-      "left_kind": "variant_unit",
-      "right_kind": "book_heading",
-      "left_notes": [
-        "La unidad parece continuar desde antes del tramo: no presenta marcador visible inicial en este fragmento."
-      ],
-      "right_notes": [],
-      "decision": "not_split",
-      "split_kind": null,
-      "merge_rule": null,
-      "flags": [
-        "right_is_heading"
-      ],
-      "reasons": [
-        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
-      ],
-      "note": null,
-      "left_tail_excerpt": "us Deo semper.\nu3 Expliciunt ammonitiones ad spiritualem vitam valde utiles.\nx2 Expliciunt ammonitiones ad spiritualem vitam utiles.\ny1 Explicit tractatus de modo vitandi vitia et peccata, sed et\nvirtutes etiam sequendi vel acquirendi.\ny3 Sic terminatur liber.",
-      "right_head_excerpt": "VARIANTES DU LIVRE II",
-      "left_previous_excerpt": null,
-      "right_next_excerpt": "TITRE PARTICULIER DU LIVRE II.",
-      "ocr_boundary": {
-        "left_last_line": "y3 Sic terminatur liber.",
-        "right_first_line": "— 179 —"
-      },
-      "status": "no_split_detected"
-    },
     {
       "boundary_id": "PUV-B0359-P0360",
       "left_pdf_page": 359,
@@ -748,7 +365,7 @@
       "left_pdf_page": 375,
       "right_pdf_page": 376,
       "left_printed_page": "185",
-      "right_printed_page": null,
+      "right_printed_page": "186",
       "chapters_left": [
         1,
         2
@@ -800,7 +417,7 @@
       "boundary_id": "PUV-B0376-P0377",
       "left_pdf_page": 376,
       "right_pdf_page": 377,
-      "left_printed_page": null,
+      "left_printed_page": "186",
       "right_printed_page": "187",
       "chapters_left": [
         2
@@ -1710,7 +1327,7 @@
       "left_pdf_page": 415,
       "right_pdf_page": 416,
       "left_printed_page": "205",
-      "right_printed_page": null,
+      "right_printed_page": "206",
       "chapters_left": [
         9
       ],
@@ -1753,7 +1370,7 @@
       "boundary_id": "PUV-B0416-P0417",
       "left_pdf_page": 416,
       "right_pdf_page": 417,
-      "left_printed_page": null,
+      "left_printed_page": "206",
       "right_printed_page": "207",
       "chapters_left": [
         9
@@ -1848,7 +1465,7 @@
       "left_pdf_page": 418,
       "right_pdf_page": 419,
       "left_printed_page": "208",
-      "right_printed_page": "200",
+      "right_printed_page": "209",
       "chapters_left": [
         10
       ],
@@ -1891,7 +1508,7 @@
       "boundary_id": "PUV-B0419-P0420",
       "left_pdf_page": 419,
       "right_pdf_page": 420,
-      "left_printed_page": "200",
+      "left_printed_page": "209",
       "right_printed_page": "210",
       "chapters_left": [
         10
@@ -1912,14 +1529,14 @@
       "right_kind": "variant_unit",
       "left_notes": [],
       "right_notes": [],
-      "decision": "unresolved_missing_scan_pages",
+      "decision": "not_split",
       "split_kind": null,
       "merge_rule": null,
       "flags": [
-        "printed_page_gap"
+        "right_starts_unit_marker"
       ],
       "reasons": [
-        "faltan páginas impresas en el escaneo entre ambas páginas ([201, 202, 203, 204, 205, 206, 207, 208, 209]); no se une texto a través del hueco"
+        "la página izquierda cierra y la derecha abre una unidad nueva o encabezado"
       ],
       "note": null,
       "left_tail_excerpt": "— contemptibile = contemptibiles, b2.",
@@ -1930,7 +1547,7 @@
         "left_last_line": "— contemptibile = contemptibiles, b2.",
         "right_first_line": "25) A aut munus vile, a1, c1, d2, e4, f1, g1, g2, i1, l1, l3, p1,"
       },
-      "status": "unresolved_missing_scan_pages"
+      "status": "no_split_detected"
     },
     {
       "boundary_id": "PUV-B0420-P0421",

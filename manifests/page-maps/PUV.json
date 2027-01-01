@@ -6,7 +6,7 @@
   "source_path": "corpus/apparatus/PUV/original/Variantes_du_livre_De_imitatione_Christi.pdf",
   "source_sha256": "904b2213362610023419ddad3d396487ad40f2df0ed6dbd942d9441ae2af6edc",
   "source_page_count": 884,
-  "generated_at": "2026-12-30T13:01:42+00:00",
+  "generated_at": "2027-01-01T14:04:11+00:00",
   "generated_by": "imitatio page-map build",
   "scope": {
     "label": "Libros I–IV (PUV)",
@@ -124,7 +124,7 @@
       196,
       197
     ],
-    "duplicate_scans": 248
+    "duplicate_scans": 259
   },
   "pages": [
     {
@@ -2285,112 +2285,112 @@
       "pdf_page": 362,
       "printed_page": "172",
       "page_type": "apparatus",
-      "role": "chapter_continuation",
-      "book": 2,
+      "role": "duplicate_scan",
+      "book": 1,
       "chapters": [
-        1
+        25
       ],
       "in_pilot_scope": false,
-      "is_duplicate": false,
-      "primary_pdf_page": null,
+      "is_duplicate": true,
+      "primary_pdf_page": 352,
       "notes": [
-        "Página primaria del aparato PUV; capítulo mecánico pendiente de revisión."
+        "Escaneo duplicado de PDF 352 (Libro 1) detectado por similitud de texto/número impreso entre rangos de libro."
       ]
     },
     {
       "pdf_page": 363,
       "printed_page": "173",
       "page_type": "apparatus",
-      "role": "chapter_continuation",
-      "book": 2,
+      "role": "duplicate_scan",
+      "book": 1,
       "chapters": [
-        1
+        25
       ],
       "in_pilot_scope": false,
-      "is_duplicate": false,
-      "primary_pdf_page": null,
+      "is_duplicate": true,
+      "primary_pdf_page": 353,
       "notes": [
-        "Página primaria del aparato PUV; capítulo mecánico pendiente de revisión."
+        "Escaneo duplicado de PDF 353 (Libro 1) detectado por similitud de texto/número impreso entre rangos de libro."
       ]
     },
     {
       "pdf_page": 364,
       "printed_page": "174",
       "page_type": "apparatus",
-      "role": "chapter_continuation",
-      "book": 2,
+      "role": "duplicate_scan",
+      "book": 1,
       "chapters": [
-        1
+        25
       ],
       "in_pilot_scope": false,
-      "is_duplicate": false,
-      "primary_pdf_page": null,
+      "is_duplicate": true,
+      "primary_pdf_page": 354,
       "notes": [
-        "Página primaria del aparato PUV; capítulo mecánico pendiente de revisión."
+        "Escaneo duplicado de PDF 354 (Libro 1) detectado por similitud de texto/número impreso entre rangos de libro."
       ]
     },
     {
       "pdf_page": 365,
       "printed_page": "175",
       "page_type": "apparatus",
-      "role": "chapter_continuation",
-      "book": 2,
+      "role": "duplicate_scan",
+      "book": 1,
       "chapters": [
-        1
+        25
       ],
       "in_pilot_scope": false,
-      "is_duplicate": false,
-      "primary_pdf_page": null,
+      "is_duplicate": true,
+      "primary_pdf_page": 355,
       "notes": [
-        "Página primaria del aparato PUV; capítulo mecánico pendiente de revisión."
+        "Escaneo duplicado de PDF 355 (Libro 1) detectado por similitud de texto/número impreso entre rangos de libro."
       ]
     },
     {
       "pdf_page": 366,
       "printed_page": "176",
       "page_type": "apparatus",
-      "role": "chapter_continuation",
-      "book": 2,
+      "role": "duplicate_scan",
+      "book": 1,
       "chapters": [
-        1
+        25
       ],
       "in_pilot_scope": false,
-      "is_duplicate": false,
-      "primary_pdf_page": null,
+      "is_duplicate": true,
+      "primary_pdf_page": 356,
       "notes": [
-        "Página primaria del aparato PUV; capítulo mecánico pendiente de revisión."
+        "Escaneo duplicado de PDF 356 (Libro 1) detectado por similitud de texto/número impreso entre rangos de libro."
       ]
     },
     {
       "pdf_page": 367,
       "printed_page": "177",
       "page_type": "apparatus",
-      "role": "chapter_continuation",
-      "book": 2,
+      "role": "duplicate_scan",
+      "book": 1,
       "chapters": [
-        1
+        25
       ],
       "in_pilot_scope": false,
-      "is_duplicate": false,
-      "primary_pdf_page": null,
+      "is_duplicate": true,
+      "primary_pdf_page": 357,
       "notes": [
-        "Página primaria del aparato PUV; capítulo mecánico pendiente de revisión."
+        "Escaneo duplicado de PDF 357 (Libro 1) detectado por similitud de texto/número impreso entre rangos de libro."
       ]
     },
     {
       "pdf_page": 368,
       "printed_page": "178",
       "page_type": "apparatus",
-      "role": "chapter_continuation",
-      "book": 2,
+      "role": "duplicate_scan",
+      "book": 1,
       "chapters": [
-        1
+        25
       ],
       "in_pilot_scope": false,
-      "is_duplicate": false,
-      "primary_pdf_page": null,
+      "is_duplicate": true,
+      "primary_pdf_page": 358,
       "notes": [
-        "Página primaria del aparato PUV; capítulo mecánico pendiente de revisión."
+        "Escaneo duplicado de PDF 358 (Libro 1) detectado por similitud de texto/número impreso entre rangos de libro."
       ]
     },
     {
@@ -2508,7 +2508,7 @@
     },
     {
       "pdf_page": 376,
-      "printed_page": null,
+      "printed_page": "186",
       "page_type": "apparatus",
       "role": "chapter_opening",
       "book": 2,
@@ -2519,7 +2519,7 @@
       "is_duplicate": false,
       "primary_pdf_page": null,
       "notes": [
-        "Número impreso no reconocido en la capa de texto.",
+        "Número impreso corregido a 186: la capa de texto original muestra la cabecera 186 entre las páginas 185 y 187.",
         "Página primaria del aparato PUV; capítulo mecánico pendiente de revisión."
       ]
     },
@@ -2545,15 +2545,15 @@
       "printed_page": "178",
       "page_type": "apparatus",
       "role": "duplicate_scan",
-      "book": 2,
+      "book": 1,
       "chapters": [
-        1
+        25
       ],
       "in_pilot_scope": false,
       "is_duplicate": true,
-      "primary_pdf_page": 368,
+      "primary_pdf_page": 358,
       "notes": [
-        "Escaneo duplicado de PDF 368 detectado por similitud de texto/número impreso."
+        "Escaneo duplicado de PDF 358 (Libro 1) detectado por similitud de texto/número impreso; el duplicado intermedio PDF 368 remite a su vez a 358."
       ]
     },
     {
@@ -3161,7 +3161,7 @@
     },
     {
       "pdf_page": 416,
-      "printed_page": null,
+      "printed_page": "206",
       "page_type": "apparatus",
       "role": "chapter_end",
       "book": 2,
@@ -3172,7 +3172,7 @@
       "is_duplicate": false,
       "primary_pdf_page": null,
       "notes": [
-        "Número impreso no reconocido en la capa de texto.",
+        "Número impreso corregido a 206: la capa de texto original muestra la cabecera 206 entre las páginas 205 y 207.",
         "Página primaria del aparato PUV; capítulo mecánico pendiente de revisión."
       ]
     },
@@ -3211,7 +3211,7 @@
     },
     {
       "pdf_page": 419,
-      "printed_page": "200",
+      "printed_page": "209",
       "page_type": "apparatus",
       "role": "chapter_end",
       "book": 2,
@@ -3222,6 +3222,7 @@
       "is_duplicate": false,
       "primary_pdf_page": null,
       "notes": [
+        "Número impreso corregido a 209: la capa de texto original OCR dice 200, pero la imagen renderizada muestra claramente 209 entre las páginas 208 y 210.",
         "Página primaria del aparato PUV; capítulo mecánico pendiente de revisión."
       ]
     },
@@ -3374,7 +3375,7 @@
     },
     {
       "pdf_page": 429,
-      "printed_page": "200",
+      "printed_page": "209",
       "page_type": "apparatus",
       "role": "duplicate_scan",
       "book": 2,
@@ -3537,7 +3538,7 @@
     },
     {
       "pdf_page": 439,
-      "printed_page": "200",
+      "printed_page": "209",
       "page_type": "apparatus",
       "role": "duplicate_scan",
       "book": 2,
@@ -4038,64 +4039,64 @@
       "pdf_page": 470,
       "printed_page": "230",
       "page_type": "apparatus",
-      "role": "chapter_opening",
-      "book": 3,
+      "role": "duplicate_scan",
+      "book": 2,
       "chapters": [
-        2
+        12
       ],
       "in_pilot_scope": false,
-      "is_duplicate": false,
-      "primary_pdf_page": null,
+      "is_duplicate": true,
+      "primary_pdf_page": 460,
       "notes": [
-        "Página primaria del aparato PUV; capítulo mecánico pendiente de revisión."
+        "Escaneo duplicado de PDF 460 (Libro 2) detectado por similitud de texto/número impreso entre rangos de libro."
       ]
     },
     {
       "pdf_page": 471,
       "printed_page": "231",
       "page_type": "apparatus",
-      "role": "chapter_continuation",
-      "book": 3,
+      "role": "duplicate_scan",
+      "book": 2,
       "chapters": [
-        2
+        12
       ],
       "in_pilot_scope": false,
-      "is_duplicate": false,
-      "primary_pdf_page": null,
+      "is_duplicate": true,
+      "primary_pdf_page": 461,
       "notes": [
-        "Página primaria del aparato PUV; capítulo mecánico pendiente de revisión."
+        "Escaneo duplicado de PDF 461 (Libro 2) detectado por similitud de texto/número impreso entre rangos de libro."
       ]
     },
     {
       "pdf_page": 472,
       "printed_page": "232",
       "page_type": "apparatus",
-      "role": "chapter_continuation",
-      "book": 3,
+      "role": "duplicate_scan",
+      "book": 2,
       "chapters": [
-        2
+        12
       ],
       "in_pilot_scope": false,
-      "is_duplicate": false,
-      "primary_pdf_page": null,
+      "is_duplicate": true,
+      "primary_pdf_page": 462,
       "notes": [
-        "Página primaria del aparato PUV; capítulo mecánico pendiente de revisión."
+        "Escaneo duplicado de PDF 462 (Libro 2) detectado por similitud de texto/número impreso entre rangos de libro."
       ]
     },
     {
       "pdf_page": 473,
       "printed_page": "233",
       "page_type": "apparatus",
-      "role": "chapter_end",
-      "book": 3,
+      "role": "duplicate_scan",
+      "book": 2,
       "chapters": [
-        2
+        12
       ],
       "in_pilot_scope": false,
-      "is_duplicate": false,
-      "primary_pdf_page": null,
+      "is_duplicate": true,
+      "primary_pdf_page": 463,
       "notes": [
-        "Página primaria del aparato PUV; capítulo mecánico pendiente de revisión."
+        "Escaneo duplicado de PDF 463 (Libro 2) detectado por similitud de texto/número impreso entre rangos de libro."
       ]
     },
     {

@@ -70,6 +70,29 @@ def test_page_maps_cover_all_four_books_and_chapters():
             assert starts == sorted(starts)
 
 
+def test_puv_map_fixes_cross_book_duplicates_and_printed_pages():
+    page_map = load_page_map(ROOT, "PUV")
+    by_page = {int(page["pdf_page"]): page for page in page_map["pages"]}
+    # 362-368 son escaneos duplicados de páginas del Libro I (PDF 352-358).
+    for offset, pdf_page in enumerate(range(362, 369)):
+        entry = by_page[pdf_page]
+        primary = 352 + offset
+        assert entry["is_duplicate"] is True
+        assert entry["book"] == 1
+        assert entry["primary_pdf_page"] == primary
+        assert entry["chapters"] == [25]
+        assert by_page[primary]["book"] == 1
+        assert by_page[primary]["is_duplicate"] is False
+    # Un duplicado dentro de 378 que apuntaba a 368 se resuelve al primario 358.
+    assert by_page[378]["is_duplicate"] is True
+    assert by_page[378]["primary_pdf_page"] == 358
+    assert by_page[378]["book"] == 1
+    # Números impresos corregidos con evidencia documental.
+    assert by_page[376]["printed_page"] == "186"
+    assert by_page[416]["printed_page"] == "206"
+    assert by_page[419]["printed_page"] == "209"
+
+
 def test_parse_hir_book_accepts_generic_chapter_count():
     pages = [
         {
