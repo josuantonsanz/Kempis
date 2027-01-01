@@ -4,6 +4,18 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2027-01-01 - Cola de propuestas de anclaje del Libro I
+
+- Nuevo `scripts/build_variant_anchor_proposals.py` (sin API): exporta las
+  propuestas del run `variant-anchor-book1-20270101-01` a
+  `data/reviews/book-01/variant_anchor_proposals.jsonl` y al resumen
+  versionado `manifests/audits/book-01-variant-anchor-proposals.json` sin
+  modificar originales. 236 propuestas: prioridades **P1 43, P2 53, P3 140**;
+  banderas 61 `changed_reference`, 33 `no_lexical_overlap`, 12
+  `quote_not_literal`, 11 `confidence_not_high`, 2 `not_found`. Documentado en
+  `docs/OCR_REVIEW_PIPELINE.md` §4.1; todo `needs_review` / `human_reviewed:
+  false`.
+
 ## [Sin versión de paquete] - 2027-01-01 - Libro IV en el pipeline y anclaje piloto del Libro I
 
 - **Libro IV en el pipeline local (sin API):** `build_book1_fragments.py` acepta

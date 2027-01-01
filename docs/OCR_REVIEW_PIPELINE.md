@@ -171,6 +171,15 @@ Se ejecutó `scripts/locate_unanchored_variants.py --book 1` con
   **$3.903872 USD**. Los resultados completos están en el run ignorado
   `data/ocr-experiments/variant-anchor-book1-20270101-01/`; los originales no
   se han modificado y ninguna propuesta se presenta como revisión humana.
+- **Cola de revisión exportada:** `scripts/build_variant_anchor_proposals.py`
+  crea `data/reviews/book-01/variant_anchor_proposals.jsonl` y el resumen
+  versionado `manifests/audits/book-01-variant-anchor-proposals.json`.
+  Prioridades mecánicas: **P1 43** (no localizada, cita no literal o sin
+  solapamiento léxico), **P2 53** (referencia mecánica distinta o confianza no
+  alta) y **P3 140** (localizada, literal, con solapamiento y misma
+  referencia; sigue pendiente de revisión). Banderas: 61 `changed_reference`,
+  33 `no_lexical_overlap`, 12 `quote_not_literal`, 11 `confidence_not_high`,
+  2 `not_found`.
 
 ## 5. Decisiones pendientes de confirmación
 
