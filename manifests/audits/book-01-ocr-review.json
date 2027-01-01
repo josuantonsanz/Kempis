@@ -6,19 +6,19 @@
   "status": "machine_prepared_pending_review",
   "human_reviewed": false,
   "totals": {
-    "cases": 210,
+    "cases": 204,
     "categories": {
       "alignment_or_empty": 41,
-      "ocr_or_orthography_candidate": 157,
+      "ocr_or_orthography_candidate": 151,
       "short_lexical_candidate": 3,
       "substantive_candidate": 9
     },
     "priorities": {
       "P1": 12,
       "P2": 41,
-      "P3": 157
+      "P3": 151
     },
-    "crops": 379
+    "crops": 367
   },
   "cases": [
     {
@@ -2893,152 +2893,6 @@
       "decision": null
     },
     {
-      "case_id": "XVAL-B01-0027",
-      "book": 1,
-      "category": "ocr_or_orthography_candidate",
-      "priority": "P3",
-      "review_status": "needs_review",
-      "human_reviewed": false,
-      "chapter": 2,
-      "passage_id": "IC-B01-C002-U001",
-      "relation": "replace",
-      "hir_tokens": [
-        "facto"
-      ],
-      "pua_tokens": [
-        "factoa"
-      ],
-      "hir_excerpt": "… judicaturus est ex facto Quiesce a nimio …",
-      "pua_excerpt": "… judicaturus est ex factoa Quiesce a nimio …",
-      "hir_pages": [
-        61,
-        62
-      ],
-      "pua_pages": [
-        77
-      ],
-      "flags": [
-        "surface_near"
-      ],
-      "crops": [
-        {
-          "source_id": "HIR",
-          "pdf_page": 61,
-          "crop_file": "data/crops/book-01/ocr_review/XVAL-B01-0027/HIR-P0061.png",
-          "boxes": [
-            {
-              "x": 0.64771,
-              "y": 0.44693,
-              "w": 0.21502,
-              "h": 0.0191
-            },
-            {
-              "x": 0.7782,
-              "y": 0.47258,
-              "w": 0.06357,
-              "h": 0.01715
-            },
-            {
-              "x": 0.21784,
-              "y": 0.51311,
-              "w": 0.20634,
-              "h": 0.01919
-            }
-          ]
-        },
-        {
-          "source_id": "PUA",
-          "pdf_page": 77,
-          "crop_file": "data/crops/book-01/ocr_review/XVAL-B01-0027/PUA-P0077.png",
-          "boxes": [
-            {
-              "x": 0.1615,
-              "y": 0.26464,
-              "w": 0.55338,
-              "h": 0.02916
-            }
-          ]
-        }
-      ],
-      "decision": null
-    },
-    {
-      "case_id": "XVAL-B01-0028",
-      "book": 1,
-      "category": "ocr_or_orthography_candidate",
-      "priority": "P3",
-      "review_status": "needs_review",
-      "human_reviewed": false,
-      "chapter": 2,
-      "passage_id": "IC-B01-C002-U001",
-      "relation": "replace",
-      "hir_tokens": [
-        "deceptio"
-      ],
-      "pua_tokens": [
-        "deceptiob"
-      ],
-      "hir_excerpt": "… invenitur distractio et deceptio Scientes libenter volunt …",
-      "pua_excerpt": "… invenitur distractio et deceptiob Scientes libenter volunt …",
-      "hir_pages": [
-        61,
-        62
-      ],
-      "pua_pages": [
-        77
-      ],
-      "flags": [
-        "surface_near"
-      ],
-      "crops": [
-        {
-          "source_id": "HIR",
-          "pdf_page": 61,
-          "crop_file": "data/crops/book-01/ocr_review/XVAL-B01-0028/HIR-P0061.png",
-          "boxes": [
-            {
-              "x": 0.39304,
-              "y": 0.54144,
-              "w": 0.39685,
-              "h": 0.01962
-            },
-            {
-              "x": 0.18655,
-              "y": 0.56283,
-              "w": 0.29541,
-              "h": 0.01871
-            }
-          ]
-        },
-        {
-          "source_id": "PUA",
-          "pdf_page": 77,
-          "crop_file": "data/crops/book-01/ocr_review/XVAL-B01-0028/PUA-P0077.png",
-          "boxes": [
-            {
-              "x": 0.15958,
-              "y": 0.3242,
-              "w": 0.68426,
-              "h": 0.02757
-            },
-            {
-              "x": 0.1592,
-              "y": 0.35843,
-              "w": 0.08611,
-              "h": 0.02124
-            },
-            {
-              "x": 0.22349,
-              "y": 0.38635,
-              "w": 0.55835,
-              "h": 0.02284
-            }
-          ]
-        }
-      ],
-      "decision": null
-    },
-    {
       "case_id": "XVAL-B01-0031",
       "book": 1,
       "category": "ocr_or_orthography_candidate",
@@ -3108,76 +2962,6 @@
               "y": 0.59059,
               "w": 0.63719,
               "h": 0.0256
-            }
-          ]
-        }
-      ],
-      "decision": null
-    },
-    {
-      "case_id": "XVAL-B01-0032",
-      "book": 1,
-      "category": "ocr_or_orthography_candidate",
-      "priority": "P3",
-      "review_status": "needs_review",
-      "human_reviewed": false,
-      "chapter": 2,
-      "passage_id": "IC-B01-C002-U001",
-      "relation": "replace",
-      "hir_tokens": [
-        "conscientia"
-      ],
-      "pua_tokens": [
-        "conscientiad"
-      ],
-      "hir_excerpt": "… mentem et pura conscientia magnam ad Deum …",
-      "pua_excerpt": "… mentem et pura conscientiad magnam præstat ad …",
-      "hir_pages": [
-        61,
-        62
-      ],
-      "pua_pages": [
-        77
-      ],
-      "flags": [
-        "surface_near"
-      ],
-      "crops": [
-        {
-          "source_id": "HIR",
-          "pdf_page": 61,
-          "crop_file": "data/crops/book-01/ocr_review/XVAL-B01-0032/HIR-P0061.png",
-          "boxes": [
-            {
-              "x": 0.18584,
-              "y": 0.76294,
-              "w": 0.24614,
-              "h": 0.0208
-            },
-            {
-              "x": 0.1859,
-              "y": 0.78358,
-              "w": 0.23303,
-              "h": 0.02336
-            }
-          ]
-        },
-        {
-          "source_id": "PUA",
-          "pdf_page": 77,
-          "crop_file": "data/crops/book-01/ocr_review/XVAL-B01-0032/PUA-P0077.png",
-          "boxes": [
-            {
-              "x": 0.16188,
-              "y": 0.61802,
-              "w": 0.72023,
-              "h": 0.02771
-            },
-            {
-              "x": 0.16111,
-              "y": 0.64447,
-              "w": 0.69191,
-              "h": 0.03728
             }
           ]
         }
@@ -3526,69 +3310,6 @@
               "y": 0.45347,
               "w": 0.62303,
               "h": 0.02294
-            }
-          ]
-        }
-      ],
-      "decision": null
-    },
-    {
-      "case_id": "XVAL-B01-0062",
-      "book": 1,
-      "category": "ocr_or_orthography_candidate",
-      "priority": "P3",
-      "review_status": "needs_review",
-      "human_reviewed": false,
-      "chapter": 3,
-      "passage_id": "IC-B01-C003-U002",
-      "relation": "replace",
-      "hir_tokens": [
-        "certamen"
-      ],
-      "pua_tokens": [
-        "certamena"
-      ],
-      "hir_excerpt": "… Quis habet fortius certamen quam qui nititur …",
-      "pua_excerpt": "… Quis habet fortius certámena quam qui nítitur …",
-      "hir_pages": [
-        65
-      ],
-      "pua_pages": [
-        81
-      ],
-      "flags": [
-        "surface_near"
-      ],
-      "crops": [
-        {
-          "source_id": "HIR",
-          "pdf_page": 65,
-          "crop_file": "data/crops/book-01/ocr_review/XVAL-B01-0062/HIR-P0065.png",
-          "boxes": [
-            {
-              "x": 0.16699,
-              "y": 0.70033,
-              "w": 0.35092,
-              "h": 0.02019
-            },
-            {
-              "x": 0.16829,
-              "y": 0.72195,
-              "w": 0.20635,
-              "h": 0.02235
-            }
-          ]
-        },
-        {
-          "source_id": "PUA",
-          "pdf_page": 81,
-          "crop_file": "data/crops/book-01/ocr_review/XVAL-B01-0062/PUA-P0081.png",
-          "boxes": [
-            {
-              "x": 0.20742,
-              "y": 0.50753,
-              "w": 0.65479,
-              "h": 0.03112
             }
           ]
         }
@@ -10619,148 +10340,6 @@
               "y": 0.14718,
               "w": 0.62226,
               "h": 0.02799
-            }
-          ]
-        }
-      ],
-      "decision": null
-    },
-    {
-      "case_id": "XVAL-B01-0451",
-      "book": 1,
-      "category": "ocr_or_orthography_candidate",
-      "priority": "P3",
-      "review_status": "needs_review",
-      "human_reviewed": false,
-      "chapter": 23,
-      "passage_id": "IC-B01-C023-U001",
-      "relation": "replace",
-      "hir_tokens": [
-        "inveniat"
-      ],
-      "pua_tokens": [
-        "inveniatb"
-      ],
-      "hir_excerpt": "… te imparatum mors inveniat Multi subito et …",
-      "pua_excerpt": "… te imparatum mors inveniatb Multi súbito et …",
-      "hir_pages": [
-        118,
-        119,
-        120
-      ],
-      "pua_pages": [
-        143
-      ],
-      "flags": [
-        "surface_near"
-      ],
-      "crops": [
-        {
-          "source_id": "HIR",
-          "pdf_page": 119,
-          "crop_file": "data/crops/book-01/ocr_review/XVAL-B01-0451/HIR-P0119.png",
-          "boxes": [
-            {
-              "x": 0.24536,
-              "y": 0.30466,
-              "w": 0.02089,
-              "h": 0.01756
-            }
-          ]
-        },
-        {
-          "source_id": "PUA",
-          "pdf_page": 143,
-          "crop_file": "data/crops/book-01/ocr_review/XVAL-B01-0451/PUA-P0143.png",
-          "boxes": [
-            {
-              "x": 0.17489,
-              "y": 0.14718,
-              "w": 0.62226,
-              "h": 0.02799
-            },
-            {
-              "x": 0.17489,
-              "y": 0.1857,
-              "w": 0.07615,
-              "h": 0.0161
-            },
-            {
-              "x": 0.24263,
-              "y": 0.20669,
-              "w": 0.6391,
-              "h": 0.02602
-            }
-          ]
-        }
-      ],
-      "decision": null
-    },
-    {
-      "case_id": "XVAL-B01-0452",
-      "book": 1,
-      "category": "ocr_or_orthography_candidate",
-      "priority": "P3",
-      "review_status": "needs_review",
-      "human_reviewed": false,
-      "chapter": 23,
-      "passage_id": "IC-B01-C023-U001",
-      "relation": "replace",
-      "hir_tokens": [
-        "est"
-      ],
-      "pua_tokens": [
-        "estc"
-      ],
-      "hir_excerpt": "… Filius hominis venturus est Quando illa extrema …",
-      "pua_excerpt": "… Filius hominis venturus estc Quando illa extrema …",
-      "hir_pages": [
-        118,
-        119,
-        120
-      ],
-      "pua_pages": [
-        143
-      ],
-      "flags": [
-        "surface_near"
-      ],
-      "crops": [
-        {
-          "source_id": "HIR",
-          "pdf_page": 119,
-          "crop_file": "data/crops/book-01/ocr_review/XVAL-B01-0452/HIR-P0119.png",
-          "boxes": [
-            {
-              "x": 0.36604,
-              "y": 0.12808,
-              "w": 0.02946,
-              "h": 0.0145
-            }
-          ]
-        },
-        {
-          "source_id": "PUA",
-          "pdf_page": 143,
-          "crop_file": "data/crops/book-01/ocr_review/XVAL-B01-0452/PUA-P0143.png",
-          "boxes": [
-            {
-              "x": 0.17566,
-              "y": 0.24053,
-              "w": 0.62264,
-              "h": 0.02162
-            },
-            {
-              "x": 0.17413,
-              "y": 0.27263,
-              "w": 0.0509,
-              "h": 0.01883
-            },
-            {
-              "x": 0.24378,
-              "y": 0.29609,
-              "w": 0.59203,
-              "h": 0.02547
             }
           ]
         }

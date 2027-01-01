@@ -3,7 +3,7 @@
   "book": 1,
   "status": "machine_audit_needs_review",
   "human_reviewed": false,
-  "generated_at": "2027-01-01T15:47:00+00:00",
+  "generated_at": "2027-01-01T16:06:19+00:00",
   "hypothesis": {
     "statement": "HIR = PUA + variantes PUV (cotejo a nivel de palabras; sin puntuación)",
     "machine_status": "partial_not_confirmed",
@@ -127,37 +127,38 @@
     "note": "Ruido excluido solo en la comparación; los textos originales se conservan íntegros."
   },
   "case_type_counts": {
-    "puv_both_sides": 94,
-    "puv_hir_side_only": 127,
+    "puv_both_sides": 93,
+    "puv_hir_side_only": 126,
     "puv_pua_side_only": 102,
     "pending_puv_candidate": 0,
     "puv_commentary_mention": 3,
-    "unreported_variant": 210,
+    "unreported_variant": 204,
     "ocr_join_split": 17,
     "pua_duplicate_fragment": 2,
+    "pua_footnote_marker": 8,
     "paratext": 1
   },
   "coverage": {
     "puv_match_levels": {
       "exact_reading": 54,
-      "context": 233,
-      "context_one": 130
+      "context": 232,
+      "context_one": 128
     },
     "cases_total": 556,
-    "puv_mapped_cases": 323,
-    "puv_both_sides_cases": 94,
-    "puv_hir_side_only_cases": 127,
+    "puv_mapped_cases": 321,
+    "puv_both_sides_cases": 93,
+    "puv_hir_side_only_cases": 126,
     "puv_pua_side_only_cases": 102,
-    "puv_hir_reading_supported_cases": 221,
-    "puv_pua_reading_supported_cases": 196,
+    "puv_hir_reading_supported_cases": 219,
+    "puv_pua_reading_supported_cases": 195,
     "pending_puv_candidate_cases": 0,
     "puv_commentary_mention_cases": 3,
-    "unreported_variant_cases": 210,
-    "mechanical_cases": 20,
-    "non_mechanical_cases": 536,
-    "puv_mapped_share_of_cases": 0.5809,
-    "puv_mapped_share_of_non_mechanical_cases": 0.6026,
-    "surface_near_cases": 153
+    "unreported_variant_cases": 204,
+    "mechanical_cases": 28,
+    "non_mechanical_cases": 528,
+    "puv_mapped_share_of_cases": 0.5773,
+    "puv_mapped_share_of_non_mechanical_cases": 0.608,
+    "surface_near_cases": 147
   },
   "chapters": {
     "1": {
@@ -176,6 +177,7 @@
         "unreported_variant": 5,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -192,9 +194,10 @@
         "puv_pua_side_only": 3,
         "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
-        "unreported_variant": 8,
+        "unreported_variant": 5,
         "ocr_join_split": 3,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 3,
         "paratext": 0
       }
     },
@@ -206,14 +209,15 @@
       "pua_tokens": 522,
       "cases_total": 51,
       "by_classification": {
-        "puv_both_sides": 8,
+        "puv_both_sides": 7,
         "puv_hir_side_only": 17,
         "puv_pua_side_only": 10,
         "pending_puv_candidate": 0,
         "puv_commentary_mention": 0,
-        "unreported_variant": 14,
+        "unreported_variant": 13,
         "ocr_join_split": 2,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 2,
         "paratext": 0
       }
     },
@@ -233,6 +237,7 @@
         "unreported_variant": 4,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -252,6 +257,7 @@
         "unreported_variant": 9,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -271,6 +277,7 @@
         "unreported_variant": 2,
         "ocr_join_split": 1,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -290,6 +297,7 @@
         "unreported_variant": 3,
         "ocr_join_split": 2,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -309,6 +317,7 @@
         "unreported_variant": 0,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -328,6 +337,7 @@
         "unreported_variant": 3,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -347,6 +357,7 @@
         "unreported_variant": 3,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -366,6 +377,7 @@
         "unreported_variant": 10,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -385,6 +397,7 @@
         "unreported_variant": 2,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -404,6 +417,7 @@
         "unreported_variant": 11,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -423,6 +437,7 @@
         "unreported_variant": 6,
         "ocr_join_split": 1,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -442,6 +457,7 @@
         "unreported_variant": 2,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 1,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -461,6 +477,7 @@
         "unreported_variant": 4,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -480,6 +497,7 @@
         "unreported_variant": 3,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -499,6 +517,7 @@
         "unreported_variant": 12,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -518,6 +537,7 @@
         "unreported_variant": 16,
         "ocr_join_split": 1,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -537,6 +557,7 @@
         "unreported_variant": 19,
         "ocr_join_split": 2,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -556,6 +577,7 @@
         "unreported_variant": 11,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -575,6 +597,7 @@
         "unreported_variant": 15,
         "ocr_join_split": 1,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -587,13 +610,14 @@
       "cases_total": 44,
       "by_classification": {
         "puv_both_sides": 8,
-        "puv_hir_side_only": 10,
+        "puv_hir_side_only": 9,
         "puv_pua_side_only": 5,
         "pending_puv_candidate": 0,
         "puv_commentary_mention": 1,
-        "unreported_variant": 20,
+        "unreported_variant": 18,
         "ocr_join_split": 0,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 3,
         "paratext": 0
       }
     },
@@ -613,6 +637,7 @@
         "unreported_variant": 9,
         "ocr_join_split": 2,
         "pua_duplicate_fragment": 0,
+        "pua_footnote_marker": 0,
         "paratext": 0
       }
     },
@@ -632,6 +657,7 @@
         "unreported_variant": 19,
         "ocr_join_split": 2,
         "pua_duplicate_fragment": 1,
+        "pua_footnote_marker": 0,
         "paratext": 1
       }
     }
@@ -2377,10 +2403,8 @@
       "pua_row_seqs": [
         4
       ],
-      "classification": "unreported_variant",
-      "flags": [
-        "surface_near"
-      ],
+      "classification": "pua_footnote_marker",
+      "flags": [],
       "puv_matches": {
         "hir": [],
         "pua": []
@@ -2394,8 +2418,7 @@
         "pua": []
       },
       "notes": [
-        "Diferencia no hallada en variantes PUV activas ni pendientes del capítulo; posible variante no reportada, ortografía o error OCR.",
-        "Forma superficial próxima entre ambos lados (posible OCR u ortografía; no se afirma cuál)."
+        "Letra volada de nota de Puyol (a-e) pegada por el OCR al final de una palabra; no es una variante textual."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -2431,10 +2454,8 @@
       "pua_row_seqs": [
         5
       ],
-      "classification": "unreported_variant",
-      "flags": [
-        "surface_near"
-      ],
+      "classification": "pua_footnote_marker",
+      "flags": [],
       "puv_matches": {
         "hir": [],
         "pua": []
@@ -2448,8 +2469,7 @@
         "pua": []
       },
       "notes": [
-        "Diferencia no hallada en variantes PUV activas ni pendientes del capítulo; posible variante no reportada, ortografía o error OCR.",
-        "Forma superficial próxima entre ambos lados (posible OCR u ortografía; no se afirma cuál)."
+        "Letra volada de nota de Puyol (a-e) pegada por el OCR al final de una palabra; no es una variante textual."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -2635,10 +2655,8 @@
       "pua_row_seqs": [
         9
       ],
-      "classification": "unreported_variant",
-      "flags": [
-        "surface_near"
-      ],
+      "classification": "pua_footnote_marker",
+      "flags": [],
       "puv_matches": {
         "hir": [],
         "pua": []
@@ -2652,8 +2670,7 @@
         "pua": []
       },
       "notes": [
-        "Diferencia no hallada en variantes PUV activas ni pendientes del capítulo; posible variante no reportada, ortografía o error OCR.",
-        "Forma superficial próxima entre ambos lados (posible OCR u ortografía; no se afirma cuál)."
+        "Letra volada de nota de Puyol (a-e) pegada por el OCR al final de una palabra; no es una variante textual."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -4637,10 +4654,8 @@
       "pua_row_seqs": [
         19
       ],
-      "classification": "unreported_variant",
-      "flags": [
-        "surface_near"
-      ],
+      "classification": "pua_footnote_marker",
+      "flags": [],
       "puv_matches": {
         "hir": [],
         "pua": []
@@ -4654,8 +4669,7 @@
         "pua": []
       },
       "notes": [
-        "Diferencia no hallada en variantes PUV activas ni pendientes del capítulo; posible variante no reportada, ortografía o error OCR.",
-        "Forma superficial próxima entre ambos lados (posible OCR u ortografía; no se afirma cuál)."
+        "Letra volada de nota de Puyol (a-e) pegada por el OCR al final de una palabra; no es una variante textual."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -5174,63 +5188,11 @@
       "pua_row_seqs": [
         22
       ],
-      "classification": "puv_both_sides",
+      "classification": "pua_footnote_marker",
       "flags": [],
       "puv_matches": {
-        "hir": [
-          {
-            "kind": "reading",
-            "ref_id": "VAR-PUV-P0193-page-S018",
-            "reading_id": "RD-PUV-P0193-page-S018-R03",
-            "text": "quam ad profunda scientiæ",
-            "match_level": "context_one",
-            "context_matched": 1,
-            "left_context_matched": 0,
-            "right_context_matched": 1
-          },
-          {
-            "kind": "reading",
-            "ref_id": "VAR-PUV-P0193-page-S018",
-            "reading_id": "RD-PUV-P0193-page-S018-R04",
-            "text": "profunda scientiæ",
-            "match_level": "context_one",
-            "context_matched": 1,
-            "left_context_matched": 0,
-            "right_context_matched": 1
-          },
-          {
-            "kind": "reading",
-            "ref_id": "VAR-PUV-P0193-page-S019",
-            "reading_id": "RD-PUV-P0193-page-S019-R02",
-            "text": "quam profunda speculatio\nscientiæ inquisitio",
-            "match_level": "context_one",
-            "context_matched": 1,
-            "left_context_matched": 1,
-            "right_context_matched": 0
-          }
-        ],
-        "pua": [
-          {
-            "kind": "base",
-            "ref_id": "VAR-PUV-P0193-page-S018",
-            "reading_id": null,
-            "text": "profundæ scientiæ",
-            "match_level": "context_one",
-            "context_matched": 1,
-            "left_context_matched": 0,
-            "right_context_matched": 1
-          },
-          {
-            "kind": "reading",
-            "ref_id": "VAR-PUV-P0193-page-S018",
-            "reading_id": "RD-PUV-P0193-page-S018-R01",
-            "text": "profundæ scientiæ",
-            "match_level": "context_one",
-            "context_matched": 1,
-            "left_context_matched": 0,
-            "right_context_matched": 1
-          }
-        ]
+        "hir": [],
+        "pua": []
       },
       "pending_matches": {
         "hir": [],
@@ -5241,7 +5203,7 @@
         "pua": []
       },
       "notes": [
-        "Ambos lados de la diferencia se hallan en el aparato PUV activo del pasaje (coincidencia contextual o lectura exacta)."
+        "Letra volada de nota de Puyol (a-e) pegada por el OCR al final de una palabra; no es una variante textual."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -29262,10 +29224,8 @@
       "pua_row_seqs": [
         18
       ],
-      "classification": "unreported_variant",
-      "flags": [
-        "surface_near"
-      ],
+      "classification": "pua_footnote_marker",
+      "flags": [],
       "puv_matches": {
         "hir": [],
         "pua": []
@@ -29279,8 +29239,7 @@
         "pua": []
       },
       "notes": [
-        "Diferencia no hallada en variantes PUV activas ni pendientes del capítulo; posible variante no reportada, ortografía o error OCR.",
-        "Forma superficial próxima entre ambos lados (posible OCR u ortografía; no se afirma cuál)."
+        "Letra volada de nota de Puyol (a-e) pegada por el OCR al final de una palabra; no es una variante textual."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -29317,10 +29276,8 @@
       "pua_row_seqs": [
         19
       ],
-      "classification": "unreported_variant",
-      "flags": [
-        "surface_near"
-      ],
+      "classification": "pua_footnote_marker",
+      "flags": [],
       "puv_matches": {
         "hir": [],
         "pua": []
@@ -29334,8 +29291,7 @@
         "pua": []
       },
       "notes": [
-        "Diferencia no hallada en variantes PUV activas ni pendientes del capítulo; posible variante no reportada, ortografía o error OCR.",
-        "Forma superficial próxima entre ambos lados (posible OCR u ortografía; no se afirma cuál)."
+        "Letra volada de nota de Puyol (a-e) pegada por el OCR al final de una palabra; no es una variante textual."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,
@@ -29372,21 +29328,10 @@
       "pua_row_seqs": [
         20
       ],
-      "classification": "puv_hir_side_only",
+      "classification": "pua_footnote_marker",
       "flags": [],
       "puv_matches": {
-        "hir": [
-          {
-            "kind": "base",
-            "ref_id": "VAR-PUV-P0326-page-S009",
-            "reading_id": null,
-            "text": "illa extrema hora venerit",
-            "match_level": "context",
-            "context_matched": 2,
-            "left_context_matched": 2,
-            "right_context_matched": 0
-          }
-        ],
+        "hir": [],
         "pua": []
       },
       "pending_matches": {
@@ -29398,7 +29343,7 @@
         "pua": []
       },
       "notes": [
-        "Solo el lado HIR se halla en el aparato PUV activo; el lado PUA no coincide (posible OCR/ortografía o lectura no registrada)."
+        "Letra volada de nota de Puyol (a-e) pegada por el OCR al final de una palabra; no es una variante textual."
       ],
       "review_status": "needs_review",
       "human_reviewed": false,

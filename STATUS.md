@@ -293,7 +293,14 @@
   `review/ocr_review.py` para decisiones append-only. Primer caso
   `XVAL-B01-0001`: imagen PUA PDF 73 «QUI séquitur» frente a OCR «Ut
   sequitur», propuesta `ocr_error_pua` → `Qui` registrada sin aplicar ni
-  declarar revisión humana.
+  declarar revisión humana. Los **12/12 casos P1** quedaron revisados:
+  7 `ocr_error_pua` (`scirem`, `aliis`, `viam`, `experimur`, `dumtaxat`,
+  `ut cum defeceris`, `resecare`) y 5 `unresolved` pendientes de PUV.
+- **Letras voladas de Puyol (2027-01-01):** `cross_audit.py` clasifica como
+  mecánicas `pua_footnote_marker` las letras a-e pegadas por OCR al final de
+  palabra (8 casos en Libro I, 2 en Libro II); informes actualizados (Libro I
+  321 PUV activo, 204 no reportadas; Libro II 264, 106). Cola OCR Libro I:
+  204 casos, 367 recortes. Todo pendiente de revisión humana.
 - **Libro IV en el pipeline local (2027-01-01, sin API):** fragmentos HIR
   47, bloques de aparato 45, PUA 325, emparejados 45 (2 HIR y 14 PUA sin
   pareja); alineación fina 45 secciones, 311 filas, 0 desajustes, similitud

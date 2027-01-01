@@ -4,6 +4,23 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado.
 Fechas en ISO 8601. Este historial registra sesiones de trabajo, no solo
 versiones publicadas.
 
+## [Sin versión de paquete] - 2027-01-01 - Revisión P1 del Libro I y marcado de letras voladas de Puyol
+
+- `cross_audit.py`: nueva clase mecánica `pua_footnote_marker` para letras
+  voladas de Puyol (a-e) pegadas por el OCR al final de una palabra
+  (`facto/factoa`, `deceptio/deceptiob`, `conscientia/conscientiad`), excluidas
+  de las diferencias léxicas. Informes actualizados: Libro I 556 casos, 321 PUV
+  activo, 204 no reportadas, 28 mecánicas (8 `pua_footnote_marker`); Libro II
+  387, 264 activo, 106 no reportadas, 12 mecánicas (2 nota); cola OCR del
+  Libro I regenerada a 204 casos/367 recortes.
+- Revisión visual de los **12/12 casos P1** del Libro I y registro en la capa
+  local: 7 `ocr_error_pua` propuestos (`scirem`, `aliis`, `viam`, `experimur`,
+  `dumtaxat`, `ut cum defeceris`, `resecare`) y 5 `unresolved` para comprobar
+  en PUV (`quamdiu`/orden, orden de cláusulas, `reducere/recollegere`,
+  `statim/hodie`, `solummodo/solum`). Sin aplicar correcciones al original;
+  todo `human_reviewed: false`. Plan actualizado en
+  `docs/PLAN_REVISION_OCR_LIBRO_I.md`.
+
 ## [Sin versión de paquete] - 2027-01-01 - Plan y cola de revisión OCR palabra a palabra del Libro I
 
 - Nuevo `docs/PLAN_REVISION_OCR_LIBRO_I.md` con la taxonomía palabra a palabra

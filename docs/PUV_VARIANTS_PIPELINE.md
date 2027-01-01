@@ -168,18 +168,18 @@ como candidatos y los comentarios como mención documental separada.
 Resultados actuales (`manifests/audits/book-0N-hir-pua-puv-cross-audit.json`,
 2027-01-01):
 
-- **Libro I:** **556 casos**; **323** cubiertos por variantes PUV activas (94
-  ambos lados, 127 solo HIR, 102 solo PUA; 58,1 % del total y 60,3 % de los no
-  mecánicos), **0** candidatos en pendientes, **3** menciones en comentarios,
-  **210** no reportadas (153 de forma superficial próxima), **20** mecánicas
-  (17 `ocr_join_split`, 2 `pua_duplicate_fragment`, 1 `paratext`).
+- **Libro I:** **556 casos**; **321** cubiertos por variantes PUV activas (93
+  ambos lados, 126 solo HIR, 102 solo PUA), **0** candidatos en pendientes,
+  **3** menciones en comentarios, **204** no reportadas, **28** mecánicas (17
+  `ocr_join_split`, 2 `pua_duplicate_fragment`, 8 `pua_footnote_marker`, 1
+  `paratext`).
 - **Libro II (tras limpiar duplicados):** **387 casos**; **264** cubiertos por
-  variantes PUV activas (60 ambos lados, 107 solo HIR, 97 solo PUA; 68,2 % del
-  total y 70,0 % de los no mecánicos), **2** candidatos en pendientes, **3**
-  menciones en comentarios, **108** no reportadas (69 de forma superficial
-  próxima), **10** mecánicas (`ocr_join_split`).
-- **Conjunto I+II:** 943 diferencias, 587 cubiertas por PUV activo (62,2 %
-  del total y 64,3 % de las no mecánicas), 318 no reportadas (33,7 %); la
+  variantes PUV activas (60 ambos lados, 107 solo HIR, 97 solo PUA), **2**
+  candidatos en pendientes, **3** menciones en comentarios, **106** no
+  reportadas, **12** mecánicas (10 `ocr_join_split`, 2 `pua_footnote_marker`).
+- **Conjunto I+II:** 943 diferencias, 585 cubiertas por PUV activo (62,0 %),
+  310 no reportadas (32,9 %), 40 mecánicas (incluidas las letras voladas de
+  Puyol pegadas por el OCR); la
   hipótesis queda en **`partial_not_confirmed`** en ambos
   libros y todos los casos en `needs_review` (`human_reviewed: false`). La
   revisión humana y la concordancia con el texto limpio de referencia siguen

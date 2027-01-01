@@ -92,11 +92,17 @@ guardar artefacto nuevo y comparar. No repetir libros completos.
 
 ## 5. Ejecución inicial (2027-01-01)
 
-- Cola generada para el Libro I: 210 casos, 379 recortes; P1 12, P2 41,
-  P3 157. Resumen versionado en `manifests/audits/book-01-ocr-review.json`.
+- Cola generada para el Libro I: tras excluir 8 letras voladas de nota
+  (`pua_footnote_marker`), 204 casos y 367 recortes; P1 12, P2 41, P3 151.
+  Resumen versionado en `manifests/audits/book-01-ocr-review.json`.
 - Capa de decisiones locales `review/ocr_review.py` creada (append-only en
   `data/reviews/book-01/ocr_review_decisions.jsonl`), con taxonomía de la §2.
-- Primer caso revisado visualmente: `XVAL-B01-0001` — la imagen PUA PDF 73
-  muestra «QUI séquitur…» y el OCR de PUA leyó «Ut sequitur»; registrada la
-  propuesta `ocr_error_pua` con `corrected_text: Qui` (sin aplicar al original,
-  `human_reviewed: false`).
+- **12/12 casos P1 revisados visualmente** y registrados en la capa local:
+  - 7 `ocr_error_pua`: `0025` (scirem), `0142` (aliis), `0182` (viam),
+    `0363` (experimur), `0374` (dumtaxat), `0482` (ut cum defeceris), `0492`
+    (resecare) — propuestas sin aplicar al original.
+  - 5 `unresolved` para comprobar en PUV: `0044` (quamdiu/quam diu y orden),
+    `0332` (orden de cláusulas), `0399` (reducere/recollegere), `0444`
+    (statim/hodie), `0547` (solummodo/solum).
+- Además se revisó el caso P3 `XVAL-B01-0001`: imagen PUA PDF 73 «QUI
+  séquitur…» frente a OCR «Ut sequitur»; propuesta `ocr_error_pua` → `Qui`.

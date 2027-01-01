@@ -123,6 +123,15 @@ def test_find_commentary_mentions_is_separate_and_conservative():
     ) == ([], [])
 
 
+def test_pua_footnote_marker_noise_detection():
+    from imitatio.validation.cross_audit import _pua_footnote_marker_noise
+
+    assert _pua_footnote_marker_noise(["facto"], ["factoa"])
+    assert _pua_footnote_marker_noise(["deceptio"], ["deceptiob"])
+    assert not _pua_footnote_marker_noise(["plures"], ["purae"])
+    assert not _pua_footnote_marker_noise(["viam"], ["virium"])
+
+
 def _write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")

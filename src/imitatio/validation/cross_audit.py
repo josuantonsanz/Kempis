@@ -72,11 +72,12 @@ CASE_TYPE_ORDER = [
     "unreported_variant",
     "ocr_join_split",
     "pua_duplicate_fragment",
+    "pua_footnote_marker",
     "paratext",
 ]
 
 PUV_COVERED_TYPES = {"puv_both_sides", "puv_hir_side_only", "puv_pua_side_only"}
-MECHANICAL_TYPES = {"ocr_join_split", "pua_duplicate_fragment", "paratext"}
+MECHANICAL_TYPES = {"ocr_join_split", "pua_duplicate_fragment", "pua_footnote_marker", "paratext"}
 
 NOTES_BY_CLASS = {
     "ocr_join_split": (
@@ -110,6 +111,10 @@ NOTES_BY_CLASS = {
     "pua_duplicate_fragment": (
         "Secuencia PUA repetida en otra fila del capítulo: artefacto de "
         "segmentación/OCR."
+    ),
+    "pua_footnote_marker": (
+        "Letra volada de nota de Puyol (a-e) pegada por el OCR al final de una "
+        "palabra; no es una variante textual."
     ),
     "paratext": (
         "Fórmula paratextual (explicit/incipit/fin) ajena al cuerpo textual."
@@ -543,6 +548,32 @@ def _excerpt(
     return text
 
 
+def _pua_footnote_marker_noise(
+    hir_tokens: list[str], pua_tokens: list[str]
+) -> bool:
+    """Detecta letras voladas de nota Puyol pegadas al final de una palabra.
+
+    Sólo se acepta cuando la secuencia HIR y PUA tienen la misma longitud y
+    cada token PUA es el token HIR con una única letra final a-e añadida
+    (p. ej. facto/factoa, deceptio/deceptiob, conscientia/conscientiad).
+    """
+    if not hir_tokens or not pua_tokens or len(hir_tokens) != len(pua_tokens):
+        return False
+    changed = False
+    for hir_token, pua_token in zip(hir_tokens, pua_tokens):
+        if hir_token == pua_token:
+            continue
+        if (
+            len(pua_token) == len(hir_token) + 1
+            and pua_token[:-1] == hir_token
+            and pua_token[-1] in "abcde"
+        ):
+            changed = True
+            continue
+        return False
+    return changed
+
+
 def _surface_near(hir_tokens: list[str], pua_tokens: list[str]) -> bool:
     """Indicador débil de forma superficial próxima (no es clasificación)."""
     if not hir_tokens or not pua_tokens:
@@ -810,6 +841,8 @@ def build_cross_audit(root: Path, *, book: int = 1) -> dict[str, Any]:
                     classification = "pua_duplicate_fragment"
                     case["flags"].append("duplicate_pua_row")
                     case["duplicate_of_row_seq"] = duplicate_row
+                elif _pua_footnote_marker_noise(hir_hunk, pua_hunk):
+                    classification = "pua_footnote_marker"
                 else:
                     sources = puv_sources_by_passage.get(passage_id, [])
                     hir_matches = (
